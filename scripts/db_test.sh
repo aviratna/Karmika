@@ -35,3 +35,12 @@ done
 "${PSQL[@]}" -d "$DB" -c "create extension if not exists pgtap with schema extensions"
 
 PGOPTIONS="-c search_path=public,extensions" pg_prove -d "$DB" --ext .sql -r supabase/tests/database
+
+if [ "${REAL_SUPABASE:-0}" = "1" ]; then
+  n=$("${PSQL[@]}" -d "$DB" -tAc "select count(*) from cron.job where jobname = 'kaam-mitra-maintenance'")
+  if [ "$n" != "1" ]; then
+    echo "The 5-minute automatic jobs were not scheduled" >&2
+    exit 1
+  fi
+  echo "ok - automatic jobs scheduled every 5 minutes"
+fi
