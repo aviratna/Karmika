@@ -1,4 +1,3 @@
-import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -56,8 +55,7 @@ class _KaamMitraAppState extends State<KaamMitraApp> {
       supportedLocales: L.supportedLocales,
       localizationsDelegates: const [
         L.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ],
       routerConfig: _router,
       builder: (context, child) {

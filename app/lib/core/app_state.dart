@@ -15,7 +15,9 @@ class AppState extends ChangeNotifier {
   static const _langKey = 'language';
   static const _alertTypesKey = 'alert_work_types';
 
-  late SharedPreferences _prefs;
+  /// Null when the device refuses local storage; choices then last only
+  /// until the app is closed.
+  SharedPreferences? _prefs;
   String? _language;
   late Settings settings;
   List<WorkType> workTypes = const [];
@@ -27,9 +29,13 @@ class AppState extends ChangeNotifier {
   String get lang => _language ?? 'mr';
 
   Future<void> load() async {
-    _prefs = await SharedPreferences.getInstance();
-    _language = _prefs.getString(_langKey);
-    alertWorkTypes = (_prefs.getStringList(_alertTypesKey) ?? const []).toSet();
+    try {
+      _prefs = await SharedPreferences.getInstance();
+    } catch (_) {
+      _prefs = null;
+    }
+    _language = _prefs?.getString(_langKey);
+    alertWorkTypes = (_prefs?.getStringList(_alertTypesKey) ?? const []).toSet();
     settings = await repo.loadSettings();
     workTypes = await repo.loadWorkTypes();
   }
@@ -37,13 +43,13 @@ class AppState extends ChangeNotifier {
   Future<void> setLanguage(String code) async {
     assert(supportedLanguages.contains(code));
     _language = code;
-    await _prefs.setString(_langKey, code);
+    await _prefs?.setString(_langKey, code);
     notifyListeners();
   }
 
   Future<void> setAlertWorkTypes(Set<String> ids) async {
     alertWorkTypes = {...ids};
-    await _prefs.setStringList(_alertTypesKey, alertWorkTypes.toList());
+    await _prefs?.setStringList(_alertTypesKey, alertWorkTypes.toList());
     await repo.saveAlertWorkTypes(alertWorkTypes);
     notifyListeners();
   }
