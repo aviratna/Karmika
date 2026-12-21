@@ -30,8 +30,6 @@ class _StartCodeScreenState extends State<StartCodeScreen> {
   int _present = 0;
   Timer? _tick;
 
-  static const _maxSalt = 3; // must match StartCode.check
-
   @override
   void initState() {
     super.initState();
@@ -59,6 +57,7 @@ class _StartCodeScreenState extends State<StartCodeScreen> {
         length: st.settings.integer('start_code_length'),
         windowMinutes: st.settings.integer('start_code_rotate_minutes'),
         graceWindows: st.settings.integer('start_code_grace_windows'),
+        maxNew: st.settings.integer('start_code_max_new'),
       );
     });
     await _refreshCount();
@@ -151,7 +150,7 @@ class _StartCodeScreenState extends State<StartCodeScreen> {
                 height: 48,
                 radius: 14,
                 borderColor: KmColors.green,
-                onTap: _salt < _maxSalt ? () => setState(() => _salt++) : null,
+                onTap: _salt < code.maxNew ? () => setState(() => _salt++) : null,
                 child: Center(child: Text(t.newCode, style: km(18, weight: w8, color: KmColors.green))),
               ),
             ),

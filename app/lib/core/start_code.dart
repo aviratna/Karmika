@@ -17,7 +17,8 @@ class StartCode {
     required this.secret,
     required this.length,
     required this.windowMinutes,
-    this.graceWindows = 1,
+    required this.graceWindows,
+    required this.maxNew,
   });
 
   final String secret;
@@ -27,6 +28,9 @@ class StartCode {
   /// How many earlier windows still count, so a code read out just before it
   /// changes is not refused.
   final int graceWindows;
+
+  /// How many times the farmer may press "New code" in one window.
+  final int maxNew;
 
   int windowAt(DateTime t) =>
       t.toUtc().millisecondsSinceEpoch ~/ (windowMinutes * 60 * 1000);
@@ -58,11 +62,11 @@ class StartCode {
   String codeAt(DateTime t, {int salt = 0}) => codeForWindow(windowAt(t), salt: salt);
 
   /// True if [code] is right now or in the grace window. Also accepts codes
-  /// made with a "New code" salt up to [maxSalt].
-  bool check(String code, DateTime t, {int maxSalt = 3}) {
+  /// made with a "New code" salt up to [maxNew].
+  bool check(String code, DateTime t) {
     final w = windowAt(t);
     for (var back = 0; back <= graceWindows; back++) {
-      for (var s = 0; s <= maxSalt; s++) {
+      for (var s = 0; s <= maxNew; s++) {
         if (codeForWindow(w - back, salt: s) == code) return true;
       }
     }

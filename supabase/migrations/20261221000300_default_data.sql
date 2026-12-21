@@ -41,7 +41,13 @@ insert into public.settings (key, value, description, min_value, max_value) valu
   ('otp_resend_seconds', '30'::jsonb, 'Wait before sending the login code again', 10, 300),
   ('phone_length', '10'::jsonb, 'Digits in a phone number', 10, 10),
   ('feature_qr_scan', 'false'::jsonb, 'QR check-in (later phase)', null, null),
-  ('checkin_max_wrong_tries', '5'::jsonb, 'Wrong code tries before check-in locks', 3, 20)
+  ('checkin_max_wrong_tries', '5'::jsonb, 'Wrong code tries before check-in locks', 3, 20),
+  ('start_code_max_new', '3'::jsonb, 'Times the farmer may press New code in one window', 0, 9),
+  ('checkin_early_minutes', '120'::jsonb, 'Check-in opens N minutes before the start time', 0, 360),
+  ('offline_sync_max_hours', '24'::jsonb, 'An offline check-in may reach the server up to N hours later', 1, 72),
+  ('farmer_late_cancel_strikes', '0'::jsonb, 'Strikes for a farmer who cancels late (0 = none)', 0, 3),
+  ('reconfirm_hours', '2'::jsonb, 'Workers have N hours to re-confirm after the rate is lowered', 1, 24),
+  ('checkin_max_accuracy_m', '100'::jsonb, 'Refuse check-in if the GPS is less accurate than N metres', 20, 1000)
 on conflict (key) do nothing;
 
 insert into public.work_types (id, name_mr, name_hi, name_en, short_mr, short_hi, short_en, icon, category, sort) values

@@ -1,6 +1,6 @@
 -- Checks on the shape of the database and the settings table.
 begin;
-select plan(23);
+select plan(24);
 
 -- Privacy: there is no place anywhere to store an Aadhaar number or image.
 select is(
@@ -26,6 +26,19 @@ select set_eq(
      where n.nspname = 'public' and has_function_privilege('anon', p.oid, 'execute') $$,
   array['is_admin'],
   'before login: no server function can be run except the admin check');
+
+-- Signed-in app users may call only these server functions. Internal
+-- helpers (strikes, automatic jobs, code making) stay out of reach.
+select set_eq(
+  $$ select p.proname::text from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+     where n.nspname = 'public' and has_function_privilege('authenticated', p.oid, 'execute') $$,
+  array['is_admin', 'is_job_employer', 'is_job_worker', 'has_responded', 'share_job',
+        'setting', 'setting_int', 'setting_bool', 'setting_text', 'contact_phone',
+        'job_start_code_secret', 'post_job', 'change_job_rate', 'accept_job', 'decline_job',
+        'reconfirm_job', 'cancel_my_place', 'cancel_job', 'start_work', 'check_in',
+        'mark_attendance', 'confirm_attendance', 'finish_work', 'answer_receipt', 'rate',
+        'jobs_near_me'],
+  'signed in: only the intended server functions can be called');
 
 -- Every section 5 rule is in the settings table with its starting value.
 select is(public.setting_int('start_code_length'), 4, 'start code 4 digits');

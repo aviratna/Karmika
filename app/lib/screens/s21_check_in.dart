@@ -49,6 +49,7 @@ class _CheckInScreenState extends State<CheckInScreen> {
         length: s.integer('start_code_length'),
         windowMinutes: s.integer('start_code_rotate_minutes'),
         graceWindows: s.integer('start_code_grace_windows'),
+        maxNew: s.integer('start_code_max_new'),
       );
     });
   }

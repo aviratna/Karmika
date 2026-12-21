@@ -6,7 +6,7 @@ void main() {
   group('start code', () {
     final now = DateTime.utc(2026, 12, 21, 8, 3);
     StartCode make({int len = 4, int mins = 10}) =>
-        StartCode(secret: 'job-secret', length: len, windowMinutes: mins);
+        StartCode(secret: 'job-secret', length: len, windowMinutes: mins, graceWindows: 1, maxNew: 3);
 
     test('has the length from settings', () {
       expect(make().codeAt(now), hasLength(4));
@@ -40,7 +40,7 @@ void main() {
     });
 
     test('another job secret gives a different code', () {
-      final other = StartCode(secret: 'other', length: 4, windowMinutes: 10);
+      final other = StartCode(secret: 'other', length: 4, windowMinutes: 10, graceWindows: 1, maxNew: 3);
       expect(other.codeAt(now) == make().codeAt(now) && other.codeAt(now.add(const Duration(minutes: 10))) == make().codeAt(now.add(const Duration(minutes: 10))), isFalse);
     });
   });

@@ -29,9 +29,39 @@ Vehicles and rides (Phase 2) and permanent jobs (Phase 3) will be added in those
 - **Ratings** are hidden from the person rated until both sides have rated, or after 48 hours (a setting).
 - **Nobody can give themselves extra rights.** Making someone an admin, clearing strikes or changing settings is not possible from the app.
 
+## Server rules (step 5)
+
+The app never changes jobs, attendance, strikes or receipts directly. It asks
+the server, and the server checks the rules using the numbers in `settings`:
+
+| What the app asks | Rules the server checks |
+|---|---|
+| Post work (screen 5) | 1–50 workers, rate at least ₹100, start time in the future, your own farm, not blocked |
+| Accept / decline (screen 4) | Job still open and not full, not your own job, not blocked. Accepting gives the phone the start-code secret for offline check-in |
+| Job alerts (screen 4) | Open work within 10 km of your village, only the work types you chose |
+| Cancel (screen 9) | Less than 6 hours before start = 1 strike. 3 strikes = blocked 3 days |
+| Change the rate | If the rate goes down, accepted workers are asked again and may leave without a strike |
+| Start work (screen 20) | Only the farmer; from 2 hours before the start time |
+| Check-in (screen 21) | Right code for that 10-minute window, within 200 m, no fake GPS, GPS accurate enough, from 2 hours before until 1 hour after start, at most 5 wrong codes. Every try is kept for disputes. Offline check-ins may arrive up to 24 hours later |
+| Attendance (screen 22) | Farmer ticks only workers without a smartphone; cannot untick someone who used the code |
+| Finish (screen 23) | One receipt per worker who came: start, end, hours, amount. "Wrong" opens a pay complaint |
+| Rating (screen 18) | Only people you worked with; shown when both have rated |
+
+Automatic jobs run every 5 minutes on Supabase:
+- no check-in 1 hour after the start = no-show and 1 strike
+- receipts with no answer for 3 hours = accepted
+- ratings shown after 48 hours
+- blocks lifted when they end
+- 30 days without a new strike clears one strike
+- workers who don't re-confirm a lowered rate in time are released (no strike)
+
+Error codes the app turns into friendly messages: `KM001` not signed in,
+`KM002` blocked, `KM003` value outside the limits, `KM004` job not open / full /
+already done, `KM009` not your job, `KM010` wrong time.
+
 ## Checks
 
-`scripts/db_test.sh` builds a fresh database and runs 53 checks: privacy, settings, and who can see what. GitHub runs them on every change ("Database checks" in the Actions tab), on plain PostgreSQL and on Supabase's own database software.
+`scripts/db_test.sh` builds a fresh database and runs 111 checks: privacy, settings, who can see what, and every rule above. GitHub runs them on every change ("Database checks" in the Actions tab), on plain PostgreSQL and on Supabase's own database software.
 
 ## What the owner needs to do (about 10 minutes)
 
@@ -60,6 +90,9 @@ at that point we will move this work to main (we will ask first).
   `python3 supabase/tools/make_default_data.py` from the app's demo files, so the
   app and the database start with the same values. GitHub checks they match.
 - `supabase/seed.sql` adds the four placeholder villages for testing only.
+- Once the database has been sent to Supabase, never edit a migration that was
+  already sent: add a new file. (New settings then need their own small
+  migration as well as a line in the demo `settings.json`.)
 - Supabase gives new tables and functions to every role automatically. Each new
   migration must take that back (see "Final lock" in the access-rules migration);
   the checks in `01_schema.test.sql` fail if it is forgotten.

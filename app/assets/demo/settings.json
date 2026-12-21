@@ -43,5 +43,11 @@
   "otp_resend_seconds": 30,
   "phone_length": 10,
   "feature_qr_scan": false,
-  "checkin_max_wrong_tries": 5
+  "checkin_max_wrong_tries": 5,
+  "start_code_max_new": 3,
+  "checkin_early_minutes": 120,
+  "offline_sync_max_hours": 24,
+  "farmer_late_cancel_strikes": 0,
+  "reconfirm_hours": 2,
+  "checkin_max_accuracy_m": 100
 }

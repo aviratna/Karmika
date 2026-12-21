@@ -15,7 +15,7 @@ Marathi text to be checked by a native speaker.
 | 2 | Web preview of screens 1–5 with sample data | done |
 | 3 | Rest of Phase 1 screens (6, 9, 10, 18–23) + login, sign-up, profile (e-Shram UAN) | done |
 | 4 | Database (Supabase): tables, settings table, no Aadhaar fields | done |
-| 5 | Server rules (start code, 200 m, fake GPS, strikes, auto-accept, rating reveal) | |
+| 5 | Server rules (start code, 200 m, fake GPS, strikes, auto-accept, rating reveal) | done |
 | 6 | Connect screens to real data | |
 | 7 | Offline check-in with later sync | |
 | 8 | Push notifications, SMS fallback, SMS receipts | |
@@ -43,3 +43,16 @@ Marathi text to be checked by a native speaker.
 - Database design, access rules and starting values are in `supabase/`; plain explanation and the owner's Supabase steps in `docs/DATABASE.md`.
 - 53 automatic checks (privacy, settings, who can see what) run on every change.
 - Sending the database to the real Supabase project is a button the owner (or we, with permission) presses; nothing is sent automatically.
+
+## Step 5 notes
+
+- All rules run on the server as database functions; the app only asks. Explained in `docs/DATABASE.md`.
+- The server makes exactly the same start code as the app (same fixed example checked on both).
+- New settings: `start_code_max_new` (3, was hard-coded in the app), `checkin_early_minutes` (120), `offline_sync_max_hours` (24), `farmer_late_cancel_strikes` (0), `reconfirm_hours` (2), `checkin_max_accuracy_m` (100).
+- Choices made where the guide was not exact (owner to confirm):
+  1. "30 days of showing up clears 1 strike" = 30 days with no new strike, even if there was no work.
+  2. When a block ends, the strikes that caused it are cleared (fresh start).
+  3. Farmers get no strike for late cancels (setting `farmer_late_cancel_strikes` = 0; can be raised).
+  4. A worker may leave free after the farmer lowers the rate; no answer within 2 hours = released.
+  5. The receipt pays the full agreed daily rate, whatever the hours.
+  6. A worker the farmer marks absent also gets the no-show strike.
