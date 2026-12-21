@@ -1,4 +1,4 @@
-package `in`.kaammitra.kaam_mitra
+package com.kaammitra.app
 
 import io.flutter.embedding.android.FlutterActivity
 
