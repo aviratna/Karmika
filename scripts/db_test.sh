@@ -16,6 +16,11 @@ PSQL=(psql -X -q -v ON_ERROR_STOP=1)
 
 if [ "${REAL_SUPABASE:-0}" = "1" ]; then
   DB=postgres
+  # The bare database image has a minimal login table. Supabase's login
+  # service (which is not running here) adds the phone column when it
+  # starts; add it the same way so the tests see a real project's shape.
+  PGUSER=supabase_admin "${PSQL[@]}" -d "$DB" \
+    -c "alter table auth.users add column if not exists phone text unique default null"
 else
   DB=${TEST_DB:-kaam_mitra_test}
   "${PSQL[@]}" -d postgres -c "drop database if exists $DB" -c "create database $DB"
