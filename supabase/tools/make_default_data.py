@@ -1,0 +1,112 @@
+"""Write the default-data migration from the app's demo files.
+
+The app's sample files (app/assets/demo/settings.json and work_types.json)
+and the database start with exactly the same values. Run this after
+changing either demo file:
+
+    python3 supabase/tools/make_default_data.py
+
+Later changes to live values are made in the admin website, not here.
+"""
+
+import json
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+DEMO = ROOT / "app" / "assets" / "demo"
+OUT = ROOT / "supabase" / "migrations" / "20261221000300_default_data.sql"
+
+# key: (what it means, smallest allowed, largest allowed)
+INFO = {
+    "start_code_length": ("Digits in the start code", 4, 8),
+    "start_code_rotate_minutes": ("Start code changes every N minutes", 1, 60),
+    "start_code_grace_windows": ("Also accept the previous N codes (slow typing)", 0, 3),
+    "checkin_radius_m": ("Check-in allowed within N metres of the farm pin", 50, 2000),
+    "block_mock_location": ("Block check-in when fake GPS is detected", None, None),
+    "checkin_max_wrong_tries": ("Wrong code tries before check-in locks", 3, 20),
+    "noshow_after_minutes": ("No check-in N minutes after start = no-show", 15, 240),
+    "free_cancel_hours": ("Cancel at least N hours before start = no strike", 1, 48),
+    "late_cancel_strikes": ("Strikes for a late cancel", 0, 3),
+    "strikes_to_block": ("Strikes that block the account", 1, 10),
+    "block_days": ("Days an account stays blocked", 1, 30),
+    "strike_forgive_days": ("Days of showing up that clear one strike", 7, 365),
+    "receipt_auto_accept_hours": ("Receipt counts as correct after N hours with no answer", 1, 48),
+    "rating_reveal_hours": ("Ratings shown after both rate, or after N hours", 1, 168),
+    "post_rate_default": ("Starting daily rate on the post screen (rupees)", 50, 5000),
+    "post_rate_min": ("Lowest daily rate allowed (rupees)", 1, 5000),
+    "post_rate_step": ("Rate + / - step when posting (rupees)", 5, 500),
+    "change_rate_step": ("Rate step when changing a posted job (rupees)", 5, 500),
+    "salary_step": ("Monthly salary step for permanent jobs (rupees)", 100, 5000),
+    "workers_min": ("Fewest workers per post", 1, 50),
+    "workers_max": ("Most workers per post", 1, 500),
+    "workers_default": ("Starting number of workers on the post screen", 1, 500),
+    "bid_limits": ("Bid time choices", None, None),
+    "rate_lowered_reask": ("Ask accepted workers again if the rate is lowered", None, None),
+    "complaint_callback_hours": ("Support calls back within N hours", 1, 168),
+    "permanent_requires_verification": ("Permanent jobs only for verified workers", None, None),
+    "alert_radius_km": ("Job alerts reach workers within N km", 1, 100),
+    "default_start_time": ("Starting work time on the post screen", None, None),
+    "post_need_work_types": ("Work types shown on the post screen", 1, 12),
+    "helpline_phone": ("Help-centre phone number", None, None),
+    "emergency_phone": ("Emergency number on the help screen", None, None),
+    "feature_vehicles": ("Show vehicle screens (Phase 2)", None, None),
+    "feature_permanent": ("Show permanent jobs (Phase 3)", None, None),
+    "feature_bidding": ("Allow bids (later phase)", None, None),
+    "feature_map": ("Show maps (later phase)", None, None),
+    "feature_qr_scan": ("QR check-in (later phase)", None, None),
+    "otp_length": ("Digits in the SMS login code", 4, 8),
+    "otp_resend_seconds": ("Wait before sending the login code again", 10, 300),
+    "phone_length": ("Digits in a phone number", 10, 10),
+}
+
+
+def q(text: str) -> str:
+    return "'" + text.replace("'", "''") + "'"
+
+
+def num(v):
+    return "null" if v is None else str(v)
+
+
+def main() -> None:
+    settings = json.loads((DEMO / "settings.json").read_text(encoding="utf-8"))
+    settings.pop("_note", None)
+    missing = set(settings) ^ set(INFO)
+    if missing:
+        raise SystemExit(f"settings without a description (or the reverse): {sorted(missing)}")
+
+    lines = [
+        "-- Kaam Mitra · starting values.",
+        "-- MADE BY supabase/tools/make_default_data.py FROM app/assets/demo/*.json.",
+        "-- Do not edit by hand. Live values are changed in the admin website.",
+        "",
+        "insert into public.settings (key, value, description, min_value, max_value) values",
+    ]
+    rows = []
+    for key, value in settings.items():
+        desc, lo, hi = INFO[key]
+        rows.append(
+            f"  ({q(key)}, {q(json.dumps(value, ensure_ascii=False))}::jsonb, {q(desc)}, {num(lo)}, {num(hi)})"
+        )
+    lines.append(",\n".join(rows))
+    lines.append("on conflict (key) do nothing;")
+    lines.append("")
+
+    types = json.loads((DEMO / "work_types.json").read_text(encoding="utf-8"))
+    lines.append(
+        "insert into public.work_types (id, name_mr, name_hi, name_en, short_mr, short_hi, short_en, icon, category, sort) values"
+    )
+    rows = []
+    for w in types:
+        cols = [w["id"], w["name_mr"], w["name_hi"], w["name_en"], w["short_mr"], w["short_hi"],
+                w["short_en"], w["icon"], w["category"]]
+        rows.append("  (" + ", ".join(q(c) for c in cols) + f", {w['sort']})")
+    lines.append(",\n".join(rows))
+    lines.append("on conflict (id) do nothing;")
+    lines.append("")
+    OUT.write_text("\n".join(lines), encoding="utf-8")
+    print(f"wrote {OUT.relative_to(ROOT)} ({len(settings)} settings, {len(types)} work types)")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,64 @@
+# Builds a fresh copy of the Kaam Mitra database from supabase/migrations
+# and runs the database checks (privacy, settings, who-can-see-what).
+name: Database checks
+
+on:
+  push:
+    paths:
+      - "supabase/**"
+      - "app/assets/demo/**"
+      - "scripts/db_test.sh"
+      - ".github/workflows/database.yml"
+  workflow_dispatch:
+
+jobs:
+  # Plain PostgreSQL with a small stand-in for Supabase's login system.
+  postgres:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Starting values match the app's sample files
+        run: |
+          python3 supabase/tools/make_default_data.py
+          git diff --exit-code supabase/migrations
+
+      - name: Install PostgreSQL 16 with PostGIS and pgTAP
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q postgresql-16 postgresql-16-postgis-3 \
+            postgresql-16-pgtap libtap-parser-sourcehandler-pgtap-perl
+          sudo systemctl start postgresql
+          sudo -u postgres createuser --superuser "$USER"
+
+      - name: Build the database and run the checks
+        run: PGDATABASE=postgres scripts/db_test.sh
+
+  # Supabase's own database image (the same software as the real project).
+  supabase:
+    runs-on: ubuntu-24.04
+    services:
+      db:
+        image: supabase/postgres:17.12.0.009
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -h localhost"
+          --health-interval 5s --health-timeout 5s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install the test runner
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q postgresql-client libtap-parser-sourcehandler-pgtap-perl
+
+      - name: Build the database and run the checks
+        env:
+          REAL_SUPABASE: "1"
+          PGHOST: localhost
+          PGUSER: postgres
+          PGPASSWORD: postgres
+        run: scripts/db_test.sh

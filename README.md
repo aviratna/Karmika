@@ -9,3 +9,5 @@ A simple job and labour-matching app for farmers, workers, drivers and small sho
 ## Project folders
 - `app/` — the Flutter app (Android + web). Text is in `app/lib/l10n/app_mr.arb`, `app_hi.arb`, `app_en.arb`.
 - `docs/PHASE1_PLAN.md` — the Phase 1 plan and what is done.
+- `supabase/` — the database: tables, access rules, starting values and checks. Explained in `docs/DATABASE.md`.
+- `scripts/db_test.sh` — builds a test database and runs the database checks.

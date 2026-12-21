@@ -14,7 +14,7 @@ Marathi text to be checked by a native speaker.
 | 1 | Project setup: Flutter app, colours, Mukta font, translation files, shared parts | done |
 | 2 | Web preview of screens 1–5 with sample data | done |
 | 3 | Rest of Phase 1 screens (6, 9, 10, 18–23) + login, sign-up, profile (e-Shram UAN) | done |
-| 4 | Database (Supabase): tables, settings table, no Aadhaar fields | |
+| 4 | Database (Supabase): tables, settings table, no Aadhaar fields | done |
 | 5 | Server rules (start code, 200 m, fake GPS, strikes, auto-accept, rating reveal) | |
 | 6 | Connect screens to real data | |
 | 7 | Offline check-in with later sync | |
@@ -37,3 +37,9 @@ Marathi text to be checked by a native speaker.
 - The e-Shram UAN screen warns, but does not block, if the number looks like an Aadhaar number. Nothing Aadhaar-related is ever stored.
 - Still sample-only until the backend steps: login accepts any code, voice recording is a button only, villages are placeholders, GPS distance is fixed at 60 m.
 - Screenshots: `docs/preview/`.
+
+## Step 4 notes
+
+- Database design, access rules and starting values are in `supabase/`; plain explanation and the owner's Supabase steps in `docs/DATABASE.md`.
+- 53 automatic checks (privacy, settings, who can see what) run on every change.
+- Sending the database to the real Supabase project is a button the owner (or we, with permission) presses; nothing is sent automatically.

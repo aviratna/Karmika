@@ -1,0 +1,65 @@
+# Kaam Mitra database (Supabase)
+
+The database is where the app keeps people, jobs, attendance, receipts,
+ratings and complaints. It runs on **Supabase** (PostgreSQL with the PostGIS
+map add-on), in Supabase's Mumbai data centre.
+
+## What is in it
+
+| Table | What it holds |
+|---|---|
+| `settings` | Every rule number from section 5 of the guide (200 m, 3 strikes, 6 hours, …). Changed in the admin website, never in the app code. Every change is recorded in `settings_history`, and impossible values (for example a 5 m radius) are refused. |
+| `work_types`, `villages` | The work list (cotton picking, spraying, …) and the villages. |
+| `profiles` | One row per phone number: name, language, village, the optional **e-Shram UAN**, and counters the server keeps (strikes, rating, jobs done). |
+| `worker_work_types` | Which work each worker wants alerts for (screen 3). |
+| `places`, `jobs`, `job_responses` | Farm pins, posted work, and who accepted. |
+| `attendance`, `checkin_attempts` | Check-ins (time, place, method, fake-GPS flag) and every try, for disputes. |
+| `receipts`, `cancellations`, `strikes` | End-of-work receipts, cancels and strikes. |
+| `ratings`, `complaints` | Ratings (hidden until revealed) and complaints. |
+| `consents`, `verifications`, `admins` | Privacy agreements, identity-check results (later phases) and the support team list. |
+
+Vehicles and rides (Phase 2) and permanent jobs (Phase 3) will be added in those phases.
+
+## Privacy, built in
+
+- **No Aadhaar.** There is no column for an Aadhaar number or an Aadhaar card picture. An automatic check fails if anyone ever adds one.
+- **Phone numbers stay private.** Other people see only a "public card" (name, village, rating). The phone number is given only to the farmer and the workers of the same accepted job, so the call button works.
+- **Locked by default.** Every table starts closed. Each permission is opened on purpose: you see your own data, plus what you need for a job you share with someone.
+- **The start code secret** is readable only by the farmer and the accepted workers, so both phones can make the same code with no internet.
+- **Ratings** are hidden from the person rated until both sides have rated, or after 48 hours (a setting).
+- **Nobody can give themselves extra rights.** Making someone an admin, clearing strikes or changing settings is not possible from the app.
+
+## Checks
+
+`scripts/db_test.sh` builds a fresh database and runs 53 checks: privacy, settings, and who can see what. GitHub runs them on every change ("Database checks" in the Actions tab), on plain PostgreSQL and on Supabase's own database software.
+
+## What the owner needs to do (about 10 minutes)
+
+1. Go to **supabase.com** and sign in.
+2. Press **New project**.
+   - Organisation: your own (Free plan is fine for testing).
+   - Name: `kaam-mitra`.
+   - **Database password:** press **Generate a password** and save it in a safe place (password manager). Do not send it to anyone, including in chat.
+   - **Region: South Asia (Mumbai)**. This keeps data in India and makes the app faster here.
+   - Press **Create new project** and wait about 2 minutes.
+3. In the project, press **Connect** (top of the page). Choose **Session pooler** and copy the long line that starts with `postgresql://`. Replace `[YOUR-PASSWORD]` in it with the password from step 2.
+4. On **github.com**, open the Karmika repository → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**.
+   - Name: `SUPABASE_DB_URL`
+   - Secret: the line from step 3
+   - Press **Add secret**. GitHub keeps it hidden; nobody can read it back, not even you.
+
+That's all for now. When the screens are connected to real data (step 6), we
+will send the database to this project with the **Database deploy** workflow.
+GitHub shows its "Run workflow" button only for work on the main branch, so
+at that point we will move this work to main (we will ask first).
+
+## For developers
+
+- Database changes live in `supabase/migrations/` and are applied in name order.
+- `supabase/migrations/20261221000300_default_data.sql` is made by
+  `python3 supabase/tools/make_default_data.py` from the app's demo files, so the
+  app and the database start with the same values. GitHub checks they match.
+- `supabase/seed.sql` adds the four placeholder villages for testing only.
+- Supabase gives new tables and functions to every role automatically. Each new
+  migration must take that back (see "Final lock" in the access-rules migration);
+  the checks in `01_schema.test.sql` fail if it is forgotten.

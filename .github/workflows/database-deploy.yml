@@ -1,0 +1,46 @@
+# Sends the database changes in supabase/migrations to the real Supabase
+# project. Runs ONLY when someone presses "Run workflow" on GitHub
+# (Actions tab → "Database deploy").
+#
+# Needs one repository secret, SUPABASE_DB_URL: the "Session pooler"
+# connection string from Supabase (Connect button), with the database
+# password filled in. See docs/DATABASE.md.
+name: Database deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      include_test_villages:
+        description: "Also add the 4 placeholder villages (for testing)"
+        type: boolean
+        default: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.7.0
+
+      - name: Check the secret is there
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::error::Add the SUPABASE_DB_URL secret first (see docs/DATABASE.md)."
+            exit 1
+          fi
+
+      - name: Show what will change
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: supabase db push --remote "$SUPABASE_DB_URL" --dry-run
+
+      - name: Apply the changes
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          SEED: ${{ inputs.include_test_villages && '--include-seed' || '' }}
+        run: supabase db push --remote "$SUPABASE_DB_URL" --yes $SEED
