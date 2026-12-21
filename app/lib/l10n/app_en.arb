@@ -1,7 +1,9 @@
 {
   "@@locale": "en",
   "localDigits": "",
-  "@localDigits": {"description": "Ten digit characters used for times, dates and distances in this language. Empty = normal digits 0-9."},
+  "@localDigits": {
+    "description": "Ten digit characters used for times, dates and distances in this language. Empty = normal digits 0-9."
+  },
   "appName": "Kaam Mitra",
   "appNameSub": "काम मित्र",
   "listen": "Listen",
@@ -17,7 +19,6 @@
   "chooseOnce": "Choose once — you can change it later",
   "chooseOnceSub": "",
   "speakLanguage": "Choose your language. Marathi, Hindi or English.",
-
   "homeHello": "Hello",
   "homeHelloSub": "What do you need today?",
   "needWork": "I need work",
@@ -33,7 +34,6 @@
   "callHelp": "Call help",
   "callHelpSub": "Call for help",
   "speakHome": "Hello. If you need work, press the green button. If you need workers, press the orange button. To call for help, press the black button.",
-
   "workTypeTitle": "Which work?",
   "workTypeSub": "Tap a picture",
   "verifyBanner": "Want a permanent job? Get verified",
@@ -41,32 +41,88 @@
   "workTypeSave": "Send me alerts",
   "workTypeSaveSub": "",
   "workTypeChosen": "{count} chosen",
-  "@workTypeChosen": {"placeholders": {"count": {"type": "String"}}},
+  "@workTypeChosen": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "workTypeSaved": "Done! We will send you nearby work",
   "workTypeSavedSub": "",
   "speakWorkType": "Which work can you do? Tap all the pictures that fit, then press the green button.",
-
   "jobAlertTitle": "New work!",
   "jobAlertSub": "New work near you",
   "jobWorkSub": "{count} workers needed",
-  "@jobWorkSub": {"placeholders": {"workEn": {"type": "String"}, "count": {"type": "String"}}},
+  "@jobWorkSub": {
+    "placeholders": {
+      "workEn": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "perDay": "/ day",
   "perDaySub": "",
   "dayToday": "Today",
   "dayTomorrow": "Tomorrow",
   "dayAfter": "Day after",
   "timeMorning": "{time} in the morning",
-  "@timeMorning": {"placeholders": {"time": {"type": "String"}}},
+  "@timeMorning": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "timeAfternoon": "{time} in the afternoon",
-  "@timeAfternoon": {"placeholders": {"time": {"type": "String"}}},
+  "@timeAfternoon": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "timeEvening": "{time} in the evening",
-  "@timeEvening": {"placeholders": {"time": {"type": "String"}}},
+  "@timeEvening": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "whenAt": "{day}, {time}",
-  "@whenAt": {"placeholders": {"day": {"type": "String"}, "time": {"type": "String"}}},
+  "@whenAt": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "placeKm": "{place} · {km} km",
-  "@placeKm": {"placeholders": {"place": {"type": "String"}, "km": {"type": "String"}}},
+  "@placeKm": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "farmerName": "Farmer: {name}",
-  "@farmerName": {"placeholders": {"name": {"type": "String"}}},
+  "@farmerName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "accept": "I will come",
   "call": "Call",
   "callSub": "Call farmer",
@@ -76,8 +132,28 @@
   "acceptedSub": "",
   "checkInLink": "Check in when you reach the farm →",
   "speakJobAlert": "New work. {work}. {count} workers needed. {rate} rupees per day. {when}. {place}, {km} kilometres away. To accept, press I will come.",
-  "@speakJobAlert": {"placeholders": {"work": {"type": "String"}, "count": {"type": "String"}, "rate": {"type": "String"}, "when": {"type": "String"}, "place": {"type": "String"}, "km": {"type": "String"}}},
-
+  "@speakJobAlert": {
+    "placeholders": {
+      "work": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      }
+    }
+  },
   "postNeedTitle": "Need workers",
   "postNeedSub": "Ask for workers in 4 taps",
   "stepWork": "1. Work",
@@ -94,7 +170,780 @@
   "sentTitle": "Nearby workers told",
   "sentSub": "Tap to see who accepted",
   "speakPostNeed": "Ask for workers. First pick the work. Then how many workers, which day, and pay per day. Then press Send.",
-
   "previewTitle": "Screen preview",
-  "previewSub": "Demo data · for testing only"
+  "previewSub": "Demo data · for testing only",
+  "cancelWork": "Cancel work",
+  "cancelWorkSub": "",
+  "goBack": "Go back",
+  "goBackSub": "",
+  "callHelpCentre": "Call help centre",
+  "recordOptional": "Speak (optional)",
+  "recordedAgain": "Voice recorded ✓ (again)",
+  "recordingNow": "Recording… tap to stop",
+  "kmShort": "{km} km",
+  "@kmShort": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "jobsDone": "{n} jobs",
+  "@jobsDone": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "workerN": "Worker {n}",
+  "@workerN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "callAria": "Call",
+  "myProfile": "My profile",
+  "responsesTitle": "Who is coming?",
+  "confirmedOf": "{done} of {need} confirmed",
+  "@confirmedOf": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "need": {
+        "type": "String"
+      }
+    }
+  },
+  "bidEndsIn": "Bids close in",
+  "durationHM": "{h} h {m} min",
+  "@durationHM": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "tabAccepted": "Accepted ({n})",
+  "@tabAccepted": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "tabBids": "Bids ({n})",
+  "@tabBids": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "asked": "asked",
+  "noBids": "No bids waiting",
+  "noOneYet": "No one has accepted yet. We are telling nearby workers.",
+  "newAccept": "{name} accepted the work",
+  "@newAccept": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "newAcceptSub": "",
+  "bidAccepted": "{name}'s bid accepted",
+  "@bidAccepted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "acceptBid": "Accept bid",
+  "rejectBid": "Reject bid",
+  "startWork": "Start work",
+  "startWorkSub": "Show code",
+  "changeRate": "Change price / time",
+  "changeRateSub": "",
+  "speakResponses": "{done} of {need} workers have accepted. When workers reach the farm, press Start work and tell them the code.",
+  "@speakResponses": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "need": {
+        "type": "String"
+      }
+    }
+  },
+  "cancelTitle": "Cancel work",
+  "cancelSub": "Cancel or reject this work",
+  "pickReason": "Pick a reason",
+  "pickReasonSub": "",
+  "rwHome": "Personal / family work",
+  "rwHomeSub": "",
+  "rwIll": "Not feeling well",
+  "rwIllSub": "",
+  "rwOther": "Got other work",
+  "rwOtherSub": "",
+  "rwTransport": "No transport",
+  "rwTransportSub": "",
+  "rfPlan": "Plan changed",
+  "rfPlanSub": "",
+  "rfRain": "Rain / weather",
+  "rfRainSub": "",
+  "rfHave": "Already have workers",
+  "rfHaveSub": "",
+  "rfCrop": "Crop not ready",
+  "rfCropSub": "",
+  "ruleWorkerFree": "No penalty if you cancel {h}+ hours before work starts.",
+  "@ruleWorkerFree": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleWorkerFreeSub": "",
+  "@ruleWorkerFreeSub": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleWorkerLate": "Work starts in less than {h} hours: cancelling now gives {n} strike.",
+  "@ruleWorkerLate": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleWorkerLateSub": "",
+  "@ruleWorkerLateSub": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleFarmer": "All accepted workers get an alert right away.",
+  "ruleFarmerSub": "",
+  "cancelBtn": "Cancel",
+  "cancelledToldFarmer": "Cancelled — farmer has been told",
+  "cancelledToldWorkers": "Cancelled — workers have been told",
+  "cancelledSub": "",
+  "strikeAdded": "{n} strike added",
+  "@strikeAdded": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rateLine": "{rate}/day · {place}",
+  "@rateLine": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "speakCancel": "Cancel work. Pick a reason, then press the red Cancel button. The other side is told at once.",
+  "noShowWarnTitle": "Warning!",
+  "noShowWarnSub": "You missed work",
+  "noShowBlockedTitle": "Account blocked for {days} days",
+  "@noShowBlockedTitle": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "noShowBlockedSub": "",
+  "@noShowBlockedSub": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "noShowWarnBody": "You did not come to {n} jobs without telling. At {max} strikes the app is blocked for {days} days.",
+  "@noShowWarnBody": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "noShowWarnBodySub": "",
+  "@noShowWarnBodySub": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "noShowBlockedBody": "You missed {n} jobs without telling. The app opens again on {date}.",
+  "@noShowBlockedBody": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "noShowBlockedBodySub": "",
+  "@noShowBlockedBodySub": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "strikesLine": "{n} / {max} strikes",
+  "@strikesLine": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rules": "Rules",
+  "rulesSub": "",
+  "rule1": "Cancel {h}+ hours before: no strike.",
+  "@rule1": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      }
+    }
+  },
+  "rule1Sub": "",
+  "@rule1Sub": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      }
+    }
+  },
+  "rule2": "No-show without telling = 1 strike. {max} strikes = {days}-day block.",
+  "@rule2": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "rule2Sub": "",
+  "@rule2Sub": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "rule3": "{d} days of showing up clears one strike.",
+  "@rule3": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "rule3Sub": "",
+  "@rule3Sub": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "understand": "I understand",
+  "understandSub": "",
+  "mistakeCall": "Mistake? Call help",
+  "speakNoShowWarn": "Warning. You did not come to {n} jobs without telling. If you cannot come, cancel {h} hours before. Then there is no strike.",
+  "@speakNoShowWarn": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "speakNoShowBlocked": "Your account is blocked. The app opens again on {date}. If this is a mistake, call help.",
+  "@speakNoShowBlocked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewTitle": "How was the work?",
+  "reviewSub": "Rate after work · 10 seconds",
+  "rateWho": "Rate {name}",
+  "@rateWho": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "faceGood": "Good",
+  "faceOk": "Okay",
+  "faceBad": "Bad",
+  "whatGood": "What was good?",
+  "whatBad": "What went wrong?",
+  "tapAllSub": "",
+  "pickFace": "Pick one face above",
+  "tagFwGood1": "Came on time",
+  "tagFwGood2": "Good work",
+  "tagFwGood3": "Hardworking",
+  "tagFwGood4": "Will hire again",
+  "tagFwBad1": "Came late",
+  "tagFwBad2": "Work left half done",
+  "tagFwBad3": "Left early",
+  "tagFwBad4": "Bad behaviour",
+  "tagWfGood1": "Paid on time",
+  "tagWfGood2": "Good behaviour",
+  "tagWfGood3": "Water / shade given",
+  "tagWfGood4": "Same work as promised",
+  "tagWfBad1": "Paid late",
+  "tagWfBad2": "Paid less",
+  "tagWfBad3": "Made to do extra work",
+  "tagWfBad4": "Bad behaviour",
+  "bigProblem": "Big problem? File a complaint →",
+  "thanks": "Thank you!",
+  "thanksSub": "Shown after both sides rate",
+  "ratingHiddenNote": "Ratings show only after both sides rate — no one can take revenge.",
+  "ratingHiddenNoteSub": "",
+  "appHelpLink": "App suggestion / help",
+  "speakReview": "How was the work? Press one face: good, okay or bad. Then tap what fits and press Send.",
+  "helpTitle": "Help and complaints",
+  "helpSub": "Help, complaint or idea",
+  "danger": "In danger? Call {num} now",
+  "@danger": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      }
+    }
+  },
+  "dangerSub": "",
+  "@dangerSub": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      }
+    }
+  },
+  "whatHappened": "What happened?",
+  "whatHappenedSub": "",
+  "cPay": "Not paid",
+  "cPaySub": "Not paid / paid less",
+  "cBehave": "Misbehaviour",
+  "cBehaveSub": "Misbehaviour / unsafe",
+  "cApp": "App problem",
+  "cAppSub": "",
+  "cIdea": "New idea",
+  "cIdeaSub": "Idea to improve",
+  "speakWords": "Speak",
+  "speakWordsSub": "Tell us in your own words",
+  "recordedTick": "Voice recorded ✓",
+  "recordedTickSub": "Tap to record again",
+  "myComplaints": "My complaints",
+  "myComplaintsSub": "Status",
+  "statusNew": "Received",
+  "statusOpen": "Being checked",
+  "statusDone": "Solved",
+  "complaintReceived": "Received · we will call you within {h} hours",
+  "@complaintReceived": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      }
+    }
+  },
+  "complaintReceivedSub": "",
+  "@complaintReceivedSub": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      }
+    }
+  },
+  "noComplaints": "No complaints yet",
+  "daysAgo": "{n} days ago",
+  "@daysAgo": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "speakHelp": "Help and complaints. If you are in danger, press the red button to call {num}. Otherwise pick what happened, speak, and press Send.",
+  "@speakHelp": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      }
+    }
+  },
+  "startTitle": "Start work",
+  "startSub": "Show this code",
+  "atFarm": "You are at the farm ✓",
+  "atFarmSub": "GPS: inside your farm area · {work}",
+  "@atFarmSub": {
+    "placeholders": {
+      "work": {
+        "type": "String"
+      }
+    }
+  },
+  "notAtFarm": "You are not at the farm",
+  "notAtFarmSub": "GPS: {m} m from your farm pin",
+  "@notAtFarmSub": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "tellCode": "Tell this code to each worker",
+  "tellCodeSub": "",
+  "codeChanges": "Code changes every {min} min",
+  "@codeChanges": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "codeChangesSub": "",
+  "@codeChangesSub": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "newCode": "New code",
+  "seeAttendance": "See attendance",
+  "seeAttendanceSub": "{n} workers checked in · see list",
+  "@seeAttendanceSub": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "speakStartCode": "Tell this code to each worker: {code}. The code changes every {min} minutes.",
+  "@speakStartCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInTitle": "Check in",
+  "checkInSub": "Check in at the farm",
+  "nearFarm": "You are near the farm ✓",
+  "nearFarmDist": "{m} m away · GPS accurate",
+  "@nearFarmDist": {
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "nearFarmSub": "Within the farm area · works without internet",
+  "farFromFarm": "You are far from the farm",
+  "farFromFarmSub": "Come within {limit} m of the farm ({m} m now)",
+  "@farFromFarmSub": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "mockGps": "Fake GPS app found. Turn it off to check in.",
+  "mockGpsSub": "",
+  "enterCode": "Enter the code the farmer tells you",
+  "enterCodeSub": "",
+  "wrongCode": "Wrong code — ask again",
+  "wrongCodeSub": "",
+  "checkedIn": "Checked in!",
+  "checkedInSub": "Time and place saved",
+  "farmerWillEnd": "When work ends, the farmer will press \"Work finished\"",
+  "savedOffline": "No internet — saved on phone, will send later",
+  "deleteKey": "Delete",
+  "speakCheckIn": "Check in. Ask the farmer for the code and type it on the number pad.",
+  "attendTitle": "Today's attendance",
+  "attendSub": "Attendance · {work}",
+  "@attendSub": {
+    "placeholders": {
+      "work": {
+        "type": "String"
+      }
+    }
+  },
+  "tagCode": "Code",
+  "tagVehicle": "Vehicle",
+  "tagYou": "You",
+  "tagNo": "No",
+  "howCode": "Present {t} · GPS ✓",
+  "@howCode": {
+    "placeholders": {
+      "t": {
+        "type": "String"
+      }
+    }
+  },
+  "howVehicle": "Came by vehicle {t}",
+  "@howVehicle": {
+    "placeholders": {
+      "t": {
+        "type": "String"
+      }
+    }
+  },
+  "howManual": "You marked {t} · GPS ✓",
+  "@howManual": {
+    "placeholders": {
+      "t": {
+        "type": "String"
+      }
+    }
+  },
+  "howAbsent": "Not here yet",
+  "legendCode": "Code = worker entered your code",
+  "legendVehicle": "Vehicle = driver ticked pickup",
+  "legendYou": "You = you marked (no smartphone) · tap a row to change",
+  "confirmAttend": "Confirm attendance",
+  "attendLocked": "Attendance confirmed · {n} present",
+  "@attendLocked": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "absentLine": "{names}: not here → no-show after {min} min",
+  "@absentLine": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "allHere": "Everyone is here",
+  "workFinished": "Work finished",
+  "speakAttend": "Today's attendance. {n} of {need} workers are here. Tap a name to mark a worker without a phone. Then press Confirm attendance.",
+  "@speakAttend": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "need": {
+        "type": "String"
+      }
+    }
+  },
+  "receiptTitle": "Work finished",
+  "receiptSub": "Check and confirm",
+  "startWord": "Start",
+  "endWord": "End",
+  "startProof": "Code ✓ GPS ✓",
+  "endProof": "Farmer ✓ GPS ✓",
+  "totalTime": "Total time",
+  "placeWord": "Place",
+  "farmWord": "farm",
+  "toGet": "You get",
+  "isCorrect": "Is this correct?",
+  "isCorrectSub": "",
+  "correct": "Correct",
+  "wrong": "Wrong",
+  "autoAccept": "No answer in {h} hours = accepted.",
+  "@autoAccept": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      }
+    }
+  },
+  "autoAcceptSub": "",
+  "@autoAcceptSub": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      }
+    }
+  },
+  "whatWrong": "What is wrong?",
+  "whatWrongSub": "",
+  "dTime": "Time wrong",
+  "dPay": "Paid less",
+  "dWork": "Extra work",
+  "sendComplaint": "Send complaint",
+  "disputeFiled": "Complaint filed · team will call both",
+  "disputeFiledSub": "We compare the saved GPS times and code check-in, then decide fairly.",
+  "receiptSent": "Receipt sent by SMS",
+  "receiptSentSub": "To both phones",
+  "smsText": "Kaam Mitra receipt: {work}, {place}. {start} to {end}. Wage {amount}. Receipt no. {no}",
+  "@smsText": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      },
+      "no": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "work": {
+        "type": "String"
+      }
+    }
+  },
+  "giveRating": "Give rating →",
+  "speakReceipt": "Work finished. You worked {hours}. You get {amount} rupees. If this is correct, press Correct. If not, press Wrong.",
+  "@speakReceipt": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "loginTitle": "Your mobile number",
+  "loginSub": "We will send a code by SMS",
+  "sendCode": "Send code",
+  "otpTitle": "Enter the SMS code",
+  "otpSub": "Code sent to {phone}",
+  "@otpSub": {
+    "placeholders": {
+      "phone": {
+        "type": "String"
+      }
+    }
+  },
+  "otpWrong": "Wrong code — try again",
+  "resend": "Send again",
+  "resendIn": "Send again in {s} s",
+  "@resendIn": {
+    "placeholders": {
+      "s": {
+        "type": "String"
+      }
+    }
+  },
+  "changeNumber": "Change number",
+  "speakLogin": "Type your mobile number on the number pad, then press Send code.",
+  "speakOtp": "We sent a code by SMS. Type the code on the number pad.",
+  "signupTitle": "About you",
+  "signupSub": "Only what is needed to find work",
+  "yourName": "Your name",
+  "yourNameSub": "",
+  "yourVillage": "Your village",
+  "yourVillageSub": "",
+  "consentMain": "I agree that my number, name and village are used to match work.",
+  "consentMore": "Location is used only at check-in, check-out and during a ride. You can delete your data any time.",
+  "consentMoreSub": "",
+  "continueBtn": "Continue",
+  "speakSignup": "Tell us your name and village. Then tick the box to agree and press Continue.",
+  "profileTitle": "My profile",
+  "profileSub": "Settings",
+  "languageLabel": "Language",
+  "myWorkTypes": "My work types",
+  "eshramTitle": "e-Shram card number (UAN)",
+  "eshramScreenTitle": "e-Shram number",
+  "eshramSub": "UAN · optional · from your e-Shram card",
+  "eshramWhy": "Helps us register you for e-Shram benefits later.",
+  "eshramNotAadhaar": "This is NOT your Aadhaar number. Do not enter Aadhaar.",
+  "eshramNotAadhaarSub": "",
+  "eshramLooksAadhaar": "This looks like an Aadhaar number. Please check your e-Shram card.",
+  "eshramLooksAadhaarSub": "",
+  "eshramConfirm": "Yes, this is from the e-Shram card",
+  "eshram12": "Enter all 12 digits",
+  "addBtn": "Add",
+  "changeBtn": "Change",
+  "removeBtn": "Remove",
+  "saveBtn": "Save",
+  "notAdded": "Not added",
+  "deleteAccount": "Delete my account and data",
+  "deleteAccountSub": "",
+  "deleteConfirm": "Are you sure? This cannot be undone.",
+  "deleteYes": "Yes, delete",
+  "logout": "Log out",
+  "speakProfile": "Your profile. You can change language, your work types, add your e-Shram card number, or delete your account.",
+  "speakEshram": "Type the 12-digit number from your e-Shram card. Do not type your Aadhaar number.",
+  "tooManyTries": "Too many wrong codes. Ask the farmer to mark you present.",
+  "demoOtpHint": "Test version: any code works",
+  "nameHint": "Type or ask a helper to type",
+  "consentNeeded": "Tick the box to continue",
+  "eshramSaved": "e-Shram number saved",
+  "accountDeleted": "Your account and data are deleted"
 }

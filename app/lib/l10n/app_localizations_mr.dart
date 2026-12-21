@@ -282,4 +282,996 @@ class LMr extends L {
 
   @override
   String get previewSub => 'Demo data · for testing only';
+
+  @override
+  String get cancelWork => 'काम रद्द करा';
+
+  @override
+  String get cancelWorkSub => 'Cancel plan';
+
+  @override
+  String get goBack => 'परत जा';
+
+  @override
+  String get goBackSub => 'Go back';
+
+  @override
+  String get callHelpCentre => 'मदत केंद्राला कॉल करा';
+
+  @override
+  String get recordOptional => 'बोलून सांगा (ऐच्छिक)';
+
+  @override
+  String get recordedAgain => 'आवाज रेकॉर्ड झाला ✓ (पुन्हा)';
+
+  @override
+  String get recordingNow => 'रेकॉर्डिंग चालू… थांबवण्यासाठी दाबा';
+
+  @override
+  String kmShort(String km) {
+    return '$km कि.मी.';
+  }
+
+  @override
+  String jobsDone(String n) {
+    return '$n कामे';
+  }
+
+  @override
+  String workerN(String n) {
+    return 'मजूर $n';
+  }
+
+  @override
+  String get callAria => 'कॉल करा';
+
+  @override
+  String get myProfile => 'माझी माहिती';
+
+  @override
+  String get responsesTitle => 'कोण येणार?';
+
+  @override
+  String confirmedOf(String done, String need) {
+    return '$need पैकी $done निश्चित';
+  }
+
+  @override
+  String get bidEndsIn => 'बोली संपेल';
+
+  @override
+  String durationHM(String h, String m) {
+    return '$h तास $m मि.';
+  }
+
+  @override
+  String tabAccepted(String n) {
+    return 'स्वीकारले ($n)';
+  }
+
+  @override
+  String tabBids(String n) {
+    return 'बोली ($n)';
+  }
+
+  @override
+  String get asked => 'मागितले';
+
+  @override
+  String get noBids => 'आता कोणतीही बोली नाही';
+
+  @override
+  String get noOneYet =>
+      'अजून कोणी स्वीकारले नाही. जवळच्या मजुरांना कळवत आहोत.';
+
+  @override
+  String newAccept(String name) {
+    return '$name ने काम स्वीकारले';
+  }
+
+  @override
+  String get newAcceptSub => 'New worker accepted your work';
+
+  @override
+  String bidAccepted(String name) {
+    return '$name ची बोली मान्य केली';
+  }
+
+  @override
+  String get acceptBid => 'बोली मान्य';
+
+  @override
+  String get rejectBid => 'बोली नाकारा';
+
+  @override
+  String get startWork => 'काम सुरू करा';
+
+  @override
+  String get startWorkSub => 'Start · show code';
+
+  @override
+  String get changeRate => 'दर / वेळ बदला';
+
+  @override
+  String get changeRateSub => 'Change price or time';
+
+  @override
+  String speakResponses(String done, String need) {
+    return '$need पैकी $done मजुरांनी काम स्वीकारले. मजूर शेतात आले की काम सुरू करा दाबा आणि त्यांना कोड सांगा.';
+  }
+
+  @override
+  String get cancelTitle => 'काम रद्द करा';
+
+  @override
+  String get cancelSub => 'Cancel or reject this work';
+
+  @override
+  String get pickReason => 'कारण निवडा';
+
+  @override
+  String get pickReasonSub => 'Pick a reason';
+
+  @override
+  String get rwHome => 'घरचे काम';
+
+  @override
+  String get rwHomeSub => 'Personal / family work';
+
+  @override
+  String get rwIll => 'तब्येत ठीक नाही';
+
+  @override
+  String get rwIllSub => 'Not feeling well';
+
+  @override
+  String get rwOther => 'दुसरे काम मिळाले';
+
+  @override
+  String get rwOtherSub => 'Got other work';
+
+  @override
+  String get rwTransport => 'जाण्याची सोय नाही';
+
+  @override
+  String get rwTransportSub => 'No transport';
+
+  @override
+  String get rfPlan => 'योजना बदलली';
+
+  @override
+  String get rfPlanSub => 'Plan changed';
+
+  @override
+  String get rfRain => 'पाऊस / हवामान';
+
+  @override
+  String get rfRainSub => 'Rain / weather';
+
+  @override
+  String get rfHave => 'मजूर मिळाले';
+
+  @override
+  String get rfHaveSub => 'Already have workers';
+
+  @override
+  String get rfCrop => 'पीक तयार नाही';
+
+  @override
+  String get rfCropSub => 'Crop not ready';
+
+  @override
+  String ruleWorkerFree(String h) {
+    return 'कामाच्या $h तास आधी रद्द केल्यास दंड नाही.';
+  }
+
+  @override
+  String ruleWorkerFreeSub(String h) {
+    return 'No penalty if you cancel $h+ hours before work starts.';
+  }
+
+  @override
+  String ruleWorkerLate(String h, String n) {
+    return 'काम सुरू व्हायला $h तासांपेक्षा कमी वेळ आहे — आता रद्द केल्यास $n चूक लागेल.';
+  }
+
+  @override
+  String ruleWorkerLateSub(String h, String n) {
+    return 'Less than $h hours left: cancelling now gives $n strike.';
+  }
+
+  @override
+  String get ruleFarmer => 'रद्द केल्यास सर्व मजुरांना लगेच कळवले जाईल.';
+
+  @override
+  String get ruleFarmerSub => 'All accepted workers get an alert right away.';
+
+  @override
+  String get cancelBtn => 'रद्द करा';
+
+  @override
+  String get cancelledToldFarmer => 'रद्द झाले — शेतकऱ्याला कळवले';
+
+  @override
+  String get cancelledToldWorkers => 'रद्द झाले — मजुरांना कळवले';
+
+  @override
+  String get cancelledSub => 'Cancelled · the other side has been told';
+
+  @override
+  String strikeAdded(String n) {
+    return '$n चूक नोंदली';
+  }
+
+  @override
+  String rateLine(String place, String rate) {
+    return '$rate/दिवस · $place';
+  }
+
+  @override
+  String get speakCancel =>
+      'काम रद्द करा. एक कारण निवडा, मग लाल रद्द करा बटण दाबा. दुसऱ्या बाजूला लगेच कळवले जाईल.';
+
+  @override
+  String get noShowWarnTitle => 'लक्ष द्या!';
+
+  @override
+  String get noShowWarnSub => 'Warning: you missed work';
+
+  @override
+  String noShowBlockedTitle(String days) {
+    return 'खाते $days दिवस बंद';
+  }
+
+  @override
+  String noShowBlockedSub(String days) {
+    return 'Account blocked for $days days';
+  }
+
+  @override
+  String noShowWarnBody(String days, String max, String n) {
+    return 'तुम्ही $n कामांना न कळवता आला नाहीत. $max चुका झाल्या की $days दिवस ॲप बंद होईल.';
+  }
+
+  @override
+  String noShowWarnBodySub(String days, String max, String n) {
+    return 'You did not come to $n jobs without telling. At $max strikes the app is blocked for $days days.';
+  }
+
+  @override
+  String noShowBlockedBody(String date, String n) {
+    return 'तुम्ही $n वेळा न कळवता आला नाहीत. $date ला ॲप परत सुरू होईल.';
+  }
+
+  @override
+  String noShowBlockedBodySub(String date, String n) {
+    return 'You missed $n jobs without telling. The app opens again on $date.';
+  }
+
+  @override
+  String strikesLine(String max, String n) {
+    return '$n / $max चुका';
+  }
+
+  @override
+  String get rules => 'नियम';
+
+  @override
+  String get rulesSub => 'Rules';
+
+  @override
+  String rule1(String h) {
+    return 'येऊ शकत नसाल तर $h तास आधी रद्द करा — दंड नाही.';
+  }
+
+  @override
+  String rule1Sub(String h) {
+    return 'Cancel $h+ hours before: no strike.';
+  }
+
+  @override
+  String rule2(String days, String max) {
+    return 'न कळवता न आल्यास १ चूक. $max चुका = $days दिवस बंदी.';
+  }
+
+  @override
+  String rule2Sub(String days, String max) {
+    return 'No-show without telling = 1 strike. $max strikes = $days-day block.';
+  }
+
+  @override
+  String rule3(String d) {
+    return '$d दिवस वेळेवर आल्यास एक चूक माफ.';
+  }
+
+  @override
+  String rule3Sub(String d) {
+    return '$d days of showing up clears one strike.';
+  }
+
+  @override
+  String get understand => 'समजले';
+
+  @override
+  String get understandSub => 'I understand';
+
+  @override
+  String get mistakeCall => 'चूक झाली? मदत कॉल करा';
+
+  @override
+  String speakNoShowWarn(String h, String n) {
+    return 'लक्ष द्या. तुम्ही $n कामांना न कळवता आला नाहीत. येऊ शकत नसाल तर $h तास आधी रद्द करा. मग दंड नाही.';
+  }
+
+  @override
+  String speakNoShowBlocked(String date) {
+    return 'तुमचे खाते बंद आहे. $date ला ॲप परत सुरू होईल. चूक झाली असेल तर मदत कॉल करा.';
+  }
+
+  @override
+  String get reviewTitle => 'काम कसे झाले?';
+
+  @override
+  String get reviewSub => 'Rate after work · 10 seconds';
+
+  @override
+  String rateWho(String name) {
+    return '$name ला रेटिंग द्या';
+  }
+
+  @override
+  String get faceGood => 'छान';
+
+  @override
+  String get faceOk => 'ठीक';
+
+  @override
+  String get faceBad => 'वाईट';
+
+  @override
+  String get whatGood => 'काय चांगले होते?';
+
+  @override
+  String get whatBad => 'काय चुकले?';
+
+  @override
+  String get tapAllSub => 'Tap all that fit';
+
+  @override
+  String get pickFace => 'वरचा एक चेहरा निवडा';
+
+  @override
+  String get tagFwGood1 => 'वेळेवर हजर';
+
+  @override
+  String get tagFwGood2 => 'चांगले काम';
+
+  @override
+  String get tagFwGood3 => 'मेहनती';
+
+  @override
+  String get tagFwGood4 => 'पुन्हा बोलावेन';
+
+  @override
+  String get tagFwBad1 => 'उशिरा हजर';
+
+  @override
+  String get tagFwBad2 => 'काम अर्धवट';
+
+  @override
+  String get tagFwBad3 => 'लवकर निघून गेले';
+
+  @override
+  String get tagFwBad4 => 'वागणूक वाईट';
+
+  @override
+  String get tagWfGood1 => 'पैसे वेळेवर';
+
+  @override
+  String get tagWfGood2 => 'चांगली वागणूक';
+
+  @override
+  String get tagWfGood3 => 'पाणी / सावली होती';
+
+  @override
+  String get tagWfGood4 => 'सांगितले तेच काम';
+
+  @override
+  String get tagWfBad1 => 'पैसे उशिरा';
+
+  @override
+  String get tagWfBad2 => 'पैसे कमी दिले';
+
+  @override
+  String get tagWfBad3 => 'जास्त काम लावले';
+
+  @override
+  String get tagWfBad4 => 'वागणूक वाईट';
+
+  @override
+  String get bigProblem => 'मोठी समस्या? तक्रार नोंदवा →';
+
+  @override
+  String get thanks => 'धन्यवाद!';
+
+  @override
+  String get thanksSub => 'Shown after both sides rate';
+
+  @override
+  String get ratingHiddenNote =>
+      'दोघांनी रेटिंग दिल्यावरच दिसेल — कोणी बदला घेऊ शकत नाही.';
+
+  @override
+  String get ratingHiddenNoteSub => 'Ratings show only after both sides rate.';
+
+  @override
+  String get appHelpLink => 'ॲपबद्दल सूचना / मदत';
+
+  @override
+  String get speakReview =>
+      'काम कसे झाले? एक चेहरा दाबा: छान, ठीक किंवा वाईट. मग जुळणारे शब्द दाबा आणि पाठवा दाबा.';
+
+  @override
+  String get helpTitle => 'मदत आणि तक्रार';
+
+  @override
+  String get helpSub => 'Help, complaint or idea';
+
+  @override
+  String danger(String num) {
+    return 'धोका आहे? लगेच $num ला कॉल करा';
+  }
+
+  @override
+  String dangerSub(String num) {
+    return 'In danger now? Call $num';
+  }
+
+  @override
+  String get whatHappened => 'काय झाले?';
+
+  @override
+  String get whatHappenedSub => 'Pick one';
+
+  @override
+  String get cPay => 'पैसे मिळाले नाहीत';
+
+  @override
+  String get cPaySub => 'Not paid / paid less';
+
+  @override
+  String get cBehave => 'गैरवर्तन';
+
+  @override
+  String get cBehaveSub => 'Misbehaviour / unsafe';
+
+  @override
+  String get cApp => 'ॲप चालत नाही';
+
+  @override
+  String get cAppSub => 'App problem';
+
+  @override
+  String get cIdea => 'नवीन सूचना';
+
+  @override
+  String get cIdeaSub => 'Idea to improve';
+
+  @override
+  String get speakWords => 'बोलून सांगा';
+
+  @override
+  String get speakWordsSub => 'Tell us in your own words';
+
+  @override
+  String get recordedTick => 'आवाज रेकॉर्ड झाला ✓';
+
+  @override
+  String get recordedTickSub => 'Recorded · tap to record again';
+
+  @override
+  String get myComplaints => 'माझ्या तक्रारी';
+
+  @override
+  String get myComplaintsSub => 'Status';
+
+  @override
+  String get statusNew => 'मिळाली';
+
+  @override
+  String get statusOpen => 'तपासणी सुरू';
+
+  @override
+  String get statusDone => 'सोडवली';
+
+  @override
+  String complaintReceived(String h) {
+    return 'मिळाले · $h तासांत कॉल येईल';
+  }
+
+  @override
+  String complaintReceivedSub(String h) {
+    return 'Received · we will call you within $h hours';
+  }
+
+  @override
+  String get noComplaints => 'अजून तक्रार नाही';
+
+  @override
+  String daysAgo(String n) {
+    return '$n दिवसांपूर्वी';
+  }
+
+  @override
+  String speakHelp(String num) {
+    return 'मदत आणि तक्रार. धोका असेल तर लाल बटण दाबून $num ला कॉल करा. नाहीतर काय झाले ते निवडा, बोलून सांगा आणि पाठवा दाबा.';
+  }
+
+  @override
+  String get startTitle => 'काम सुरू करा';
+
+  @override
+  String get startSub => 'Start work · show this code';
+
+  @override
+  String get atFarm => 'तुम्ही शेतात आहात ✓';
+
+  @override
+  String atFarmSub(String work) {
+    return 'GPS: inside your farm area · $work';
+  }
+
+  @override
+  String get notAtFarm => 'तुम्ही शेतात नाही';
+
+  @override
+  String notAtFarmSub(String m) {
+    return 'GPS: $m m from your farm pin';
+  }
+
+  @override
+  String get tellCode => 'मजुराला हा कोड सांगा';
+
+  @override
+  String get tellCodeSub => 'Tell this code to each worker';
+
+  @override
+  String codeChanges(String min) {
+    return 'कोड $min मिनिटांनी बदलतो';
+  }
+
+  @override
+  String codeChangesSub(String min) {
+    return 'Changes every $min min';
+  }
+
+  @override
+  String get newCode => 'नवीन कोड';
+
+  @override
+  String get seeAttendance => 'हजेरी पहा';
+
+  @override
+  String seeAttendanceSub(String n) {
+    return '$n workers checked in · see list';
+  }
+
+  @override
+  String speakStartCode(String code, String min) {
+    return 'प्रत्येक मजुराला हा कोड सांगा: $code. कोड $min मिनिटांनी बदलतो.';
+  }
+
+  @override
+  String get checkInTitle => 'हजेरी लावा';
+
+  @override
+  String get checkInSub => 'Check in at the farm';
+
+  @override
+  String get nearFarm => 'शेताजवळ आहात ✓';
+
+  @override
+  String nearFarmDist(String m) {
+    return '$m मी. अंतर · GPS अचूक';
+  }
+
+  @override
+  String get nearFarmSub => 'Within the farm area · works without internet';
+
+  @override
+  String get farFromFarm => 'तुम्ही शेतापासून दूर आहात';
+
+  @override
+  String farFromFarmSub(String limit, String m) {
+    return 'शेताच्या $limit मी. आत या (आता $m मी.)';
+  }
+
+  @override
+  String get mockGps => 'बनावट GPS ॲप सापडले. हजेरीसाठी ते बंद करा.';
+
+  @override
+  String get mockGpsSub => 'Fake GPS app found. Turn it off to check in.';
+
+  @override
+  String get enterCode => 'शेतकऱ्याने सांगितलेला कोड टाका';
+
+  @override
+  String get enterCodeSub => 'Enter the code the farmer tells you';
+
+  @override
+  String get wrongCode => 'कोड चुकला — पुन्हा विचारा';
+
+  @override
+  String get wrongCodeSub => 'Wrong code, ask again';
+
+  @override
+  String get checkedIn => 'हजेरी लागली!';
+
+  @override
+  String get checkedInSub => 'Checked in · time and place saved';
+
+  @override
+  String get farmerWillEnd => 'काम संपल्यावर शेतकरी \"काम संपले\" दाबेल';
+
+  @override
+  String get savedOffline => 'इंटरनेट नाही — फोनमध्ये जतन केले, नंतर पाठवू';
+
+  @override
+  String get deleteKey => 'खोडा';
+
+  @override
+  String get speakCheckIn =>
+      'हजेरी लावा. शेतकऱ्याला कोड विचारा आणि अंक दाबून टाका.';
+
+  @override
+  String get attendTitle => 'आजची हजेरी';
+
+  @override
+  String attendSub(String work) {
+    return 'Attendance · $work';
+  }
+
+  @override
+  String get tagCode => 'कोड';
+
+  @override
+  String get tagVehicle => 'गाडी';
+
+  @override
+  String get tagYou => 'तुम्ही';
+
+  @override
+  String get tagNo => 'नाही';
+
+  @override
+  String howCode(String t) {
+    return 'हजर $t · GPS ✓';
+  }
+
+  @override
+  String howVehicle(String t) {
+    return 'गाडीने आले $t';
+  }
+
+  @override
+  String howManual(String t) {
+    return 'तुम्ही हजर केले $t · GPS ✓';
+  }
+
+  @override
+  String get howAbsent => 'अजून आले नाहीत · Not here yet';
+
+  @override
+  String get legendCode => 'कोड = worker entered your code';
+
+  @override
+  String get legendVehicle => 'गाडी = driver ticked pickup';
+
+  @override
+  String get legendYou =>
+      'तुम्ही = you marked (no smartphone) · tap a row to change';
+
+  @override
+  String get confirmAttend => 'हजेरी पक्की करा';
+
+  @override
+  String attendLocked(String n) {
+    return 'हजेरी पक्की · $n हजर';
+  }
+
+  @override
+  String absentLine(String min, String names) {
+    return '$names आले नाहीत → $min मिनिटांनंतर नो-शो नोंद';
+  }
+
+  @override
+  String get allHere => 'सगळे हजर · Everyone is here';
+
+  @override
+  String get workFinished => 'काम संपले';
+
+  @override
+  String speakAttend(String n, String need) {
+    return 'आजची हजेरी. $need पैकी $n मजूर हजर आहेत. फोन नसलेल्या मजुराला हजर करण्यासाठी त्याचे नाव दाबा. मग हजेरी पक्की करा दाबा.';
+  }
+
+  @override
+  String get receiptTitle => 'काम संपले';
+
+  @override
+  String get receiptSub => 'Work finished · check and confirm';
+
+  @override
+  String get startWord => 'सुरुवात · Start';
+
+  @override
+  String get endWord => 'शेवट · End';
+
+  @override
+  String get startProof => 'कोड ✓ GPS ✓';
+
+  @override
+  String get endProof => 'शेतकरी ✓ GPS ✓';
+
+  @override
+  String get totalTime => 'एकूण वेळ';
+
+  @override
+  String get placeWord => 'ठिकाण';
+
+  @override
+  String get farmWord => 'शेत';
+
+  @override
+  String get toGet => 'मिळणार';
+
+  @override
+  String get isCorrect => 'हे बरोबर आहे का?';
+
+  @override
+  String get isCorrectSub => 'Is this correct?';
+
+  @override
+  String get correct => 'बरोबर';
+
+  @override
+  String get wrong => 'चूक';
+
+  @override
+  String autoAccept(String h) {
+    return '$h तासांत उत्तर न दिल्यास बरोबर समजले जाईल.';
+  }
+
+  @override
+  String autoAcceptSub(String h) {
+    return 'No answer in $h hours = accepted.';
+  }
+
+  @override
+  String get whatWrong => 'काय चुकले?';
+
+  @override
+  String get whatWrongSub => 'What is wrong?';
+
+  @override
+  String get dTime => 'वेळ चुकीची';
+
+  @override
+  String get dPay => 'पैसे कमी';
+
+  @override
+  String get dWork => 'काम जास्त';
+
+  @override
+  String get sendComplaint => 'तक्रार पाठवा';
+
+  @override
+  String get disputeFiled => 'तक्रार नोंदली · टीम दोघांना कॉल करेल';
+
+  @override
+  String get disputeFiledSub =>
+      'We compare the saved GPS times and code check-in, then decide fairly.';
+
+  @override
+  String get receiptSent => 'पावती SMS ने पाठवली';
+
+  @override
+  String get receiptSentSub => 'Receipt sent to both phones';
+
+  @override
+  String smsText(
+    String amount,
+    String end,
+    String no,
+    String place,
+    String start,
+    String work,
+  ) {
+    return 'काम मित्र पावती: $work, $place. $start ते $end. मजुरी $amount. पावती क्र. $no';
+  }
+
+  @override
+  String get giveRating => 'रेटिंग द्या →';
+
+  @override
+  String speakReceipt(String amount, String hours) {
+    return 'काम संपले. तुम्ही $hours काम केले. तुम्हाला $amount रुपये मिळणार. बरोबर असेल तर बरोबर दाबा. नसेल तर चूक दाबा.';
+  }
+
+  @override
+  String get loginTitle => 'तुमचा मोबाईल नंबर';
+
+  @override
+  String get loginSub => 'We will send a code by SMS';
+
+  @override
+  String get sendCode => 'कोड पाठवा';
+
+  @override
+  String get otpTitle => 'SMS मधील कोड टाका';
+
+  @override
+  String otpSub(String phone) {
+    return 'Code sent to $phone';
+  }
+
+  @override
+  String get otpWrong => 'कोड चुकला — पुन्हा टाका';
+
+  @override
+  String get resend => 'पुन्हा पाठवा';
+
+  @override
+  String resendIn(String s) {
+    return '$s सेकंदांनी पुन्हा पाठवता येईल';
+  }
+
+  @override
+  String get changeNumber => 'नंबर बदला';
+
+  @override
+  String get speakLogin =>
+      'अंक दाबून तुमचा मोबाईल नंबर टाका, मग कोड पाठवा दाबा.';
+
+  @override
+  String get speakOtp => 'आम्ही SMS ने कोड पाठवला आहे. अंक दाबून तो कोड टाका.';
+
+  @override
+  String get signupTitle => 'तुमची माहिती';
+
+  @override
+  String get signupSub => 'About you';
+
+  @override
+  String get yourName => 'तुमचे नाव';
+
+  @override
+  String get yourNameSub => 'Your name';
+
+  @override
+  String get yourVillage => 'तुमचे गाव';
+
+  @override
+  String get yourVillageSub => 'Your village';
+
+  @override
+  String get consentMain =>
+      'माझा नंबर, नाव आणि गाव काम जुळवण्यासाठी वापरायला माझी संमती आहे.';
+
+  @override
+  String get consentMore =>
+      'स्थान फक्त हजेरी लावताना, काम संपताना आणि गाडी चालू असतानाच वापरले जाते. कधीही माहिती काढून टाकू शकता.';
+
+  @override
+  String get consentMoreSub =>
+      'Location only at check-in, check-out and rides. Delete your data any time.';
+
+  @override
+  String get continueBtn => 'पुढे';
+
+  @override
+  String get speakSignup =>
+      'तुमचे नाव आणि गाव सांगा. मग संमतीचा चौकोन दाबा आणि पुढे दाबा.';
+
+  @override
+  String get profileTitle => 'माझी माहिती';
+
+  @override
+  String get profileSub => 'Profile and settings';
+
+  @override
+  String get languageLabel => 'भाषा';
+
+  @override
+  String get myWorkTypes => 'माझी कामे';
+
+  @override
+  String get eshramTitle => 'ई-श्रम कार्ड नंबर (UAN)';
+
+  @override
+  String get eshramScreenTitle => 'ई-श्रम नंबर';
+
+  @override
+  String get eshramSub => 'UAN · optional · from your e-Shram card';
+
+  @override
+  String get eshramWhy => 'पुढे ई-श्रम योजनेचा लाभ मिळवायला मदत होईल.';
+
+  @override
+  String get eshramNotAadhaar => 'हा आधार नंबर नाही. आधार नंबर टाकू नका.';
+
+  @override
+  String get eshramNotAadhaarSub =>
+      'This is NOT your Aadhaar number. Do not enter Aadhaar.';
+
+  @override
+  String get eshramLooksAadhaar =>
+      'हा नंबर आधारसारखा दिसतो. कृपया ई-श्रम कार्ड पाहून तपासा.';
+
+  @override
+  String get eshramLooksAadhaarSub =>
+      'This looks like an Aadhaar number. Check your e-Shram card.';
+
+  @override
+  String get eshramConfirm => 'हो, हा ई-श्रम कार्डवरचा नंबर आहे';
+
+  @override
+  String get eshram12 => 'सर्व १२ अंक टाका';
+
+  @override
+  String get addBtn => 'जोडा';
+
+  @override
+  String get changeBtn => 'बदला';
+
+  @override
+  String get removeBtn => 'काढा';
+
+  @override
+  String get saveBtn => 'जतन करा';
+
+  @override
+  String get notAdded => 'जोडलेले नाही';
+
+  @override
+  String get deleteAccount => 'माझे खाते व माहिती काढून टाका';
+
+  @override
+  String get deleteAccountSub => 'Delete my account and data';
+
+  @override
+  String get deleteConfirm => 'नक्की? हे परत आणता येणार नाही.';
+
+  @override
+  String get deleteYes => 'हो, काढून टाका';
+
+  @override
+  String get logout => 'बाहेर पडा';
+
+  @override
+  String get speakProfile =>
+      'तुमची माहिती. येथे भाषा, तुमची कामे बदलू शकता, ई-श्रम कार्ड नंबर जोडू शकता किंवा खाते काढून टाकू शकता.';
+
+  @override
+  String get speakEshram =>
+      'ई-श्रम कार्डवरचा १२ अंकी नंबर टाका. आधार नंबर टाकू नका.';
+
+  @override
+  String get tooManyTries =>
+      'खूप वेळा चुकीचा कोड. शेतकऱ्याला तुम्हाला हजर करायला सांगा.';
+
+  @override
+  String get demoOtpHint => 'चाचणी आवृत्ती: कोणताही कोड चालेल';
+
+  @override
+  String get nameHint => 'लिहा किंवा मदतनीसाला लिहायला सांगा';
+
+  @override
+  String get consentNeeded => 'पुढे जाण्यासाठी चौकोन दाबा';
+
+  @override
+  String get eshramSaved => 'ई-श्रम नंबर जतन झाला';
+
+  @override
+  String get accountDeleted => 'तुमचे खाते व माहिती काढून टाकली';
 }

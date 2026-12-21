@@ -103,3 +103,164 @@ class JobRequest {
   final int dayOffset; // 0 today, 1 tomorrow, 2 day after
   final int rate;
 }
+
+/// A farmer's own posted job (screens 6, 20, 22).
+class PostedJob {
+  PostedJob({
+    required this.id,
+    required this.workTypeId,
+    required this.workersNeeded,
+    required this.date,
+    required this.startHour,
+    required this.startMinute,
+    required this.rate,
+    required this.village,
+    required this.startCodeSecret,
+    this.bidClosesAt,
+  });
+
+  final String id;
+  final String workTypeId;
+  final int workersNeeded;
+  final DateTime date;
+  final int startHour;
+  final int startMinute;
+  final int rate;
+  final String village;
+  final String startCodeSecret;
+  final DateTime? bidClosesAt;
+
+  DateTime get startsAt =>
+      DateTime(date.year, date.month, date.day, startHour, startMinute);
+}
+
+enum ResponseStatus { accepted, bid }
+
+/// A worker who answered a job (screen 6).
+class Responder {
+  Responder({
+    required this.workerId,
+    required this.name,
+    required this.rating,
+    required this.distanceKm,
+    required this.jobsDone,
+    required this.phone,
+    required this.status,
+    this.bidAmount,
+  });
+
+  final String workerId;
+  final String name;
+  final double rating;
+  final double distanceKm;
+  final int jobsDone;
+  final String phone;
+  ResponseStatus status;
+  final int? bidAmount;
+}
+
+/// How a worker was marked present (screen 22).
+enum AttendMethod { code, qr, vehicle, manual, absent }
+
+class AttendanceRow {
+  AttendanceRow({
+    required this.workerId,
+    required this.name,
+    required this.method,
+    this.time,
+  });
+
+  final String workerId;
+  final String name;
+  AttendMethod method;
+  DateTime? time;
+
+  bool get present => method != AttendMethod.absent;
+}
+
+/// Strikes for no-shows and late cancels (screen 10).
+class StrikeStatus {
+  StrikeStatus({required this.strikes, this.blockedUntil});
+  final int strikes;
+  final DateTime? blockedUntil;
+  bool get blocked => blockedUntil != null && blockedUntil!.isAfter(DateTime.now());
+}
+
+enum ComplaintCategory { pay, behave, app, idea }
+
+enum ComplaintStatus { received, checking, solved }
+
+class Complaint {
+  Complaint({
+    required this.id,
+    required this.category,
+    required this.status,
+    required this.createdAt,
+    this.note = '',
+  });
+  final String id;
+  final ComplaintCategory category;
+  final ComplaintStatus status;
+  final DateTime createdAt;
+  final String note; // short English note from the support team
+}
+
+enum ReceiptAnswer { pending, correct, wrong, auto }
+
+/// End-of-work receipt for one worker (screen 23).
+class WorkReceipt {
+  WorkReceipt({
+    required this.id,
+    required this.jobId,
+    required this.workerName,
+    required this.workTypeId,
+    required this.startAt,
+    required this.endAt,
+    required this.amount,
+    required this.place,
+    this.answer = ReceiptAnswer.pending,
+  });
+  final String id;
+  final String jobId;
+  final String workerName;
+  final String workTypeId;
+  final DateTime startAt;
+  final DateTime endAt;
+  final int amount;
+  final String place;
+  ReceiptAnswer answer;
+
+  Duration get worked => endAt.difference(startAt);
+}
+
+/// A GPS reading compared with the farm pin.
+class FarmFix {
+  FarmFix({required this.distanceM, required this.mocked});
+  final int distanceM;
+  final bool mocked;
+}
+
+enum Face { good, ok, bad }
+
+enum Side { worker, farmer }
+
+class Village {
+  Village(this.id, this.name);
+  final String id;
+  final String name;
+}
+
+class UserProfile {
+  UserProfile({
+    required this.phone,
+    this.name = '',
+    this.villageId,
+    this.eShramUan,
+  });
+  final String phone;
+  String name;
+  String? villageId;
+
+  /// Optional e-Shram Universal Account Number (12 digits). Never Aadhaar.
+  String? eShramUan;
+}

@@ -421,3 +421,22 @@ Future<void> callPhone(String number) async {
   final uri = Uri(scheme: 'tel', path: number);
   await launchUrl(uri);
 }
+
+/// Round white button with a person icon that opens "My profile".
+class ProfileButton extends StatelessWidget {
+  const ProfileButton({super.key, required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        label: L.of(context).myProfile,
+        child: _Circle(
+          size: 52,
+          color: KmColors.card,
+          border: const BorderSide(color: KmColors.border, width: 2),
+          onTap: onTap,
+          child: const Ico(KmIcon.person, size: 26, color: KmColors.text),
+        ),
+      );
+}

@@ -594,6 +594,1711 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Demo data · for testing only'**
   String get previewSub;
+
+  /// No description provided for @cancelWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel work'**
+  String get cancelWork;
+
+  /// No description provided for @cancelWorkSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get cancelWorkSub;
+
+  /// No description provided for @goBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back'**
+  String get goBack;
+
+  /// No description provided for @goBackSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get goBackSub;
+
+  /// No description provided for @callHelpCentre.
+  ///
+  /// In en, this message translates to:
+  /// **'Call help centre'**
+  String get callHelpCentre;
+
+  /// No description provided for @recordOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak (optional)'**
+  String get recordOptional;
+
+  /// No description provided for @recordedAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice recorded ✓ (again)'**
+  String get recordedAgain;
+
+  /// No description provided for @recordingNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording… tap to stop'**
+  String get recordingNow;
+
+  /// No description provided for @kmShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String kmShort(String km);
+
+  /// No description provided for @jobsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} jobs'**
+  String jobsDone(String n);
+
+  /// No description provided for @workerN.
+  ///
+  /// In en, this message translates to:
+  /// **'Worker {n}'**
+  String workerN(String n);
+
+  /// No description provided for @callAria.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get callAria;
+
+  /// No description provided for @myProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'My profile'**
+  String get myProfile;
+
+  /// No description provided for @responsesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who is coming?'**
+  String get responsesTitle;
+
+  /// No description provided for @confirmedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {need} confirmed'**
+  String confirmedOf(String done, String need);
+
+  /// No description provided for @bidEndsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Bids close in'**
+  String get bidEndsIn;
+
+  /// No description provided for @durationHM.
+  ///
+  /// In en, this message translates to:
+  /// **'{h} h {m} min'**
+  String durationHM(String h, String m);
+
+  /// No description provided for @tabAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted ({n})'**
+  String tabAccepted(String n);
+
+  /// No description provided for @tabBids.
+  ///
+  /// In en, this message translates to:
+  /// **'Bids ({n})'**
+  String tabBids(String n);
+
+  /// No description provided for @asked.
+  ///
+  /// In en, this message translates to:
+  /// **'asked'**
+  String get asked;
+
+  /// No description provided for @noBids.
+  ///
+  /// In en, this message translates to:
+  /// **'No bids waiting'**
+  String get noBids;
+
+  /// No description provided for @noOneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No one has accepted yet. We are telling nearby workers.'**
+  String get noOneYet;
+
+  /// No description provided for @newAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} accepted the work'**
+  String newAccept(String name);
+
+  /// No description provided for @newAcceptSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get newAcceptSub;
+
+  /// No description provided for @bidAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s bid accepted'**
+  String bidAccepted(String name);
+
+  /// No description provided for @acceptBid.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept bid'**
+  String get acceptBid;
+
+  /// No description provided for @rejectBid.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject bid'**
+  String get rejectBid;
+
+  /// No description provided for @startWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Start work'**
+  String get startWork;
+
+  /// No description provided for @startWorkSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Show code'**
+  String get startWorkSub;
+
+  /// No description provided for @changeRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Change price / time'**
+  String get changeRate;
+
+  /// No description provided for @changeRateSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get changeRateSub;
+
+  /// No description provided for @speakResponses.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {need} workers have accepted. When workers reach the farm, press Start work and tell them the code.'**
+  String speakResponses(String done, String need);
+
+  /// No description provided for @cancelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel work'**
+  String get cancelTitle;
+
+  /// No description provided for @cancelSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel or reject this work'**
+  String get cancelSub;
+
+  /// No description provided for @pickReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a reason'**
+  String get pickReason;
+
+  /// No description provided for @pickReasonSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get pickReasonSub;
+
+  /// No description provided for @rwHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal / family work'**
+  String get rwHome;
+
+  /// No description provided for @rwHomeSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get rwHomeSub;
+
+  /// No description provided for @rwIll.
+  ///
+  /// In en, this message translates to:
+  /// **'Not feeling well'**
+  String get rwIll;
+
+  /// No description provided for @rwIllSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get rwIllSub;
+
+  /// No description provided for @rwOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Got other work'**
+  String get rwOther;
+
+  /// No description provided for @rwOtherSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get rwOtherSub;
+
+  /// No description provided for @rwTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'No transport'**
+  String get rwTransport;
+
+  /// No description provided for @rwTransportSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get rwTransportSub;
+
+  /// No description provided for @rfPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan changed'**
+  String get rfPlan;
+
+  /// No description provided for @rfPlanSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get rfPlanSub;
+
+  /// No description provided for @rfRain.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain / weather'**
+  String get rfRain;
+
+  /// No description provided for @rfRainSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get rfRainSub;
+
+  /// No description provided for @rfHave.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have workers'**
+  String get rfHave;
+
+  /// No description provided for @rfHaveSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get rfHaveSub;
+
+  /// No description provided for @rfCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop not ready'**
+  String get rfCrop;
+
+  /// No description provided for @rfCropSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get rfCropSub;
+
+  /// No description provided for @ruleWorkerFree.
+  ///
+  /// In en, this message translates to:
+  /// **'No penalty if you cancel {h}+ hours before work starts.'**
+  String ruleWorkerFree(String h);
+
+  /// No description provided for @ruleWorkerFreeSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String ruleWorkerFreeSub(String h);
+
+  /// No description provided for @ruleWorkerLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Work starts in less than {h} hours: cancelling now gives {n} strike.'**
+  String ruleWorkerLate(String h, String n);
+
+  /// No description provided for @ruleWorkerLateSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String ruleWorkerLateSub(String h, String n);
+
+  /// No description provided for @ruleFarmer.
+  ///
+  /// In en, this message translates to:
+  /// **'All accepted workers get an alert right away.'**
+  String get ruleFarmer;
+
+  /// No description provided for @ruleFarmerSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get ruleFarmerSub;
+
+  /// No description provided for @cancelBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelBtn;
+
+  /// No description provided for @cancelledToldFarmer.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled — farmer has been told'**
+  String get cancelledToldFarmer;
+
+  /// No description provided for @cancelledToldWorkers.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled — workers have been told'**
+  String get cancelledToldWorkers;
+
+  /// No description provided for @cancelledSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get cancelledSub;
+
+  /// No description provided for @strikeAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} strike added'**
+  String strikeAdded(String n);
+
+  /// No description provided for @rateLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate}/day · {place}'**
+  String rateLine(String place, String rate);
+
+  /// No description provided for @speakCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel work. Pick a reason, then press the red Cancel button. The other side is told at once.'**
+  String get speakCancel;
+
+  /// No description provided for @noShowWarnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning!'**
+  String get noShowWarnTitle;
+
+  /// No description provided for @noShowWarnSub.
+  ///
+  /// In en, this message translates to:
+  /// **'You missed work'**
+  String get noShowWarnSub;
+
+  /// No description provided for @noShowBlockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account blocked for {days} days'**
+  String noShowBlockedTitle(String days);
+
+  /// No description provided for @noShowBlockedSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String noShowBlockedSub(String days);
+
+  /// No description provided for @noShowWarnBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You did not come to {n} jobs without telling. At {max} strikes the app is blocked for {days} days.'**
+  String noShowWarnBody(String days, String max, String n);
+
+  /// No description provided for @noShowWarnBodySub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String noShowWarnBodySub(String days, String max, String n);
+
+  /// No description provided for @noShowBlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You missed {n} jobs without telling. The app opens again on {date}.'**
+  String noShowBlockedBody(String date, String n);
+
+  /// No description provided for @noShowBlockedBodySub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String noShowBlockedBodySub(String date, String n);
+
+  /// No description provided for @strikesLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} / {max} strikes'**
+  String strikesLine(String max, String n);
+
+  /// No description provided for @rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules'**
+  String get rules;
+
+  /// No description provided for @rulesSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get rulesSub;
+
+  /// No description provided for @rule1.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel {h}+ hours before: no strike.'**
+  String rule1(String h);
+
+  /// No description provided for @rule1Sub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String rule1Sub(String h);
+
+  /// No description provided for @rule2.
+  ///
+  /// In en, this message translates to:
+  /// **'No-show without telling = 1 strike. {max} strikes = {days}-day block.'**
+  String rule2(String days, String max);
+
+  /// No description provided for @rule2Sub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String rule2Sub(String days, String max);
+
+  /// No description provided for @rule3.
+  ///
+  /// In en, this message translates to:
+  /// **'{d} days of showing up clears one strike.'**
+  String rule3(String d);
+
+  /// No description provided for @rule3Sub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String rule3Sub(String d);
+
+  /// No description provided for @understand.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand'**
+  String get understand;
+
+  /// No description provided for @understandSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get understandSub;
+
+  /// No description provided for @mistakeCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Mistake? Call help'**
+  String get mistakeCall;
+
+  /// No description provided for @speakNoShowWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning. You did not come to {n} jobs without telling. If you cannot come, cancel {h} hours before. Then there is no strike.'**
+  String speakNoShowWarn(String h, String n);
+
+  /// No description provided for @speakNoShowBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is blocked. The app opens again on {date}. If this is a mistake, call help.'**
+  String speakNoShowBlocked(String date);
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How was the work?'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate after work · 10 seconds'**
+  String get reviewSub;
+
+  /// No description provided for @rateWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate {name}'**
+  String rateWho(String name);
+
+  /// No description provided for @faceGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get faceGood;
+
+  /// No description provided for @faceOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Okay'**
+  String get faceOk;
+
+  /// No description provided for @faceBad.
+  ///
+  /// In en, this message translates to:
+  /// **'Bad'**
+  String get faceBad;
+
+  /// No description provided for @whatGood.
+  ///
+  /// In en, this message translates to:
+  /// **'What was good?'**
+  String get whatGood;
+
+  /// No description provided for @whatBad.
+  ///
+  /// In en, this message translates to:
+  /// **'What went wrong?'**
+  String get whatBad;
+
+  /// No description provided for @tapAllSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get tapAllSub;
+
+  /// No description provided for @pickFace.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one face above'**
+  String get pickFace;
+
+  /// No description provided for @tagFwGood1.
+  ///
+  /// In en, this message translates to:
+  /// **'Came on time'**
+  String get tagFwGood1;
+
+  /// No description provided for @tagFwGood2.
+  ///
+  /// In en, this message translates to:
+  /// **'Good work'**
+  String get tagFwGood2;
+
+  /// No description provided for @tagFwGood3.
+  ///
+  /// In en, this message translates to:
+  /// **'Hardworking'**
+  String get tagFwGood3;
+
+  /// No description provided for @tagFwGood4.
+  ///
+  /// In en, this message translates to:
+  /// **'Will hire again'**
+  String get tagFwGood4;
+
+  /// No description provided for @tagFwBad1.
+  ///
+  /// In en, this message translates to:
+  /// **'Came late'**
+  String get tagFwBad1;
+
+  /// No description provided for @tagFwBad2.
+  ///
+  /// In en, this message translates to:
+  /// **'Work left half done'**
+  String get tagFwBad2;
+
+  /// No description provided for @tagFwBad3.
+  ///
+  /// In en, this message translates to:
+  /// **'Left early'**
+  String get tagFwBad3;
+
+  /// No description provided for @tagFwBad4.
+  ///
+  /// In en, this message translates to:
+  /// **'Bad behaviour'**
+  String get tagFwBad4;
+
+  /// No description provided for @tagWfGood1.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on time'**
+  String get tagWfGood1;
+
+  /// No description provided for @tagWfGood2.
+  ///
+  /// In en, this message translates to:
+  /// **'Good behaviour'**
+  String get tagWfGood2;
+
+  /// No description provided for @tagWfGood3.
+  ///
+  /// In en, this message translates to:
+  /// **'Water / shade given'**
+  String get tagWfGood3;
+
+  /// No description provided for @tagWfGood4.
+  ///
+  /// In en, this message translates to:
+  /// **'Same work as promised'**
+  String get tagWfGood4;
+
+  /// No description provided for @tagWfBad1.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid late'**
+  String get tagWfBad1;
+
+  /// No description provided for @tagWfBad2.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid less'**
+  String get tagWfBad2;
+
+  /// No description provided for @tagWfBad3.
+  ///
+  /// In en, this message translates to:
+  /// **'Made to do extra work'**
+  String get tagWfBad3;
+
+  /// No description provided for @tagWfBad4.
+  ///
+  /// In en, this message translates to:
+  /// **'Bad behaviour'**
+  String get tagWfBad4;
+
+  /// No description provided for @bigProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Big problem? File a complaint →'**
+  String get bigProblem;
+
+  /// No description provided for @thanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you!'**
+  String get thanks;
+
+  /// No description provided for @thanksSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown after both sides rate'**
+  String get thanksSub;
+
+  /// No description provided for @ratingHiddenNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratings show only after both sides rate — no one can take revenge.'**
+  String get ratingHiddenNote;
+
+  /// No description provided for @ratingHiddenNoteSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get ratingHiddenNoteSub;
+
+  /// No description provided for @appHelpLink.
+  ///
+  /// In en, this message translates to:
+  /// **'App suggestion / help'**
+  String get appHelpLink;
+
+  /// No description provided for @speakReview.
+  ///
+  /// In en, this message translates to:
+  /// **'How was the work? Press one face: good, okay or bad. Then tap what fits and press Send.'**
+  String get speakReview;
+
+  /// No description provided for @helpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help and complaints'**
+  String get helpTitle;
+
+  /// No description provided for @helpSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Help, complaint or idea'**
+  String get helpSub;
+
+  /// No description provided for @danger.
+  ///
+  /// In en, this message translates to:
+  /// **'In danger? Call {num} now'**
+  String danger(String num);
+
+  /// No description provided for @dangerSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String dangerSub(String num);
+
+  /// No description provided for @whatHappened.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened?'**
+  String get whatHappened;
+
+  /// No description provided for @whatHappenedSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get whatHappenedSub;
+
+  /// No description provided for @cPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid'**
+  String get cPay;
+
+  /// No description provided for @cPaySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Not paid / paid less'**
+  String get cPaySub;
+
+  /// No description provided for @cBehave.
+  ///
+  /// In en, this message translates to:
+  /// **'Misbehaviour'**
+  String get cBehave;
+
+  /// No description provided for @cBehaveSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Misbehaviour / unsafe'**
+  String get cBehaveSub;
+
+  /// No description provided for @cApp.
+  ///
+  /// In en, this message translates to:
+  /// **'App problem'**
+  String get cApp;
+
+  /// No description provided for @cAppSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get cAppSub;
+
+  /// No description provided for @cIdea.
+  ///
+  /// In en, this message translates to:
+  /// **'New idea'**
+  String get cIdea;
+
+  /// No description provided for @cIdeaSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Idea to improve'**
+  String get cIdeaSub;
+
+  /// No description provided for @speakWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak'**
+  String get speakWords;
+
+  /// No description provided for @speakWordsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us in your own words'**
+  String get speakWordsSub;
+
+  /// No description provided for @recordedTick.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice recorded ✓'**
+  String get recordedTick;
+
+  /// No description provided for @recordedTickSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to record again'**
+  String get recordedTickSub;
+
+  /// No description provided for @myComplaints.
+  ///
+  /// In en, this message translates to:
+  /// **'My complaints'**
+  String get myComplaints;
+
+  /// No description provided for @myComplaintsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get myComplaintsSub;
+
+  /// No description provided for @statusNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get statusNew;
+
+  /// No description provided for @statusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Being checked'**
+  String get statusOpen;
+
+  /// No description provided for @statusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Solved'**
+  String get statusDone;
+
+  /// No description provided for @complaintReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received · we will call you within {h} hours'**
+  String complaintReceived(String h);
+
+  /// No description provided for @complaintReceivedSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String complaintReceivedSub(String h);
+
+  /// No description provided for @noComplaints.
+  ///
+  /// In en, this message translates to:
+  /// **'No complaints yet'**
+  String get noComplaints;
+
+  /// No description provided for @daysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days ago'**
+  String daysAgo(String n);
+
+  /// No description provided for @speakHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help and complaints. If you are in danger, press the red button to call {num}. Otherwise pick what happened, speak, and press Send.'**
+  String speakHelp(String num);
+
+  /// No description provided for @startTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start work'**
+  String get startTitle;
+
+  /// No description provided for @startSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Show this code'**
+  String get startSub;
+
+  /// No description provided for @atFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'You are at the farm ✓'**
+  String get atFarm;
+
+  /// No description provided for @atFarmSub.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS: inside your farm area · {work}'**
+  String atFarmSub(String work);
+
+  /// No description provided for @notAtFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not at the farm'**
+  String get notAtFarm;
+
+  /// No description provided for @notAtFarmSub.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS: {m} m from your farm pin'**
+  String notAtFarmSub(String m);
+
+  /// No description provided for @tellCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell this code to each worker'**
+  String get tellCode;
+
+  /// No description provided for @tellCodeSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get tellCodeSub;
+
+  /// No description provided for @codeChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Code changes every {min} min'**
+  String codeChanges(String min);
+
+  /// No description provided for @codeChangesSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String codeChangesSub(String min);
+
+  /// No description provided for @newCode.
+  ///
+  /// In en, this message translates to:
+  /// **'New code'**
+  String get newCode;
+
+  /// No description provided for @seeAttendance.
+  ///
+  /// In en, this message translates to:
+  /// **'See attendance'**
+  String get seeAttendance;
+
+  /// No description provided for @seeAttendanceSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} workers checked in · see list'**
+  String seeAttendanceSub(String n);
+
+  /// No description provided for @speakStartCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell this code to each worker: {code}. The code changes every {min} minutes.'**
+  String speakStartCode(String code, String min);
+
+  /// No description provided for @checkInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in'**
+  String get checkInTitle;
+
+  /// No description provided for @checkInSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in at the farm'**
+  String get checkInSub;
+
+  /// No description provided for @nearFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'You are near the farm ✓'**
+  String get nearFarm;
+
+  /// No description provided for @nearFarmDist.
+  ///
+  /// In en, this message translates to:
+  /// **'{m} m away · GPS accurate'**
+  String nearFarmDist(String m);
+
+  /// No description provided for @nearFarmSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Within the farm area · works without internet'**
+  String get nearFarmSub;
+
+  /// No description provided for @farFromFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'You are far from the farm'**
+  String get farFromFarm;
+
+  /// No description provided for @farFromFarmSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Come within {limit} m of the farm ({m} m now)'**
+  String farFromFarmSub(String limit, String m);
+
+  /// No description provided for @mockGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Fake GPS app found. Turn it off to check in.'**
+  String get mockGps;
+
+  /// No description provided for @mockGpsSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get mockGpsSub;
+
+  /// No description provided for @enterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code the farmer tells you'**
+  String get enterCode;
+
+  /// No description provided for @enterCodeSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get enterCodeSub;
+
+  /// No description provided for @wrongCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong code — ask again'**
+  String get wrongCode;
+
+  /// No description provided for @wrongCodeSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get wrongCodeSub;
+
+  /// No description provided for @checkedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in!'**
+  String get checkedIn;
+
+  /// No description provided for @checkedInSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Time and place saved'**
+  String get checkedInSub;
+
+  /// No description provided for @farmerWillEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'When work ends, the farmer will press \"Work finished\"'**
+  String get farmerWillEnd;
+
+  /// No description provided for @savedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet — saved on phone, will send later'**
+  String get savedOffline;
+
+  /// No description provided for @deleteKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteKey;
+
+  /// No description provided for @speakCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in. Ask the farmer for the code and type it on the number pad.'**
+  String get speakCheckIn;
+
+  /// No description provided for @attendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s attendance'**
+  String get attendTitle;
+
+  /// No description provided for @attendSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance · {work}'**
+  String attendSub(String work);
+
+  /// No description provided for @tagCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get tagCode;
+
+  /// No description provided for @tagVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get tagVehicle;
+
+  /// No description provided for @tagYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get tagYou;
+
+  /// No description provided for @tagNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get tagNo;
+
+  /// No description provided for @howCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Present {t} · GPS ✓'**
+  String howCode(String t);
+
+  /// No description provided for @howVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Came by vehicle {t}'**
+  String howVehicle(String t);
+
+  /// No description provided for @howManual.
+  ///
+  /// In en, this message translates to:
+  /// **'You marked {t} · GPS ✓'**
+  String howManual(String t);
+
+  /// No description provided for @howAbsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Not here yet'**
+  String get howAbsent;
+
+  /// No description provided for @legendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code = worker entered your code'**
+  String get legendCode;
+
+  /// No description provided for @legendVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle = driver ticked pickup'**
+  String get legendVehicle;
+
+  /// No description provided for @legendYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You = you marked (no smartphone) · tap a row to change'**
+  String get legendYou;
+
+  /// No description provided for @confirmAttend.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm attendance'**
+  String get confirmAttend;
+
+  /// No description provided for @attendLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance confirmed · {n} present'**
+  String attendLocked(String n);
+
+  /// No description provided for @absentLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{names}: not here → no-show after {min} min'**
+  String absentLine(String min, String names);
+
+  /// No description provided for @allHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone is here'**
+  String get allHere;
+
+  /// No description provided for @workFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Work finished'**
+  String get workFinished;
+
+  /// No description provided for @speakAttend.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s attendance. {n} of {need} workers are here. Tap a name to mark a worker without a phone. Then press Confirm attendance.'**
+  String speakAttend(String n, String need);
+
+  /// No description provided for @receiptTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Work finished'**
+  String get receiptTitle;
+
+  /// No description provided for @receiptSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and confirm'**
+  String get receiptSub;
+
+  /// No description provided for @startWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get startWord;
+
+  /// No description provided for @endWord.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get endWord;
+
+  /// No description provided for @startProof.
+  ///
+  /// In en, this message translates to:
+  /// **'Code ✓ GPS ✓'**
+  String get startProof;
+
+  /// No description provided for @endProof.
+  ///
+  /// In en, this message translates to:
+  /// **'Farmer ✓ GPS ✓'**
+  String get endProof;
+
+  /// No description provided for @totalTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Total time'**
+  String get totalTime;
+
+  /// No description provided for @placeWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get placeWord;
+
+  /// No description provided for @farmWord.
+  ///
+  /// In en, this message translates to:
+  /// **'farm'**
+  String get farmWord;
+
+  /// No description provided for @toGet.
+  ///
+  /// In en, this message translates to:
+  /// **'You get'**
+  String get toGet;
+
+  /// No description provided for @isCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this correct?'**
+  String get isCorrect;
+
+  /// No description provided for @isCorrectSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get isCorrectSub;
+
+  /// No description provided for @correct.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct'**
+  String get correct;
+
+  /// No description provided for @wrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong'**
+  String get wrong;
+
+  /// No description provided for @autoAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer in {h} hours = accepted.'**
+  String autoAccept(String h);
+
+  /// No description provided for @autoAcceptSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String autoAcceptSub(String h);
+
+  /// No description provided for @whatWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'What is wrong?'**
+  String get whatWrong;
+
+  /// No description provided for @whatWrongSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get whatWrongSub;
+
+  /// No description provided for @dTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time wrong'**
+  String get dTime;
+
+  /// No description provided for @dPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid less'**
+  String get dPay;
+
+  /// No description provided for @dWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra work'**
+  String get dWork;
+
+  /// No description provided for @sendComplaint.
+  ///
+  /// In en, this message translates to:
+  /// **'Send complaint'**
+  String get sendComplaint;
+
+  /// No description provided for @disputeFiled.
+  ///
+  /// In en, this message translates to:
+  /// **'Complaint filed · team will call both'**
+  String get disputeFiled;
+
+  /// No description provided for @disputeFiledSub.
+  ///
+  /// In en, this message translates to:
+  /// **'We compare the saved GPS times and code check-in, then decide fairly.'**
+  String get disputeFiledSub;
+
+  /// No description provided for @receiptSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt sent by SMS'**
+  String get receiptSent;
+
+  /// No description provided for @receiptSentSub.
+  ///
+  /// In en, this message translates to:
+  /// **'To both phones'**
+  String get receiptSentSub;
+
+  /// No description provided for @smsText.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaam Mitra receipt: {work}, {place}. {start} to {end}. Wage {amount}. Receipt no. {no}'**
+  String smsText(
+    String amount,
+    String end,
+    String no,
+    String place,
+    String start,
+    String work,
+  );
+
+  /// No description provided for @giveRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Give rating →'**
+  String get giveRating;
+
+  /// No description provided for @speakReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Work finished. You worked {hours}. You get {amount} rupees. If this is correct, press Correct. If not, press Wrong.'**
+  String speakReceipt(String amount, String hours);
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your mobile number'**
+  String get loginTitle;
+
+  /// No description provided for @loginSub.
+  ///
+  /// In en, this message translates to:
+  /// **'We will send a code by SMS'**
+  String get loginSub;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get sendCode;
+
+  /// No description provided for @otpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the SMS code'**
+  String get otpTitle;
+
+  /// No description provided for @otpSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Code sent to {phone}'**
+  String otpSub(String phone);
+
+  /// No description provided for @otpWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong code — try again'**
+  String get otpWrong;
+
+  /// No description provided for @resend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get resend;
+
+  /// No description provided for @resendIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Send again in {s} s'**
+  String resendIn(String s);
+
+  /// No description provided for @changeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Change number'**
+  String get changeNumber;
+
+  /// No description provided for @speakLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your mobile number on the number pad, then press Send code.'**
+  String get speakLogin;
+
+  /// No description provided for @speakOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a code by SMS. Type the code on the number pad.'**
+  String get speakOtp;
+
+  /// No description provided for @signupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get signupTitle;
+
+  /// No description provided for @signupSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Only what is needed to find work'**
+  String get signupSub;
+
+  /// No description provided for @yourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get yourName;
+
+  /// No description provided for @yourNameSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get yourNameSub;
+
+  /// No description provided for @yourVillage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your village'**
+  String get yourVillage;
+
+  /// No description provided for @yourVillageSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get yourVillageSub;
+
+  /// No description provided for @consentMain.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree that my number, name and village are used to match work.'**
+  String get consentMain;
+
+  /// No description provided for @consentMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is used only at check-in, check-out and during a ride. You can delete your data any time.'**
+  String get consentMore;
+
+  /// No description provided for @consentMoreSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get consentMoreSub;
+
+  /// No description provided for @continueBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueBtn;
+
+  /// No description provided for @speakSignup.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us your name and village. Then tick the box to agree and press Continue.'**
+  String get speakSignup;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My profile'**
+  String get profileTitle;
+
+  /// No description provided for @profileSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get profileSub;
+
+  /// No description provided for @languageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageLabel;
+
+  /// No description provided for @myWorkTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'My work types'**
+  String get myWorkTypes;
+
+  /// No description provided for @eshramTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'e-Shram card number (UAN)'**
+  String get eshramTitle;
+
+  /// No description provided for @eshramScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'e-Shram number'**
+  String get eshramScreenTitle;
+
+  /// No description provided for @eshramSub.
+  ///
+  /// In en, this message translates to:
+  /// **'UAN · optional · from your e-Shram card'**
+  String get eshramSub;
+
+  /// No description provided for @eshramWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps us register you for e-Shram benefits later.'**
+  String get eshramWhy;
+
+  /// No description provided for @eshramNotAadhaar.
+  ///
+  /// In en, this message translates to:
+  /// **'This is NOT your Aadhaar number. Do not enter Aadhaar.'**
+  String get eshramNotAadhaar;
+
+  /// No description provided for @eshramNotAadhaarSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get eshramNotAadhaarSub;
+
+  /// No description provided for @eshramLooksAadhaar.
+  ///
+  /// In en, this message translates to:
+  /// **'This looks like an Aadhaar number. Please check your e-Shram card.'**
+  String get eshramLooksAadhaar;
+
+  /// No description provided for @eshramLooksAadhaarSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get eshramLooksAadhaarSub;
+
+  /// No description provided for @eshramConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, this is from the e-Shram card'**
+  String get eshramConfirm;
+
+  /// No description provided for @eshram12.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter all 12 digits'**
+  String get eshram12;
+
+  /// No description provided for @addBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addBtn;
+
+  /// No description provided for @changeBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get changeBtn;
+
+  /// No description provided for @removeBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeBtn;
+
+  /// No description provided for @saveBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveBtn;
+
+  /// No description provided for @notAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Not added'**
+  String get notAdded;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account and data'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get deleteAccountSub;
+
+  /// No description provided for @deleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure? This cannot be undone.'**
+  String get deleteConfirm;
+
+  /// No description provided for @deleteYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, delete'**
+  String get deleteYes;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logout;
+
+  /// No description provided for @speakProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile. You can change language, your work types, add your e-Shram card number, or delete your account.'**
+  String get speakProfile;
+
+  /// No description provided for @speakEshram.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the 12-digit number from your e-Shram card. Do not type your Aadhaar number.'**
+  String get speakEshram;
+
+  /// No description provided for @tooManyTries.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong codes. Ask the farmer to mark you present.'**
+  String get tooManyTries;
+
+  /// No description provided for @demoOtpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Test version: any code works'**
+  String get demoOtpHint;
+
+  /// No description provided for @nameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type or ask a helper to type'**
+  String get nameHint;
+
+  /// No description provided for @consentNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick the box to continue'**
+  String get consentNeeded;
+
+  /// No description provided for @eshramSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'e-Shram number saved'**
+  String get eshramSaved;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account and data are deleted'**
+  String get accountDeleted;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

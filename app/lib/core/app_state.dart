@@ -21,7 +21,13 @@ class AppState extends ChangeNotifier {
   String? _language;
   late Settings settings;
   List<WorkType> workTypes = const [];
+  List<Village> villages = const [];
   Set<String> alertWorkTypes = {};
+
+  /// The logged-in person, or null before login.
+  UserProfile? profile;
+  bool get loggedIn => profile != null;
+  bool get signedUp => (profile?.name ?? '').isNotEmpty && profile?.villageId != null;
 
   /// Null until the person picks a language on screen 1.
   String? get language => _language;
@@ -38,6 +44,52 @@ class AppState extends ChangeNotifier {
     alertWorkTypes = (_prefs?.getStringList(_alertTypesKey) ?? const []).toSet();
     settings = await repo.loadSettings();
     workTypes = await repo.loadWorkTypes();
+    villages = await repo.loadVillages();
+    profile = await repo.myProfile();
+  }
+
+  /// Where the app opens: language → login → sign-up → home.
+  String get startRoute => language == null
+      ? '/language'
+      : !loggedIn
+          ? '/login'
+          : !signedUp
+              ? '/signup'
+              : '/home';
+
+  Future<bool> verifyOtp(String phone, String code) async {
+    final ok = await repo.verifyOtp(phone, code);
+    if (ok) profile = await repo.myProfile();
+    notifyListeners();
+    return ok;
+  }
+
+  Future<void> saveProfile(UserProfile p) async {
+    await repo.saveProfile(p);
+    profile = p;
+    notifyListeners();
+  }
+
+  Future<void> logout() async {
+    await repo.logout();
+    profile = null;
+    notifyListeners();
+  }
+
+  /// Deletes the account on the server and everything kept on this phone.
+  Future<void> deleteAccount() async {
+    await repo.deleteAccount();
+    profile = null;
+    alertWorkTypes = {};
+    await _prefs?.remove(_alertTypesKey);
+    notifyListeners();
+  }
+
+  String villageName(String? id) {
+    for (final v in villages) {
+      if (v.id == id) return v.name;
+    }
+    return '';
   }
 
   Future<void> setLanguage(String code) async {

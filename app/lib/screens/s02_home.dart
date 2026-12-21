@@ -87,7 +87,11 @@ class HomeScreen extends StatelessWidget {
         title: t.homeHello,
         sub: t.homeHelloSub,
         speak: t.speakHome,
-        trailing: SpeakerButton(text: t.speakHome, size: 56),
+        trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+          ProfileButton(onTap: () => context.push('/profile')),
+          const SizedBox(width: 10),
+          SpeakerButton(text: t.speakHome, size: 56),
+        ]),
       ),
       children: [
         huge(t.needWork, t.needWorkSub, KmIcon.briefcase, KmColors.green,
@@ -108,7 +112,7 @@ class HomeScreen extends StatelessWidget {
           Row(children: [
             small(t.speakInstead, '', KmIcon.mic,
                 bg: KmColors.card, fg: KmColors.green, border: KmColors.green,
-                onTap: () => showComingSoon(context)),
+                onTap: () => context.push('/help')),
             const SizedBox(width: 12),
             small(t.callHelp, '', KmIcon.phone,
                 bg: KmColors.black, fg: Colors.white,

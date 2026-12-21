@@ -63,3 +63,28 @@ String _groupIndian(int n) {
 
 /// English strings, used for the small English line under Marathi/Hindi text.
 L english() => lookupL(const Locale('en'));
+
+/// Demo data uses plain numbers as worker names ("1" → "मजूर १").
+/// Real names are shown as they are.
+String personName(L t, String name) =>
+    int.tryParse(name) != null ? t.workerN(t.digits(name)) : name;
+
+/// "७:५८" style clock time (24-hour clock written as 12-hour, no am/pm,
+/// as in the designs).
+String clock(L t, DateTime time) {
+  final h = time.hour % 12 == 0 ? 12 : time.hour % 12;
+  return t.digits('$h:${time.minute.toString().padLeft(2, '0')}');
+}
+
+String hoursMinutes(L t, Duration d) =>
+    t.durationHM(t.digits(d.inHours), t.digits(d.inMinutes % 60));
+
+/// "सकाळी ७:५८ वाजता" / "दुपारी २ वाजता" style.
+String dayTime(L t, DateTime at) {
+  final c = clock(t, at);
+  return at.hour < 12
+      ? t.timeMorning(c)
+      : at.hour < 17
+          ? t.timeAfternoon(c)
+          : t.timeEvening(c);
+}

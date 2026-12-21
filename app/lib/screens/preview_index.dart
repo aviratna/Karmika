@@ -11,21 +11,28 @@ class PreviewIndexScreen extends StatelessWidget {
   const PreviewIndexScreen({super.key});
 
   // number, title, route (null = later step / later phase)
-  static const screens = <(int, String, String?)>[
-    (1, 'Choose language · भाषा', '/language'),
-    (2, 'Home · मुख्य', '/home'),
-    (3, 'Pick work · कोणते काम', '/work-types'),
-    (4, 'Job alert · नवीन काम', '/alert'),
-    (5, 'Ask for workers · मजूर पाहिजेत', '/post'),
-    (6, 'Who accepted · कोण येणार', null),
-    (9, 'Cancel · रद्द करा', null),
-    (10, 'No-show warning · लक्ष द्या', null),
-    (18, 'Rate after work · रेटिंग', null),
-    (19, 'Help & complaints · मदत', null),
-    (20, 'Start code · कोड', null),
-    (21, 'Check in · हजेरी लावा', null),
-    (22, 'Group attendance · आजची हजेरी', null),
-    (23, 'End of work · काम संपले', null),
+  static const screens = <(String, String, String?)>[
+    ('1', 'Choose language · भाषा', '/language'),
+    ('—', 'Login: mobile number · लॉगिन', '/login'),
+    ('—', 'Sign-up: name, village, consent', '/signup'),
+    ('2', 'Home · मुख्य', '/home'),
+    ('—', 'My profile · माझी माहिती', '/profile'),
+    ('—', 'e-Shram UAN · ई-श्रम नंबर', '/eshram'),
+    ('3', 'Pick work · कोणते काम', '/work-types'),
+    ('4', 'Job alert · नवीन काम', '/alert'),
+    ('5', 'Ask for workers · मजूर पाहिजेत', '/post'),
+    ('6', 'Who accepted · कोण येणार', '/responses'),
+    ('9', 'Cancel (worker) · रद्द करा', '/cancel?side=worker'),
+    ('9', 'Cancel (farmer) · रद्द करा', '/cancel?side=farmer'),
+    ('10', 'No-show warning · लक्ष द्या', '/no-show'),
+    ('10', 'Blocked · खाते बंद', '/no-show?preview=blocked'),
+    ('18', 'Rate (farmer rates worker)', '/review?from=farmer'),
+    ('18', 'Rate (worker rates farmer)', '/review?from=worker'),
+    ('19', 'Help & complaints · मदत', '/help'),
+    ('20', 'Start code · कोड', '/start-code'),
+    ('21', 'Check in · हजेरी लावा', '/check-in'),
+    ('22', 'Group attendance · आजची हजेरी', '/attendance'),
+    ('23', 'End of work · काम संपले', '/receipt'),
   ];
 
   @override
@@ -46,7 +53,7 @@ class PreviewIndexScreen extends StatelessWidget {
             child: Row(children: [
               SizedBox(
                 width: 36,
-                child: Text('$n', style: km(20, weight: w8, color: KmColors.green)),
+                child: Text(n, style: km(20, weight: w8, color: KmColors.green)),
               ),
               Expanded(child: Text(title, style: km(18, weight: w6))),
               Text(route == null ? 'next step' : 'open →',

@@ -160,18 +160,28 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: BigButton(
-                label: t.decline,
-                icon: KmIcon.close,
-                height: 68,
-                fontSize: 22,
-                color: KmColors.neutral,
-                textColor: KmColors.text,
-                onTap: () async {
-                  await state.repo.declineJob(job.id);
-                  if (context.mounted) context.pop();
-                },
-              ),
+              child: _accepted
+                  ? BigButton(
+                      label: t.cancelWork,
+                      height: 68,
+                      fontSize: 20,
+                      color: KmColors.card,
+                      textColor: KmColors.red,
+                      borderColor: KmColors.red,
+                      onTap: () => context.push('/cancel?side=worker'),
+                    )
+                  : BigButton(
+                      label: t.decline,
+                      icon: KmIcon.close,
+                      height: 68,
+                      fontSize: 22,
+                      color: KmColors.neutral,
+                      textColor: KmColors.text,
+                      onTap: () async {
+                        await state.repo.declineJob(job.id);
+                        if (context.mounted) context.pop();
+                      },
+                    ),
             ),
           ]),
           if (t.callSub.isNotEmpty) ...[
@@ -183,7 +193,7 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
                       style: km(15, color: KmColors.textSecondary))),
               const SizedBox(width: 12),
               Expanded(
-                  child: Text(t.declineSub,
+                  child: Text(_accepted ? t.cancelWorkSub : t.declineSub,
                       textAlign: TextAlign.center,
                       style: km(15, color: KmColors.textSecondary))),
             ]),

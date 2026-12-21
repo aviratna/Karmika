@@ -13,7 +13,7 @@ Marathi text to be checked by a native speaker.
 |---|------|--------|
 | 1 | Project setup: Flutter app, colours, Mukta font, translation files, shared parts | done |
 | 2 | Web preview of screens 1–5 with sample data | done |
-| 3 | Rest of Phase 1 screens (6, 9, 10, 18–23) + login, sign-up, profile (e-Shram UAN) | |
+| 3 | Rest of Phase 1 screens (6, 9, 10, 18–23) + login, sign-up, profile (e-Shram UAN) | done |
 | 4 | Database (Supabase): tables, settings table, no Aadhaar fields | |
 | 5 | Server rules (start code, 200 m, fake GPS, strikes, auto-accept, rating reveal) | |
 | 6 | Connect screens to real data | |
@@ -29,3 +29,11 @@ Marathi text to be checked by a native speaker.
 - Screen 5 shows the first 3 work types (setting `post_need_work_types`).
 - Android app ID is `com.kaammitra.app`. It cannot change after the app is on the Play Store; tell us before launch if you want a different one.
 - Every push builds the Android test app on GitHub (Actions tab → "App build" → Artifacts). About 9 MB per APK.
+
+## Step 3 notes
+
+- All Phase 1 screens now exist with sample data: 6, 9, 10, 18–23, plus login (phone + code), sign-up, profile and the e-Shram UAN screen.
+- The start code is made from a secret for each job and the current 10-minute window (numbers from settings). Farmer and worker phones make the same code without internet; the server will check it again later.
+- The e-Shram UAN screen warns, but does not block, if the number looks like an Aadhaar number. Nothing Aadhaar-related is ever stored.
+- Still sample-only until the backend steps: login accepts any code, voice recording is a button only, villages are placeholders, GPS distance is fixed at 60 m.
+- Screenshots: `docs/preview/`.

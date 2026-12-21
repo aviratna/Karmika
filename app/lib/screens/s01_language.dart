@@ -29,7 +29,7 @@ class LanguageScreen extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 24),
         onTap: () async {
           await state.setLanguage(code);
-          if (context.mounted) context.go('/home');
+          if (context.mounted) context.go(state.startRoute);
         },
         child: Row(children: [
           Expanded(

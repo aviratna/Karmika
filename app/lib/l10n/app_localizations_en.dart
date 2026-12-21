@@ -283,4 +283,996 @@ class LEn extends L {
 
   @override
   String get previewSub => 'Demo data · for testing only';
+
+  @override
+  String get cancelWork => 'Cancel work';
+
+  @override
+  String get cancelWorkSub => '';
+
+  @override
+  String get goBack => 'Go back';
+
+  @override
+  String get goBackSub => '';
+
+  @override
+  String get callHelpCentre => 'Call help centre';
+
+  @override
+  String get recordOptional => 'Speak (optional)';
+
+  @override
+  String get recordedAgain => 'Voice recorded ✓ (again)';
+
+  @override
+  String get recordingNow => 'Recording… tap to stop';
+
+  @override
+  String kmShort(String km) {
+    return '$km km';
+  }
+
+  @override
+  String jobsDone(String n) {
+    return '$n jobs';
+  }
+
+  @override
+  String workerN(String n) {
+    return 'Worker $n';
+  }
+
+  @override
+  String get callAria => 'Call';
+
+  @override
+  String get myProfile => 'My profile';
+
+  @override
+  String get responsesTitle => 'Who is coming?';
+
+  @override
+  String confirmedOf(String done, String need) {
+    return '$done of $need confirmed';
+  }
+
+  @override
+  String get bidEndsIn => 'Bids close in';
+
+  @override
+  String durationHM(String h, String m) {
+    return '$h h $m min';
+  }
+
+  @override
+  String tabAccepted(String n) {
+    return 'Accepted ($n)';
+  }
+
+  @override
+  String tabBids(String n) {
+    return 'Bids ($n)';
+  }
+
+  @override
+  String get asked => 'asked';
+
+  @override
+  String get noBids => 'No bids waiting';
+
+  @override
+  String get noOneYet =>
+      'No one has accepted yet. We are telling nearby workers.';
+
+  @override
+  String newAccept(String name) {
+    return '$name accepted the work';
+  }
+
+  @override
+  String get newAcceptSub => '';
+
+  @override
+  String bidAccepted(String name) {
+    return '$name\'s bid accepted';
+  }
+
+  @override
+  String get acceptBid => 'Accept bid';
+
+  @override
+  String get rejectBid => 'Reject bid';
+
+  @override
+  String get startWork => 'Start work';
+
+  @override
+  String get startWorkSub => 'Show code';
+
+  @override
+  String get changeRate => 'Change price / time';
+
+  @override
+  String get changeRateSub => '';
+
+  @override
+  String speakResponses(String done, String need) {
+    return '$done of $need workers have accepted. When workers reach the farm, press Start work and tell them the code.';
+  }
+
+  @override
+  String get cancelTitle => 'Cancel work';
+
+  @override
+  String get cancelSub => 'Cancel or reject this work';
+
+  @override
+  String get pickReason => 'Pick a reason';
+
+  @override
+  String get pickReasonSub => '';
+
+  @override
+  String get rwHome => 'Personal / family work';
+
+  @override
+  String get rwHomeSub => '';
+
+  @override
+  String get rwIll => 'Not feeling well';
+
+  @override
+  String get rwIllSub => '';
+
+  @override
+  String get rwOther => 'Got other work';
+
+  @override
+  String get rwOtherSub => '';
+
+  @override
+  String get rwTransport => 'No transport';
+
+  @override
+  String get rwTransportSub => '';
+
+  @override
+  String get rfPlan => 'Plan changed';
+
+  @override
+  String get rfPlanSub => '';
+
+  @override
+  String get rfRain => 'Rain / weather';
+
+  @override
+  String get rfRainSub => '';
+
+  @override
+  String get rfHave => 'Already have workers';
+
+  @override
+  String get rfHaveSub => '';
+
+  @override
+  String get rfCrop => 'Crop not ready';
+
+  @override
+  String get rfCropSub => '';
+
+  @override
+  String ruleWorkerFree(String h) {
+    return 'No penalty if you cancel $h+ hours before work starts.';
+  }
+
+  @override
+  String ruleWorkerFreeSub(String h) {
+    return '';
+  }
+
+  @override
+  String ruleWorkerLate(String h, String n) {
+    return 'Work starts in less than $h hours: cancelling now gives $n strike.';
+  }
+
+  @override
+  String ruleWorkerLateSub(String h, String n) {
+    return '';
+  }
+
+  @override
+  String get ruleFarmer => 'All accepted workers get an alert right away.';
+
+  @override
+  String get ruleFarmerSub => '';
+
+  @override
+  String get cancelBtn => 'Cancel';
+
+  @override
+  String get cancelledToldFarmer => 'Cancelled — farmer has been told';
+
+  @override
+  String get cancelledToldWorkers => 'Cancelled — workers have been told';
+
+  @override
+  String get cancelledSub => '';
+
+  @override
+  String strikeAdded(String n) {
+    return '$n strike added';
+  }
+
+  @override
+  String rateLine(String place, String rate) {
+    return '$rate/day · $place';
+  }
+
+  @override
+  String get speakCancel =>
+      'Cancel work. Pick a reason, then press the red Cancel button. The other side is told at once.';
+
+  @override
+  String get noShowWarnTitle => 'Warning!';
+
+  @override
+  String get noShowWarnSub => 'You missed work';
+
+  @override
+  String noShowBlockedTitle(String days) {
+    return 'Account blocked for $days days';
+  }
+
+  @override
+  String noShowBlockedSub(String days) {
+    return '';
+  }
+
+  @override
+  String noShowWarnBody(String days, String max, String n) {
+    return 'You did not come to $n jobs without telling. At $max strikes the app is blocked for $days days.';
+  }
+
+  @override
+  String noShowWarnBodySub(String days, String max, String n) {
+    return '';
+  }
+
+  @override
+  String noShowBlockedBody(String date, String n) {
+    return 'You missed $n jobs without telling. The app opens again on $date.';
+  }
+
+  @override
+  String noShowBlockedBodySub(String date, String n) {
+    return '';
+  }
+
+  @override
+  String strikesLine(String max, String n) {
+    return '$n / $max strikes';
+  }
+
+  @override
+  String get rules => 'Rules';
+
+  @override
+  String get rulesSub => '';
+
+  @override
+  String rule1(String h) {
+    return 'Cancel $h+ hours before: no strike.';
+  }
+
+  @override
+  String rule1Sub(String h) {
+    return '';
+  }
+
+  @override
+  String rule2(String days, String max) {
+    return 'No-show without telling = 1 strike. $max strikes = $days-day block.';
+  }
+
+  @override
+  String rule2Sub(String days, String max) {
+    return '';
+  }
+
+  @override
+  String rule3(String d) {
+    return '$d days of showing up clears one strike.';
+  }
+
+  @override
+  String rule3Sub(String d) {
+    return '';
+  }
+
+  @override
+  String get understand => 'I understand';
+
+  @override
+  String get understandSub => '';
+
+  @override
+  String get mistakeCall => 'Mistake? Call help';
+
+  @override
+  String speakNoShowWarn(String h, String n) {
+    return 'Warning. You did not come to $n jobs without telling. If you cannot come, cancel $h hours before. Then there is no strike.';
+  }
+
+  @override
+  String speakNoShowBlocked(String date) {
+    return 'Your account is blocked. The app opens again on $date. If this is a mistake, call help.';
+  }
+
+  @override
+  String get reviewTitle => 'How was the work?';
+
+  @override
+  String get reviewSub => 'Rate after work · 10 seconds';
+
+  @override
+  String rateWho(String name) {
+    return 'Rate $name';
+  }
+
+  @override
+  String get faceGood => 'Good';
+
+  @override
+  String get faceOk => 'Okay';
+
+  @override
+  String get faceBad => 'Bad';
+
+  @override
+  String get whatGood => 'What was good?';
+
+  @override
+  String get whatBad => 'What went wrong?';
+
+  @override
+  String get tapAllSub => '';
+
+  @override
+  String get pickFace => 'Pick one face above';
+
+  @override
+  String get tagFwGood1 => 'Came on time';
+
+  @override
+  String get tagFwGood2 => 'Good work';
+
+  @override
+  String get tagFwGood3 => 'Hardworking';
+
+  @override
+  String get tagFwGood4 => 'Will hire again';
+
+  @override
+  String get tagFwBad1 => 'Came late';
+
+  @override
+  String get tagFwBad2 => 'Work left half done';
+
+  @override
+  String get tagFwBad3 => 'Left early';
+
+  @override
+  String get tagFwBad4 => 'Bad behaviour';
+
+  @override
+  String get tagWfGood1 => 'Paid on time';
+
+  @override
+  String get tagWfGood2 => 'Good behaviour';
+
+  @override
+  String get tagWfGood3 => 'Water / shade given';
+
+  @override
+  String get tagWfGood4 => 'Same work as promised';
+
+  @override
+  String get tagWfBad1 => 'Paid late';
+
+  @override
+  String get tagWfBad2 => 'Paid less';
+
+  @override
+  String get tagWfBad3 => 'Made to do extra work';
+
+  @override
+  String get tagWfBad4 => 'Bad behaviour';
+
+  @override
+  String get bigProblem => 'Big problem? File a complaint →';
+
+  @override
+  String get thanks => 'Thank you!';
+
+  @override
+  String get thanksSub => 'Shown after both sides rate';
+
+  @override
+  String get ratingHiddenNote =>
+      'Ratings show only after both sides rate — no one can take revenge.';
+
+  @override
+  String get ratingHiddenNoteSub => '';
+
+  @override
+  String get appHelpLink => 'App suggestion / help';
+
+  @override
+  String get speakReview =>
+      'How was the work? Press one face: good, okay or bad. Then tap what fits and press Send.';
+
+  @override
+  String get helpTitle => 'Help and complaints';
+
+  @override
+  String get helpSub => 'Help, complaint or idea';
+
+  @override
+  String danger(String num) {
+    return 'In danger? Call $num now';
+  }
+
+  @override
+  String dangerSub(String num) {
+    return '';
+  }
+
+  @override
+  String get whatHappened => 'What happened?';
+
+  @override
+  String get whatHappenedSub => '';
+
+  @override
+  String get cPay => 'Not paid';
+
+  @override
+  String get cPaySub => 'Not paid / paid less';
+
+  @override
+  String get cBehave => 'Misbehaviour';
+
+  @override
+  String get cBehaveSub => 'Misbehaviour / unsafe';
+
+  @override
+  String get cApp => 'App problem';
+
+  @override
+  String get cAppSub => '';
+
+  @override
+  String get cIdea => 'New idea';
+
+  @override
+  String get cIdeaSub => 'Idea to improve';
+
+  @override
+  String get speakWords => 'Speak';
+
+  @override
+  String get speakWordsSub => 'Tell us in your own words';
+
+  @override
+  String get recordedTick => 'Voice recorded ✓';
+
+  @override
+  String get recordedTickSub => 'Tap to record again';
+
+  @override
+  String get myComplaints => 'My complaints';
+
+  @override
+  String get myComplaintsSub => 'Status';
+
+  @override
+  String get statusNew => 'Received';
+
+  @override
+  String get statusOpen => 'Being checked';
+
+  @override
+  String get statusDone => 'Solved';
+
+  @override
+  String complaintReceived(String h) {
+    return 'Received · we will call you within $h hours';
+  }
+
+  @override
+  String complaintReceivedSub(String h) {
+    return '';
+  }
+
+  @override
+  String get noComplaints => 'No complaints yet';
+
+  @override
+  String daysAgo(String n) {
+    return '$n days ago';
+  }
+
+  @override
+  String speakHelp(String num) {
+    return 'Help and complaints. If you are in danger, press the red button to call $num. Otherwise pick what happened, speak, and press Send.';
+  }
+
+  @override
+  String get startTitle => 'Start work';
+
+  @override
+  String get startSub => 'Show this code';
+
+  @override
+  String get atFarm => 'You are at the farm ✓';
+
+  @override
+  String atFarmSub(String work) {
+    return 'GPS: inside your farm area · $work';
+  }
+
+  @override
+  String get notAtFarm => 'You are not at the farm';
+
+  @override
+  String notAtFarmSub(String m) {
+    return 'GPS: $m m from your farm pin';
+  }
+
+  @override
+  String get tellCode => 'Tell this code to each worker';
+
+  @override
+  String get tellCodeSub => '';
+
+  @override
+  String codeChanges(String min) {
+    return 'Code changes every $min min';
+  }
+
+  @override
+  String codeChangesSub(String min) {
+    return '';
+  }
+
+  @override
+  String get newCode => 'New code';
+
+  @override
+  String get seeAttendance => 'See attendance';
+
+  @override
+  String seeAttendanceSub(String n) {
+    return '$n workers checked in · see list';
+  }
+
+  @override
+  String speakStartCode(String code, String min) {
+    return 'Tell this code to each worker: $code. The code changes every $min minutes.';
+  }
+
+  @override
+  String get checkInTitle => 'Check in';
+
+  @override
+  String get checkInSub => 'Check in at the farm';
+
+  @override
+  String get nearFarm => 'You are near the farm ✓';
+
+  @override
+  String nearFarmDist(String m) {
+    return '$m m away · GPS accurate';
+  }
+
+  @override
+  String get nearFarmSub => 'Within the farm area · works without internet';
+
+  @override
+  String get farFromFarm => 'You are far from the farm';
+
+  @override
+  String farFromFarmSub(String limit, String m) {
+    return 'Come within $limit m of the farm ($m m now)';
+  }
+
+  @override
+  String get mockGps => 'Fake GPS app found. Turn it off to check in.';
+
+  @override
+  String get mockGpsSub => '';
+
+  @override
+  String get enterCode => 'Enter the code the farmer tells you';
+
+  @override
+  String get enterCodeSub => '';
+
+  @override
+  String get wrongCode => 'Wrong code — ask again';
+
+  @override
+  String get wrongCodeSub => '';
+
+  @override
+  String get checkedIn => 'Checked in!';
+
+  @override
+  String get checkedInSub => 'Time and place saved';
+
+  @override
+  String get farmerWillEnd =>
+      'When work ends, the farmer will press \"Work finished\"';
+
+  @override
+  String get savedOffline => 'No internet — saved on phone, will send later';
+
+  @override
+  String get deleteKey => 'Delete';
+
+  @override
+  String get speakCheckIn =>
+      'Check in. Ask the farmer for the code and type it on the number pad.';
+
+  @override
+  String get attendTitle => 'Today\'s attendance';
+
+  @override
+  String attendSub(String work) {
+    return 'Attendance · $work';
+  }
+
+  @override
+  String get tagCode => 'Code';
+
+  @override
+  String get tagVehicle => 'Vehicle';
+
+  @override
+  String get tagYou => 'You';
+
+  @override
+  String get tagNo => 'No';
+
+  @override
+  String howCode(String t) {
+    return 'Present $t · GPS ✓';
+  }
+
+  @override
+  String howVehicle(String t) {
+    return 'Came by vehicle $t';
+  }
+
+  @override
+  String howManual(String t) {
+    return 'You marked $t · GPS ✓';
+  }
+
+  @override
+  String get howAbsent => 'Not here yet';
+
+  @override
+  String get legendCode => 'Code = worker entered your code';
+
+  @override
+  String get legendVehicle => 'Vehicle = driver ticked pickup';
+
+  @override
+  String get legendYou =>
+      'You = you marked (no smartphone) · tap a row to change';
+
+  @override
+  String get confirmAttend => 'Confirm attendance';
+
+  @override
+  String attendLocked(String n) {
+    return 'Attendance confirmed · $n present';
+  }
+
+  @override
+  String absentLine(String min, String names) {
+    return '$names: not here → no-show after $min min';
+  }
+
+  @override
+  String get allHere => 'Everyone is here';
+
+  @override
+  String get workFinished => 'Work finished';
+
+  @override
+  String speakAttend(String n, String need) {
+    return 'Today\'s attendance. $n of $need workers are here. Tap a name to mark a worker without a phone. Then press Confirm attendance.';
+  }
+
+  @override
+  String get receiptTitle => 'Work finished';
+
+  @override
+  String get receiptSub => 'Check and confirm';
+
+  @override
+  String get startWord => 'Start';
+
+  @override
+  String get endWord => 'End';
+
+  @override
+  String get startProof => 'Code ✓ GPS ✓';
+
+  @override
+  String get endProof => 'Farmer ✓ GPS ✓';
+
+  @override
+  String get totalTime => 'Total time';
+
+  @override
+  String get placeWord => 'Place';
+
+  @override
+  String get farmWord => 'farm';
+
+  @override
+  String get toGet => 'You get';
+
+  @override
+  String get isCorrect => 'Is this correct?';
+
+  @override
+  String get isCorrectSub => '';
+
+  @override
+  String get correct => 'Correct';
+
+  @override
+  String get wrong => 'Wrong';
+
+  @override
+  String autoAccept(String h) {
+    return 'No answer in $h hours = accepted.';
+  }
+
+  @override
+  String autoAcceptSub(String h) {
+    return '';
+  }
+
+  @override
+  String get whatWrong => 'What is wrong?';
+
+  @override
+  String get whatWrongSub => '';
+
+  @override
+  String get dTime => 'Time wrong';
+
+  @override
+  String get dPay => 'Paid less';
+
+  @override
+  String get dWork => 'Extra work';
+
+  @override
+  String get sendComplaint => 'Send complaint';
+
+  @override
+  String get disputeFiled => 'Complaint filed · team will call both';
+
+  @override
+  String get disputeFiledSub =>
+      'We compare the saved GPS times and code check-in, then decide fairly.';
+
+  @override
+  String get receiptSent => 'Receipt sent by SMS';
+
+  @override
+  String get receiptSentSub => 'To both phones';
+
+  @override
+  String smsText(
+    String amount,
+    String end,
+    String no,
+    String place,
+    String start,
+    String work,
+  ) {
+    return 'Kaam Mitra receipt: $work, $place. $start to $end. Wage $amount. Receipt no. $no';
+  }
+
+  @override
+  String get giveRating => 'Give rating →';
+
+  @override
+  String speakReceipt(String amount, String hours) {
+    return 'Work finished. You worked $hours. You get $amount rupees. If this is correct, press Correct. If not, press Wrong.';
+  }
+
+  @override
+  String get loginTitle => 'Your mobile number';
+
+  @override
+  String get loginSub => 'We will send a code by SMS';
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String get otpTitle => 'Enter the SMS code';
+
+  @override
+  String otpSub(String phone) {
+    return 'Code sent to $phone';
+  }
+
+  @override
+  String get otpWrong => 'Wrong code — try again';
+
+  @override
+  String get resend => 'Send again';
+
+  @override
+  String resendIn(String s) {
+    return 'Send again in $s s';
+  }
+
+  @override
+  String get changeNumber => 'Change number';
+
+  @override
+  String get speakLogin =>
+      'Type your mobile number on the number pad, then press Send code.';
+
+  @override
+  String get speakOtp =>
+      'We sent a code by SMS. Type the code on the number pad.';
+
+  @override
+  String get signupTitle => 'About you';
+
+  @override
+  String get signupSub => 'Only what is needed to find work';
+
+  @override
+  String get yourName => 'Your name';
+
+  @override
+  String get yourNameSub => '';
+
+  @override
+  String get yourVillage => 'Your village';
+
+  @override
+  String get yourVillageSub => '';
+
+  @override
+  String get consentMain =>
+      'I agree that my number, name and village are used to match work.';
+
+  @override
+  String get consentMore =>
+      'Location is used only at check-in, check-out and during a ride. You can delete your data any time.';
+
+  @override
+  String get consentMoreSub => '';
+
+  @override
+  String get continueBtn => 'Continue';
+
+  @override
+  String get speakSignup =>
+      'Tell us your name and village. Then tick the box to agree and press Continue.';
+
+  @override
+  String get profileTitle => 'My profile';
+
+  @override
+  String get profileSub => 'Settings';
+
+  @override
+  String get languageLabel => 'Language';
+
+  @override
+  String get myWorkTypes => 'My work types';
+
+  @override
+  String get eshramTitle => 'e-Shram card number (UAN)';
+
+  @override
+  String get eshramScreenTitle => 'e-Shram number';
+
+  @override
+  String get eshramSub => 'UAN · optional · from your e-Shram card';
+
+  @override
+  String get eshramWhy => 'Helps us register you for e-Shram benefits later.';
+
+  @override
+  String get eshramNotAadhaar =>
+      'This is NOT your Aadhaar number. Do not enter Aadhaar.';
+
+  @override
+  String get eshramNotAadhaarSub => '';
+
+  @override
+  String get eshramLooksAadhaar =>
+      'This looks like an Aadhaar number. Please check your e-Shram card.';
+
+  @override
+  String get eshramLooksAadhaarSub => '';
+
+  @override
+  String get eshramConfirm => 'Yes, this is from the e-Shram card';
+
+  @override
+  String get eshram12 => 'Enter all 12 digits';
+
+  @override
+  String get addBtn => 'Add';
+
+  @override
+  String get changeBtn => 'Change';
+
+  @override
+  String get removeBtn => 'Remove';
+
+  @override
+  String get saveBtn => 'Save';
+
+  @override
+  String get notAdded => 'Not added';
+
+  @override
+  String get deleteAccount => 'Delete my account and data';
+
+  @override
+  String get deleteAccountSub => '';
+
+  @override
+  String get deleteConfirm => 'Are you sure? This cannot be undone.';
+
+  @override
+  String get deleteYes => 'Yes, delete';
+
+  @override
+  String get logout => 'Log out';
+
+  @override
+  String get speakProfile =>
+      'Your profile. You can change language, your work types, add your e-Shram card number, or delete your account.';
+
+  @override
+  String get speakEshram =>
+      'Type the 12-digit number from your e-Shram card. Do not type your Aadhaar number.';
+
+  @override
+  String get tooManyTries =>
+      'Too many wrong codes. Ask the farmer to mark you present.';
+
+  @override
+  String get demoOtpHint => 'Test version: any code works';
+
+  @override
+  String get nameHint => 'Type or ask a helper to type';
+
+  @override
+  String get consentNeeded => 'Tick the box to continue';
+
+  @override
+  String get eshramSaved => 'e-Shram number saved';
+
+  @override
+  String get accountDeleted => 'Your account and data are deleted';
 }

@@ -20,7 +20,12 @@
   "workers_min": 1,
   "workers_max": 50,
   "workers_default": 5,
-  "bid_limits": ["1h", "3h", "6h", "next_morning"],
+  "bid_limits": [
+    "1h",
+    "3h",
+    "6h",
+    "next_morning"
+  ],
   "rate_lowered_reask": true,
   "complaint_callback_hours": 24,
   "permanent_requires_verification": true,
@@ -32,5 +37,11 @@
   "feature_vehicles": false,
   "feature_permanent": false,
   "feature_bidding": false,
-  "feature_map": false
+  "feature_map": false,
+  "start_code_grace_windows": 1,
+  "otp_length": 6,
+  "otp_resend_seconds": 30,
+  "phone_length": 10,
+  "feature_qr_scan": false,
+  "checkin_max_wrong_tries": 5
 }
