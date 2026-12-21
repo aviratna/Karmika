@@ -1,0 +1,135 @@
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../core/app_state.dart';
+import '../core/icons.dart';
+import '../core/theme.dart';
+import '../l10n/app_localizations.dart';
+import '../widgets/common.dart';
+
+/// Screen 2 · Home: "I need work" / "I need workers" / vehicle / driver.
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = L.of(context);
+    final s = context.watch<AppState>().settings;
+
+    Widget huge(String label, String sub, KmIcon icon, Color bg, Color subColor,
+        VoidCallback onTap) {
+      return Expanded(
+        child: KmBox(
+          color: bg,
+          radius: 28,
+          onTap: onTap,
+          semanticLabel: label,
+          padding: const EdgeInsets.all(16),
+          child: Center(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                Container(
+                  width: 96,
+                  height: 96,
+                  decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.16),
+                      shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  child: Ico(icon, size: 52, color: Colors.white),
+                ),
+                const SizedBox(height: 10),
+                TwoLine(label, sub,
+                    align: CrossAxisAlignment.center,
+                    gap: 8,
+                    style: km(36, weight: w8, color: Colors.white, height: 1.1),
+                    subStyle: km(18, color: subColor)),
+              ]),
+            ),
+          ),
+        ),
+      );
+    }
+
+    Widget small(String label, String sub, KmIcon icon,
+        {required Color bg, required Color fg, Color? subColor, Color? border,
+        required VoidCallback onTap}) {
+      return Expanded(
+        child: KmBox(
+          height: 72,
+          color: bg,
+          borderColor: border,
+          borderWidth: 3,
+          onTap: onTap,
+          semanticLabel: label,
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Ico(icon, size: 26, color: fg),
+            const SizedBox(width: 8),
+            Flexible(
+              child: TwoLine(label, sub,
+                  style: km(20, weight: w8, color: fg, height: 1.1),
+                  subStyle: km(13, color: subColor ?? fg, height: 1.1)),
+            ),
+          ]),
+        ),
+      );
+    }
+
+    final vehiclesOn = s.flag('feature_vehicles');
+    return KmScreen(
+      scroll: false,
+      gap: 14,
+      header: KmHeader(
+        showBack: false,
+        titleSize: 30,
+        title: t.homeHello,
+        sub: t.homeHelloSub,
+        speak: t.speakHome,
+        trailing: SpeakerButton(text: t.speakHome, size: 56),
+      ),
+      children: [
+        huge(t.needWork, t.needWorkSub, KmIcon.briefcase, KmColors.green,
+            KmColors.greenLight, () => context.push('/work-types')),
+        huge(t.needWorkers, t.needWorkersSub, KmIcon.users, KmColors.orange,
+            const Color(0xFFFFF1E0), () => context.push('/post')),
+        Row(children: [
+          small(t.bookVehicle, t.bookVehicleSub, KmIcon.pickup,
+              bg: KmColors.purple, fg: Colors.white, subColor: KmColors.purpleLight,
+              onTap: vehiclesOn ? () {} : () => showComingSoon(context)),
+          const SizedBox(width: 12),
+          small(t.imDriver, t.imDriverSub, KmIcon.steering,
+              bg: KmColors.card, fg: KmColors.purpleDark,
+              subColor: KmColors.textSecondary, border: KmColors.purple,
+              onTap: vehiclesOn ? () {} : () => showComingSoon(context)),
+        ]),
+        Column(children: [
+          Row(children: [
+            small(t.speakInstead, '', KmIcon.mic,
+                bg: KmColors.card, fg: KmColors.green, border: KmColors.green,
+                onTap: () => showComingSoon(context)),
+            const SizedBox(width: 12),
+            small(t.callHelp, '', KmIcon.phone,
+                bg: KmColors.black, fg: Colors.white,
+                onTap: () => callPhone(s.text('helpline_phone'))),
+          ]),
+          if (t.speakInsteadSub.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Row(children: [
+              Expanded(
+                  child: Text(t.speakInsteadSub,
+                      textAlign: TextAlign.center,
+                      style: km(15, color: KmColors.textSecondary))),
+              const SizedBox(width: 12),
+              Expanded(
+                  child: Text(t.callHelpSub,
+                      textAlign: TextAlign.center,
+                      style: km(15, color: KmColors.textSecondary))),
+            ]),
+          ],
+        ]),
+      ],
+    );
+  }
+}

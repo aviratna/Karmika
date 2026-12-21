@@ -1,0 +1,57 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../data/models.dart';
+import '../data/repository.dart';
+import '../data/settings.dart';
+
+/// App-wide state: chosen language, rule settings and the list of work types.
+class AppState extends ChangeNotifier {
+  AppState(this.repo);
+
+  final Repository repo;
+
+  static const supportedLanguages = ['mr', 'hi', 'en'];
+  static const _langKey = 'language';
+  static const _alertTypesKey = 'alert_work_types';
+
+  late SharedPreferences _prefs;
+  String? _language;
+  late Settings settings;
+  List<WorkType> workTypes = const [];
+  Set<String> alertWorkTypes = {};
+
+  /// Null until the person picks a language on screen 1.
+  String? get language => _language;
+  Locale get locale => Locale(_language ?? 'mr');
+  String get lang => _language ?? 'mr';
+
+  Future<void> load() async {
+    _prefs = await SharedPreferences.getInstance();
+    _language = _prefs.getString(_langKey);
+    alertWorkTypes = (_prefs.getStringList(_alertTypesKey) ?? const []).toSet();
+    settings = await repo.loadSettings();
+    workTypes = await repo.loadWorkTypes();
+  }
+
+  Future<void> setLanguage(String code) async {
+    assert(supportedLanguages.contains(code));
+    _language = code;
+    await _prefs.setString(_langKey, code);
+    notifyListeners();
+  }
+
+  Future<void> setAlertWorkTypes(Set<String> ids) async {
+    alertWorkTypes = {...ids};
+    await _prefs.setStringList(_alertTypesKey, alertWorkTypes.toList());
+    await repo.saveAlertWorkTypes(alertWorkTypes);
+    notifyListeners();
+  }
+
+  WorkType? workType(String id) {
+    for (final w in workTypes) {
+      if (w.id == id) return w;
+    }
+    return null;
+  }
+}

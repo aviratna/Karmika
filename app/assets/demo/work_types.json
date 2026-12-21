@@ -1,0 +1,8 @@
+[
+  {"id": "cotton", "name_mr": "कापूस वेचणी", "short_mr": "कापूस", "name_hi": "कपास चुनाई", "short_hi": "कपास", "name_en": "Cotton picking", "short_en": "Cotton", "icon": "cotton", "category": "daily", "sort": 1},
+  {"id": "farm", "name_mr": "शेतमजुरी", "short_mr": "शेतमजुरी", "name_hi": "खेत मज़दूरी", "short_hi": "खेत काम", "name_en": "Farm work", "short_en": "Farm work", "icon": "sproutSmall", "category": "daily", "sort": 2},
+  {"id": "spray", "name_mr": "फवारणी", "short_mr": "फवारणी", "name_hi": "छिड़काव", "short_hi": "छिड़काव", "name_en": "Spraying", "short_en": "Spraying", "icon": "spray", "category": "daily", "sort": 3},
+  {"id": "tractor", "name_mr": "ट्रॅक्टर चालक", "short_mr": "ट्रॅक्टर", "name_hi": "ट्रैक्टर चालक", "short_hi": "ट्रैक्टर", "name_en": "Tractor driver", "short_en": "Tractor", "icon": "tractor", "category": "daily", "sort": 4},
+  {"id": "construction", "name_mr": "बांधकाम", "short_mr": "बांधकाम", "name_hi": "निर्माण काम", "short_hi": "निर्माण", "name_en": "Construction", "short_en": "Construction", "icon": "bricks", "category": "daily", "sort": 5},
+  {"id": "loading", "name_mr": "माल लोडिंग", "short_mr": "लोडिंग", "name_hi": "माल लदाई", "short_hi": "लदाई", "name_en": "Loading / unloading", "short_en": "Loading", "icon": "pickup", "category": "daily", "sort": 6}
+]

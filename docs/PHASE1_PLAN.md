@@ -1,0 +1,29 @@
+# Phase 1 plan and progress
+
+Decisions agreed with the owner (answers to the first questions):
+login / sign-up / profile screens designed in the same style; links to later-phase
+screens hidden (feature switches in settings); phone text-to-speech for the speaker
+button for now; help-line number is a placeholder setting; job alerts reach 10 km
+(setting); normal digits for money, codes and phone numbers, Marathi digits for
+times, dates and distances; one account can be worker and farmer; optional
+e-Shram UAN on the worker profile with an "not Aadhaar" warning; Hindi and new
+Marathi text to be checked by a native speaker.
+
+| # | Step | Status |
+|---|------|--------|
+| 1 | Project setup: Flutter app, colours, Mukta font, translation files, shared parts | done |
+| 2 | Web preview of screens 1–5 with sample data | done |
+| 3 | Rest of Phase 1 screens (6, 9, 10, 18–23) + login, sign-up, profile (e-Shram UAN) | |
+| 4 | Database (Supabase): tables, settings table, no Aadhaar fields | |
+| 5 | Server rules (start code, 200 m, fake GPS, strikes, auto-accept, rating reveal) | |
+| 6 | Connect screens to real data | |
+| 7 | Offline check-in with later sync | |
+| 8 | Push notifications, SMS fallback, SMS receipts | |
+| 9 | Admin website | |
+| 10 | Privacy: consent screens, delete account | |
+| 11 | Android test build and field-test checklist | |
+
+## Notes
+- Screen 2 "I need workers" goes straight to screen 5 in Phase 1 (screen 14 comes with permanent jobs in Phase 3).
+- Screen 3: tap every work type you want alerts for, then the green button saves the choice.
+- Screen 5 shows the first 3 work types (setting `post_need_work_types`).
