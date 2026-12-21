@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<title>Who accepted</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+body{margin:0}
+a{color:#1C1C1C}a:hover{color:#1E6B3A}
+button{font-family:'Mukta',sans-serif;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px 20px 24px; background: #FAF7F0; font-family: 'Mukta', sans-serif; color: #1C1C1C; display: flex; flex-direction: column; gap: 12px">
+  <div role="status" style="background: #1C1C1C; color: #FFFFFF; border-radius: 16px; padding: 10px 14px; display: flex; align-items: center; gap: 10px">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5B54A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+    <div style="display: flex; flex-direction: column; line-height: 1.25">
+      <span style="font-size: 17px; font-weight: 800">{{ toast }}</span>
+      <span style="font-size: 13px; color: #D6D6D6">New worker accepted your work</span>
+    </div>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 12px">
+    <a href="PostNeed.dc.html" aria-label="मागे — Back" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 26px; background: #FFFFFF; border: 2px solid #E5DFD0; display: flex; align-items: center; justify-content: center; color: #1C1C1C; box-sizing: border-box">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </a>
+    <div style="flex: 1; display: flex; flex-direction: column">
+      <h1 style="margin: 0; font-size: 26px; font-weight: 800; line-height: 1.2">कोण येणार?</h1>
+      <span style="font-size: 15px; color: #4A4A4A">Cotton picking · tomorrow · ₹400</span>
+    </div>
+    <a href="Map.dc.html" aria-label="नकाशा — Map" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 26px; background: #E3F1E7; color: #1E6B3A; display: flex; align-items: center; justify-content: center">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+    </a>
+  </div>
+
+  <div style="background: #FFFFFF; border: 2px solid #E5DFD0; border-radius: 20px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 22px; font-weight: 800; line-height: 1.1">5 पैकी {{ doneCount }} निश्चित</span>
+      <div style="display: flex; gap: 6px">
+        <sc-for list="{{ dots }}" as="dt" hint-placeholder-count="5">
+          <span style="{{ dt.style }}"></span>
+        </sc-for>
+      </div>
+    </div>
+    <div style="background: #FFF6E8; color: #9A4A07; border-radius: 14px; padding: 6px 10px; display: flex; flex-direction: column; align-items: center; line-height: 1.15">
+      <span style="display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>बोली संपेल</span>
+      <span style="font-size: 20px; font-weight: 800">१ तास ४५ मि.</span>
+    </div>
+  </div>
+
+  <div role="tablist" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; background: #ECE7DC; border-radius: 18px; padding: 5px">
+    <button role="tab" onClick="{{ showAcc }}" style="{{ tabAccStyle }}">स्वीकारले ({{ doneCount }})</button>
+    <button role="tab" onClick="{{ showBids }}" style="{{ tabBidStyle }}">बोली ({{ bidCount }})</button>
+  </div>
+
+  <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow: auto">
+    <sc-if value="{{ onAcc }}" hint-placeholder-val="{{ true }}">
+      <sc-for list="{{ accepted }}" as="w" hint-placeholder-count="3">
+        <div style="background: #FFFFFF; border: 2px solid #E5DFD0; border-radius: 18px; padding: 10px 12px; display: flex; align-items: center; gap: 12px">
+          <div style="width: 48px; height: 48px; flex-shrink: 0; border-radius: 24px; background: #E3F1E7; color: #1E6B3A; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 800">{{ w.initial }}</div>
+          <div style="flex: 1; display: flex; flex-direction: column; line-height: 1.25">
+            <span style="font-size: 19px; font-weight: 800">{{ w.name }}</span>
+            <span style="font-size: 14px; color: #4A4A4A">★ {{ w.rating }} · {{ w.dist }} · {{ w.jobs }}</span>
+          </div>
+          <button aria-label="कॉल करा — Call" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 16px; border: none; background: #1E6B3A; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          </button>
+        </div>
+      </sc-for>
+    </sc-if>
+    <sc-if value="{{ onBids }}" hint-placeholder-val="{{ false }}">
+      <sc-for list="{{ bids }}" as="b" hint-placeholder-count="2">
+        <div style="background: #FFFFFF; border: 2px solid #E5DFD0; border-radius: 18px; padding: 10px 12px; display: flex; align-items: center; gap: 10px">
+          <div style="flex: 1; display: flex; flex-direction: column; line-height: 1.25">
+            <span style="font-size: 19px; font-weight: 800">{{ b.name }}</span>
+            <span style="font-size: 14px; color: #4A4A4A">★ {{ b.rating }} · {{ b.dist }}</span>
+            <span style="font-size: 20px; font-weight: 800; color: #9A4A07">₹{{ b.ask }} <span style="font-size: 14px; font-weight: 600">मागितले</span></span>
+          </div>
+          <button onClick="{{ b.yes }}" aria-label="बोली मान्य — Accept bid" style="width: 56px; height: 56px; border-radius: 16px; border: none; background: #1E6B3A; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </button>
+          <button onClick="{{ b.no }}" aria-label="बोली नाकारा — Reject bid" style="width: 56px; height: 56px; border-radius: 16px; border: none; background: #ECE7DC; color: #1C1C1C; display: flex; align-items: center; justify-content: center">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </sc-for>
+      <sc-if value="{{ noBids }}" hint-placeholder-val="{{ false }}">
+        <p style="margin: 8px 0 0; text-align: center; font-size: 17px; color: #4A4A4A">आता कोणतीही बोली नाही<br>No bids waiting</p>
+      </sc-if>
+    </sc-if>
+  </div>
+
+  <a href="StartCode.dc.html" style="height: 60px; border-radius: 18px; background: #1E6B3A; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
+    <span style="font-size: 21px; font-weight: 800">काम सुरू करा</span><span style="font-size: 13px; color: #E3F1E7">Start · show code</span>
+  </a>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <a href="RateTimer.dc.html" style="height: 64px; border-radius: 18px; background: #B45309; color: #FFFFFF; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15">
+      <span style="font-size: 20px; font-weight: 800">दर / वेळ बदला</span>
+      <span style="font-size: 13px; color: #FFF1E0">Change price or time</span>
+    </a>
+    <a href="Cancel.dc.html" style="height: 64px; border-radius: 18px; background: #FFFFFF; border: 3px solid #B42318; color: #B42318; text-decoration: none; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; box-sizing: border-box">
+      <span style="font-size: 20px; font-weight: 800">काम रद्द करा</span>
+      <span style="font-size: 13px">Cancel plan</span>
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      tab: 'acc',
+      accepted: [
+        { id: 'a', name: 'मजूर १', initial: '१', rating: '4.8', dist: '1.5 कि.मी.', jobs: '24 कामे' },
+        { id: 'b', name: 'मजूर २', initial: '२', rating: '4.5', dist: '2 कि.मी.', jobs: '11 कामे' },
+        { id: 'c', name: 'मजूर ३', initial: '३', rating: '4.2', dist: '3 कि.मी.', jobs: '6 कामे' }
+      ],
+      bids: [
+        { id: 'd', name: 'मजूर ४', initial: '४', rating: '4.9', dist: '4 कि.मी.', ask: 450, jobs: '30 कामे' },
+        { id: 'e', name: 'मजूर ५', initial: '५', rating: '4.4', dist: '5 कि.मी.', ask: 420, jobs: '9 कामे' }
+      ],
+      toast: 'मजूर ३ ने काम स्वीकारले'
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const tab = (on) => 'height: 48px; border-radius: 14px; border: none; font-size: 18px; font-weight: 800; ' +
+      (on ? 'background: #FFFFFF; color: #1C1C1C;' : 'background: transparent; color: #4A4A4A;');
+    const n = s.accepted.length;
+    return {
+      toast: s.toast,
+      doneCount: n,
+      bidCount: s.bids.length,
+      dots: [0, 1, 2, 3, 4].map((i) => ({ style: 'width: 22px; height: 10px; border-radius: 5px; background: ' + (i < n ? '#1E6B3A' : '#E5DFD0') + ';' })),
+      onAcc: s.tab === 'acc',
+      onBids: s.tab === 'bids',
+      noBids: s.bids.length === 0,
+      tabAccStyle: tab(s.tab === 'acc'),
+      tabBidStyle: tab(s.tab === 'bids'),
+      showAcc: () => this.setState({ tab: 'acc' }),
+      showBids: () => this.setState({ tab: 'bids' }),
+      accepted: s.accepted,
+      bids: s.bids.map((b) => ({
+        ...b,
+        yes: () => this.setState({
+          bids: this.state.bids.filter((x) => x.id !== b.id),
+          accepted: this.state.accepted.concat([{ ...b, jobs: b.jobs + ' · ₹' + b.ask }]),
+          toast: b.name + ' ची बोली मान्य केली'
+        }),
+        no: () => this.setState({ bids: this.state.bids.filter((x) => x.id !== b.id) })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

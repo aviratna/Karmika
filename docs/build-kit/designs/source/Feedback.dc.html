@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<title>Help and complaints</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+body{margin:0}
+a{color:#1C1C1C}a:hover{color:#1E6B3A}
+button{font-family:'Mukta',sans-serif;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px 20px 20px; background: #FAF7F0; font-family: 'Mukta', sans-serif; color: #1C1C1C; display: flex; flex-direction: column; gap: 10px">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <a href="Review.dc.html" aria-label="मागे — Back" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 26px; background: #FFFFFF; border: 2px solid #E5DFD0; display: flex; align-items: center; justify-content: center; color: #1C1C1C; box-sizing: border-box">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </a>
+    <div style="flex: 1; display: flex; flex-direction: column">
+      <h1 style="margin: 0; font-size: 24px; font-weight: 800; line-height: 1.2">मदत आणि तक्रार</h1>
+      <span style="font-size: 15px; color: #4A4A4A">Help, complaint or idea</span>
+    </div>
+    <button aria-label="ऐका — Listen" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 26px; border: none; background: #FDEBD3; color: #9A4A07; display: flex; align-items: center; justify-content: center">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+    </button>
+  </div>
+
+  <a href="tel:112" style="display: flex; align-items: center; gap: 10px; background: #B42318; color: #FFFFFF; border-radius: 16px; padding: 8px 14px; text-decoration: none">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+    <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 17px; font-weight: 800">धोका आहे? लगेच 112 ला कॉल करा</span><span style="font-size: 13px; color: #FDECEA">In danger now? Call 112</span></span>
+  </a>
+
+  <span style="font-size: 17px; font-weight: 800">काय झाले? <span style="font-weight: 400; color: #4A4A4A; font-size: 14px">Pick one</span></span>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+    <sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
+      <button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">
+        <span style="font-size: 18px; font-weight: 800; line-height: 1.15">{{ c.mr }}</span>
+        <span style="font-size: 13px; font-weight: 600; opacity: 0.85">{{ c.en }}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <button onClick="{{ toggleRec }}" style="{{ recStyle }}">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/></svg>
+    <span style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.2"><span style="font-size: 20px; font-weight: 800">{{ recMr }}</span><span style="font-size: 13px; font-weight: 600">{{ recEn }}</span></span>
+  </button>
+
+  <span style="font-size: 17px; font-weight: 800">माझ्या तक्रारी <span style="font-weight: 400; color: #4A4A4A; font-size: 14px">Status</span></span>
+  <div style="background: #FFFFFF; border: 2px solid #E5DFD0; border-radius: 16px; padding: 8px 12px; display: flex; align-items: center; gap: 10px">
+    <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 16px; font-weight: 800">पैसे मिळाले नाहीत · #[क्रमांक]</span><span style="font-size: 13px; color: #4A4A4A">Team called the farmer · 2 days ago</span></span>
+    <span style="background: #FFF6E8; color: #9A4A07; border-radius: 10px; padding: 2px 10px; font-size: 14px; font-weight: 800">तपासणी सुरू</span>
+  </div>
+
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
+    <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+      <div role="status" style="height: 68px; box-sizing: border-box; background: #E3F1E7; border: 2px solid #1E6B3A; border-radius: 20px; padding: 8px 14px; display: flex; align-items: center; gap: 12px; color: #14502A">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6"/></svg>
+        <span style="display: flex; flex-direction: column; line-height: 1.25"><span style="font-size: 19px; font-weight: 800">मिळाले · 24 तासांत कॉल येईल</span><span style="font-size: 14px">Received · we will call you within 24 hours</span></span>
+      </div>
+    </sc-if>
+    <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{ send }}" style="{{ sendStyle }}">पाठवा</button>
+    </sc-if>
+    <button style="height: 56px; border-radius: 18px; border: none; background: #1C1C1C; color: #FFFFFF; font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      मदत केंद्राला कॉल करा
+    </button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { cat: null, rec: false, sent: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const cats = [
+      { id: 'pay', mr: 'पैसे मिळाले नाहीत', en: 'Not paid / paid less' },
+      { id: 'behave', mr: 'गैरवर्तन', en: 'Misbehaviour / unsafe' },
+      { id: 'app', mr: 'ॲप चालत नाही', en: 'App problem' },
+      { id: 'idea', mr: 'नवीन सूचना', en: 'Idea to improve' }
+    ];
+    const ready = !!s.cat;
+    return {
+      cats: cats.map((c) => {
+        const on = s.cat === c.id;
+        const col = c.id === 'idea' ? '#1E6B3A' : (c.id === 'app' ? '#1C1C1C' : '#B42318');
+        return {
+          ...c, on,
+          pick: () => this.setState({ cat: c.id, sent: false }),
+          style: 'height: 72px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 6px; ' +
+            (on ? 'background: ' + col + '; color: #FFFFFF; border: 3px solid ' + col + ';' : 'background: #FFFFFF; color: #1C1C1C; border: 2px solid #E5DFD0;')
+        };
+      }),
+      toggleRec: () => this.setState({ rec: !s.rec, sent: false }),
+      recMr: s.rec ? 'आवाज रेकॉर्ड झाला ✓' : 'बोलून सांगा',
+      recEn: s.rec ? 'Recorded · tap to record again' : 'Tell us in your own words',
+      recStyle: 'height: 76px; border-radius: 20px; display: flex; align-items: center; justify-content: center; gap: 12px; ' +
+        (s.rec ? 'background: #E3F1E7; color: #14502A; border: 2px solid #1E6B3A;' : 'background: #FFFFFF; color: #1E6B3A; border: 3px solid #1E6B3A;'),
+      sent: s.sent, notSent: !s.sent,
+      send: () => { if (ready) this.setState({ sent: true }); },
+      sendStyle: 'width: 100%; height: 68px; border-radius: 20px; border: none; color: #FFFFFF; font-size: 24px; font-weight: 800; background: ' + (ready ? '#1E6B3A' : '#6B6B6B') + ';'
+    };
+  }
+}
+</script>
+</body>
+</html>

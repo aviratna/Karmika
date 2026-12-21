@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<title>Start code</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+body{margin:0}
+a{color:#1C1C1C}a:hover{color:#1E6B3A}
+button{font-family:'Mukta',sans-serif;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px 20px 20px; background: #FAF7F0; font-family: 'Mukta', sans-serif; color: #1C1C1C; display: flex; flex-direction: column; gap: 12px">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <a href="Responses.dc.html" aria-label="मागे — Back" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 26px; background: #FFFFFF; border: 2px solid #E5DFD0; display: flex; align-items: center; justify-content: center; color: #1C1C1C; box-sizing: border-box">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </a>
+    <div style="flex: 1; display: flex; flex-direction: column">
+      <h1 style="margin: 0; font-size: 26px; font-weight: 800; line-height: 1.2">काम सुरू करा</h1>
+      <span style="font-size: 15px; color: #4A4A4A">Start work · show this code</span>
+    </div>
+    <button aria-label="ऐका — Listen" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 26px; border: none; background: #FDEBD3; color: #9A4A07; display: flex; align-items: center; justify-content: center">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+    </button>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 10px; background: #E3F1E7; border-radius: 16px; padding: 8px 12px; color: #14502A">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+    <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 17px; font-weight: 800">तुम्ही शेतात आहात ✓</span><span style="font-size: 13px">GPS: inside your farm area · कापूस वेचणी</span></span>
+  </div>
+
+  <div style="background: #FFFFFF; border: 3px solid #1E6B3A; border-radius: 24px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+    <span style="font-size: 18px; font-weight: 800; text-align: center; line-height: 1.3">मजुराला हा कोड सांगा<br><span style="font-size: 14px; font-weight: 600; color: #4A4A4A">Tell this code to each worker</span></span>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: 100%">
+      <sc-for list="{{ digits }}" as="d" hint-placeholder-count="4">
+        <span style="height: 80px; border-radius: 16px; background: #1E6B3A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 52px; font-weight: 800; line-height: 1">{{ d.n }}</span>
+      </sc-for>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 15px; color: #4A4A4A">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>
+      <span>कोड 10 मिनिटांनी बदलतो · Changes every 10 min</span>
+    </div>
+    <button onClick="{{ newCode }}" style="height: 48px; padding: 0 18px; border-radius: 14px; border: 2px solid #1E6B3A; background: #FFFFFF; color: #1E6B3A; font-size: 17px; font-weight: 800">नवीन कोड</button>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 10px">
+    <span style="flex: 1; height: 2px; background: #E5DFD0"></span>
+    <span style="font-size: 15px; font-weight: 800; color: #4A4A4A">किंवा · or</span>
+    <span style="flex: 1; height: 2px; background: #E5DFD0"></span>
+  </div>
+
+  <button style="height: 64px; border-radius: 20px; border: 3px solid #1C1C1C; background: #FFFFFF; color: #1C1C1C; display: flex; align-items: center; justify-content: center; gap: 10px">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+    <span style="display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15"><span style="font-size: 19px; font-weight: 800">मजुराचा QR स्कॅन करा</span><span style="font-size: 13px; font-weight: 600; color: #4A4A4A">Scan the worker's QR instead</span></span>
+  </button>
+
+  <a href="GroupAttend.dc.html" style="margin-top: auto; height: 76px; box-sizing: border-box; border-radius: 22px; background: #B45309; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; gap: 12px; padding: 0 18px">
+    <span style="font-size: 34px; font-weight: 800">3/5</span>
+    <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.2"><span style="font-size: 20px; font-weight: 800">हजेरी पहा</span><span style="font-size: 13px; color: #FFF1E0">3 workers checked in · see list</span></span>
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { code: '4827' };
+  }
+  renderVals() {
+    const codes = ['4827', '6153', '2908', '7341'];
+    return {
+      digits: this.state.code.split('').map((n) => ({ n })),
+      newCode: () => {
+        const i = (codes.indexOf(this.state.code) + 1) % codes.length;
+        this.setState({ code: codes[i] });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

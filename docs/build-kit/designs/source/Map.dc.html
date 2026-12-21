@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<title>Nearby map</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+body{margin:0}
+a{color:#1C1C1C}a:hover{color:#1E6B3A}
+button{font-family:'Mukta',sans-serif;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px 20px 20px; background: #FAF7F0; font-family: 'Mukta', sans-serif; color: #1C1C1C; display: flex; flex-direction: column; gap: 10px">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <a href="Home.dc.html" aria-label="मागे — Back" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 26px; background: #FFFFFF; border: 2px solid #E5DFD0; display: flex; align-items: center; justify-content: center; color: #1C1C1C; box-sizing: border-box">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </a>
+    <div style="flex: 1; display: flex; flex-direction: column">
+      <h1 style="margin: 0; font-size: 26px; font-weight: 800; line-height: 1.2">जवळपास नकाशा</h1>
+      <span style="font-size: 15px; color: #4A4A4A">Nearby work and workers</span>
+    </div>
+    <button aria-label="ऐका — Listen" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 26px; border: none; background: #FDEBD3; color: #9A4A07; display: flex; align-items: center; justify-content: center">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+    </button>
+  </div>
+
+  <div role="tablist" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #ECE7DC; border-radius: 18px; padding: 5px">
+    <button role="tab" onClick="{{ toWork }}" style="{{ modeWorkStyle }}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      कामे
+    </button>
+    <button role="tab" onClick="{{ toWorkers }}" style="{{ modeWorkerStyle }}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.8 0 4.5 2.2 4.5 5"/></svg>
+      मजूर
+    </button>
+    <button role="tab" onClick="{{ toVehicles }}" style="{{ modeVehicleStyle }}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+      गाड्या
+    </button>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+    <sc-for list="{{ types }}" as="t" hint-placeholder-count="4">
+      <button onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+    </sc-for>
+  </div>
+  <div style="display: flex; align-items: center; gap: 6px">
+    <span style="font-size: 15px; font-weight: 800; flex-shrink: 0">अंतर</span>
+    <div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{ dists }}" as="d" hint-placeholder-count="3">
+        <button onClick="{{ d.pick }}" style="{{ d.style }}">{{ d.label }}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="position: relative; height: 330px; flex-shrink: 0; border-radius: 22px; overflow: hidden; background: #E6EDD6; border: 2px solid #D5DEC0">
+    <div aria-hidden="true" style="position: absolute; left: 18px; top: 20px; width: 110px; height: 80px; background: #D7E3BD; border-radius: 6px; transform: rotate(-8deg)"></div>
+    <div aria-hidden="true" style="position: absolute; left: 230px; top: 40px; width: 90px; height: 120px; background: #DDE7C6; border-radius: 6px; transform: rotate(6deg)"></div>
+    <div aria-hidden="true" style="position: absolute; left: 40px; top: 220px; width: 130px; height: 80px; background: #D7E3BD; border-radius: 6px; transform: rotate(4deg)"></div>
+    <div aria-hidden="true" style="position: absolute; left: 220px; top: 220px; width: 100px; height: 90px; background: #DDE7C6; border-radius: 6px; transform: rotate(-5deg)"></div>
+    <div aria-hidden="true" style="position: absolute; left: -20px; top: 158px; width: 420px; height: 12px; background: #FFFFFF; transform: rotate(-10deg)"></div>
+    <div aria-hidden="true" style="position: absolute; left: 160px; top: -20px; width: 10px; height: 380px; background: #FFFFFF; transform: rotate(14deg)"></div>
+    <span style="position: absolute; right: 10px; top: 10px; background: rgba(255,255,255,0.94); border-radius: 12px; padding: 4px 10px; font-size: 15px; font-weight: 800; color: #1C1C1C">[तुमचे गाव]</span>
+
+    <div aria-hidden="true" style="{{ ringStyle }}"></div>
+    <div aria-label="तुम्ही इथे — You are here" role="img" style="position: absolute; left: 156px; top: 147px; width: 22px; height: 22px; border-radius: 11px; background: #1D4ED8; border: 4px solid #FFFFFF; box-shadow: 0 0 0 6px rgba(29,78,216,0.2)"></div>
+
+    <sc-for list="{{ pins }}" as="p" hint-placeholder-count="4">
+      <button onClick="{{ p.pick }}" aria-label="{{ p.aria }}" style="{{ p.style }}">
+        <sc-if value="{{ p.isWork }}" hint-placeholder-val="{{ true }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        </sc-if>
+        <sc-if value="{{ p.isVehicle }}" hint-placeholder-val="{{ false }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+        </sc-if>
+        <sc-if value="{{ p.isWorker }}" hint-placeholder-val="{{ false }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        </sc-if>
+      </button>
+    </sc-for>
+
+    <div style="position: absolute; left: 10px; bottom: 10px; background: rgba(255,255,255,0.94); border-radius: 12px; padding: 4px 10px; font-size: 15px; font-weight: 800">{{ countLine }}</div>
+  </div>
+
+  <sc-if value="{{ hasSel }}" hint-placeholder-val="{{ true }}">
+    <div style="background: #FFFFFF; border: 2px solid #E5DFD0; border-radius: 20px; padding: 10px 12px; display: flex; align-items: center; gap: 12px">
+      <div style="{{ selIconStyle }}">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; line-height: 1.25; min-width: 0">
+        <span style="font-size: 20px; font-weight: 800">{{ sel.title }}</span>
+        <span style="font-size: 15px; color: #4A4A4A">{{ sel.sub }}</span>
+      </div>
+      <a href="{{ sel.href }}" style="height: 56px; padding: 0 16px; border-radius: 16px; background: #1E6B3A; color: #FFFFFF; text-decoration: none; font-size: 19px; font-weight: 800; display: flex; align-items: center">{{ sel.cta }}</a>
+    </div>
+  </sc-if>
+  <sc-if value="{{ noSel }}" hint-placeholder-val="{{ false }}">
+    <p style="margin: 6px 0 0; text-align: center; font-size: 17px; color: #4A4A4A">या अंतरात काही नाही — अंतर वाढवा<br>Nothing here — try a bigger distance</p>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'work', type: 'all', km: 5, sel: null };
+  }
+  renderVals() {
+    const s = this.state;
+    const cx = 171, cy = 162, scale = 15;
+    const typeName = { cotton: 'कापूस वेचणी', spray: 'फवारणी', tractor: 'ट्रॅक्टर' };
+    const works = [
+      { id: 'w1', type: 'cotton', rate: 400, dist: 1.5, ang: 35 },
+      { id: 'w2', type: 'spray', rate: 450, dist: 3, ang: 145 },
+      { id: 'w3', type: 'cotton', rate: 380, dist: 4.5, ang: 250 },
+      { id: 'w4', type: 'tractor', rate: 700, dist: 6, ang: 320 },
+      { id: 'w5', type: 'cotton', rate: 420, dist: 8, ang: 200 },
+      { id: 'w6', type: 'spray', rate: 430, dist: 9.5, ang: 70 }
+    ];
+    const workers = [
+      { id: 'p1', type: 'cotton', name: 'मजूर १', rating: '4.8', dist: 1, ang: 100 },
+      { id: 'p2', type: 'tractor', name: 'मजूर २', rating: '4.6', dist: 2.5, ang: 10 },
+      { id: 'p3', type: 'spray', name: 'मजूर ३', rating: '4.3', dist: 3.5, ang: 215 },
+      { id: 'p4', type: 'cotton', name: 'मजूर ४', rating: '4.9', dist: 4.5, ang: 300 },
+      { id: 'p5', type: 'cotton', name: 'मजूर ५', rating: '4.1', dist: 7, ang: 160 },
+      { id: 'p6', type: 'tractor', name: 'मजूर ६', rating: '4.7', dist: 9, ang: 255 }
+    ];
+    const vehicles = [
+      { id: 'v1', type: 'pickup', name: 'चालक १', seats: 10, fare: 300, rating: '4.8', dist: 2, ang: 60 },
+      { id: 'v2', type: 'auto', name: 'चालक २', seats: 4, fare: 150, rating: '4.5', dist: 3, ang: 290 },
+      { id: 'v3', type: 'trolley', name: 'चालक ३', seats: 15, fare: 400, rating: '4.6', dist: 4.5, ang: 170 },
+      { id: 'v4', type: 'pickup', name: 'चालक ४', seats: 10, fare: 320, rating: '4.2', dist: 7.5, ang: 230 },
+      { id: 'v5', type: 'auto', name: 'चालक ५', seats: 4, fare: 160, rating: '4.9', dist: 9, ang: 20 }
+    ];
+    const vName = { auto: 'ऑटो', pickup: 'पिकअप', trolley: 'ट्रॉली' };
+    const isWork = s.mode === 'work';
+    const isVeh = s.mode === 'vehicles';
+    const src = isWork ? works : (isVeh ? vehicles : workers);
+    const list = src
+      .filter((x) => x.dist <= s.km && (s.type === 'all' || s.type === x.type))
+      .sort((a, b) => a.dist - b.dist);
+    const selId = list.some((x) => x.id === s.sel) ? s.sel : (list[0] ? list[0].id : null);
+    const color = isWork ? '#B45309' : (isVeh ? '#6D28D9' : '#1E6B3A');
+    const pins = list.map((x) => {
+      const r = (x.ang * Math.PI) / 180;
+      const px = Math.round(cx + Math.cos(r) * x.dist * scale);
+      const py = Math.round(cy - Math.sin(r) * x.dist * scale * 0.95);
+      const on = x.id === selId;
+      const size = on ? 46 : 38;
+      return {
+        isWork, isVehicle: isVeh, isWorker: !isWork && !isVeh,
+        aria: (isWork ? typeName[x.type] + ' ₹' + x.rate : (isVeh ? vName[x.type] + ' ' + x.name : x.name)) + ', ' + x.dist + ' कि.मी.',
+        style: 'position: absolute; left: ' + (px - size / 2) + 'px; top: ' + (py - size / 2) + 'px; width: ' + size + 'px; height: ' + size + 'px; border-radius: ' + size / 2 + 'px; padding: 0; display: flex; align-items: center; justify-content: center; color: #FFFFFF; background: ' + color + '; border: 3px solid ' + (on ? '#1C1C1C' : '#FFFFFF') + '; box-shadow: 0 2px 6px rgba(0,0,0,0.25);',
+        pick: () => this.setState({ sel: x.id })
+      };
+    });
+    const ringR = s.km * scale;
+    const chip = (on) => 'height: 44px; border-radius: 14px; font-size: 16px; font-weight: 800; padding: 0 4px; ' +
+      (on ? 'background: #1C1C1C; color: #FFFFFF; border: 2px solid #1C1C1C;' : 'background: #FFFFFF; color: #1C1C1C; border: 2px solid #E5DFD0;');
+    const mode = (on) => 'height: 48px; border-radius: 14px; border: none; font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0 4px; ' +
+      (on ? 'background: ' + color + '; color: #FFFFFF;' : 'background: transparent; color: #4A4A4A;');
+    const sel = src.find((x) => x.id === selId);
+    const selCard = !sel ? { title: '', sub: '', cta: '', href: '#' }
+      : isWork ? { title: typeName[sel.type] + ' · ₹' + sel.rate, sub: sel.dist + ' कि.मी. · उद्या सकाळी', cta: 'पहा', href: 'JobAlert.dc.html' }
+      : isVeh ? { title: vName[sel.type] + ' · ' + sel.seats + ' जागा', sub: sel.name + ' · ★' + sel.rating + ' · ' + sel.dist + ' कि.मी. · ₹' + sel.fare, cta: 'बुक करा', href: 'BookRide.dc.html' }
+      : { title: sel.name + ' · ★' + sel.rating, sub: typeName[sel.type] + ' · ' + sel.dist + ' कि.मी.', cta: 'बोलवा', href: 'PostNeed.dc.html' };
+    const typeList = isVeh
+      ? [{ id: 'all', label: 'सर्व' }, { id: 'auto', label: 'ऑटो' }, { id: 'pickup', label: 'पिकअप' }, { id: 'trolley', label: 'ट्रॉली' }]
+      : [{ id: 'all', label: 'सर्व' }, { id: 'cotton', label: 'कापूस' }, { id: 'spray', label: 'फवारणी' }, { id: 'tractor', label: 'ट्रॅक्टर' }];
+    return {
+      modeWorkStyle: mode(isWork),
+      modeWorkerStyle: mode(s.mode === 'workers'),
+      modeVehicleStyle: mode(isVeh),
+      toWork: () => this.setState({ mode: 'work', sel: null, type: 'all' }),
+      toWorkers: () => this.setState({ mode: 'workers', sel: null, type: 'all' }),
+      toVehicles: () => this.setState({ mode: 'vehicles', sel: null, type: 'all' }),
+      types: typeList.map((t) => ({ ...t, style: chip(s.type === t.id), pick: () => this.setState({ type: t.id, sel: null }) })),
+      dists: [2, 5, 10].map((k) => ({ label: k + ' कि.मी.', style: chip(s.km === k), pick: () => this.setState({ km: k, sel: null }) })),
+      ringStyle: 'position: absolute; left: ' + (cx - ringR) + 'px; top: ' + (cy - ringR) + 'px; width: ' + ringR * 2 + 'px; height: ' + ringR * 2 + 'px; border-radius: 50%; border: 2px dashed #1D4ED8; background: rgba(29,78,216,0.06); box-sizing: border-box;',
+      pins,
+      countLine: s.km + ' कि.मी. मध्ये ' + list.length + (isWork ? ' कामे' : (isVeh ? ' गाड्या' : ' मजूर')),
+      hasSel: !!sel,
+      noSel: !sel,
+      sel: selCard,
+      selIconStyle: 'width: 48px; height: 48px; flex-shrink: 0; border-radius: 24px; display: flex; align-items: center; justify-content: center; color: #FFFFFF; background: ' + color + ';'
+    };
+  }
+}
+</script>
+</body>
+</html>

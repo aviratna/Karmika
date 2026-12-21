@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<title>End of work receipt</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+body{margin:0}
+a{color:#1C1C1C}a:hover{color:#1E6B3A}
+button{font-family:'Mukta',sans-serif;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px 20px 20px; background: #FAF7F0; font-family: 'Mukta', sans-serif; color: #1C1C1C; display: flex; flex-direction: column; gap: 12px">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <div style="flex: 1; display: flex; flex-direction: column">
+      <h1 style="margin: 0; font-size: 26px; font-weight: 800; line-height: 1.2">काम संपले</h1>
+      <span style="font-size: 15px; color: #4A4A4A">Work finished · check and confirm</span>
+    </div>
+    <button aria-label="ऐका — Listen" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 26px; border: none; background: #FDEBD3; color: #9A4A07; display: flex; align-items: center; justify-content: center">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+    </button>
+  </div>
+
+  <div style="background: #FFFFFF; border: 2px solid #E5DFD0; border-radius: 22px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline">
+      <span style="font-size: 20px; font-weight: 800">मजूर १ · कापूस वेचणी</span>
+      <span style="font-size: 14px; color: #4A4A4A">आज</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <div style="background: #E3F1E7; border-radius: 16px; padding: 8px 12px; display: flex; flex-direction: column; line-height: 1.2">
+        <span style="font-size: 13px; font-weight: 600; color: #14502A">सुरुवात · Start</span>
+        <span style="font-size: 28px; font-weight: 800; color: #14502A">७:५८</span>
+        <span style="font-size: 12px; color: #14502A">कोड ✓ GPS ✓</span>
+      </div>
+      <div style="background: #FFF6E8; border-radius: 16px; padding: 8px 12px; display: flex; flex-direction: column; line-height: 1.2">
+        <span style="font-size: 13px; font-weight: 600; color: #6B3505">शेवट · End</span>
+        <span style="font-size: 28px; font-weight: 800; color: #9A4A07">५:१०</span>
+        <span style="font-size: 12px; color: #6B3505">शेतकरी ✓ GPS ✓</span>
+      </div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px; font-size: 16px">
+      <div style="display: flex; justify-content: space-between"><span>एकूण वेळ</span><b>9 तास 12 मि.</b></div>
+      <div style="display: flex; justify-content: space-between"><span>ठिकाण</span><b>[गाव] · शेत</b></div>
+      <div style="display: flex; justify-content: space-between; border-top: 2px dashed #E5DFD0; padding-top: 6px; margin-top: 2px"><span style="font-size: 20px; font-weight: 800">मिळणार</span><span style="font-size: 30px; font-weight: 800; color: #9A4A07; line-height: 1">₹400</span></div>
+    </div>
+  </div>
+
+  <sc-if value="{{ pending }}" hint-placeholder-val="{{ true }}">
+    <span style="font-size: 18px; font-weight: 800; text-align: center">हे बरोबर आहे का? <span style="font-weight: 600; color: #4A4A4A; font-size: 14px">Is this correct?</span></span>
+    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px">
+      <button onClick="{{ agree }}" style="height: 76px; border-radius: 20px; border: none; background: #1E6B3A; color: #FFFFFF; font-size: 24px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        बरोबर
+      </button>
+      <button onClick="{{ disagree }}" style="height: 76px; border-radius: 20px; border: 3px solid #B42318; background: #FFFFFF; color: #B42318; font-size: 22px; font-weight: 800">चूक</button>
+    </div>
+    <span style="font-size: 14px; color: #4A4A4A; text-align: center; line-height: 1.35">3 तासांत उत्तर न दिल्यास बरोबर समजले जाईल.<br>No answer in 3 hours = accepted.</span>
+  </sc-if>
+
+  <sc-if value="{{ disputing }}" hint-placeholder-val="{{ false }}">
+    <span style="font-size: 18px; font-weight: 800">काय चुकले? <span style="font-weight: 400; color: #4A4A4A; font-size: 14px">What is wrong?</span></span>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{ reasons }}" as="r" hint-placeholder-count="3">
+        <button onClick="{{ r.pick }}" style="{{ r.style }}">{{ r.label }}</button>
+      </sc-for>
+    </div>
+    <div role="status" style="background: #FDECEA; border: 2px solid #B42318; border-radius: 18px; padding: 10px 14px; color: #7A1A12; font-size: 15px; line-height: 1.4">
+      <b style="font-size: 17px">तक्रार नोंदली · टीम दोघांना कॉल करेल</b><br>We compare the saved GPS times and code check-in, then decide fairly.
+    </div>
+    <button onClick="{{ back }}" style="height: 52px; border-radius: 16px; border: none; background: #ECE7DC; color: #1C1C1C; font-size: 17px; font-weight: 800">परत जा</button>
+  </sc-if>
+
+  <sc-if value="{{ agreed }}" hint-placeholder-val="{{ false }}">
+    <span style="font-size: 17px; font-weight: 800">पावती SMS ने पाठवली <span style="font-weight: 400; color: #4A4A4A; font-size: 14px">Receipt sent to both phones</span></span>
+    <div style="align-self: flex-start; max-width: 300px; background: #FFFFFF; border: 2px solid #E5DFD0; border-radius: 18px 18px 18px 4px; padding: 10px 14px; font-size: 15px; line-height: 1.45">
+      काम मित्र पावती: कापूस वेचणी, [गाव]. ७:५८ ते ५:१०. मजुरी ₹400. पावती क्र. [क्रमांक]
+    </div>
+    <a href="Review.dc.html" style="margin-top: auto; height: 72px; border-radius: 20px; background: #1E6B3A; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 22px; font-weight: 800">रेटिंग द्या →</a>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 'pending', reason: 'time' };
+  }
+  renderVals() {
+    const s = this.state;
+    const reasons = [{ id: 'time', label: 'वेळ चुकीची' }, { id: 'pay', label: 'पैसे कमी' }, { id: 'work', label: 'काम जास्त' }];
+    return {
+      pending: s.step === 'pending',
+      disputing: s.step === 'dispute',
+      agreed: s.step === 'ok',
+      agree: () => this.setState({ step: 'ok' }),
+      disagree: () => this.setState({ step: 'dispute' }),
+      back: () => this.setState({ step: 'pending' }),
+      reasons: reasons.map((r) => ({
+        ...r,
+        pick: () => this.setState({ reason: r.id }),
+        style: 'height: 56px; border-radius: 16px; font-size: 17px; font-weight: 800; ' +
+          (s.reason === r.id ? 'background: #B42318; color: #FFFFFF; border: 3px solid #B42318;' : 'background: #FFFFFF; color: #1C1C1C; border: 2px solid #E5DFD0;')
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<title>Worker check-in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap">
+<style>
+body{margin:0}
+a{color:#1C1C1C}a:hover{color:#1E6B3A}
+button{font-family:'Mukta',sans-serif;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; padding: 24px 20px 20px; background: #FAF7F0; font-family: 'Mukta', sans-serif; color: #1C1C1C; display: flex; flex-direction: column; gap: 12px">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <a href="JobAlert.dc.html" aria-label="मागे — Back" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 26px; background: #FFFFFF; border: 2px solid #E5DFD0; display: flex; align-items: center; justify-content: center; color: #1C1C1C; box-sizing: border-box">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </a>
+    <div style="flex: 1; display: flex; flex-direction: column">
+      <h1 style="margin: 0; font-size: 26px; font-weight: 800; line-height: 1.2">हजेरी लावा</h1>
+      <span style="font-size: 15px; color: #4A4A4A">Check in at the farm</span>
+    </div>
+    <button aria-label="ऐका — Listen" style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 26px; border: none; background: #FDEBD3; color: #9A4A07; display: flex; align-items: center; justify-content: center">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+    </button>
+  </div>
+
+  <div style="background: #FFFFFF; border: 2px solid #E5DFD0; border-radius: 20px; padding: 10px 12px; display: flex; align-items: center; gap: 14px">
+    <div aria-hidden="true" style="position: relative; width: 72px; height: 72px; flex-shrink: 0; border-radius: 36px; background: #E3F1E7; border: 2px dashed #1E6B3A; box-sizing: border-box">
+      <span style="position: absolute; left: 28px; top: 14px; width: 12px; height: 12px; border-radius: 6px; background: #B45309"></span>
+      <span style="position: absolute; left: 38px; top: 34px; width: 14px; height: 14px; border-radius: 7px; background: #1D4ED8; border: 3px solid #FFFFFF"></span>
+    </div>
+    <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25">
+      <span style="font-size: 19px; font-weight: 800; color: #14502A">शेताजवळ आहात ✓</span>
+      <span style="font-size: 14px; color: #4A4A4A">60 मी. अंतर · GPS अचूक</span>
+      <span style="font-size: 13px; color: #4A4A4A">Within the farm area · works without internet</span>
+    </span>
+  </div>
+
+  <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="flex: 1; background: #E3F1E7; border: 3px solid #1E6B3A; border-radius: 24px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #14502A; text-align: center">
+      <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6"/></svg>
+      <span style="font-size: 30px; font-weight: 800; line-height: 1.1">हजेरी लागली!</span>
+      <span style="font-size: 44px; font-weight: 800; line-height: 1">सकाळी ७:५८</span>
+      <span style="font-size: 16px; line-height: 1.4">[गाव] · शेत · GPS ✓ कोड ✓<br>Checked in · time and place saved</span>
+      <span style="font-size: 15px; color: #1C1C1C; background: #FFFFFF; border-radius: 12px; padding: 6px 12px; margin-top: 6px">काम संपल्यावर शेतकरी "काम संपले" दाबेल</span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}">
+    <span style="font-size: 18px; font-weight: 800; text-align: center">शेतकऱ्याने सांगितलेला कोड टाका<br><span style="font-size: 14px; font-weight: 600; color: #4A4A4A">Enter the code the farmer tells you</span></span>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 0 12px">
+      <sc-for list="{{ boxes }}" as="b" hint-placeholder-count="4">
+        <span style="{{ b.style }}">{{ b.n }}</span>
+      </sc-for>
+    </div>
+    <sc-if value="{{ wrong }}" hint-placeholder-val="{{ false }}">
+      <span role="alert" style="font-size: 16px; font-weight: 800; color: #B42318; text-align: center">कोड चुकला — पुन्हा विचारा · Wrong code, ask again</span>
+    </sc-if>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: auto">
+      <sc-for list="{{ keys }}" as="k" hint-placeholder-count="12">
+        <button onClick="{{ k.press }}" aria-label="{{ k.aria }}" style="{{ k.style }}">{{ k.label }}</button>
+      </sc-for>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { code: '', done: false, wrong: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const press = (d) => () => {
+      if (this.state.done) return;
+      const next = (this.state.code + d).slice(0, 4);
+      if (next.length === 4) {
+        if (next === '4827') this.setState({ code: next, done: true, wrong: false });
+        else this.setState({ code: '', wrong: true });
+      } else this.setState({ code: next, wrong: false });
+    };
+    const keyStyle = 'height: 64px; border-radius: 16px; border: 2px solid #E5DFD0; background: #FFFFFF; color: #1C1C1C; font-size: 30px; font-weight: 800;';
+    const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((d) => ({ label: d, aria: d, style: keyStyle, press: press(d) }));
+    keys.push({ label: '⌫', aria: 'खोडा — Delete', style: 'height: 64px; border-radius: 16px; border: none; background: #ECE7DC; color: #1C1C1C; font-size: 26px; font-weight: 800;', press: () => this.setState({ code: this.state.code.slice(0, -1), wrong: false }) });
+    keys.push({ label: '0', aria: '0', style: keyStyle, press: press('0') });
+    keys.push({ label: '4827', aria: 'Demo: fill the right code', style: 'height: 64px; border-radius: 16px; border: 2px dashed #1E6B3A; background: #E3F1E7; color: #14502A; font-size: 16px; font-weight: 800;', press: () => this.setState({ code: '4827', done: true, wrong: false }) });
+    return {
+      done: s.done,
+      notDone: !s.done,
+      wrong: s.wrong,
+      boxes: [0, 1, 2, 3].map((i) => {
+        const n = s.code[i] || '';
+        const active = i === s.code.length;
+        return {
+          n,
+          style: 'height: 72px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 800; background: #FFFFFF; box-sizing: border-box; border: ' +
+            (s.wrong ? '3px solid #B42318' : active ? '3px solid #1E6B3A' : '2px solid #E5DFD0') + ';'
+        };
+      }),
+      keys
+    };
+  }
+}
+</script>
+</body>
+</html>
