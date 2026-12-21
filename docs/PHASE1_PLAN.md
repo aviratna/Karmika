@@ -27,3 +27,5 @@ Marathi text to be checked by a native speaker.
 - Screen 2 "I need workers" goes straight to screen 5 in Phase 1 (screen 14 comes with permanent jobs in Phase 3).
 - Screen 3: tap every work type you want alerts for, then the green button saves the choice.
 - Screen 5 shows the first 3 work types (setting `post_need_work_types`).
+- Android app ID is `com.kaammitra.app`. It cannot change after the app is on the Play Store; tell us before launch if you want a different one.
+- Every push builds the Android test app on GitHub (Actions tab → "App build" → Artifacts). About 9 MB per APK.
