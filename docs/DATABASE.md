@@ -122,3 +122,14 @@ password in the app or in a variable.
 - Supabase gives new tables and functions to every role automatically. Each new
   migration must take that back (see "Final lock" in the access-rules migration);
   the checks in `01_schema.test.sql` fail if it is forgotten.
+
+## Villages
+
+`20261222000500_vidarbha_villages.sql` loads about 16,370 places of the 11 Vidarbha districts:
+every village from the government's Local Government Directory (lgdirectory.gov.in), with
+Marathi and English names, taluka and district, plus each taluka's main town ("… (town)").
+About 93% of villages have a location, taken from the middle of the village's shape in
+DataMeet's "Indian Village Boundaries" (© DataMeet contributors, Open Database License).
+Towns are placed at the middle of their taluka until a better location is known. The file is
+made by `supabase/tools/make_villages.py`; the four placeholder villages are switched off.
+Villages people type because they are missing are listed on the admin stats page.

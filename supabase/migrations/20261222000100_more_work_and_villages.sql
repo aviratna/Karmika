@@ -183,35 +183,55 @@ language sql immutable set search_path = '' as $$
   select lower(translate(coalesce(t, ''), 'णळीूँऱ', 'नलिुंर'))
 $$;
 
+-- Indexes so a search over thousands of villages stays fast.
+create index villages_name_mr_trgm on public.villages using gin (public._loose(name_mr) extensions.gin_trgm_ops);
+create index villages_name_hi_trgm on public.villages using gin (public._loose(name_hi) extensions.gin_trgm_ops);
+create index villages_name_en_trgm on public.villages using gin (lower(name_en) extensions.gin_trgm_ops);
+create index villages_taluka_trgm on public.villages using gin (lower(taluka) extensions.gin_trgm_ops);
+create index villages_taluka_mr_trgm on public.villages using gin (public._loose(taluka_mr) extensions.gin_trgm_ops);
+
 -- Finds villages by any part of their Marathi, Hindi or English name (or
 -- the start of the taluka), or by a close spelling. Exact starts first,
 -- then the closest spellings.
 create function public.search_villages(p_q text, p_limit integer default 30)
 returns table (id text, name_mr text, name_hi text, name_en text,
                taluka text, taluka_mr text, district text, district_mr text)
-language sql stable security definer set search_path = '' as $$
-  with q as (select lower(btrim(coalesce(p_q, ''))) as t, public._loose(btrim(coalesce(p_q, ''))) as l),
-  scored as (
-    select v.*,
-           (lower(v.name_en) like q.t || '%' or v.name_mr like q.t || '%' or v.name_hi like q.t || '%'
-            or public._loose(v.name_mr) like q.l || '%') as starts,
-           (lower(v.name_en) like '%' || q.t || '%' or v.name_mr like '%' || q.t || '%'
-            or v.name_hi like '%' || q.t || '%' or public._loose(v.name_mr) like '%' || q.l || '%'
-            or lower(v.taluka) like q.t || '%' or v.taluka_mr like q.t || '%') as contains,
-           case when char_length(q.t) >= 3 then
-             greatest(extensions.word_similarity(q.l, public._loose(v.name_mr)),
-                      extensions.word_similarity(q.l, public._loose(v.name_hi)),
-                      extensions.word_similarity(q.t, lower(v.name_en)))
-           else 0 end as close
-      from public.villages v, q
-     where v.active and char_length(q.t) >= 1
-  )
-  select id, name_mr, name_hi, name_en, taluka, taluka_mr, district, district_mr
-    from scored
-   where contains or close >= 0.5
-   order by starts desc, contains desc, close desc, char_length(name_en), name_en
-   limit least(greatest(coalesce(p_limit, 30), 1), 100)
-$$;
+language plpgsql stable security definer
+set search_path = ''
+set pg_trgm.word_similarity_threshold = 0.5
+as $$
+declare
+  t text := lower(btrim(coalesce(p_q, '')));
+  l text := public._loose(btrim(coalesce(p_q, '')));
+  n integer := least(greatest(coalesce(p_limit, 30), 1), 100);
+begin
+  if char_length(t) < 1 then
+    return;
+  end if;
+  return query
+  with found as (
+    select v.id, v.name_mr, v.name_hi, v.name_en, v.taluka, v.taluka_mr, v.district, v.district_mr,
+           (public._loose(v.name_mr) like l || '%' or public._loose(v.name_hi) like l || '%'
+            or lower(v.name_en) like t || '%') as starts,
+           (public._loose(v.name_mr) like '%' || l || '%' or public._loose(v.name_hi) like '%' || l || '%'
+            or lower(v.name_en) like '%' || t || '%') as in_name,
+           greatest(extensions.word_similarity(l, public._loose(v.name_mr)),
+                    extensions.word_similarity(t, lower(v.name_en))) as close
+      from public.villages v
+     where v.active
+       and (public._loose(v.name_mr) like '%' || l || '%'
+            or public._loose(v.name_hi) like '%' || l || '%'
+            or lower(v.name_en) like '%' || t || '%'
+            or lower(v.taluka) like t || '%'
+            or public._loose(v.taluka_mr) like l || '%'
+            or (char_length(t) >= 3 and (l operator(extensions.<%) public._loose(v.name_mr)
+                                         or l operator(extensions.<%) public._loose(v.name_hi)
+                                         or t operator(extensions.<%) lower(v.name_en)))))
+  select f.id, f.name_mr, f.name_hi, f.name_en, f.taluka, f.taluka_mr, f.district, f.district_mr
+    from found f
+   order by f.starts desc, f.in_name desc, f.close desc, char_length(f.name_en), f.name_en
+   limit n;
+end $$;
 
 -- ---------------------------------------------------------------------
 -- 4. Village not in the list

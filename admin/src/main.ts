@@ -101,6 +101,7 @@ function render(d: Dashboard) {
     areasTable(d),
     el('div', { class: 'grid2' }, workTypes(d), complaints(d)),
     el('div', { class: 'grid2' }, otherTitles(d), missingVillages(d)),
+    el('p', { class: 'sub' }, 'Village names: Local Government Directory, Government of India. Village locations: © DataMeet contributors, ODbL.'),
   ));
 }
 

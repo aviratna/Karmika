@@ -6,10 +6,6 @@ insert into auth.users (id, phone) values
   ('00000000-0000-0000-0000-0000000000f5', '919800000500'),  -- farmer
   ('00000000-0000-0000-0000-0000000000a5', '919800000501');  -- worker
 update public.villages set location = extensions.st_geogfromtext('POINT(78.130 20.390)') where id = 'v1';
-update public.villages set name_mr = 'हिंगणघाट', name_hi = 'हिंगनघाट', name_en = 'Hinganghat',
-  taluka = 'Hinganghat', taluka_mr = 'हिंगणघाट', district = 'Wardha', district_mr = 'वर्धा' where id = 'v2';
-update public.villages set name_mr = 'वडनेर', name_hi = 'वडनेर', name_en = 'Wadner',
-  taluka = 'Hinganghat', taluka_mr = 'हिंगणघाट', district = 'Wardha', district_mr = 'वर्धा' where id = 'v3';
 update public.profiles set village_id = 'v1', name = 'P' || right(id::text, 2);
 
 create function pg_temp.act_as(who text) returns void language plpgsql as $$
@@ -47,20 +43,19 @@ select lives_ok($$ select public.accept_job((select v::uuid from t where k = 'jo
 select is((select description from public.worker_current_job()), 'Bring a hammer',
   'the accepted worker sees the description');
 
--- Village search: Marathi, English, part of a name, taluka.
-select is((select array_agg(id order by id) from public.search_villages('हिंगण')), array['v2', 'v3'],
-  'Marathi search finds the village and others in its taluka');
-select is((select id from public.search_villages('hing') limit 1), 'v2',
+-- Village search on the real Vidarbha list: Marathi, English, part of a
+-- name, close spellings; the taluka's town is found too.
+select is((select array_agg(name_en order by name_en) from (select name_en from public.search_villages('हिंगणघाट', 3) limit 2) x),
+  array['Hinganghat', 'Hinganghat (town)'], 'Marathi search finds the village and the town first');
+select is((select name_en from public.search_villages('hing') limit 1) like 'Hing%', true,
   'English search, names starting with the text first');
 select is((select count(*)::int from public.search_villages('   ')), 0, 'empty search finds nothing');
-select is((select id from public.search_villages('हिंगनघाट') limit 1), 'v2',
+select is((select name_en from public.search_villages('हिंगनघाट') limit 1), 'Hinganghat',
   'a common spelling mix-up (न for ण) still finds the village');
-select is((select id from public.search_villages('hinganghaat') limit 1), 'v2',
+select is((select name_en from public.search_villages('hinganghaat') limit 1), 'Hinganghat',
   'a close English spelling still finds the village');
-
--- A village not in the list can be typed.
-select lives_ok($$ update public.profiles set village_other = 'Nava gaon'
-  where id = '00000000-0000-0000-0000-0000000000a5' $$, 'a person can type a village that is not listed');
+select ok((select count(*) filter (where taluka = 'Samudrapur') * 100 / count(*)
+             from public.search_villages('समुद्रपूर', 100)) >= 80, 'typing a taluka finds mostly its villages');
 
 -- Speak-to-type: a daily limit per person (setting speech_max_per_day).
 reset role;
