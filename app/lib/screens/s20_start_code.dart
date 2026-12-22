@@ -9,9 +9,11 @@ import '../core/format.dart';
 import '../core/icons.dart';
 import '../core/start_code.dart';
 import '../core/theme.dart';
+import '../data/errors.dart';
 import '../data/models.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
+import '../widgets/problems.dart';
 import '../widgets/parts.dart';
 
 /// Screen 20 · The farmer shows a start code that workers type in (screen 21).
@@ -44,30 +46,67 @@ class _StartCodeScreenState extends State<StartCodeScreen> {
     super.dispose();
   }
 
+  bool _loaded = false;
+  KmError? _problem;
+  bool _noGps = false;
+
   Future<void> _load() async {
     final st = context.read<AppState>();
-    final job = await st.repo.myCurrentJob();
-    final fix = await st.repo.farmFix(job.id);
-    if (!mounted) return;
     setState(() {
-      _job = job;
-      _fix = fix;
-      _code = StartCode(
-        secret: job.startCodeSecret,
+      _problem = null;
+      _loaded = false;
+    });
+    try {
+      var job = await st.repo.myCurrentJob();
+      if (job == null || job.status == 'finished') {
+        if (mounted) setState(() => _loaded = true);
+        return;
+      }
+      // The farmer stands in the farm: this reading becomes the farm pin
+      // that workers' check-ins are measured against.
+      final reading = await st.locator.read();
+      final secret = await st.repo.startWork(job.id, reading: reading);
+      job = await st.repo.myCurrentJob() ?? job;
+      if (!mounted) return;
+      final pinLat = job.pinLat, pinLng = job.pinLng;
+      setState(() {
+        _loaded = true;
+        _noGps = reading == null;
+        _job = job;
+        _fix = reading != null && pinLat != null && pinLng != null
+            ? reading.against(pinLat, pinLng)
+            : FarmFix(distanceM: 0, mocked: false);
+        _code = _makeCode(st, secret);
+      });
+    } on KmError catch (e) {
+      if (mounted) {
+        setState(() {
+          _loaded = true;
+          _problem = e;
+        });
+      }
+      return;
+    }
+    await _refreshCount();
+  }
+
+  StartCode _makeCode(AppState st, String secret) => StartCode(
+        secret: secret,
         length: st.settings.integer('start_code_length'),
         windowMinutes: st.settings.integer('start_code_rotate_minutes'),
         graceWindows: st.settings.integer('start_code_grace_windows'),
         maxNew: st.settings.integer('start_code_max_new'),
       );
-    });
-    await _refreshCount();
-  }
 
   Future<void> _refreshCount() async {
     final job = _job;
     if (job == null) return;
-    final rows = await context.read<AppState>().repo.attendance(job.id);
-    if (mounted) setState(() => _present = rows.where((r) => r.present).length);
+    try {
+      final rows = await context.read<AppState>().repo.attendance(job.id);
+      if (mounted) setState(() => _present = rows.where((r) => r.present).length);
+    } on KmError {
+      // Count stays as it was; it refreshes again in 15 seconds.
+    }
   }
 
   @override
@@ -78,11 +117,29 @@ class _StartCodeScreenState extends State<StartCodeScreen> {
     final job = _job;
     final fix = _fix;
     final code = _code;
-    if (job == null || fix == null || code == null) {
-      return const Scaffold(backgroundColor: KmColors.page);
+    final problem = _problem;
+    if (problem != null) {
+      final (main, sub) = problemWords(context, problem);
+      return KmScreen(
+        header: KmHeader(title: t.startTitle, sub: t.startSub, speak: main),
+        children: [NoteBox(icon: KmIcon.clock, main: main, sub: sub, bg: KmColors.redLight, fg: KmColors.red)],
+        bottom: [
+          BigButton(label: t.tryAgain, height: 64, fontSize: 22, onTap: _load),
+          BigButton(
+              label: t.goBack,
+              height: 60,
+              fontSize: 20,
+              color: KmColors.neutral,
+              textColor: KmColors.text,
+              onTap: () => context.canPop() ? context.pop() : context.go('/home')),
+        ],
+      );
     }
-    final radius = s.integer('checkin_radius_m');
-    final atFarm = !fix.mocked && fix.distanceM <= radius;
+    if (job == null || fix == null || code == null) {
+      return _loaded ? NoWorkScreen(farmer: true, title: t.startTitle, sub: t.startSub) : const LoadingScreen();
+    }
+    final radius = job.radiusM;
+    final atFarm = !_noGps && !fix.mocked && fix.distanceM <= radius;
     final digits = code.codeAt(DateTime.now(), salt: _salt);
     final mins = s.integer('start_code_rotate_minutes');
     final wt = st.workType(job.workTypeId);
@@ -97,8 +154,12 @@ class _StartCodeScreenState extends State<StartCodeScreen> {
       children: [
         NoteBox(
           icon: KmIcon.pin,
-          main: atFarm ? t.atFarm : t.notAtFarm,
-          sub: atFarm ? t.atFarmSub(wt?.name('en') ?? '') : t.notAtFarmSub('${fix.distanceM}'),
+          main: _noGps ? t.gpsOff : (atFarm ? t.atFarm : t.notAtFarm),
+          sub: _noGps
+              ? t.gpsOffSub
+              : atFarm
+                  ? t.atFarmSub(wt?.name('en') ?? '')
+                  : t.notAtFarmSub('${fix.distanceM}'),
           bg: atFarm ? KmColors.greenLight : KmColors.redLight,
           fg: atFarm ? KmColors.greenText : KmColors.red,
         ),

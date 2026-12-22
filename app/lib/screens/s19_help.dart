@@ -8,6 +8,7 @@ import '../core/theme.dart';
 import '../data/models.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
+import '../widgets/problems.dart';
 import '../widgets/parts.dart';
 
 /// Screen 19 · Help, complaints and ideas, with the 112 emergency button.
@@ -31,8 +32,9 @@ class _HelpScreenState extends State<HelpScreen> {
   }
 
   Future<void> _load() async {
-    final list = await context.read<AppState>().repo.myComplaints();
-    if (mounted) setState(() => _mine = list);
+    final repo = context.read<AppState>().repo;
+    final list = await guard(context, () => repo.myComplaints());
+    if (mounted && list != null) setState(() => _mine = list);
   }
 
   @override
@@ -121,7 +123,12 @@ class _HelpScreenState extends State<HelpScreen> {
   }
 
   Future<void> _send() async {
-    await context.read<AppState>().repo.sendComplaint(_cat!);
+    final repo = context.read<AppState>().repo;
+    final ok = await guard(context, () async {
+      await repo.sendComplaint(_cat!);
+      return true;
+    });
+    if (ok != true) return;
     await _load();
     if (mounted) {
       setState(() {

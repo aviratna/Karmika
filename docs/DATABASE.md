@@ -61,7 +61,7 @@ already done, `KM009` not your job, `KM010` wrong time.
 
 ## Checks
 
-`scripts/db_test.sh` builds a fresh database and runs 111 checks: privacy, settings, who can see what, and every rule above. GitHub runs them on every change ("Database checks" in the Actions tab), on plain PostgreSQL and on Supabase's own database software.
+`scripts/db_test.sh` builds a fresh database and runs 127 checks: privacy, settings, who can see what, and every rule above. GitHub runs them on every change ("Database checks" in the Actions tab), on plain PostgreSQL and on Supabase's own database software.
 
 ## What the owner needs to do (about 10 minutes)
 
@@ -78,10 +78,36 @@ already done, `KM009` not your job, `KM010` wrong time.
    - Secret: the line from step 3
    - Press **Add secret**. GitHub keeps it hidden; nobody can read it back, not even you.
 
-That's all for now. When the screens are connected to real data (step 6), we
-will send the database to this project with the **Database deploy** workflow.
-GitHub shows its "Run workflow" button only for work on the main branch, so
-at that point we will move this work to main (we will ask first).
+### Connecting the app (step 6)
+
+The app now talks to the database. To try the real app on a phone:
+
+5. **Send the database to Supabase.** On github.com → **Actions** →
+   **Database deploy** → **Run workflow**. Keep **"Also add the 4 placeholder villages"** ticked
+   for now (the real village list comes later). This button only appears for
+   work on the main branch.
+6. **Turn on phone login.** In Supabase: **Authentication → Sign In / Providers
+   → Phone** → switch it on → **Save**.
+   - Until MSG91 is ready (step 8) no real SMS can be sent, so add **test
+     numbers**: in the same Phone box, under **Test phone numbers and OTPs**,
+     add lines like `919800000001=123456` (91 + the 10-digit number, then a
+     6-digit code). Logging in with that number then accepts that code, and
+     Supabase sends no SMS.
+   - If Supabase asks for an SMS provider before it lets you save, pick any
+     (e.g. Twilio) and type `test` in its boxes; test numbers never use it.
+7. **Give the app the project's address and public key.** In Supabase:
+   **Project Settings → API Keys** → copy the **Publishable key** (starts with
+   `sb_publishable_`). This key is meant to be inside apps; it is not secret.
+   Then on github.com → Karmika → **Settings → Secrets and variables →
+   Actions → Variables tab → New repository variable**, twice:
+   - `SUPABASE_URL` = `https://<your project id>.supabase.co`
+   - `SUPABASE_PUBLISHABLE_KEY` = the key you copied
+8. The next **App build** on GitHub then makes a second download,
+   **kaam-mitra-android-real-app**, that uses your database. The first
+   download (sample data) stays for trying the screens without an account.
+
+Never put the **secret** key (starts with `sb_secret_`) or the database
+password in the app or in a variable.
 
 ## For developers
 

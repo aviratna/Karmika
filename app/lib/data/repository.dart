@@ -2,12 +2,16 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
 
+import '../core/location.dart';
 import 'models.dart';
 import 'settings.dart';
 
-/// Everything the screens need from the server. For now [DemoRepository]
-/// answers from sample files and keeps changes in memory; the backend step
-/// adds a Supabase version where the business rules run on the server.
+/// Everything the screens need from the server. [DemoRepository] answers
+/// from sample files (web preview, tests); [SupabaseRepository] talks to the
+/// real database, where the business rules run.
+///
+/// Methods throw [KmError] when the server refuses (blocked, job full, ...)
+/// or the network is down.
 abstract class Repository {
   // Setup lists
   Future<Settings> loadSettings();
@@ -19,20 +23,35 @@ abstract class Repository {
   Future<bool> verifyOtp(String phone, String code);
   Future<UserProfile?> myProfile();
   Future<void> saveProfile(UserProfile profile);
+
+  /// Keeps a record of what the person agreed to, and which wording.
+  Future<void> recordConsent(String purpose, String textVersion);
   Future<void> deleteAccount();
   Future<void> logout();
 
   // Worker side
   Future<List<JobOffer>> loadJobOffers();
+  Future<Set<String>> loadAlertWorkTypes();
   Future<void> saveAlertWorkTypes(Set<String> workTypeIds);
-  Future<void> acceptJob(String jobId);
+
+  /// Returns the start-code secret so the phone can check codes offline.
+  Future<String> acceptJob(String jobId);
   Future<void> declineJob(String jobId);
+
+  /// The worker's accepted job, or null.
+  Future<MyWork?> myWork();
+  Future<void> reconfirm(String jobId);
   Future<String> startCodeSecretFor(String jobId);
-  Future<void> checkIn(String jobId, {required String code, required FarmFix fix});
+  Future<CheckInResult> checkIn(String jobId, {required String code, required GpsReading reading});
 
   // Farmer side
-  Future<String> postJob(JobRequest request);
-  Future<PostedJob> myCurrentJob();
+  Future<String> postJob(JobRequest request, {GpsReading? reading});
+
+  /// The farmer's current job, or null.
+  Future<PostedJob?> myCurrentJob();
+
+  /// Starts work at the farm; the GPS reading becomes the farm pin.
+  Future<String> startWork(String jobId, {GpsReading? reading});
   Future<List<Responder>> responses(String jobId);
   Future<void> acceptBid(String jobId, String workerId);
   Future<void> rejectBid(String jobId, String workerId);
@@ -42,24 +61,29 @@ abstract class Repository {
   Future<void> finishWork(String jobId);
 
   // Both
-  Future<FarmFix> farmFix(String jobId);
   Future<CancelResult> cancel(String jobId, Side side, String reason);
   Future<StrikeStatus> myStrikes();
-  Future<WorkReceipt> receipt(String jobId);
+
+  /// The worker's receipt for their current job, or null.
+  Future<WorkReceipt?> myReceipt();
   Future<void> answerReceipt(String receiptId, ReceiptAnswer answer, {String? reason});
-  Future<void> rate(String jobId, Side from, Face face, Set<String> tags);
+  Future<void> rate(String jobId, String toUserId, Face face, Set<String> tags);
   Future<List<Complaint>> myComplaints();
   Future<void> sendComplaint(ComplaintCategory category, {String? jobId});
 }
 
 class CancelResult {
-  CancelResult({required this.strikeGiven});
+  CancelResult({required this.strikeGiven, this.blockedUntil});
   final bool strikeGiven;
+  final DateTime? blockedUntil;
 }
 
 class DemoRepository implements Repository {
+  final _files = <String, dynamic>{};
+
+  /// Sample files, read once per repository.
   Future<dynamic> _json(String name) async =>
-      jsonDecode(await rootBundle.loadString('assets/demo/$name.json'));
+      _files[name] ??= jsonDecode(await rootBundle.loadString('assets/demo/$name.json', cache: false));
 
   Settings? _settings;
   UserProfile? _profile;
@@ -90,7 +114,7 @@ class DemoRepository implements Repository {
 
   @override
   Future<List<Village>> loadVillages() async => (await _json('villages') as List)
-      .map((e) => Village(e['id'] as String, e['name'] as String))
+      .map((e) => Village(e['id'] as String, {'mr': e['name'] as String}))
       .toList();
 
   // ---- login and profile (demo: any code is accepted) ----
@@ -110,6 +134,9 @@ class DemoRepository implements Repository {
   Future<void> saveProfile(UserProfile profile) async => _profile = profile;
 
   @override
+  Future<void> recordConsent(String purpose, String textVersion) async {}
+
+  @override
   Future<void> deleteAccount() async => _profile = null;
 
   @override
@@ -123,11 +150,47 @@ class DemoRepository implements Repository {
         .toList();
   }
 
-  @override
-  Future<void> saveAlertWorkTypes(Set<String> workTypeIds) async {}
+  final _alertTypes = <String>{};
 
   @override
-  Future<void> acceptJob(String jobId) async {}
+  Future<Set<String>> loadAlertWorkTypes() async => {..._alertTypes};
+
+  @override
+  Future<void> saveAlertWorkTypes(Set<String> workTypeIds) async =>
+      _alertTypes
+        ..clear()
+        ..addAll(workTypeIds);
+
+  @override
+  Future<String> acceptJob(String jobId) async => _demoSecret;
+
+  /// Demo farm pin, about 60 m from where [DemoLocator] says the phone is.
+  static const demoPinLat = 20.39096;
+  static const demoPinLng = 78.1310;
+
+  @override
+  Future<MyWork?> myWork() async {
+    final j = (await loadJobOffers()).first;
+    return MyWork(
+      jobId: j.id,
+      workTypeId: j.workTypeId,
+      startsAt: DateTime(j.date.year, j.date.month, j.date.day, j.startHour, j.startMinute),
+      rate: j.rate,
+      villageId: null,
+      status: 'filled',
+      farmerId: 'demo-farmer',
+      farmerName: j.farmerName,
+      farmerRating: j.farmerRating,
+      farmerPhone: j.farmerPhone,
+      pinLat: demoPinLat,
+      pinLng: demoPinLng,
+      radiusM: (await loadSettings()).integer('checkin_radius_m'),
+      receiptId: 'demo-receipt',
+    );
+  }
+
+  @override
+  Future<void> reconfirm(String jobId) async {}
 
   @override
   Future<void> declineJob(String jobId) async {}
@@ -136,11 +199,12 @@ class DemoRepository implements Repository {
   Future<String> startCodeSecretFor(String jobId) async => _demoSecret;
 
   @override
-  Future<void> checkIn(String jobId, {required String code, required FarmFix fix}) async {}
+  Future<CheckInResult> checkIn(String jobId, {required String code, required GpsReading reading}) async =>
+      CheckInResult('checked_in');
 
   // ---- farmer ----
   @override
-  Future<String> postJob(JobRequest request) async {
+  Future<String> postJob(JobRequest request, {GpsReading? reading}) async {
     _job = PostedJob(
       id: 'demo-posted-job',
       workTypeId: request.workTypeId,
@@ -151,6 +215,8 @@ class DemoRepository implements Repository {
       rate: request.rate,
       village: '[गाव]',
       startCodeSecret: _demoSecret,
+      pinLat: demoPinLat,
+      pinLng: demoPinLng,
     );
     _responders.clear();
     _attendance.clear();
@@ -158,7 +224,10 @@ class DemoRepository implements Repository {
   }
 
   @override
-  Future<PostedJob> myCurrentJob() async => _job ??= PostedJob(
+  Future<String> startWork(String jobId, {GpsReading? reading}) async => _demoSecret;
+
+  @override
+  Future<PostedJob?> myCurrentJob() async => _job ??= PostedJob(
         id: 'demo-posted-job',
         workTypeId: 'cotton',
         workersNeeded: 5,
@@ -169,6 +238,8 @@ class DemoRepository implements Repository {
         village: '[गाव]',
         startCodeSecret: _demoSecret,
         bidClosesAt: DateTime.now().add(const Duration(hours: 1, minutes: 45)),
+        pinLat: demoPinLat,
+        pinLng: demoPinLng,
       );
 
   @override
@@ -178,7 +249,8 @@ class DemoRepository implements Repository {
               ResponseStatus st, [int? bid]) =>
           Responder(
               workerId: id, name: n, rating: rating, distanceKm: km, jobsDone: jobs,
-              phone: '+910000000000', status: st, bidAmount: bid);
+              phone: '+910000000000', status: st, bidAmount: bid,
+              hasReceipt: st == ResponseStatus.accepted);
       _responders.addAll([
         r('w1', '1', 4.8, 1.5, 24, ResponseStatus.accepted),
         r('w2', '2', 4.5, 2, 11, ResponseStatus.accepted),
@@ -231,14 +303,11 @@ class DemoRepository implements Repository {
 
   // ---- both ----
   @override
-  Future<FarmFix> farmFix(String jobId) async => FarmFix(distanceM: 60, mocked: false);
-
-  @override
   Future<CancelResult> cancel(String jobId, Side side, String reason) async {
     // Demo copy of the server rule: a worker cancelling less than
     // `free_cancel_hours` before the start gets a strike.
     final s = await loadSettings();
-    final job = await myCurrentJob();
+    final job = (await myCurrentJob())!;
     final hoursLeft = job.startsAt.difference(DateTime.now()).inMinutes / 60;
     return CancelResult(
         strikeGiven: side == Side.worker && hoursLeft < s.integer('free_cancel_hours'));
@@ -248,9 +317,9 @@ class DemoRepository implements Repository {
   Future<StrikeStatus> myStrikes() async => StrikeStatus(strikes: 2);
 
   @override
-  Future<WorkReceipt> receipt(String jobId) async => _receipt ??= WorkReceipt(
+  Future<WorkReceipt?> myReceipt() async => _receipt ??= WorkReceipt(
         id: 'demo-receipt',
-        jobId: jobId,
+        jobId: 'demo-job-1',
         workerName: '1',
         workTypeId: 'cotton',
         startAt: _today.add(const Duration(hours: 7, minutes: 58)),
@@ -264,7 +333,7 @@ class DemoRepository implements Repository {
       _receipt?.answer = answer;
 
   @override
-  Future<void> rate(String jobId, Side from, Face face, Set<String> tags) async {}
+  Future<void> rate(String jobId, String toUserId, Face face, Set<String> tags) async {}
 
   @override
   Future<List<Complaint>> myComplaints() async {

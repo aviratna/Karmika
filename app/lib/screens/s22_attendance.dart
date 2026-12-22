@@ -9,6 +9,7 @@ import '../core/theme.dart';
 import '../data/models.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
+import '../widgets/problems.dart';
 import '../widgets/parts.dart';
 
 /// Screen 22 · Group attendance. Shows how each worker checked in; the
@@ -32,16 +33,22 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
     _load();
   }
 
+  bool _loaded = false;
+
   Future<void> _load() async {
     final repo = context.read<AppState>().repo;
-    final job = await repo.myCurrentJob();
-    final rows = await repo.attendance(job.id);
-    if (mounted) {
-      setState(() {
-        _job = job;
-        _rows = rows;
-      });
-    }
+    final got = await guard(context, () async {
+      final job = await repo.myCurrentJob();
+      return (job, job == null ? <AttendanceRow>[] : await repo.attendance(job.id));
+    });
+    if (!mounted) return;
+    setState(() {
+      _loaded = true;
+      if (got == null) return;
+      _job = got.$1;
+      _rows = got.$2;
+      if (_job?.status == 'finished') _locked = true;
+    });
   }
 
   @override
@@ -50,7 +57,9 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
     final st = context.watch<AppState>();
     final s = st.settings;
     final job = _job;
-    if (job == null) return const Scaffold(backgroundColor: KmColors.page);
+    if (job == null) {
+      return _loaded ? NoWorkScreen(farmer: true, title: t.attendTitle, sub: '') : const LoadingScreen();
+    }
     final present = _rows.where((r) => r.present).length;
     final absent = _rows.where((r) => !r.present).map((r) => personName(t, r.name)).toList();
     final wt = st.workType(job.workTypeId);
@@ -108,8 +117,15 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
             fontSize: 26,
             color: KmColors.orange,
             onTap: () async {
-              await st.repo.finishWork(job.id);
-              if (context.mounted) context.push('/receipt');
+              if (job.status != 'finished') {
+                final ok = await guard(context, () async {
+                  await st.repo.finishWork(job.id);
+                  return true;
+                });
+                if (ok != true) return;
+              }
+              // Receipts go to each worker; the farmer now rates them.
+              if (context.mounted) context.push('/review?from=farmer');
             },
           ),
         ] else
@@ -118,8 +134,11 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
             height: 72,
             fontSize: 26,
             onTap: () async {
-              await st.repo.confirmAttendance(job.id);
-              setState(() => _locked = true);
+              final ok = await guard(context, () async {
+                await st.repo.confirmAttendance(job.id);
+                return true;
+              });
+              if (ok == true && mounted) setState(() => _locked = true);
             },
           ),
       ],
@@ -129,7 +148,8 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
   Future<void> _toggle(AttendanceRow r) async {
     // Only manual marks can be changed; code / vehicle check-ins stay.
     if (r.method != AttendMethod.absent && r.method != AttendMethod.manual) return;
-    await context.read<AppState>().repo.markManual(_job!.id, r.workerId, r.method == AttendMethod.absent);
+    final repo = context.read<AppState>().repo;
+    await guard(context, () => repo.markManual(_job!.id, r.workerId, r.method == AttendMethod.absent));
     await _load();
   }
 }

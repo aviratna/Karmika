@@ -9,6 +9,7 @@ import '../core/theme.dart';
 import '../data/models.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
+import '../widgets/problems.dart';
 import '../widgets/parts.dart';
 
 /// Screen 23 · End of work. The worker checks the times and amount and taps
@@ -28,11 +29,22 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
   _Step _step = _Step.pending;
   String? _reason;
 
+  bool _loaded = false;
+
   @override
   void initState() {
     super.initState();
-    context.read<AppState>().repo.receipt('demo-posted-job').then((r) {
-      if (mounted) setState(() => _r = r);
+    final repo = context.read<AppState>().repo;
+    guard(context, () => repo.myReceipt()).then((r) {
+      if (!mounted) return;
+      setState(() {
+        _loaded = true;
+        _r = r;
+        // Already answered (or accepted automatically): go straight to rating.
+        if (r != null && r.answer != ReceiptAnswer.pending) {
+          _step = r.answer == ReceiptAnswer.wrong ? _Step.disputeSent : _Step.ok;
+        }
+      });
     });
   }
 
@@ -42,12 +54,18 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
     final st = context.watch<AppState>();
     final s = st.settings;
     final r = _r;
-    if (r == null) return const Scaffold(backgroundColor: KmColors.page);
+    if (r == null) {
+      if (!_loaded) return const LoadingScreen();
+      return KmScreen(
+        header: KmHeader(title: t.receiptTitle, sub: '', speak: t.receiptNotYet),
+        children: [EmptyState(title: t.receiptNotYet, sub: t.receiptNotYetSub, icon: KmIcon.clock)],
+      );
+    }
     final wt = st.workType(r.workTypeId);
     final work = wt?.name(st.lang) ?? '';
     final hours = hoursMinutes(t, r.worked);
     final autoH = s.integer('receipt_auto_accept_hours');
-    final place = '${r.place} · ${t.farmWord}';
+    final place = '${st.villageName(r.place)} · ${t.farmWord}';
 
     Widget timeBox(String label, DateTime at, String proof, Color bg, Color fg) => Expanded(
           child: Container(
@@ -205,13 +223,16 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
     );
   }
 
-  Future<void> _agree() async {
-    await context.read<AppState>().repo.answerReceipt(_r!.id, ReceiptAnswer.correct);
-    if (mounted) setState(() => _step = _Step.ok);
+  Future<void> _answer(ReceiptAnswer a, _Step next) async {
+    final repo = context.read<AppState>().repo;
+    final ok = await guard(context, () async {
+      await repo.answerReceipt(_r!.id, a, reason: a == ReceiptAnswer.wrong ? _reason : null);
+      return true;
+    });
+    if (ok == true && mounted) setState(() => _step = next);
   }
 
-  Future<void> _disagree() async {
-    await context.read<AppState>().repo.answerReceipt(_r!.id, ReceiptAnswer.wrong, reason: _reason);
-    if (mounted) setState(() => _step = _Step.disputeSent);
-  }
+  Future<void> _agree() => _answer(ReceiptAnswer.correct, _Step.ok);
+
+  Future<void> _disagree() => _answer(ReceiptAnswer.wrong, _Step.disputeSent);
 }

@@ -2299,6 +2299,258 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Your account and data are deleted'**
   String get accountDeleted;
+
+  /// No description provided for @errNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet. Try again.'**
+  String get errNetwork;
+
+  /// No description provided for @errNetworkSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get errNetworkSub;
+
+  /// No description provided for @errBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is blocked for now'**
+  String get errBlocked;
+
+  /// No description provided for @errBlockedSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get errBlockedSub;
+
+  /// No description provided for @errJobFull.
+  ///
+  /// In en, this message translates to:
+  /// **'This work already has enough workers'**
+  String get errJobFull;
+
+  /// No description provided for @errJobFullSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get errJobFullSub;
+
+  /// No description provided for @errJobClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This work is closed'**
+  String get errJobClosed;
+
+  /// No description provided for @errJobClosedSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get errJobClosedSub;
+
+  /// No description provided for @errLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check the numbers'**
+  String get errLimits;
+
+  /// No description provided for @errLimitsSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get errLimitsSub;
+
+  /// No description provided for @errTimePassed.
+  ///
+  /// In en, this message translates to:
+  /// **'That time has passed. Choose another day.'**
+  String get errTimePassed;
+
+  /// No description provided for @errTimePassedSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get errTimePassedSub;
+
+  /// No description provided for @errTooEarlyStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Too early. You can start {h} hours before the work time.'**
+  String errTooEarlyStart(String h);
+
+  /// No description provided for @errTooEarlyStartSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String errTooEarlyStartSub(String h);
+
+  /// No description provided for @errNotYours.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not your work'**
+  String get errNotYours;
+
+  /// No description provided for @errNotYoursSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get errNotYoursSub;
+
+  /// No description provided for @errGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get errGeneric;
+
+  /// No description provided for @errGenericSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get errGenericSub;
+
+  /// No description provided for @errNeedLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location so we can mark your farm'**
+  String get errNeedLocation;
+
+  /// No description provided for @errNeedLocationSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get errNeedLocationSub;
+
+  /// No description provided for @gpsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Location (GPS) is off or not allowed'**
+  String get gpsOff;
+
+  /// No description provided for @gpsOffSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn it on, then press Try again'**
+  String get gpsOffSub;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @gpsWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS is weak. Step into the open and try again.'**
+  String get gpsWeak;
+
+  /// No description provided for @gpsWeakSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get gpsWeakSub;
+
+  /// No description provided for @checkinTooEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in opens {h} hours before work'**
+  String checkinTooEarly(String h);
+
+  /// No description provided for @checkinTooEarlySub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String checkinTooEarlySub(String h);
+
+  /// No description provided for @checkinTooLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Too late to check in. Ask the farmer to mark you.'**
+  String get checkinTooLate;
+
+  /// No description provided for @checkinTooLateSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get checkinTooLateSub;
+
+  /// No description provided for @noWorkFarmer.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not asked for workers yet'**
+  String get noWorkFarmer;
+
+  /// No description provided for @noWorkFarmerSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Press below to ask for workers'**
+  String get noWorkFarmerSub;
+
+  /// No description provided for @noWorkWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no accepted work right now'**
+  String get noWorkWorker;
+
+  /// No description provided for @noWorkWorkerSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Work alerts will come on your phone'**
+  String get noWorkWorkerSub;
+
+  /// No description provided for @noJobsNear.
+  ///
+  /// In en, this message translates to:
+  /// **'No new work near you right now'**
+  String get noJobsNear;
+
+  /// No description provided for @noJobsNearSub.
+  ///
+  /// In en, this message translates to:
+  /// **'We will tell you when work comes'**
+  String get noJobsNearSub;
+
+  /// No description provided for @rateLowered.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmer lowered the rate to {rate}. Will you still come?'**
+  String rateLowered(String rate);
+
+  /// No description provided for @rateLoweredSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String rateLoweredSub(String rate);
+
+  /// No description provided for @stillComing.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, I will still come'**
+  String get stillComing;
+
+  /// No description provided for @receiptNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmer has not finished the work yet'**
+  String get receiptNotYet;
+
+  /// No description provided for @receiptNotYetSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get receiptNotYetSub;
+
+  /// No description provided for @allRated.
+  ///
+  /// In en, this message translates to:
+  /// **'All ratings given. Thank you!'**
+  String get allRated;
+
+  /// No description provided for @otpSendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send the code. Try again.'**
+  String get otpSendFailed;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

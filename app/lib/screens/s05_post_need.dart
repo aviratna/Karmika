@@ -9,6 +9,7 @@ import '../core/theme.dart';
 import '../data/models.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
+import '../widgets/problems.dart';
 
 /// Screen 5 · Ask for workers in 4 taps. Steps, limits and defaults come from
 /// the settings table (workers 1–50, ₹50 steps, etc.).
@@ -172,12 +173,20 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
 
   Future<void> _send() async {
     setState(() => _sending = true);
-    await context.read<AppState>().repo.postJob(JobRequest(
-        workTypeId: _work, workersNeeded: _count, dayOffset: _day, rate: _rate));
+    final st = context.read<AppState>();
+    // The first job also marks the farm (from GPS, else the village); the
+    // pin moves to the real spot when the farmer presses Start work.
+    final reading = await st.locator.read();
+    if (!mounted) return;
+    final id = await guard(
+        context,
+        () => st.repo.postJob(
+            JobRequest(workTypeId: _work, workersNeeded: _count, dayOffset: _day, rate: _rate),
+            reading: reading));
     if (!mounted) return;
     setState(() {
       _sending = false;
-      _sent = true;
+      _sent = id != null;
     });
   }
 }

@@ -9,6 +9,7 @@ import '../core/theme.dart';
 import '../data/models.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
+import '../widgets/problems.dart';
 import '../widgets/parts.dart';
 
 /// Sign-up after the first login: name, village and plain-language consent.
@@ -84,7 +85,7 @@ class _SignupScreenState extends State<SignupScreen> {
           children: [
             for (final v in st.villages)
               OptionTile(
-                main: v.name,
+                main: v.name(st.lang),
                 selected: _village == v.id,
                 color: KmColors.green,
                 height: 60,
@@ -148,14 +149,20 @@ class _SignupScreenState extends State<SignupScreen> {
     );
   }
 
+  /// Wording version of the consent text, kept with the person's "yes".
+  static const consentVersion = 'signup-2026-12';
+
   Future<void> _save() async {
     final st = context.read<AppState>();
-    final p = st.profile ?? UserProfile(phone: '');
-    p
-      ..name = _name.text.trim()
-      ..villageId = _village;
-    await st.saveProfile(p);
-    if (mounted) context.go('/home');
+    final old = st.profile ?? UserProfile(phone: '');
+    final p = UserProfile(phone: old.phone, name: _name.text.trim(), villageId: _village, eShramUan: old.eShramUan);
+    final ok = await guard(context, () async {
+      await st.saveProfile(p);
+      await st.repo.recordConsent('core', consentVersion);
+      await st.repo.recordConsent('location', consentVersion);
+      return true;
+    });
+    if (ok == true && mounted) context.go('/home');
   }
 }
 
@@ -334,8 +341,12 @@ class ProfileScreen extends StatelessWidget {
       ),
     );
     if (yes != true || !context.mounted) return;
-    await context.read<AppState>().deleteAccount();
-    if (!context.mounted) return;
+    final st = context.read<AppState>();
+    final ok = await guard(context, () async {
+      await st.deleteAccount();
+      return true;
+    });
+    if (ok != true || !context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(t.accountDeleted, style: km(17, color: Colors.white)),
@@ -505,11 +516,14 @@ class _EShramScreenState extends State<EShramScreen> {
   Future<void> _store({bool remove = false}) async {
     final st = context.read<AppState>();
     final t = L.of(context);
-    final p = st.profile;
-    if (p == null) return;
-    p.eShramUan = remove ? null : _uan;
-    await st.saveProfile(p);
-    if (!mounted) return;
+    final old = st.profile;
+    if (old == null) return;
+    final p = UserProfile(phone: old.phone, name: old.name, villageId: old.villageId, eShramUan: remove ? null : _uan);
+    final ok = await guard(context, () async {
+      await st.saveProfile(p);
+      return true;
+    });
+    if (ok != true || !mounted) return;
     if (!remove) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(

@@ -10,6 +10,7 @@ import '../core/theme.dart';
 import '../data/repository.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
+import '../widgets/problems.dart';
 import '../widgets/parts.dart';
 
 /// Login step 1 · Mobile number on a big number pad (no keyboard).
@@ -78,8 +79,12 @@ class _LoginScreenState extends State<LoginScreen> {
           fontSize: 26,
           onTap: ready
               ? () async {
-                  await context.read<AppState>().repo.sendOtp('+91$_phone');
-                  if (context.mounted) context.push('/otp?phone=$_phone');
+                  final repo = context.read<AppState>().repo;
+                  final sent = await guard(context, () async {
+                    await repo.sendOtp('+91$_phone');
+                    return true;
+                  });
+                  if (sent == true && context.mounted) context.push('/otp?phone=$_phone');
                 }
               : null,
         ),
@@ -149,8 +154,11 @@ class _OtpScreenState extends State<OtpScreen> {
           _wait > 0
               ? Text(t.resendIn('$_wait'), style: km(15, color: KmColors.textSecondary))
               : TextLink(t.resend, size: 16, onTap: () async {
-                  await st.repo.sendOtp('+91${widget.phone}');
-                  setState(_startWait);
+                  final sent = await guard(context, () async {
+                    await st.repo.sendOtp('+91${widget.phone}');
+                    return true;
+                  });
+                  if (sent == true && mounted) setState(_startWait);
                 }),
         ]),
       ],
@@ -175,8 +183,11 @@ class _OtpScreenState extends State<OtpScreen> {
     });
     if (_code.length < len) return;
     final st = context.read<AppState>();
-    final ok = await st.verifyOtp('+91${widget.phone}', _code);
-    if (!mounted) return;
+    final ok = await guard(context, () => st.verifyOtp('+91${widget.phone}', _code));
+    if (!mounted || ok == null) {
+      if (mounted) setState(() => _code = '');
+      return;
+    }
     if (ok) {
       context.go(st.signedUp ? '/home' : '/signup');
     } else {

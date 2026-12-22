@@ -26,11 +26,29 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
+      # 1) Sample-data app: works without any account, for trying the screens.
       # One small APK per phone type; old/cheap phones use armeabi-v7a.
       - run: flutter build apk --release --split-per-abi
       - uses: actions/upload-artifact@v4
         with:
           name: kaam-mitra-android-test-app
+          path: |
+            app/build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
+            app/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+          retention-days: 30
+      # 2) Real app, talking to your Supabase project. Built only once the two
+      # repository variables are set (Settings -> Secrets and variables ->
+      # Actions -> Variables). The publishable key is public by design; the
+      # database access rules protect the data.
+      - if: vars.SUPABASE_URL != '' && vars.SUPABASE_PUBLISHABLE_KEY != ''
+        run: >
+          flutter build apk --release --split-per-abi
+          --dart-define=SUPABASE_URL=${{ vars.SUPABASE_URL }}
+          --dart-define=SUPABASE_PUBLISHABLE_KEY=${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+      - if: vars.SUPABASE_URL != '' && vars.SUPABASE_PUBLISHABLE_KEY != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaam-mitra-android-real-app
           path: |
             app/build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
             app/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk

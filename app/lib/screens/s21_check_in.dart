@@ -1,19 +1,24 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../core/app_state.dart';
 import '../core/format.dart';
 import '../core/icons.dart';
+import '../core/location.dart';
 import '../core/start_code.dart';
 import '../core/theme.dart';
+import '../data/errors.dart';
 import '../data/models.dart';
+import '../data/settings.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
+import '../widgets/problems.dart';
 import '../widgets/parts.dart';
 
 /// Screen 21 · The worker types the farmer's code. The phone checks the code
-/// and the GPS distance itself, so this works with no internet; the check-in
-/// is saved and sent later.
+/// and the GPS distance first; the server then checks everything again
+/// (code, distance, fake GPS, time) and keeps a record of every try.
 class CheckInScreen extends StatefulWidget {
   const CheckInScreen({super.key});
 
@@ -22,13 +27,22 @@ class CheckInScreen extends StatefulWidget {
 }
 
 class _CheckInScreenState extends State<CheckInScreen> {
-  static const _jobId = 'demo-job-1';
+  MyWork? _work;
+  bool _loaded = false;
+  GpsReading? _reading;
+  bool _gpsTried = false;
   FarmFix? _fix;
+
+  /// Null when the secret could not be fetched; the server then checks.
   StartCode? _check;
   String _code = '';
   bool _wrong = false;
   int _wrongTries = 0;
+  bool _sending = false;
   DateTime? _doneAt;
+
+  /// The server's answer when it refused the check-in (too far, too early...).
+  String? _refused;
 
   @override
   void initState() {
@@ -38,20 +52,53 @@ class _CheckInScreenState extends State<CheckInScreen> {
 
   Future<void> _load() async {
     final st = context.read<AppState>();
-    final s = st.settings;
-    final fix = await st.repo.farmFix(_jobId);
-    final secret = await st.repo.startCodeSecretFor(_jobId);
+    final work = await guard(context, () => st.repo.myWork());
     if (!mounted) return;
     setState(() {
-      _fix = fix;
-      _check = StartCode(
-        secret: secret,
-        length: s.integer('start_code_length'),
-        windowMinutes: s.integer('start_code_rotate_minutes'),
-        graceWindows: s.integer('start_code_grace_windows'),
-        maxNew: s.integer('start_code_max_new'),
-      );
+      _loaded = true;
+      _work = work;
+      _doneAt = work?.checkedInAt;
     });
+    if (work == null || work.checkedInAt != null || work.finished) return;
+    final s = st.settings;
+    try {
+      final secret = await st.repo.startCodeSecretFor(work.jobId);
+      if (mounted) {
+        setState(() => _check = StartCode(
+              secret: secret,
+              length: s.integer('start_code_length'),
+              windowMinutes: s.integer('start_code_rotate_minutes'),
+              graceWindows: s.integer('start_code_grace_windows'),
+              maxNew: s.integer('start_code_max_new'),
+            ));
+      }
+    } on KmError {
+      // No secret: the server checks the code instead.
+    }
+    await _readGps();
+  }
+
+  Future<void> _readGps() async {
+    final work = _work;
+    if (work == null) return;
+    setState(() => _gpsTried = false);
+    final reading = await context.read<AppState>().locator.read();
+    if (!mounted) return;
+    setState(() {
+      _gpsTried = true;
+      _reading = reading;
+      _fix = reading?.against(work.pinLat, work.pinLng);
+      _refused = null;
+    });
+  }
+
+  Future<void> _reconfirm(MyWork work) async {
+    final repo = context.read<AppState>().repo;
+    final ok = await guard(context, () async {
+      await repo.reconfirm(work.jobId);
+      return true;
+    });
+    if (ok == true) _load();
   }
 
   @override
@@ -59,81 +106,162 @@ class _CheckInScreenState extends State<CheckInScreen> {
     final t = L.of(context);
     final st = context.watch<AppState>();
     final s = st.settings;
-    final fix = _fix;
-    final check = _check;
-    if (fix == null || check == null) return const Scaffold(backgroundColor: KmColors.page);
-    final radius = s.integer('checkin_radius_m');
-    final blockMock = s.flag('block_mock_location');
-    final mockBlocked = fix.mocked && blockMock;
-    final near = fix.distanceM <= radius;
-    final canEnter = near && !mockBlocked && _doneAt == null && _wrongTries < s.integer('checkin_max_wrong_tries');
-    final len = check.length;
+    final work = _work;
+    if (work == null) {
+      return _loaded ? NoWorkScreen(farmer: false, title: t.checkInTitle, sub: t.checkInSub) : const LoadingScreen();
+    }
     final compact = MediaQuery.sizeOf(context).height < 720;
+    final header = KmHeader(title: t.checkInTitle, sub: t.checkInSub, speak: t.speakCheckIn);
+
+    if (work.needsReconfirm) {
+      return KmScreen(
+        header: header,
+        children: [
+          NoteBox(
+              icon: KmIcon.warning,
+              main: t.rateLowered(t.money(work.rate)),
+              sub: t.rateLoweredSub(t.money(work.rate)),
+              bg: KmColors.orangeNote,
+              fg: KmColors.orangeText),
+        ],
+        bottom: [
+          BigButton(label: t.stillComing, icon: KmIcon.check, onTap: () => _reconfirm(work)),
+          BigButton(
+              label: t.cancelWork,
+              height: 64,
+              fontSize: 20,
+              color: KmColors.card,
+              textColor: KmColors.red,
+              borderColor: KmColors.red,
+              onTap: () => context.push('/cancel?side=worker')),
+        ],
+      );
+    }
+
+    final done = _doneAt;
+    if (done != null) {
+      return KmScreen(header: header, children: [_DoneCard(at: done)]);
+    }
+
+    final fix = _fix;
+    if (fix == null) {
+      if (!_gpsTried) return const LoadingScreen();
+      return KmScreen(
+        header: header,
+        children: [
+          NoteBox(icon: KmIcon.pin, main: t.gpsOff, sub: t.gpsOffSub, bg: KmColors.redLight, fg: KmColors.red),
+        ],
+        bottom: [BigButton(label: t.tryAgain, height: 64, fontSize: 22, onTap: _readGps)],
+      );
+    }
+
+    final radius = work.radiusM;
+    final mockBlocked = fix.mocked && s.flag('block_mock_location');
+    final weak = (_reading?.accuracyM ?? 0) > s.integer('checkin_max_accuracy_m');
+    final near = fix.distanceM <= radius;
+    final maxTries = s.integer('checkin_max_wrong_tries');
+    final canEnter = near && !mockBlocked && !weak && _wrongTries < maxTries && !_sending;
+    final len = _check?.length ?? s.integer('start_code_length');
+    final refused = _refused == null ? null : _refusedWords(t, s, _refused!, fix, radius);
 
     return KmScreen(
       gap: compact ? 10 : 14,
-      header: KmHeader(title: t.checkInTitle, sub: t.checkInSub, speak: t.speakCheckIn),
+      header: header,
       children: [
-        _GpsCard(fix: fix, near: near, mockBlocked: mockBlocked, radius: radius),
-        if (_doneAt != null)
-          _DoneCard(at: _doneAt!)
-        else ...[
-          TwoLine(t.enterCode, t.enterCodeSub,
-              align: CrossAxisAlignment.center,
-              style: km(20, weight: w8, height: 1.2),
-              subStyle: km(14, weight: w6, color: KmColors.textSecondary)),
-          CodeBoxes(length: len, value: _code, error: _wrong, height: compact ? 60 : 72),
-          if (_wrong)
-            Semantics(
-              liveRegion: true,
-              child: Text(
-                _wrongTries >= s.integer('checkin_max_wrong_tries')
-                    ? t.tooManyTries
-                    : [t.wrongCode, t.wrongCodeSub].where((x) => x.isNotEmpty).join(' · '),
-                textAlign: TextAlign.center,
-                style: km(16, weight: w8, color: KmColors.red),
-              ),
+        if (weak && !mockBlocked)
+          NoteBox(icon: KmIcon.pin, main: t.gpsWeak, sub: t.gpsWeakSub, bg: KmColors.redLight, fg: KmColors.red)
+        else
+          _GpsCard(fix: fix, near: near, mockBlocked: mockBlocked, radius: radius),
+        if (refused != null)
+          NoteBox(icon: KmIcon.warning, main: refused.$1, sub: refused.$2, bg: KmColors.redLight, fg: KmColors.red),
+        TwoLine(t.enterCode, t.enterCodeSub,
+            align: CrossAxisAlignment.center,
+            style: km(20, weight: w8, height: 1.2),
+            subStyle: km(14, weight: w6, color: KmColors.textSecondary)),
+        CodeBoxes(length: len, value: _code, error: _wrong, height: compact ? 60 : 72),
+        if (_wrong)
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              _wrongTries >= maxTries
+                  ? t.tooManyTries
+                  : [t.wrongCode, t.wrongCodeSub].where((x) => x.isNotEmpty).join(' · '),
+              textAlign: TextAlign.center,
+              style: km(16, weight: w8, color: KmColors.red),
             ),
-        ],
+          ),
       ],
       bottom: [
-        if (_doneAt == null && canEnter)
+        if (canEnter)
           NumberPad(
             keyHeight: compact ? 52 : 64,
-            onDigit: (d) => _press(d, check, len),
+            onDigit: (d) => _press(d, work, len),
             onDelete: () => setState(() {
               if (_code.isNotEmpty) _code = _code.substring(0, _code.length - 1);
               _wrong = false;
             }),
-          ),
+          )
+        else if (!near || weak || mockBlocked)
+          BigButton(label: t.tryAgain, height: 64, fontSize: 22, onTap: _readGps),
       ],
     );
   }
 
-  Future<void> _press(String d, StartCode check, int len) async {
+  /// Words for a check-in the server refused.
+  (String, String) _refusedWords(L t, Settings s, String result, FarmFix fix, int radius) {
+    final h = (s.integer('checkin_early_minutes') / 60).round();
+    return switch (result) {
+      'too_early' => (t.checkinTooEarly(t.digits(h)), t.checkinTooEarlySub('$h')),
+      'too_late' || 'sync_too_late' => (t.checkinTooLate, t.checkinTooLateSub),
+      'too_far' => (t.farFromFarm, t.farFromFarmSub(t.digits(radius), t.digits(fix.distanceM))),
+      'fake_gps' => (t.mockGps, t.mockGpsSub),
+      'weak_gps' => (t.gpsWeak, t.gpsWeakSub),
+      'job_closed' || 'not_accepted' => (t.errJobClosed, t.errJobClosedSub),
+      _ => (t.errGeneric, t.errGenericSub),
+    };
+  }
+
+  Future<void> _press(String d, MyWork work, int len) async {
     if (_code.length >= len) return;
     final next = _code + d;
-    if (next.length < len) {
-      setState(() {
-        _code = next;
-        _wrong = false;
-      });
-      return;
-    }
-    final now = DateTime.now();
-    if (check.check(next, now)) {
-      setState(() {
-        _code = next;
-        _doneAt = now;
-      });
-      await context.read<AppState>().repo.checkIn(_jobId, code: next, fix: _fix!);
-    } else {
+    setState(() {
+      _code = next;
+      _wrong = false;
+      _refused = null;
+    });
+    if (next.length < len) return;
+    final st = context.read<AppState>();
+    final maxTries = st.settings.integer('checkin_max_wrong_tries');
+
+    // Quick check on the phone first (no waiting for the network on a typo).
+    final check = _check;
+    if (check != null && !check.check(next, DateTime.now())) {
       setState(() {
         _code = '';
         _wrong = true;
         _wrongTries++;
       });
+      return;
     }
+
+    setState(() => _sending = true);
+    final r = await guard(context, () => st.repo.checkIn(work.jobId, code: next, reading: _reading!));
+    if (!mounted) return;
+    setState(() {
+      _sending = false;
+      if (r == null) {
+        _code = ''; // network problem: shown at the bottom; type again
+      } else if (r.ok) {
+        _doneAt = DateTime.now();
+      } else if (r.result == 'wrong_code' || r.result == 'locked') {
+        _code = '';
+        _wrong = true;
+        _wrongTries = r.result == 'locked' ? maxTries : maxTries - (r.triesLeft ?? (maxTries - _wrongTries - 1));
+      } else {
+        _code = '';
+        _refused = r.result;
+      }
+    });
   }
 }
 

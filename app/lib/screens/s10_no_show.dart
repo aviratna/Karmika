@@ -10,6 +10,7 @@ import '../core/theme.dart';
 import '../data/models.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
+import '../widgets/problems.dart';
 import '../widgets/parts.dart';
 
 /// Screen 10 · No-show warning, or the blocked state with the reopening date.
@@ -31,8 +32,8 @@ class _NoShowScreenState extends State<NoShowScreen> {
   void initState() {
     super.initState();
     final st = context.read<AppState>();
-    st.repo.myStrikes().then((s) {
-      if (!mounted) return;
+    guard(context, () => st.repo.myStrikes()).then((s) {
+      if (!mounted || s == null) return;
       final max = st.settings.integer('strikes_to_block');
       setState(() => _status = widget.previewBlocked
           ? StrikeStatus(

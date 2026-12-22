@@ -37,7 +37,8 @@ select set_eq(
         'job_start_code_secret', 'post_job', 'change_job_rate', 'accept_job', 'decline_job',
         'reconfirm_job', 'cancel_my_place', 'cancel_job', 'start_work', 'check_in',
         'mark_attendance', 'confirm_attendance', 'finish_work', 'answer_receipt', 'rate',
-        'jobs_near_me'],
+        'jobs_near_me', 'my_farm_place', 'farmer_current_job', 'job_workers',
+        'worker_current_job', 'set_alert_work_types', 'delete_my_account'],
   'signed in: only the intended server functions can be called');
 
 -- Every section 5 rule is in the settings table with its starting value.

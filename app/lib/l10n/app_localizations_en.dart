@@ -1275,4 +1275,143 @@ class LEn extends L {
 
   @override
   String get accountDeleted => 'Your account and data are deleted';
+
+  @override
+  String get errNetwork => 'No internet. Try again.';
+
+  @override
+  String get errNetworkSub => '';
+
+  @override
+  String get errBlocked => 'Your account is blocked for now';
+
+  @override
+  String get errBlockedSub => '';
+
+  @override
+  String get errJobFull => 'This work already has enough workers';
+
+  @override
+  String get errJobFullSub => '';
+
+  @override
+  String get errJobClosed => 'This work is closed';
+
+  @override
+  String get errJobClosedSub => '';
+
+  @override
+  String get errLimits => 'Please check the numbers';
+
+  @override
+  String get errLimitsSub => '';
+
+  @override
+  String get errTimePassed => 'That time has passed. Choose another day.';
+
+  @override
+  String get errTimePassedSub => '';
+
+  @override
+  String errTooEarlyStart(String h) {
+    return 'Too early. You can start $h hours before the work time.';
+  }
+
+  @override
+  String errTooEarlyStartSub(String h) {
+    return '';
+  }
+
+  @override
+  String get errNotYours => 'This is not your work';
+
+  @override
+  String get errNotYoursSub => '';
+
+  @override
+  String get errGeneric => 'Something went wrong. Try again.';
+
+  @override
+  String get errGenericSub => '';
+
+  @override
+  String get errNeedLocation => 'Turn on location so we can mark your farm';
+
+  @override
+  String get errNeedLocationSub => '';
+
+  @override
+  String get gpsOff => 'Location (GPS) is off or not allowed';
+
+  @override
+  String get gpsOffSub => 'Turn it on, then press Try again';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get gpsWeak => 'GPS is weak. Step into the open and try again.';
+
+  @override
+  String get gpsWeakSub => '';
+
+  @override
+  String checkinTooEarly(String h) {
+    return 'Check-in opens $h hours before work';
+  }
+
+  @override
+  String checkinTooEarlySub(String h) {
+    return '';
+  }
+
+  @override
+  String get checkinTooLate =>
+      'Too late to check in. Ask the farmer to mark you.';
+
+  @override
+  String get checkinTooLateSub => '';
+
+  @override
+  String get noWorkFarmer => 'You have not asked for workers yet';
+
+  @override
+  String get noWorkFarmerSub => 'Press below to ask for workers';
+
+  @override
+  String get noWorkWorker => 'You have no accepted work right now';
+
+  @override
+  String get noWorkWorkerSub => 'Work alerts will come on your phone';
+
+  @override
+  String get noJobsNear => 'No new work near you right now';
+
+  @override
+  String get noJobsNearSub => 'We will tell you when work comes';
+
+  @override
+  String rateLowered(String rate) {
+    return 'The farmer lowered the rate to $rate. Will you still come?';
+  }
+
+  @override
+  String rateLoweredSub(String rate) {
+    return '';
+  }
+
+  @override
+  String get stillComing => 'Yes, I will still come';
+
+  @override
+  String get receiptNotYet => 'The farmer has not finished the work yet';
+
+  @override
+  String get receiptNotYetSub => '';
+
+  @override
+  String get allRated => 'All ratings given. Thank you!';
+
+  @override
+  String get otpSendFailed => 'Could not send the code. Try again.';
 }

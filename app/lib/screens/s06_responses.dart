@@ -9,6 +9,7 @@ import '../core/theme.dart';
 import '../data/models.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
+import '../widgets/problems.dart';
 import '../widgets/parts.dart';
 
 /// Screen 6 · Who accepted. Bids, the bid countdown, "change price" and the
@@ -32,12 +33,22 @@ class _ResponsesScreenState extends State<ResponsesScreen> {
     _load(first: true);
   }
 
+  bool _loaded = false;
+
   Future<void> _load({bool first = false}) async {
     final repo = context.read<AppState>().repo;
-    final job = await repo.myCurrentJob();
-    final all = await repo.responses(job.id);
+    final got = await guard(context, () async {
+      final job = await repo.myCurrentJob();
+      return (job, job == null ? <Responder>[] : await repo.responses(job.id));
+    });
     if (!mounted) return;
     final t = L.of(context);
+    _loaded = true;
+    if (got == null || got.$1 == null) {
+      setState(() => _job = null);
+      return;
+    }
+    final (job, all) = got;
     setState(() {
       _job = job;
       _all = all;
@@ -53,7 +64,11 @@ class _ResponsesScreenState extends State<ResponsesScreen> {
     final state = context.watch<AppState>();
     final s = state.settings;
     final job = _job;
-    if (job == null) return const _Loading();
+    if (job == null) {
+      return _loaded
+          ? NoWorkScreen(farmer: true, title: t.responsesTitle, sub: '')
+          : const LoadingScreen();
+    }
     final bidding = s.flag('feature_bidding');
     final accepted = _all.where((r) => r.status == ResponseStatus.accepted).toList();
     final bids = _all.where((r) => r.status == ResponseStatus.bid).toList();
@@ -107,12 +122,16 @@ class _ResponsesScreenState extends State<ResponsesScreen> {
             _BidRow(
               r: r,
               onYes: () async {
-                await state.repo.acceptBid(job.id, r.workerId);
+                final ok = await guard(context, () async {
+                  await state.repo.acceptBid(job.id, r.workerId);
+                  return true;
+                });
+                if (ok != true) return;
                 await _load();
                 setState(() => _toast = t.bidAccepted(personName(t, r.name)));
               },
               onNo: () async {
-                await state.repo.rejectBid(job.id, r.workerId);
+                await guard(context, () => state.repo.rejectBid(job.id, r.workerId));
                 await _load();
               },
             ),
@@ -157,14 +176,6 @@ class _ResponsesScreenState extends State<ResponsesScreen> {
       ],
     );
   }
-}
-
-class _Loading extends StatelessWidget {
-  const _Loading();
-  @override
-  Widget build(BuildContext context) => const Scaffold(
-      backgroundColor: KmColors.page,
-      body: Center(child: CircularProgressIndicator(color: KmColors.green)));
 }
 
 class _Toast extends StatelessWidget {
@@ -261,12 +272,13 @@ class _PersonRow extends StatelessWidget {
             ),
           ]),
         ),
-        _SquareIcon(
-          icon: KmIcon.phone,
-          label: t.callAria,
-          color: KmColors.green,
-          onTap: () => callPhone(r.phone),
-        ),
+        if (r.phone.isNotEmpty)
+          _SquareIcon(
+            icon: KmIcon.phone,
+            label: t.callAria,
+            color: KmColors.green,
+            onTap: () => callPhone(r.phone),
+          ),
       ]),
     );
   }

@@ -9,6 +9,7 @@ import '../core/theme.dart';
 import '../data/models.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
+import '../widgets/problems.dart';
 
 /// Screen 4 · Job alert: the worker sees the work and accepts with one tap.
 class JobAlertScreen extends StatefulWidget {
@@ -20,13 +21,39 @@ class JobAlertScreen extends StatefulWidget {
 
 class _JobAlertScreenState extends State<JobAlertScreen> {
   JobOffer? _job;
+  bool _loaded = false;
   bool _accepted = false;
+
+  /// The farmer's number, given by the server only after accepting.
+  String _farmerPhone = '';
 
   @override
   void initState() {
     super.initState();
-    context.read<AppState>().repo.loadJobOffers().then((jobs) {
-      if (mounted && jobs.isNotEmpty) setState(() => _job = jobs.first);
+    _load();
+  }
+
+  Future<void> _load() async {
+    final jobs = await guard(context, () => context.read<AppState>().repo.loadJobOffers());
+    if (!mounted) return;
+    setState(() {
+      _loaded = true;
+      _job = (jobs == null || jobs.isEmpty) ? null : jobs.first;
+      _farmerPhone = _job?.farmerPhone ?? '';
+    });
+  }
+
+  Future<void> _accept(AppState state, JobOffer job) async {
+    final ok = await guard(context, () async {
+      await state.repo.acceptJob(job.id);
+      return true;
+    });
+    if (ok != true || !mounted) return;
+    final work = await guard(context, () => state.repo.myWork());
+    if (!mounted) return;
+    setState(() {
+      _accepted = true;
+      if (work != null && work.jobId == job.id) _farmerPhone = work.farmerPhone;
     });
   }
 
@@ -36,16 +63,33 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
     final state = context.watch<AppState>();
     final job = _job;
     if (job == null) {
-      return const Scaffold(
-          backgroundColor: KmColors.page,
-          body: Center(child: CircularProgressIndicator(color: KmColors.green)));
+      if (!_loaded) {
+        return const Scaffold(
+            backgroundColor: KmColors.page,
+            body: Center(child: CircularProgressIndicator(color: KmColors.green)));
+      }
+      return KmScreen(
+        header: KmHeader(title: t.jobAlertTitle, sub: t.jobAlertSub, speak: t.noJobsNear),
+        children: [EmptyState(title: t.noJobsNear, sub: t.noJobsNearSub, icon: KmIcon.bell)],
+        bottom: [
+          BigButton(
+              label: t.tryAgain,
+              height: 64,
+              fontSize: 22,
+              onTap: () {
+                setState(() => _loaded = false);
+                _load();
+              }),
+        ],
+      );
     }
+    final village = state.villageName(job.village);
     final lang = state.lang;
     final wt = state.workType(job.workTypeId);
     final workName = wt?.name(lang) ?? job.workTypeId;
     final when = t.when(job.date, job.startHour, job.startMinute);
     final speak = t.speakJobAlert(workName, t.digits(job.workersNeeded),
-        job.rate.toString(), when, job.village, t.km(job.distanceKm));
+        job.rate.toString(), when, village, t.km(job.distanceKm));
 
     Widget row(KmIcon icon, Widget text) => Row(children: [
           Ico(icon, size: 26, color: KmColors.green),
@@ -102,7 +146,7 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
             const SizedBox(height: 14),
             row(KmIcon.calendar, Text(when, style: rowStyle)),
             const SizedBox(height: 10),
-            row(KmIcon.pin, Text(t.placeKm(job.village, t.km(job.distanceKm)), style: rowStyle)),
+            row(KmIcon.pin, Text(t.placeKm(village, t.km(job.distanceKm)), style: rowStyle)),
             const SizedBox(height: 10),
             row(
               KmIcon.person,
@@ -139,10 +183,7 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
           BigButton(
             label: t.accept,
             icon: KmIcon.check,
-            onTap: () async {
-              await state.repo.acceptJob(job.id);
-              setState(() => _accepted = true);
-            },
+            onTap: () => _accept(state, job),
           ),
         Column(children: [
           Row(children: [
@@ -155,7 +196,7 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
                 color: KmColors.card,
                 textColor: KmColors.green,
                 borderColor: KmColors.green,
-                onTap: () => callPhone(job.farmerPhone),
+                onTap: _farmerPhone.isEmpty ? null : () => callPhone(_farmerPhone),
               ),
             ),
             const SizedBox(width: 12),
@@ -178,8 +219,12 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
                       color: KmColors.neutral,
                       textColor: KmColors.text,
                       onTap: () async {
-                        await state.repo.declineJob(job.id);
-                        if (context.mounted) context.pop();
+                        final ok = await guard(context, () async {
+                          await state.repo.declineJob(job.id);
+                          return true;
+                        });
+                        if (ok != true || !context.mounted) return;
+                        context.canPop() ? context.pop() : context.go('/home');
                       },
                     ),
             ),

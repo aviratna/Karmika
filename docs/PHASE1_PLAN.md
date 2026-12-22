@@ -16,7 +16,7 @@ Marathi text to be checked by a native speaker.
 | 3 | Rest of Phase 1 screens (6, 9, 10, 18–23) + login, sign-up, profile (e-Shram UAN) | done |
 | 4 | Database (Supabase): tables, settings table, no Aadhaar fields | done |
 | 5 | Server rules (start code, 200 m, fake GPS, strikes, auto-accept, rating reveal) | done |
-| 6 | Connect screens to real data | |
+| 6 | Connect screens to real data | done (needs the owner's Supabase steps in `docs/DATABASE.md` to run for real) |
 | 7 | Offline check-in with later sync | |
 | 8 | Push notifications, SMS fallback, SMS receipts | |
 | 9 | Admin website | |
@@ -56,3 +56,16 @@ Marathi text to be checked by a native speaker.
   4. A worker may leave free after the farmer lowers the rate; no answer within 2 hours = released.
   5. The receipt pays the full agreed daily rate, whatever the hours.
   6. A worker the farmer marks absent also gets the no-show strike.
+
+## Step 6 notes
+
+- The app has two modes. Built with the Supabase address and publishable key it uses the real database; without them it uses sample data (web preview, tests, the "test app" download).
+- Every change goes through a server function, so all rules and settings apply. Screen reads use new read functions (`supabase/migrations/20261221000500_app_reads.sql`): the farmer's current job, the workers on it, the worker's current job, the farm pin.
+- The farm pin: made from GPS (or the village) when the farmer first posts work, and moved to where the farmer stands when they press **Start work**, if the GPS is accurate enough (`checkin_max_accuracy_m`).
+- Check-in: the phone checks the code first (no waiting on a typo); the server then checks code, distance, fake GPS, GPS accuracy and time again, and keeps every try.
+- Location is read only at posting, Start work and check-in, never in the background.
+- Phone numbers: a worker sees the farmer's number only after accepting; the farmer sees numbers only of accepted workers.
+- Every screen has an empty state ("no work yet") and plain-language messages for refusals (blocked, job full, too early, too far, no internet...) in all three languages.
+- Sign-up saves the person's "yes" to the privacy text (with its version) in the `consents` table.
+- After **Work finished** the farmer rates each worker who came, one after another; the worker answers the receipt, then rates the farmer.
+- Not yet: saving check-ins made without internet (step 7), SMS codes via MSG91 (step 8), the real village list.

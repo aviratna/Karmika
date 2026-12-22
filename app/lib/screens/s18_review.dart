@@ -9,6 +9,7 @@ import '../core/theme.dart';
 import '../data/models.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
+import '../widgets/problems.dart';
 import '../widgets/parts.dart';
 
 /// Screen 18 · Rate after work. Both sides rate; ratings stay hidden until
@@ -23,17 +24,67 @@ class ReviewScreen extends StatefulWidget {
   State<ReviewScreen> createState() => _ReviewScreenState();
 }
 
+/// One person to rate.
+typedef _Target = ({String jobId, String userId, String name, String workTypeId, int rate});
+
 class _ReviewScreenState extends State<ReviewScreen> {
   Face? _face;
   final _tags = <String>{};
   bool _voice = false;
   bool _sent = false;
+  bool _loaded = false;
+
+  /// Who is still to be rated: the farmer rates each worker who came, one
+  /// after another; the worker rates the farmer.
+  List<_Target> _queue = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final repo = context.read<AppState>().repo;
+    final farmer = widget.from == Side.farmer;
+    final queue = await guard(context, () async {
+      if (farmer) {
+        // Workers with a receipt came and worked (receipts are made at "Work finished").
+        final job = await repo.myCurrentJob();
+        if (job == null) return <_Target>[];
+        return [
+          for (final r in await repo.responses(job.id))
+            if (r.hasReceipt && !r.rated)
+              (jobId: job.id, userId: r.workerId, name: r.name, workTypeId: job.workTypeId, rate: job.rate),
+        ];
+      }
+      final w = await repo.myWork();
+      if (w == null || w.receiptId == null || w.ratedFarmer) return <_Target>[];
+      return [(jobId: w.jobId, userId: w.farmerId, name: w.farmerName, workTypeId: w.workTypeId, rate: w.rate)];
+    });
+    if (!mounted) return;
+    setState(() {
+      _loaded = true;
+      _queue = queue ?? [];
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final t = L.of(context);
     final st = context.watch<AppState>();
     final farmer = widget.from == Side.farmer;
+    if (!_loaded) return const LoadingScreen();
+    if (_queue.isEmpty && !_sent) {
+      return KmScreen(
+        header: KmHeader(title: t.reviewTitle, sub: t.reviewSub, speak: t.allRated),
+        children: [EmptyState(title: t.allRated, sub: '', icon: KmIcon.checkCircle)],
+        bottom: [
+          BigButton(label: t.goBack, height: 60, fontSize: 20, onTap: () => context.go('/home')),
+        ],
+      );
+    }
+    final target = _queue.isEmpty ? null : _queue.first;
     final good = _face == Face.good;
     // Tag ids are stored; the words come from the translation files.
     final tags = farmer
@@ -44,8 +95,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
             ? [('paid_on_time', t.tagWfGood1), ('good_behaviour', t.tagWfGood2), ('water_shade', t.tagWfGood3), ('as_promised', t.tagWfGood4)]
             : [('paid_late', t.tagWfBad1), ('paid_less', t.tagWfBad2), ('extra_work', t.tagWfBad3), ('bad_behaviour', t.tagWfBad4)];
     final tagColor = good ? KmColors.green : KmColors.red;
-    final who = farmer ? personName(t, '1') : t.farmerName('[नाव]');
-    final wt = st.workType('cotton');
+    final who = target == null ? '' : (farmer ? personName(t, target.name) : t.farmerName(target.name));
+    final wt = st.workType(target?.workTypeId ?? '');
 
     Widget face(Face f, KmIcon icon, String label, Color c) {
       final on = _face == f;
@@ -79,12 +130,16 @@ class _ReviewScreenState extends State<ReviewScreen> {
         KmCard(
           padding: const EdgeInsets.all(12),
           child: Row(children: [
-            InitialCircle(farmer ? t.digits(1) : (t.farmerName('').characters.first)),
+            InitialCircle(target == null
+                ? ''
+                : int.tryParse(target.name) != null
+                    ? t.digits(target.name) // sample data: worker "1" → "१"
+                    : (farmer ? target.name : who).characters.first),
             const SizedBox(width: 12),
             Expanded(
               child: TwoLine(
                 t.rateWho(who),
-                '${wt?.name(st.lang) ?? ''} · ${t.money(400)}',
+                '${wt?.name(st.lang) ?? ''} · ${t.money(target?.rate ?? 0)}',
                 style: km(20, weight: w8, height: 1.2),
                 subStyle: km(15, color: KmColors.textSecondary),
               ),
@@ -125,7 +180,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
       ],
       bottom: [
         if (_sent)
-          SuccessBanner(title: t.thanks, sub: t.thanksSub)
+          SuccessBanner(title: farmer ? t.allRated : t.thanks, sub: t.thanksSub)
         else
           BigButton(
             label: t.send,
@@ -142,7 +197,19 @@ class _ReviewScreenState extends State<ReviewScreen> {
   }
 
   Future<void> _send() async {
-    await context.read<AppState>().repo.rate('demo-posted-job', widget.from, _face!, _tags);
-    if (mounted) setState(() => _sent = true);
+    final target = _queue.first;
+    final repo = context.read<AppState>().repo;
+    final ok = await guard(context, () async {
+      await repo.rate(target.jobId, target.userId, _face!, _tags);
+      return true;
+    });
+    if (ok != true || !mounted) return;
+    setState(() {
+      _queue = _queue.sublist(1);
+      _face = null;
+      _tags.clear();
+      _voice = false;
+      _sent = _queue.isEmpty; // else the next worker is shown
+    });
   }
 }

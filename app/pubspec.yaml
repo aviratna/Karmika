@@ -45,6 +45,8 @@ dependencies:
   provider: ^6.1.6
   url_launcher: ^6.3.3
   crypto: ^3.0.8
+  supabase_flutter: ^2.18.5
+  geolocator: ^14.2.0
 
 dev_dependencies:
   flutter_test:

@@ -4,12 +4,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/models.dart';
 import '../data/repository.dart';
 import '../data/settings.dart';
+import 'location.dart';
 
 /// App-wide state: chosen language, rule settings and the list of work types.
 class AppState extends ChangeNotifier {
-  AppState(this.repo);
+  AppState(this.repo, {Locator? locator}) : locator = locator ?? DemoLocator();
 
   final Repository repo;
+
+  /// Reads the phone's GPS (only at check-in, start of work and posting).
+  final Locator locator;
 
   static const supportedLanguages = ['mr', 'hi', 'en'];
   static const _langKey = 'language';
@@ -45,7 +49,20 @@ class AppState extends ChangeNotifier {
     settings = await repo.loadSettings();
     workTypes = await repo.loadWorkTypes();
     villages = await repo.loadVillages();
-    profile = await repo.myProfile();
+    try {
+      profile = await repo.myProfile();
+      if (profile != null) await _loadAlertTypes();
+    } catch (_) {
+      // No internet at start-up: the saved login still works; screens retry.
+    }
+  }
+
+  Future<void> _loadAlertTypes() async {
+    final server = await repo.loadAlertWorkTypes();
+    if (server.isNotEmpty) {
+      alertWorkTypes = server;
+      await _prefs?.setStringList(_alertTypesKey, server.toList());
+    }
   }
 
   /// Where the app opens: language → login → sign-up → home.
@@ -59,7 +76,10 @@ class AppState extends ChangeNotifier {
 
   Future<bool> verifyOtp(String phone, String code) async {
     final ok = await repo.verifyOtp(phone, code);
-    if (ok) profile = await repo.myProfile();
+    if (ok) {
+      profile = await repo.myProfile();
+      await _loadAlertTypes();
+    }
     notifyListeners();
     return ok;
   }
@@ -85,11 +105,14 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Village name in the chosen language. Sample data passes a ready
+  /// name instead of an id; that is shown as it is.
   String villageName(String? id) {
+    if (id == null) return '';
     for (final v in villages) {
-      if (v.id == id) return v.name;
+      if (v.id == id) return v.name(lang);
     }
-    return '';
+    return id;
   }
 
   Future<void> setLanguage(String code) async {

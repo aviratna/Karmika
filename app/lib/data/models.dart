@@ -117,6 +117,10 @@ class PostedJob {
     required this.village,
     required this.startCodeSecret,
     this.bidClosesAt,
+    this.status = 'open',
+    this.pinLat,
+    this.pinLng,
+    this.radiusM = 200,
   });
 
   final String id;
@@ -129,6 +133,10 @@ class PostedJob {
   final String village;
   final String startCodeSecret;
   final DateTime? bidClosesAt;
+  final String status; // open filled started finished
+  final double? pinLat;
+  final double? pinLng;
+  final int radiusM;
 
   DateTime get startsAt =>
       DateTime(date.year, date.month, date.day, startHour, startMinute);
@@ -147,6 +155,8 @@ class Responder {
     required this.phone,
     required this.status,
     this.bidAmount,
+    this.rated = false,
+    this.hasReceipt = false,
   });
 
   final String workerId;
@@ -157,6 +167,12 @@ class Responder {
   final String phone;
   ResponseStatus status;
   final int? bidAmount;
+
+  /// The farmer has already rated this worker for this job.
+  final bool rated;
+
+  /// The worker came and has a receipt (so can be rated).
+  final bool hasReceipt;
 }
 
 /// How a worker was marked present (screen 22).
@@ -235,9 +251,23 @@ class WorkReceipt {
 
 /// A GPS reading compared with the farm pin.
 class FarmFix {
-  FarmFix({required this.distanceM, required this.mocked});
+  FarmFix({required this.distanceM, required this.mocked, this.reading});
   final int distanceM;
   final bool mocked;
+
+  /// The GPS reading this was measured from (sent to the server).
+  final Object? reading;
+}
+
+/// What the server answered to a check-in (see check_in in the server rules).
+class CheckInResult {
+  CheckInResult(this.result, {this.triesLeft});
+
+  /// checked_in, already_in, not_accepted, job_closed, too_early, too_late,
+  /// sync_too_late, fake_gps, weak_gps, too_far, wrong_code, locked
+  final String result;
+  final int? triesLeft;
+  bool get ok => result == 'checked_in' || result == 'already_in';
 }
 
 enum Face { good, ok, bad }
@@ -245,9 +275,53 @@ enum Face { good, ok, bad }
 enum Side { worker, farmer }
 
 class Village {
-  Village(this.id, this.name);
+  Village(this.id, this.names);
   final String id;
-  final String name;
+  final Map<String, String> names; // language code -> name
+  String name(String lang) => names[lang] ?? names['mr'] ?? id;
+}
+
+/// The worker's accepted job (check-in, cancel, receipt, rating).
+class MyWork {
+  MyWork({
+    required this.jobId,
+    required this.workTypeId,
+    required this.startsAt,
+    required this.rate,
+    required this.villageId,
+    required this.status,
+    required this.farmerId,
+    required this.farmerName,
+    required this.farmerRating,
+    required this.farmerPhone,
+    required this.pinLat,
+    required this.pinLng,
+    required this.radiusM,
+    this.checkedInAt,
+    this.needsReconfirm = false,
+    this.receiptId,
+    this.receiptAnswer,
+    this.ratedFarmer = false,
+  });
+  final String jobId;
+  final String workTypeId;
+  final DateTime startsAt;
+  final int rate;
+  final String? villageId;
+  final String status; // open filled started finished
+  final String farmerId;
+  final String farmerName;
+  final double farmerRating;
+  final String farmerPhone;
+  final double pinLat;
+  final double pinLng;
+  final int radiusM;
+  final DateTime? checkedInAt;
+  final bool needsReconfirm;
+  final String? receiptId;
+  final ReceiptAnswer? receiptAnswer;
+  final bool ratedFarmer;
+  bool get finished => status == 'finished';
 }
 
 class UserProfile {

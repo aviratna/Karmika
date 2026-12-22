@@ -9,6 +9,7 @@ import '../core/theme.dart';
 import '../data/models.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
+import '../widgets/problems.dart';
 import '../widgets/parts.dart';
 
 /// Screen 9 · Cancel or reject work with a reason. Worker and farmer see
@@ -38,33 +39,27 @@ class _CancelScreenState extends State<CancelScreen> {
     _load();
   }
 
+  bool _loaded = false;
+
   Future<void> _load() async {
     final st = context.read<AppState>();
-    String workTypeId;
-    int rate;
-    String place;
-    DateTime starts;
-    if (widget.side == Side.farmer) {
-      final j = await st.repo.myCurrentJob();
-      _jobId = j.id;
-      workTypeId = j.workTypeId;
-      rate = j.rate;
-      place = j.village;
-      starts = j.startsAt;
-    } else {
-      final j = (await st.repo.loadJobOffers()).first;
-      _jobId = j.id;
-      workTypeId = j.workTypeId;
-      rate = j.rate;
-      place = j.village;
-      starts = DateTime(j.date.year, j.date.month, j.date.day, j.startHour, j.startMinute);
-    }
+    final job = await guard(context, () async {
+      if (widget.side == Side.farmer) {
+        final j = await st.repo.myCurrentJob();
+        return j == null || j.status == 'finished' ? null : (j.id, j.workTypeId, j.rate, j.village, j.startsAt);
+      }
+      final w = await st.repo.myWork();
+      return w == null || w.finished ? null : (w.jobId, w.workTypeId, w.rate, w.villageId ?? '', w.startsAt);
+    });
     if (!mounted) return;
     setState(() {
-      _startsAt = starts;
-      _workTypeId = workTypeId;
-      _rate = rate;
-      _place = place;
+      _loaded = true;
+      if (job == null) return;
+      _jobId = job.$1;
+      _workTypeId = job.$2;
+      _rate = job.$3;
+      _place = job.$4;
+      _startsAt = job.$5;
     });
   }
 
@@ -74,13 +69,18 @@ class _CancelScreenState extends State<CancelScreen> {
     final st = context.watch<AppState>();
     final s = st.settings;
     final isWorker = widget.side == Side.worker;
+    if (_startsAt == null && !_done) {
+      return _loaded
+          ? NoWorkScreen(farmer: !isWorker, title: t.cancelTitle, sub: t.cancelSub)
+          : const LoadingScreen();
+    }
     final freeH = s.integer('free_cancel_hours');
     final late = _startsAt != null &&
         _startsAt!.difference(DateTime.now()).inMinutes < freeH * 60;
     final starts = _startsAt;
     final work = st.workType(_workTypeId ?? '')?.name(st.lang) ?? '';
     final jobLine = starts == null ? '' : '$work · ${t.when(starts, starts.hour, starts.minute)}';
-    final rateLine = starts == null ? '' : t.rateLine(_place, t.money(_rate));
+    final rateLine = starts == null ? '' : t.rateLine(st.villageName(_place), t.money(_rate));
     final reasons = isWorker
         ? [
             ('home', t.rwHome, t.rwHomeSub),
@@ -153,8 +153,9 @@ class _CancelScreenState extends State<CancelScreen> {
   }
 
   Future<void> _confirm() async {
-    final r = await context.read<AppState>().repo.cancel(_jobId, widget.side, _reason!);
-    if (!mounted) return;
+    final repo = context.read<AppState>().repo;
+    final r = await guard(context, () => repo.cancel(_jobId, widget.side, _reason!));
+    if (r == null || !mounted) return;
     setState(() {
       _done = true;
       _strike = r.strikeGiven;

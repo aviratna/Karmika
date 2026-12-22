@@ -945,5 +945,89 @@
   "nameHint": "Type or ask a helper to type",
   "consentNeeded": "Tick the box to continue",
   "eshramSaved": "e-Shram number saved",
-  "accountDeleted": "Your account and data are deleted"
+  "accountDeleted": "Your account and data are deleted",
+  "errNetwork": "No internet. Try again.",
+  "errNetworkSub": "",
+  "errBlocked": "Your account is blocked for now",
+  "errBlockedSub": "",
+  "errJobFull": "This work already has enough workers",
+  "errJobFullSub": "",
+  "errJobClosed": "This work is closed",
+  "errJobClosedSub": "",
+  "errLimits": "Please check the numbers",
+  "errLimitsSub": "",
+  "errTimePassed": "That time has passed. Choose another day.",
+  "errTimePassedSub": "",
+  "errTooEarlyStart": "Too early. You can start {h} hours before the work time.",
+  "@errTooEarlyStart": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      }
+    }
+  },
+  "errTooEarlyStartSub": "",
+  "@errTooEarlyStartSub": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      }
+    }
+  },
+  "errNotYours": "This is not your work",
+  "errNotYoursSub": "",
+  "errGeneric": "Something went wrong. Try again.",
+  "errGenericSub": "",
+  "errNeedLocation": "Turn on location so we can mark your farm",
+  "errNeedLocationSub": "",
+  "gpsOff": "Location (GPS) is off or not allowed",
+  "gpsOffSub": "Turn it on, then press Try again",
+  "tryAgain": "Try again",
+  "gpsWeak": "GPS is weak. Step into the open and try again.",
+  "gpsWeakSub": "",
+  "checkinTooEarly": "Check-in opens {h} hours before work",
+  "@checkinTooEarly": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      }
+    }
+  },
+  "checkinTooEarlySub": "",
+  "@checkinTooEarlySub": {
+    "placeholders": {
+      "h": {
+        "type": "String"
+      }
+    }
+  },
+  "checkinTooLate": "Too late to check in. Ask the farmer to mark you.",
+  "checkinTooLateSub": "",
+  "noWorkFarmer": "You have not asked for workers yet",
+  "noWorkFarmerSub": "Press below to ask for workers",
+  "noWorkWorker": "You have no accepted work right now",
+  "noWorkWorkerSub": "Work alerts will come on your phone",
+  "noJobsNear": "No new work near you right now",
+  "noJobsNearSub": "We will tell you when work comes",
+  "rateLowered": "The farmer lowered the rate to {rate}. Will you still come?",
+  "@rateLowered": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "rateLoweredSub": "",
+  "@rateLoweredSub": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "stillComing": "Yes, I will still come",
+  "receiptNotYet": "The farmer has not finished the work yet",
+  "receiptNotYetSub": "",
+  "allRated": "All ratings given. Thank you!",
+  "otpSendFailed": "Could not send the code. Try again."
 }

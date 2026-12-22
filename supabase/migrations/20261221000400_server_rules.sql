@@ -336,7 +336,12 @@ end $$;
 -- ---------------------------------------------------------------------
 -- Starting work and check-in (screens 20 and 21)
 -- ---------------------------------------------------------------------
-create or replace function public.start_work(p_job uuid) returns text
+-- The farmer starts work standing in the farm: the phone's GPS becomes the
+-- farm pin that check-ins are measured from (when it is accurate enough).
+create or replace function public.start_work(
+  p_job uuid, p_lat double precision default null, p_lng double precision default null,
+  p_accuracy_m integer default null)
+returns text
 language plpgsql security definer set search_path = '' as $$
 declare
   me uuid := public._me();
@@ -351,6 +356,12 @@ begin
   end if;
   if now() < j.starts_at - make_interval(mins => public.setting_int('checkin_early_minutes')) then
     raise exception 'too early' using errcode = 'KM010';
+  end if;
+  if p_lat is not null and p_lng is not null
+     and coalesce(p_accuracy_m, 0) <= public.setting_int('checkin_max_accuracy_m') then
+    update public.places
+       set location = extensions.st_setsrid(extensions.st_makepoint(p_lng, p_lat), 4326)::extensions.geography
+     where id = j.place_id;
   end if;
   if j.status <> 'started' then
     update public.jobs set status = 'started', started_at = now() where id = p_job;
@@ -779,7 +790,7 @@ grant execute on function
   public.reconfirm_job(uuid),
   public.cancel_my_place(uuid, text),
   public.cancel_job(uuid, text),
-  public.start_work(uuid),
+  public.start_work(uuid, double precision, double precision, integer),
   public.check_in(uuid, text, double precision, double precision, integer, boolean, timestamptz),
   public.mark_attendance(uuid, uuid, boolean),
   public.confirm_attendance(uuid),

@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:kaam_mitra/core/app_state.dart';
+import 'package:kaam_mitra/core/start_code.dart';
+import 'package:kaam_mitra/data/errors.dart';
 import 'package:kaam_mitra/data/models.dart';
 import 'package:kaam_mitra/data/repository.dart';
 import 'package:kaam_mitra/main.dart';
@@ -73,5 +75,45 @@ void main() {
     await _start(tester, {'flutter.language': 'en'}, signedIn: true);
     await open(tester, '/cancel?side=worker');
     expect(find.textContaining('₹400/day'), findsOneWidget);
+  });
+
+  testWidgets('worker checks in with the farmer\'s code', (tester) async {
+    final state = await _start(tester, {'flutter.language': 'en'}, signedIn: true);
+    // Load the sample job file once outside the test clock (it is then cached).
+    final work = await tester.runAsync(() => state.repo.myWork());
+    GoRouter.of(tester.element(find.byType(Scaffold).first)).go('/check-in');
+    // The screen loads the job and reads GPS (real async work), so let it run.
+    for (var i = 0; i < 20 && find.text('You are near the farm ✓').evaluate().isEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('You are near the farm ✓'), findsOneWidget);
+    final s = state.settings;
+    final secret = await tester.runAsync(() => state.repo.startCodeSecretFor(work!.jobId));
+    final code = StartCode(
+      secret: secret!,
+      length: s.integer('start_code_length'),
+      windowMinutes: s.integer('start_code_rotate_minutes'),
+      graceWindows: s.integer('start_code_grace_windows'),
+      maxNew: s.integer('start_code_max_new'),
+    ).codeAt(DateTime.now());
+    for (final d in code.split('')) {
+      await tester.tap(find.text(d).last);
+      await tester.pump();
+    }
+    for (var i = 0; i < 20 && find.text('Checked in!').evaluate().isEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('Checked in!'), findsOneWidget);
+  });
+
+  test('server refusals become the right message type', () {
+    expect(KmError.fromCode('KM002', 'blocked'), KmProblem.blocked);
+    expect(KmError.fromCode('KM004', 'job full'), KmProblem.notOpen);
+    expect(KmError.fromCode('KM003', 'need a location for the farm'), KmProblem.needLocation);
+    expect(KmError.fromCode('KM003', 'unknown work type'), KmProblem.limits);
+    expect(KmError.fromCode('KM010', 'too early'), KmProblem.wrongTime);
+    expect(KmError.fromCode('23505', 'duplicate'), KmProblem.other);
   });
 }

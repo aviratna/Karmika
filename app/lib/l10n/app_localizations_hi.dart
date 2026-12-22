@@ -1274,4 +1274,144 @@ class LHi extends L {
 
   @override
   String get accountDeleted => 'आपका खाता और जानकारी हटा दी गई';
+
+  @override
+  String get errNetwork => 'इंटरनेट नहीं है. फिर से कोशिश करें.';
+
+  @override
+  String get errNetworkSub => 'No internet. Try again.';
+
+  @override
+  String get errBlocked => 'आपका खाता अभी बंद है';
+
+  @override
+  String get errBlockedSub => 'Your account is blocked for now';
+
+  @override
+  String get errJobFull => 'इस काम के लिए मज़दूर पूरे हो गए';
+
+  @override
+  String get errJobFullSub => 'This work already has enough workers';
+
+  @override
+  String get errJobClosed => 'यह काम बंद हो गया है';
+
+  @override
+  String get errJobClosedSub => 'This work is closed';
+
+  @override
+  String get errLimits => 'अंक जाँचें';
+
+  @override
+  String get errLimitsSub => 'Please check the numbers';
+
+  @override
+  String get errTimePassed => 'यह समय निकल गया. दूसरा दिन चुनें.';
+
+  @override
+  String get errTimePassedSub => 'That time has passed. Choose another day.';
+
+  @override
+  String errTooEarlyStart(String h) {
+    return 'अभी जल्दी है. काम के $h घंटे पहले से शुरू कर सकते हैं.';
+  }
+
+  @override
+  String errTooEarlyStartSub(String h) {
+    return 'Too early. You can start $h hours before the work time.';
+  }
+
+  @override
+  String get errNotYours => 'यह आपका काम नहीं है';
+
+  @override
+  String get errNotYoursSub => 'This is not your work';
+
+  @override
+  String get errGeneric => 'कुछ गलत हुआ. फिर से कोशिश करें.';
+
+  @override
+  String get errGenericSub => 'Something went wrong. Try again.';
+
+  @override
+  String get errNeedLocation => 'खेत तय करने के लिए लोकेशन (GPS) चालू करें';
+
+  @override
+  String get errNeedLocationSub => 'Turn on location so we can mark your farm';
+
+  @override
+  String get gpsOff => 'लोकेशन (GPS) बंद है';
+
+  @override
+  String get gpsOffSub => 'Turn it on, then press Try again';
+
+  @override
+  String get tryAgain => 'फिर से कोशिश करें';
+
+  @override
+  String get gpsWeak => 'GPS कमज़ोर है. खुली जगह जाकर फिर कोशिश करें.';
+
+  @override
+  String get gpsWeakSub => 'GPS is weak. Step into the open and try again.';
+
+  @override
+  String checkinTooEarly(String h) {
+    return 'काम के $h घंटे पहले हाज़िरी शुरू होती है';
+  }
+
+  @override
+  String checkinTooEarlySub(String h) {
+    return 'Check-in opens $h hours before work';
+  }
+
+  @override
+  String get checkinTooLate =>
+      'हाज़िरी का समय निकल गया. किसान से हाज़िर करने को कहें.';
+
+  @override
+  String get checkinTooLateSub =>
+      'Too late to check in. Ask the farmer to mark you.';
+
+  @override
+  String get noWorkFarmer => 'आपने अभी मज़दूर नहीं माँगे';
+
+  @override
+  String get noWorkFarmerSub => 'Press below to ask for workers';
+
+  @override
+  String get noWorkWorker => 'अभी आपका कोई स्वीकार किया काम नहीं है';
+
+  @override
+  String get noWorkWorkerSub => 'Work alerts will come on your phone';
+
+  @override
+  String get noJobsNear => 'आस-पास अभी नया काम नहीं है';
+
+  @override
+  String get noJobsNearSub => 'We will tell you when work comes';
+
+  @override
+  String rateLowered(String rate) {
+    return 'किसान ने रेट $rate कर दिया. क्या फिर भी आएँगे?';
+  }
+
+  @override
+  String rateLoweredSub(String rate) {
+    return 'The farmer lowered the rate to $rate. Will you still come?';
+  }
+
+  @override
+  String get stillComing => 'हाँ, मंज़ूर है';
+
+  @override
+  String get receiptNotYet => 'किसान ने अभी काम खत्म नहीं किया';
+
+  @override
+  String get receiptNotYetSub => 'The farmer has not finished the work yet';
+
+  @override
+  String get allRated => 'सारी रेटिंग दे दी. धन्यवाद!';
+
+  @override
+  String get otpSendFailed => 'कोड नहीं भेज सके. फिर से कोशिश करें.';
 }

@@ -2,10 +2,15 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import 'package:supabase_flutter/supabase_flutter.dart';
+
 import 'core/app_state.dart';
+import 'core/config.dart';
+import 'core/location.dart';
 import 'core/speech.dart';
 import 'core/theme.dart';
 import 'data/repository.dart';
+import 'data/supabase_repository.dart';
 import 'l10n/app_localizations.dart';
 import 'data/models.dart';
 import 'screens/login.dart';
@@ -28,7 +33,13 @@ import 'screens/s23_receipt.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final state = AppState(DemoRepository());
+  final AppState state;
+  if (AppConfig.useSupabase) {
+    await Supabase.initialize(url: AppConfig.supabaseUrl, publishableKey: AppConfig.supabaseKey);
+    state = AppState(SupabaseRepository(Supabase.instance.client), locator: DeviceLocator());
+  } else {
+    state = AppState(DemoRepository());
+  }
   await state.load();
   runApp(ChangeNotifierProvider.value(value: state, child: KaamMitraApp(state: state)));
 }
@@ -63,8 +74,10 @@ class _KaamMitraAppState extends State<KaamMitraApp> {
           builder: (_, s) => NoShowScreen(previewBlocked: s.uri.queryParameters['preview'] == 'blocked')),
       GoRoute(
           path: '/review',
-          builder: (_, s) => ReviewScreen(
-              from: s.uri.queryParameters['from'] == 'worker' ? Side.worker : Side.farmer)),
+          builder: (_, s) {
+            final from = s.uri.queryParameters['from'] == 'worker' ? Side.worker : Side.farmer;
+            return ReviewScreen(key: ValueKey(from), from: from);
+          }),
       GoRoute(path: '/help', builder: (_, _) => const HelpScreen()),
       GoRoute(path: '/start-code', builder: (_, _) => const StartCodeScreen()),
       GoRoute(path: '/check-in', builder: (_, _) => const CheckInScreen()),
