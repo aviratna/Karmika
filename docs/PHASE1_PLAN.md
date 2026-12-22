@@ -19,7 +19,7 @@ Marathi text to be checked by a native speaker.
 | 6 | Connect screens to real data | done (needs the owner's Supabase steps in `docs/DATABASE.md` to run for real) |
 | 7 | Offline check-in with later sync | |
 | 8 | Push notifications, SMS fallback, SMS receipts | |
-| 9 | Admin website | |
+| 9 | Admin website | stats page done (`docs/ADMIN.md`); complaints, disputes, users and settings screens to come |
 | 10 | Privacy: consent screens, delete account | |
 | 11 | Android test build and field-test checklist | |
 
@@ -75,3 +75,13 @@ Marathi text to be checked by a native speaker.
 - `https://aviratna.github.io/Karmika/`: info page in Marathi, Hindi and English (who it is for, how it works, features, help for people without a smartphone, privacy), with the Android download and a link to the web app.
 - `https://aviratna.github.io/Karmika/app/`: the app in the browser, on the real database. Work alerts while closed need the Android app.
 - Published from main by the **Website** workflow; the Android download is refreshed by **App build** on main.
+
+## Added on request (December 2026)
+
+- 29 kinds of work in 5 groups (farm, driving, building and labour, home and shop, other),
+  with "Other work" where the farmer types or says the work and a few details.
+- Village search with a forgiving match (ण/न, ळ/ल, ी/ि mix-ups and close spellings) and
+  "my village is not in the list".
+- Speak-to-type on text boxes with Sarvam AI through our server (daily limit is a setting);
+  the phone's own recognition is used only until Sarvam is set up.
+- Admin stats page.

@@ -34,10 +34,14 @@ import 'screens/s23_receipt.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final AppState state;
+  late final AppState state;
   if (AppConfig.useSupabase) {
     await Supabase.initialize(url: AppConfig.supabaseUrl, publishableKey: AppConfig.supabaseKey);
-    state = AppState(SupabaseRepository(Supabase.instance.client), locator: DeviceLocator(), voice: DeviceVoice());
+    state = AppState(SupabaseRepository(Supabase.instance.client),
+        locator: DeviceLocator(),
+        // Sarvam AI through our server; the limit on recording length is a setting.
+        voice: SarvamVoice(Supabase.instance.client,
+            maxSeconds: () => state.settings.integer('speech_max_seconds')));
   } else {
     state = AppState(DemoRepository(), voice: DeviceVoice());
   }

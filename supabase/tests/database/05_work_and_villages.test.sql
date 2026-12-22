@@ -1,6 +1,6 @@
 -- More kinds of work, "Other work" with the farmer's own words, village search.
 begin;
-select plan(13);
+select plan(17);
 
 insert into auth.users (id, phone) values
   ('00000000-0000-0000-0000-0000000000f5', '919800000500'),  -- farmer
@@ -53,10 +53,21 @@ select is((select array_agg(id order by id) from public.search_villages('हि�
 select is((select id from public.search_villages('hing') limit 1), 'v2',
   'English search, names starting with the text first');
 select is((select count(*)::int from public.search_villages('   ')), 0, 'empty search finds nothing');
+select is((select id from public.search_villages('हिंगनघाट') limit 1), 'v2',
+  'a common spelling mix-up (न for ण) still finds the village');
+select is((select id from public.search_villages('hinganghaat') limit 1), 'v2',
+  'a close English spelling still finds the village');
 
 -- A village not in the list can be typed.
 select lives_ok($$ update public.profiles set village_other = 'Nava gaon'
   where id = '00000000-0000-0000-0000-0000000000a5' $$, 'a person can type a village that is not listed');
+
+-- Speak-to-type: a daily limit per person (setting speech_max_per_day).
+reset role;
+update public.settings set value = '2' where key = 'speech_max_per_day';
+select pg_temp.act_as('00000000-0000-0000-0000-0000000000a5');
+select is(array[public.speech_take_turn(), public.speech_take_turn()], array[true, true], 'two uses allowed');
+select is(public.speech_take_turn(), false, 'the third use today is refused');
 
 select * from finish();
 rollback;

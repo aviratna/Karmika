@@ -33,6 +33,16 @@ class AppState extends ChangeNotifier {
   /// Null when the device refuses local storage; choices then last only
   /// until the app is closed.
   SharedPreferences? _prefs;
+
+  /// The person agreed (once) that speak-to-type sends their voice to the
+  /// speech service.
+  bool voiceAgreed = false;
+  static const _voiceKey = 'voice_agreed';
+
+  Future<void> agreeToVoice() async {
+    voiceAgreed = true;
+    await _prefs?.setBool(_voiceKey, true);
+  }
   String? _language;
   late Settings settings;
   List<WorkType> workTypes = const [];
@@ -57,6 +67,7 @@ class AppState extends ChangeNotifier {
     }
     _language = _prefs?.getString(_langKey);
     alertWorkTypes = (_prefs?.getStringList(_alertTypesKey) ?? const []).toSet();
+    voiceAgreed = _prefs?.getBool(_voiceKey) ?? false;
     settings = await repo.loadSettings();
     workTypes = await repo.loadWorkTypes();
     villages = await repo.loadVillages();

@@ -1516,4 +1516,46 @@ class LMr extends L {
   @override
   String get villageNoMatch =>
       'गाव सापडले नाही. नाव तपासा किंवा लिहिलेले नाव वापरा.';
+
+  @override
+  String get voiceThinking => 'तुम्ही काय बोललात ते समजून घेत आहे…';
+
+  @override
+  String get voiceLimit => 'आजचे बोलून लिहिणे संपले. कृपया टाइप करा.';
+
+  @override
+  String get voiceLimitSub => 'Speaking is used up for today. Please type.';
+
+  @override
+  String get voiceNoSpeech => 'काही ऐकू आले नाही. माईक दाबून पुन्हा बोला.';
+
+  @override
+  String get voiceNoSpeechSub =>
+      'Could not hear you. Tap the mic and speak again.';
+
+  @override
+  String get voiceNetwork => 'आता इंटरनेट नाही. कृपया टाइप करा.';
+
+  @override
+  String get voiceNetworkSub => 'No internet right now. Please type.';
+
+  @override
+  String get voiceConsentTitle => 'टाइप करण्याऐवजी बोलायचे?';
+
+  @override
+  String get voiceConsentTitleSub => 'Speak instead of typing?';
+
+  @override
+  String get voiceConsentBody =>
+      'तुमचा आवाज फक्त शब्दात बदलण्यासाठी Sarvam AI या भारतीय कंपनीकडे पाठवला जातो. काम मित्र तुमचा आवाज साठवत नाही. पुढे जाण्याआधी शब्द तपासा.';
+
+  @override
+  String get voiceConsentBodySub =>
+      'Your voice goes to Sarvam AI (India) only to turn it into words. We do not keep it.';
+
+  @override
+  String get voiceConsentYes => 'हो, बोलतो';
+
+  @override
+  String get voiceConsentNo => 'नको, टाइप करतो';
 }

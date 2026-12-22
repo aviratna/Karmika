@@ -47,7 +47,14 @@ insert into public.settings (key, value, description, min_value, max_value) valu
   ('offline_sync_max_hours', '24'::jsonb, 'An offline check-in may reach the server up to N hours later', 1, 72),
   ('farmer_late_cancel_strikes', '0'::jsonb, 'Strikes for a farmer who cancels late (0 = none)', 0, 3),
   ('reconfirm_hours', '2'::jsonb, 'Workers have N hours to re-confirm after the rate is lowered', 1, 24),
-  ('checkin_max_accuracy_m', '100'::jsonb, 'Refuse check-in if the GPS is less accurate than N metres', 20, 1000)
+  ('checkin_max_accuracy_m', '100'::jsonb, 'Refuse check-in if the GPS is less accurate than N metres', 20, 1000),
+  ('admin_attention_min_workers', '10'::jsonb, 'Stats: flag an area only once it asked for N+ workers', 1, 1000),
+  ('admin_attention_fill_pct', '70'::jsonb, 'Stats: flag an area when under N% of asked workers were found', 1, 100),
+  ('admin_attention_noshow_pct', '10'::jsonb, 'Stats: flag an area when over N% of found workers did not come', 1, 100),
+  ('admin_attention_complaints', '3'::jsonb, 'Stats: flag an area with N+ complaints in the period', 1, 1000),
+  ('admin_growth_pct', '50'::jsonb, 'Stats: an area is growing when jobs rose N%+ over the previous period', 1, 1000),
+  ('speech_max_seconds', '15'::jsonb, 'Longest recording for speak-to-type (seconds)', 3, 29),
+  ('speech_max_per_day', '60'::jsonb, 'Speak-to-type uses per person per day (Sarvam AI costs money)', 0, 1000)
 on conflict (key) do nothing;
 
 insert into public.work_types (id, name_mr, name_hi, name_en, short_mr, short_hi, short_en, icon, category, sort, grp) values

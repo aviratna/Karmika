@@ -132,6 +132,10 @@ void main() {
     await tester.pumpAndSettle();
     // The test microphone "hears" हिंगणघाट.
     await tester.tap(find.bySemanticsLabel('Speak to type').first);
+    await tester.pumpAndSettle();
+    // First use: the app says where the voice goes and asks.
+    expect(find.textContaining('Sarvam AI'), findsOneWidget);
+    await tester.tap(find.text('Yes, speak'));
     await waitFor(tester, find.text('Hinganghat'));
     expect(find.text('Hinganghat'), findsOneWidget);
     expect(find.text('Wadner'), findsOneWidget, reason: 'same taluka');

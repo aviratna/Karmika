@@ -1517,4 +1517,46 @@ class LHi extends L {
   @override
   String get villageNoMatch =>
       'गाँव नहीं मिला. नाम जाँचें या लिखा हुआ नाम इस्तेमाल करें.';
+
+  @override
+  String get voiceThinking => 'आपने क्या कहा, समझ रहे हैं…';
+
+  @override
+  String get voiceLimit => 'आज का बोलकर लिखना ख़त्म. कृपया टाइप करें.';
+
+  @override
+  String get voiceLimitSub => 'Speaking is used up for today. Please type.';
+
+  @override
+  String get voiceNoSpeech => 'कुछ सुनाई नहीं दिया. माइक दबाकर फिर बोलें.';
+
+  @override
+  String get voiceNoSpeechSub =>
+      'Could not hear you. Tap the mic and speak again.';
+
+  @override
+  String get voiceNetwork => 'अभी इंटरनेट नहीं है. कृपया टाइप करें.';
+
+  @override
+  String get voiceNetworkSub => 'No internet right now. Please type.';
+
+  @override
+  String get voiceConsentTitle => 'टाइप करने की जगह बोलें?';
+
+  @override
+  String get voiceConsentTitleSub => 'Speak instead of typing?';
+
+  @override
+  String get voiceConsentBody =>
+      'आपकी आवाज़ सिर्फ़ शब्दों में बदलने के लिए Sarvam AI नाम की भारतीय कंपनी को भेजी जाती है. काम मित्र आपकी आवाज़ नहीं रखता. आगे बढ़ने से पहले शब्द जाँच लें.';
+
+  @override
+  String get voiceConsentBodySub =>
+      'Your voice goes to Sarvam AI (India) only to turn it into words. We do not keep it.';
+
+  @override
+  String get voiceConsentYes => 'हाँ, बोलूँगा';
+
+  @override
+  String get voiceConsentNo => 'नहीं, टाइप करूँगा';
 }

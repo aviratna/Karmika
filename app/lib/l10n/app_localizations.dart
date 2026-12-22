@@ -2749,6 +2749,84 @@ abstract class L {
   /// In en, this message translates to:
   /// **'No village found. Check the spelling or use the name as typed.'**
   String get villageNoMatch;
+
+  /// No description provided for @voiceThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Understanding what you said…'**
+  String get voiceThinking;
+
+  /// No description provided for @voiceLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaking is used up for today. Please type.'**
+  String get voiceLimit;
+
+  /// No description provided for @voiceLimitSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get voiceLimitSub;
+
+  /// No description provided for @voiceNoSpeech.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not hear you. Tap the mic and speak again.'**
+  String get voiceNoSpeech;
+
+  /// No description provided for @voiceNoSpeechSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get voiceNoSpeechSub;
+
+  /// No description provided for @voiceNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet right now. Please type.'**
+  String get voiceNetwork;
+
+  /// No description provided for @voiceNetworkSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get voiceNetworkSub;
+
+  /// No description provided for @voiceConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak instead of typing?'**
+  String get voiceConsentTitle;
+
+  /// No description provided for @voiceConsentTitleSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get voiceConsentTitleSub;
+
+  /// No description provided for @voiceConsentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your voice is sent to Sarvam AI, an Indian company, only to turn it into words. Kaam Mitra does not keep your voice. Always check the words before you continue.'**
+  String get voiceConsentBody;
+
+  /// No description provided for @voiceConsentBodySub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get voiceConsentBodySub;
+
+  /// No description provided for @voiceConsentYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, speak'**
+  String get voiceConsentYes;
+
+  /// No description provided for @voiceConsentNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No, I will type'**
+  String get voiceConsentNo;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

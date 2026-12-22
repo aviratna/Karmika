@@ -1516,4 +1516,45 @@ class LEn extends L {
   @override
   String get villageNoMatch =>
       'No village found. Check the spelling or use the name as typed.';
+
+  @override
+  String get voiceThinking => 'Understanding what you said…';
+
+  @override
+  String get voiceLimit => 'Speaking is used up for today. Please type.';
+
+  @override
+  String get voiceLimitSub => '';
+
+  @override
+  String get voiceNoSpeech =>
+      'Could not hear you. Tap the mic and speak again.';
+
+  @override
+  String get voiceNoSpeechSub => '';
+
+  @override
+  String get voiceNetwork => 'No internet right now. Please type.';
+
+  @override
+  String get voiceNetworkSub => '';
+
+  @override
+  String get voiceConsentTitle => 'Speak instead of typing?';
+
+  @override
+  String get voiceConsentTitleSub => '';
+
+  @override
+  String get voiceConsentBody =>
+      'Your voice is sent to Sarvam AI, an Indian company, only to turn it into words. Kaam Mitra does not keep your voice. Always check the words before you continue.';
+
+  @override
+  String get voiceConsentBodySub => '';
+
+  @override
+  String get voiceConsentYes => 'Yes, speak';
+
+  @override
+  String get voiceConsentNo => 'No, I will type';
 }

@@ -49,5 +49,12 @@
   "offline_sync_max_hours": 24,
   "farmer_late_cancel_strikes": 0,
   "reconfirm_hours": 2,
-  "checkin_max_accuracy_m": 100
+  "checkin_max_accuracy_m": 100,
+  "admin_attention_min_workers": 10,
+  "admin_attention_fill_pct": 70,
+  "admin_attention_noshow_pct": 10,
+  "admin_attention_complaints": 3,
+  "admin_growth_pct": 50,
+  "speech_max_seconds": 15,
+  "speech_max_per_day": 60
 }

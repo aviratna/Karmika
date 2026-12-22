@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../core/app_state.dart';
 import '../core/icons.dart';
 import '../core/theme.dart';
+import '../core/voice.dart';
 import '../data/models.dart';
 import '../l10n/app_localizations.dart';
 import 'common.dart';
@@ -108,6 +109,7 @@ class _VillagePickerState extends State<VillagePicker> {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       VoiceTextField(
         controller: _q,
+        kind: VoiceKind.village,
         hint: t.villageSearchHint,
         maxLength: 60,
         onChanged: _typed,

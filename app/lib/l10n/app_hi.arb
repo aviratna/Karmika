@@ -439,5 +439,18 @@
   "villageNotFound": "गाँव सूची में नहीं है?",
   "villageUseTyped": "“{name}” मेरा गाँव है",
   "villageChange": "गाँव बदलें",
-  "villageNoMatch": "गाँव नहीं मिला. नाम जाँचें या लिखा हुआ नाम इस्तेमाल करें."
+  "villageNoMatch": "गाँव नहीं मिला. नाम जाँचें या लिखा हुआ नाम इस्तेमाल करें.",
+  "voiceThinking": "आपने क्या कहा, समझ रहे हैं…",
+  "voiceLimit": "आज का बोलकर लिखना ख़त्म. कृपया टाइप करें.",
+  "voiceLimitSub": "Speaking is used up for today. Please type.",
+  "voiceNoSpeech": "कुछ सुनाई नहीं दिया. माइक दबाकर फिर बोलें.",
+  "voiceNoSpeechSub": "Could not hear you. Tap the mic and speak again.",
+  "voiceNetwork": "अभी इंटरनेट नहीं है. कृपया टाइप करें.",
+  "voiceNetworkSub": "No internet right now. Please type.",
+  "voiceConsentTitle": "टाइप करने की जगह बोलें?",
+  "voiceConsentTitleSub": "Speak instead of typing?",
+  "voiceConsentBody": "आपकी आवाज़ सिर्फ़ शब्दों में बदलने के लिए Sarvam AI नाम की भारतीय कंपनी को भेजी जाती है. काम मित्र आपकी आवाज़ नहीं रखता. आगे बढ़ने से पहले शब्द जाँच लें.",
+  "voiceConsentBodySub": "Your voice goes to Sarvam AI (India) only to turn it into words. We do not keep it.",
+  "voiceConsentYes": "हाँ, बोलूँगा",
+  "voiceConsentNo": "नहीं, टाइप करूँगा"
 }

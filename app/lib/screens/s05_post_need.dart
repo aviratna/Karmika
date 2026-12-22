@@ -6,6 +6,7 @@ import '../core/app_state.dart';
 import '../core/format.dart';
 import '../core/icons.dart';
 import '../core/theme.dart';
+import '../core/voice.dart';
 import '../data/models.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
@@ -140,6 +141,7 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
           StepLabel(t.otherWhat, t.otherWhatSub),
           VoiceTextField(
             controller: _title,
+            kind: VoiceKind.work,
             hint: t.otherWhatHint,
             maxLength: 60,
             onChanged: (_) => _set(() {}),

@@ -1,0 +1,46 @@
+# Sends the server functions in supabase/functions to the real Supabase
+# project (today: speech-to-text, for speak-to-type with Sarvam AI).
+# Runs ONLY when someone presses "Run workflow" on GitHub
+# (Actions tab → "Functions deploy").
+#
+# Needs: the repository variable SUPABASE_URL (already set for the app) and
+# the repository secret SUPABASE_ACCESS_TOKEN (a Supabase access token, see
+# docs/ADMIN.md). The Sarvam key is NOT here: it is saved in Supabase itself
+# (Edge Functions → Secrets → SARVAM_API_KEY).
+name: Functions deploy
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 3.7.0
+
+      - name: Check the settings are there
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then
+            echo "::error::Add the SUPABASE_ACCESS_TOKEN secret first (see docs/ADMIN.md)."
+            exit 1
+          fi
+          ref=$(echo "$SUPABASE_URL" | sed -E 's#^https://([a-z0-9]+)\.supabase\.co/?$#\1#')
+          if ! echo "$ref" | grep -Eq '^[a-z0-9]{20}$'; then
+            echo "::error::The SUPABASE_URL variable should look like https://xxxxxxxxxxxxxxxxxxxx.supabase.co"
+            exit 1
+          fi
+          echo "PROJECT_REF=$ref" >> "$GITHUB_ENV"
+
+      # The function checks the login itself (it asks the database), so the
+      # gateway's own token check is switched off.
+      - name: Send speech-to-text
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: supabase functions deploy speech-to-text --project-ref "$PROJECT_REF" --use-api --no-verify-jwt

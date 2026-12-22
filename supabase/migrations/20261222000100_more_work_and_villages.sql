@@ -165,7 +165,7 @@ language sql stable security definer set search_path = '' as $$
 $$;
 
 -- ---------------------------------------------------------------------
--- 3. Villages: Marathi taluka / district, official codes, search
+-- 3. Villages: Marathi taluka / district, official codes, forgiving search
 -- ---------------------------------------------------------------------
 alter table public.villages
   add column taluka_mr   text not null default '',
@@ -173,22 +173,43 @@ alter table public.villages
   add column lgd_code    integer unique,
   add column census_code integer;
 
--- Finds villages whose Marathi, Hindi or English name (or taluka) contains
--- the typed text. Names starting with it come first, then shorter names.
+-- Forgiving search: letters people often mix up count as the same
+-- (ण/न, ळ/ल, ी/ि, ू/ु, ँ/ं, ऱ/र), and close spellings still match
+-- (trigram similarity), so "हिंगनघाट" or "hinganghaat" finds हिंगणघाट.
+create extension if not exists pg_trgm with schema extensions;
+
+create function public._loose(t text) returns text
+language sql immutable set search_path = '' as $$
+  select lower(translate(coalesce(t, ''), 'णळीूँऱ', 'नलिुंर'))
+$$;
+
+-- Finds villages by any part of their Marathi, Hindi or English name (or
+-- the start of the taluka), or by a close spelling. Exact starts first,
+-- then the closest spellings.
 create function public.search_villages(p_q text, p_limit integer default 30)
 returns table (id text, name_mr text, name_hi text, name_en text,
                taluka text, taluka_mr text, district text, district_mr text)
-language sql stable set search_path = '' as $$
-  with q as (select lower(btrim(coalesce(p_q, ''))) as t)
-  select v.id, v.name_mr, v.name_hi, v.name_en, v.taluka, v.taluka_mr, v.district, v.district_mr
-    from public.villages v, q
-   where v.active and char_length(q.t) >= 1
-     and (lower(v.name_en) like '%' || q.t || '%' or v.name_mr like '%' || q.t || '%'
-          or v.name_hi like '%' || q.t || '%' or lower(v.taluka) like q.t || '%'
-          or v.taluka_mr like q.t || '%')
-   order by (lower(v.name_en) like q.t || '%' or v.name_mr like q.t || '%'
-             or v.name_hi like q.t || '%') desc,
-            char_length(v.name_en), v.name_en
+language sql stable security definer set search_path = '' as $$
+  with q as (select lower(btrim(coalesce(p_q, ''))) as t, public._loose(btrim(coalesce(p_q, ''))) as l),
+  scored as (
+    select v.*,
+           (lower(v.name_en) like q.t || '%' or v.name_mr like q.t || '%' or v.name_hi like q.t || '%'
+            or public._loose(v.name_mr) like q.l || '%') as starts,
+           (lower(v.name_en) like '%' || q.t || '%' or v.name_mr like '%' || q.t || '%'
+            or v.name_hi like '%' || q.t || '%' or public._loose(v.name_mr) like '%' || q.l || '%'
+            or lower(v.taluka) like q.t || '%' or v.taluka_mr like q.t || '%') as contains,
+           case when char_length(q.t) >= 3 then
+             greatest(extensions.word_similarity(q.l, public._loose(v.name_mr)),
+                      extensions.word_similarity(q.l, public._loose(v.name_hi)),
+                      extensions.word_similarity(q.t, lower(v.name_en)))
+           else 0 end as close
+      from public.villages v, q
+     where v.active and char_length(q.t) >= 1
+  )
+  select id, name_mr, name_hi, name_en, taluka, taluka_mr, district, district_mr
+    from scored
+   where contains or close >= 0.5
+   order by starts desc, contains desc, close desc, char_length(name_en), name_en
    limit least(greatest(coalesce(p_limit, 30), 1), 100)
 $$;
 
@@ -202,6 +223,7 @@ grant update (village_other) on public.profiles to authenticated;
 -- ---------------------------------------------------------------------
 -- Final lock (Supabase gives new functions to everyone by default)
 -- ---------------------------------------------------------------------
+revoke execute on function public._loose(text) from public, anon, authenticated;
 revoke execute on function
   public.post_job(text, integer, timestamptz, integer, uuid, boolean, text, text),
   public.jobs_near_me(), public.farmer_current_job(), public.worker_current_job(),

@@ -1,5 +1,6 @@
 # Publishes the website on GitHub Pages: the info page (site/index.html) at
-# the top, the web version of the app under /app/.
+# the top, the web version of the app under /app/, the admin stats page
+# under /admin/ (login with an admin phone number; see docs/ADMIN.md).
 # Runs on every change to main, or by hand (Actions -> Website -> Run workflow).
 # One-time setup by the owner: Settings -> Pages -> Source: "GitHub Actions".
 name: Website
@@ -39,11 +40,23 @@ jobs:
           --base-href "/${{ github.event.repository.name }}/app/"
           ${{ vars.SUPABASE_URL != '' && format('--dart-define=SUPABASE_URL={0}', vars.SUPABASE_URL) || '' }}
           ${{ vars.SUPABASE_PUBLISHABLE_KEY != '' && format('--dart-define=SUPABASE_PUBLISHABLE_KEY={0}', vars.SUPABASE_PUBLISHABLE_KEY) || '' }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: admin/package-lock.json
+      - name: Build the admin stats page
+        working-directory: admin
+        env:
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: npm ci && npm run build
       - name: Put the site together
         run: |
           mkdir -p _site/fonts
           cp site/index.html _site/
           cp -r app/build/web _site/app
+          cp -r admin/dist _site/admin
           cp app/assets/fonts/*.ttf app/assets/fonts/OFL.txt _site/fonts/
           sed -i "s#__APK_URL__#https://github.com/${{ github.repository }}/releases/download/test-latest/kaam-mitra.apk#" _site/index.html
       - uses: actions/configure-pages@v5

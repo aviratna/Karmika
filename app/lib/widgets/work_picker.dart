@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../core/app_state.dart';
 import '../core/icons.dart';
 import '../core/theme.dart';
+import '../core/voice.dart';
 import '../data/models.dart';
 import '../l10n/app_localizations.dart';
 import 'common.dart';
@@ -59,6 +60,7 @@ class _WorkPickerState extends State<_WorkPicker> {
           children: [
             VoiceTextField(
               controller: _q,
+              kind: VoiceKind.work,
               hint: t.searchWorkHint,
               maxLength: 40,
               onChanged: (_) => setState(() {}),

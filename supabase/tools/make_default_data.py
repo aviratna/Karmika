@@ -66,6 +66,13 @@ INFO = {
     "otp_length": ("Digits in the SMS login code", 4, 8),
     "otp_resend_seconds": ("Wait before sending the login code again", 10, 300),
     "phone_length": ("Digits in a phone number", 10, 10),
+    "admin_attention_min_workers": ("Stats: flag an area only once it asked for N+ workers", 1, 1000),
+    "admin_attention_fill_pct": ("Stats: flag an area when under N% of asked workers were found", 1, 100),
+    "admin_attention_noshow_pct": ("Stats: flag an area when over N% of found workers did not come", 1, 100),
+    "admin_attention_complaints": ("Stats: flag an area with N+ complaints in the period", 1, 1000),
+    "admin_growth_pct": ("Stats: an area is growing when jobs rose N%+ over the previous period", 1, 1000),
+    "speech_max_seconds": ("Longest recording for speak-to-type (seconds)", 3, 29),
+    "speech_max_per_day": ("Speak-to-type uses per person per day (Sarvam AI costs money)", 0, 1000),
 }
 
 

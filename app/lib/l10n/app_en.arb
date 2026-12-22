@@ -1069,5 +1069,18 @@
     }
   },
   "villageChange": "Change village",
-  "villageNoMatch": "No village found. Check the spelling or use the name as typed."
+  "villageNoMatch": "No village found. Check the spelling or use the name as typed.",
+  "voiceThinking": "Understanding what you said…",
+  "voiceLimit": "Speaking is used up for today. Please type.",
+  "voiceLimitSub": "",
+  "voiceNoSpeech": "Could not hear you. Tap the mic and speak again.",
+  "voiceNoSpeechSub": "",
+  "voiceNetwork": "No internet right now. Please type.",
+  "voiceNetworkSub": "",
+  "voiceConsentTitle": "Speak instead of typing?",
+  "voiceConsentTitleSub": "",
+  "voiceConsentBody": "Your voice is sent to Sarvam AI, an Indian company, only to turn it into words. Kaam Mitra does not keep your voice. Always check the words before you continue.",
+  "voiceConsentBodySub": "",
+  "voiceConsentYes": "Yes, speak",
+  "voiceConsentNo": "No, I will type"
 }
