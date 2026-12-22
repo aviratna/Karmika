@@ -133,3 +133,13 @@ DataMeet's "Indian Village Boundaries" (© DataMeet contributors, Open Database 
 Towns are placed at the middle of their taluka until a better location is known. The file is
 made by `supabase/tools/make_villages.py`; the four placeholder villages are switched off.
 Villages people type because they are missing are listed on the admin stats page.
+
+## Two ways the database gets updated
+
+Your Supabase project is linked to this GitHub repository (Supabase → Project Settings →
+Integrations → GitHub). Because of that link, Supabase applies new database changes **by
+itself** a minute or two after main changes; you can see it as the "Supabase" check next to
+the latest commit on GitHub. The **Database deploy** button still works as a backup, but
+press it only after that check is green. If both run at the same moment they collide, and
+the button shows an error like `duplicate key value violates unique constraint
+"schema_migrations_pkey"` (no harm is done; press it again later and it says it is up to date).

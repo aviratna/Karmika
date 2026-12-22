@@ -43,4 +43,4 @@ jobs:
       - name: Send speech-to-text
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-        run: supabase functions deploy speech-to-text --project-ref "$PROJECT_REF" --use-api --no-verify-jwt
+        run: supabase functions deploy speech-to-text --remote="$PROJECT_REF" --use-api --no-verify-jwt --yes

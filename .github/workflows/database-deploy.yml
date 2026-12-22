@@ -5,15 +5,20 @@
 # Needs one repository secret, SUPABASE_DB_URL: the "Session pooler"
 # connection string from Supabase (Connect button), with the database
 # password filled in. See docs/DATABASE.md.
+#
+# The Supabase project is also linked to this repository in Supabase
+# (GitHub integration), which applies new migrations by itself when main
+# changes. This button is then a backup: wait until the "Supabase" check on
+# the latest main commit is green before pressing it, or the two collide.
 name: Database deploy
 
 on:
   workflow_dispatch:
     inputs:
       include_test_villages:
-        description: "Also add the 4 placeholder villages (for testing)"
+        description: "Also add the 4 old placeholder villages (not needed: the real village list is loaded)"
         type: boolean
-        default: true
+        default: false
 
 jobs:
   deploy:
