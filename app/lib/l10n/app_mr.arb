@@ -452,5 +452,13 @@
   "voiceConsentBody": "तुमचा आवाज फक्त शब्दात बदलण्यासाठी Sarvam AI या भारतीय कंपनीकडे पाठवला जातो. काम मित्र तुमचा आवाज साठवत नाही. पुढे जाण्याआधी शब्द तपासा.",
   "voiceConsentBodySub": "Your voice goes to Sarvam AI (India) only to turn it into words. We do not keep it.",
   "voiceConsentYes": "हो, बोलतो",
-  "voiceConsentNo": "नको, टाइप करतो"
+  "voiceConsentNo": "नको, टाइप करतो",
+  "savedOnPhone": "इंटरनेट नाही. फोनमध्ये जतन केले; सिग्नल आल्यावर आपोआप पाठवले जाईल.",
+  "savedOnPhoneSub": "No internet. Saved on the phone; sent by itself when the signal comes.",
+  "waitingToSend": "{count} पाठवायचे बाकी. फोन चालू ठेवा; पुन्हा दाबायची गरज नाही.",
+  "waitingToSendSub": "{count} waiting to be sent. No need to press again.",
+  "checkInSaved": "हजेरी फोनमध्ये जतन झाली",
+  "checkInSavedSub": "Check-in saved on the phone",
+  "finishSaved": "काम संपले. सिग्नल आल्यावर मजुरांना पावती जाईल.",
+  "finishSavedSub": "Work finished. Receipts go out when the signal comes."
 }

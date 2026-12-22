@@ -296,7 +296,11 @@ class CheckInResult {
   /// sync_too_late, fake_gps, weak_gps, too_far, wrong_code, locked
   final String result;
   final int? triesLeft;
-  bool get ok => result == 'checked_in' || result == 'already_in';
+
+  /// No internet: the check-in is kept on the phone and sent later.
+  static const saved = 'saved_on_phone';
+  bool get savedOnPhone => result == saved;
+  bool get ok => result == 'checked_in' || result == 'already_in' || savedOnPhone;
 }
 
 enum Face { good, ok, bad }

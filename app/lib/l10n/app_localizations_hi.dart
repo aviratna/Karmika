@@ -1559,4 +1559,35 @@ class LHi extends L {
 
   @override
   String get voiceConsentNo => 'नहीं, टाइप करूँगा';
+
+  @override
+  String get savedOnPhone =>
+      'इंटरनेट नहीं है. फ़ोन में सेव किया; सिग्नल आने पर अपने-आप भेजा जाएगा.';
+
+  @override
+  String get savedOnPhoneSub =>
+      'No internet. Saved on the phone; sent by itself when the signal comes.';
+
+  @override
+  String waitingToSend(String count) {
+    return '$count भेजना बाकी. फ़ोन चालू रखें; फिर से दबाने की ज़रूरत नहीं.';
+  }
+
+  @override
+  String waitingToSendSub(String count) {
+    return '$count waiting to be sent. No need to press again.';
+  }
+
+  @override
+  String get checkInSaved => 'हाज़िरी फ़ोन में सेव हुई';
+
+  @override
+  String get checkInSavedSub => 'Check-in saved on the phone';
+
+  @override
+  String get finishSaved => 'काम ख़त्म. सिग्नल आने पर मज़दूरों को रसीद जाएगी.';
+
+  @override
+  String get finishSavedSub =>
+      'Work finished. Receipts go out when the signal comes.';
 }

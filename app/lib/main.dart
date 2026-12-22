@@ -11,6 +11,7 @@ import 'core/voice.dart';
 import 'core/speech.dart';
 import 'core/theme.dart';
 import 'data/repository.dart';
+import 'data/offline_store.dart';
 import 'data/supabase_repository.dart';
 import 'l10n/app_localizations.dart';
 import 'data/models.dart';
@@ -37,7 +38,7 @@ Future<void> main() async {
   late final AppState state;
   if (AppConfig.useSupabase) {
     await Supabase.initialize(url: AppConfig.supabaseUrl, publishableKey: AppConfig.supabaseKey);
-    state = AppState(SupabaseRepository(Supabase.instance.client),
+    state = AppState(SupabaseRepository(Supabase.instance.client, await OfflineStore.open()),
         locator: DeviceLocator(),
         // Sarvam AI through our server; the limit on recording length is a setting.
         voice: SarvamVoice(Supabase.instance.client,

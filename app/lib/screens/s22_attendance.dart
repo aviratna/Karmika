@@ -11,6 +11,7 @@ import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
 import '../widgets/problems.dart';
 import '../widgets/parts.dart';
+import '../widgets/pending_note.dart';
 
 /// Screen 22 · Group attendance. Shows how each worker checked in; the
 /// farmer can mark workers without a smartphone by tapping their row
@@ -82,6 +83,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
         ]),
       ),
       children: [
+        const PendingNote(),
         KmCard(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
           child: Column(children: [
@@ -123,8 +125,18 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                 });
                 if (ok != true) return;
               }
+              if (!context.mounted) return;
+              if (st.repo.waitingToSend(job.id)) {
+                // No internet: rating needs the server, so go home; the
+                // finish is sent by itself and receipts follow.
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                    content: Text([t.finishSaved, t.finishSavedSub].where((x) => x.isNotEmpty).join('\n'),
+                        style: km(16, weight: w6, color: Colors.white))));
+                context.go('/home');
+                return;
+              }
               // Receipts go to each worker; the farmer now rates them.
-              if (context.mounted) context.push('/review?from=farmer');
+              context.push('/review?from=farmer');
             },
           ),
         ] else

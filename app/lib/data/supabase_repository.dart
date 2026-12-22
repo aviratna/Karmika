@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../core/location.dart';
 import 'errors.dart';
 import 'models.dart';
+import 'offline_store.dart';
 import 'repository.dart';
 import 'settings.dart';
 
@@ -10,9 +11,12 @@ import 'settings.dart';
 /// (supabase/migrations/*_server_rules.sql) so the rules in the settings
 /// table always apply; reads use the screen functions in *_app_reads.sql.
 class SupabaseRepository implements Repository {
-  SupabaseRepository(this._db);
+  SupabaseRepository(this._db, [OfflineStore? store]) : _store = store ?? OfflineStore();
 
   final SupabaseClient _db;
+
+  /// Copies of today's work and actions waiting for a signal (step 7).
+  final OfflineStore _store;
   Settings? _settings;
   final _knownVillages = <String>{};
 
@@ -54,6 +58,22 @@ class SupabaseRepository implements Repository {
   Future<List<Map<String, dynamic>>> _rows(String fn, [Map<String, dynamic>? params]) async =>
       ((await _rpc(fn, params)) as List).cast<Map<String, dynamic>>();
 
+  /// Like [_rows], but keeps a copy on the phone under [key] and answers
+  /// from that copy when there is no internet.
+  Future<List<Map<String, dynamic>>> _rowsKept(String key, String fn, [Map<String, dynamic>? params]) async {
+    try {
+      final rows = await _rows(fn, params);
+      await _store.write(key, rows);
+      return rows;
+    } on KmError catch (e) {
+      final kept = _store.read(key);
+      if (e.problem != KmProblem.network || kept == null) rethrow;
+      return (kept as List).map((r) => (r as Map).cast<String, dynamic>()).toList();
+    }
+  }
+
+  static bool _offline(KmError e) => e.problem == KmProblem.network;
+
   static DateTime? _time(dynamic v) => v == null ? null : DateTime.parse(v as String).toLocal();
   static double _num(dynamic v, [double fallback = 0]) => v == null ? fallback : (v as num).toDouble();
 
@@ -63,18 +83,28 @@ class SupabaseRepository implements Repository {
   Future<Settings> loadSettings() async {
     final cached = _settings;
     if (cached != null) return cached;
-    final loaded = await _run(() async {
-      final rows = await _db.from('settings').select('key, value');
-      return Settings({for (final r in rows) r['key'] as String: r['value']});
-    });
-    return _settings = loaded;
+    List rows;
+    try {
+      rows = await _run(() => _db.from('settings').select('key, value'));
+      await _store.write('settings', rows);
+    } on KmError catch (e) {
+      // No internet at start-up: the rules as they were last time.
+      rows = (_offline(e) ? _store.read('settings') as List? : null) ?? (throw e);
+    }
+    return _settings = Settings({for (final r in rows) r['key'] as String: r['value']});
   }
 
   @override
-  Future<List<WorkType>> loadWorkTypes() => _run(() async {
-        final rows = await _db.from('work_types').select().order('sort');
-        return rows.map(WorkType.fromJson).toList();
-      });
+  Future<List<WorkType>> loadWorkTypes() async {
+    List rows;
+    try {
+      rows = await _run(() => _db.from('work_types').select().order('sort'));
+      await _store.write('work_types', rows);
+    } on KmError catch (e) {
+      rows = (_offline(e) ? _store.read('work_types') as List? : null) ?? (throw e);
+    }
+    return rows.map((r) => WorkType.fromJson((r as Map).cast<String, dynamic>())).toList();
+  }
 
   static Village _village(Map<String, dynamic> r) => Village(
         r['id'] as String,
@@ -136,12 +166,21 @@ class SupabaseRepository implements Repository {
   Future<UserProfile?> myProfile() async {
     final id = _uid;
     if (id == null) return null;
-    return _run(() async {
-      final r = await _db
+    Map<String, dynamic>? r;
+    try {
+      r = await _run(() => _db
           .from('profiles')
           .select('phone, name, village_id, village_other, e_shram_uan')
           .eq('id', id)
-          .maybeSingle();
+          .maybeSingle());
+      // Kept so the app opens without internet; the e-Shram number is not kept.
+      await _store.write('profile', r == null ? null : {...r, 'e_shram_uan': null});
+    } on KmError catch (e) {
+      final kept = _store.read('profile');
+      if (!_offline(e) || kept == null) rethrow;
+      r = (kept as Map).cast<String, dynamic>();
+    }
+    {
       if (r == null) return null;
       await _lookUpVillages([r['village_id'] as String?]);
       return UserProfile(
@@ -151,7 +190,7 @@ class SupabaseRepository implements Repository {
         villageOther: r['village_other'] as String?,
         eShramUan: r['e_shram_uan'] as String?,
       );
-    });
+    }
   }
 
   @override
@@ -169,11 +208,16 @@ class SupabaseRepository implements Repository {
   @override
   Future<void> deleteAccount() async {
     await _rpc('delete_my_account');
+    await _store.clear();
     await _db.auth.signOut();
   }
 
   @override
-  Future<void> logout() => _run(() => _db.auth.signOut());
+  Future<void> logout() async {
+    await _run(() => _db.auth.signOut());
+    await _store.clear();
+    onPendingChanged?.call();
+  }
 
   // ---- worker ----
 
@@ -217,16 +261,24 @@ class SupabaseRepository implements Repository {
       _rpc('set_alert_work_types', {'p_ids': ids.toList()});
 
   @override
-  Future<String> acceptJob(String jobId) async => (await _rpc('accept_job', {'p_job': jobId})) as String;
+  Future<String> acceptJob(String jobId) async {
+    final secret = (await _rpc('accept_job', {'p_job': jobId})) as String;
+    await _store.write('secret.$jobId', secret);
+    return secret;
+  }
 
   @override
   Future<void> declineJob(String jobId) => _rpc('decline_job', {'p_job': jobId});
 
   @override
   Future<MyWork?> myWork() async {
-    final rows = await _rows('worker_current_job');
+    final rows = await _rowsKept('my_work', 'worker_current_job');
     if (rows.isEmpty) return null;
     final r = rows.first;
+    final jobId = r['job_id'] as String;
+    final waiting = _store.pendingFor('check_in', jobId);
+    if (waiting != null) r['checked_in_at'] ??= waiting.at.toUtc().toIso8601String();
+    await _keepSecret(jobId, r['status'] as String?);
     await _lookUpVillages([r['village_id'] as String?]);
     return MyWork(
       jobId: r['job_id'] as String,
@@ -263,19 +315,43 @@ class SupabaseRepository implements Repository {
   Future<void> reconfirm(String jobId) => _rpc('reconfirm_job', {'p_job': jobId});
 
   @override
-  Future<String> startCodeSecretFor(String jobId) async =>
-      (await _rpc('job_start_code_secret', {'p_job': jobId})) as String;
+  Future<String> startCodeSecretFor(String jobId) async {
+    try {
+      final secret = (await _rpc('job_start_code_secret', {'p_job': jobId})) as String;
+      await _store.write('secret.$jobId', secret);
+      return secret;
+    } on KmError catch (e) {
+      final kept = _store.read('secret.$jobId');
+      if (!_offline(e) || kept == null) rethrow;
+      return kept as String;
+    }
+  }
+
+  /// Keeps the start-code secret of today's job, so both phones can make
+  /// and check the code without internet.
+  Future<void> _keepSecret(String jobId, String? status) async {
+    if (status == 'finished' || status == 'cancelled' || _store.read('secret.$jobId') != null) return;
+    try {
+      await startCodeSecretFor(jobId);
+    } on KmError {
+      // Tried again next time.
+    }
+  }
 
   @override
   Future<CheckInResult> checkIn(String jobId, {required String code, required GpsReading reading}) async {
-    final r = (await _rpc('check_in', {
+    final args = {
       'p_job': jobId,
       'p_code': code,
       'p_lat': reading.lat,
       'p_lng': reading.lng,
       'p_accuracy_m': reading.accuracyM,
       'p_mock': reading.mocked,
-    })) as Map<String, dynamic>;
+    };
+    await _store.setRefusedCheckIn(jobId, null);
+    final sent = await _sendOrKeep('check_in', jobId, args);
+    if (sent == null) return CheckInResult(CheckInResult.saved);
+    final r = sent as Map<String, dynamic>;
     return CheckInResult(r['result'] as String, triesLeft: (r['tries_left'] as num?)?.toInt());
   }
 
@@ -302,9 +378,16 @@ class SupabaseRepository implements Repository {
 
   @override
   Future<PostedJob?> myCurrentJob() async {
-    final rows = await _rows('farmer_current_job');
+    final rows = await _rowsKept('my_job', 'farmer_current_job');
     if (rows.isEmpty) return null;
     final r = rows.first;
+    final jobId = r['job_id'] as String;
+    if (_store.pendingFor('finish_work', jobId) != null) {
+      r['status'] = 'finished';
+    } else if (_store.pendingFor('start_work', jobId) != null) {
+      r['status'] = 'started';
+    }
+    await _keepSecret(jobId, r['status'] as String?);
     await _lookUpVillages([r['village_id'] as String?]);
     final starts = _time(r['starts_at'])!;
     return PostedJob(
@@ -316,7 +399,7 @@ class SupabaseRepository implements Repository {
       startMinute: starts.minute,
       rate: (r['rate'] as num).toInt(),
       village: r['village_id'] as String? ?? '',
-      startCodeSecret: '', // fetched by startWork
+      startCodeSecret: '', // from startWork / startCodeSecretFor
       status: r['status'] as String,
       pinLat: _num(r['place_lat']),
       pinLng: _num(r['place_lng']),
@@ -327,14 +410,32 @@ class SupabaseRepository implements Repository {
   }
 
   @override
-  Future<String> startWork(String jobId, {GpsReading? reading}) async => (await _rpc('start_work', {
-        'p_job': jobId,
-        'p_lat': reading?.lat,
-        'p_lng': reading?.lng,
-        'p_accuracy_m': reading?.accuracyM,
-      })) as String;
+  Future<String> startWork(String jobId, {GpsReading? reading}) async {
+    final sent = await _sendOrKeep('start_work', jobId, {
+      'p_job': jobId,
+      'p_lat': reading?.lat,
+      'p_lng': reading?.lng,
+      'p_accuracy_m': reading?.accuracyM,
+    }, needs: 'secret.$jobId');
+    if (sent == null) return _store.read('secret.$jobId') as String;
+    await _store.write('secret.$jobId', sent as String);
+    return sent;
+  }
 
-  Future<List<Map<String, dynamic>>> _workers(String jobId) => _rows('job_workers', {'p_job': jobId});
+  /// The job's workers, with attendance marks still waiting to be sent
+  /// shown as already made.
+  Future<List<Map<String, dynamic>>> _workers(String jobId) async {
+    final rows = await _rowsKept('workers.$jobId', 'job_workers', {'p_job': jobId});
+    for (final a in _store.pending.where((a) => a.fn == 'mark_attendance' && a.jobId == jobId)) {
+      for (final r in rows.where((r) => r['worker_id'] == a.args['p_worker'])) {
+        final present = a.args['p_present'] == true;
+        r['method'] = 'manual';
+        r['absent'] = !present;
+        r['check_in_at'] = present ? (r['check_in_at'] ?? a.at.toUtc().toIso8601String()) : null;
+      }
+    }
+    return rows;
+  }
 
   @override
   Future<List<Responder>> responses(String jobId) async => (await _workers(jobId))
@@ -381,13 +482,88 @@ class SupabaseRepository implements Repository {
 
   @override
   Future<void> markManual(String jobId, String workerId, bool present) =>
-      _rpc('mark_attendance', {'p_job': jobId, 'p_worker': workerId, 'p_present': present});
+      _sendOrKeep('mark_attendance', jobId, {'p_job': jobId, 'p_worker': workerId, 'p_present': present});
 
   @override
-  Future<void> confirmAttendance(String jobId) => _rpc('confirm_attendance', {'p_job': jobId});
+  Future<void> confirmAttendance(String jobId) =>
+      _sendOrKeep('confirm_attendance', jobId, {'p_job': jobId}, withTime: false);
 
   @override
-  Future<void> finishWork(String jobId) => _rpc('finish_work', {'p_job': jobId});
+  Future<void> finishWork(String jobId) => _sendOrKeep('finish_work', jobId, {'p_job': jobId});
+
+  // ---- working without internet ----
+
+  void Function()? _onPendingChanged;
+
+  @override
+  set onPendingChanged(void Function()? f) => _onPendingChanged = f;
+  void Function()? get onPendingChanged => _onPendingChanged;
+
+  @override
+  int get pendingCount => _store.pending.length;
+
+  @override
+  bool waitingToSend(String jobId) => _store.pending.any((a) => a.jobId == jobId);
+
+  @override
+  String? refusedCheckIn(String jobId) => _store.refusedCheckIn(jobId);
+
+  /// Sends a work-day action now, or keeps it on the phone when there is no
+  /// internet (then returns null). Older waiting actions go first, so the
+  /// server sees them in the order they were made. [needs]: a kept copy
+  /// without which the action cannot be done offline.
+  Future<dynamic> _sendOrKeep(String fn, String jobId, Map<String, dynamic> args,
+      {bool withTime = true, String? needs}) async {
+    final at = DateTime.now();
+    if (await sendPending() == 0) {
+      try {
+        return await _rpc(fn, args);
+      } on KmError catch (e) {
+        if (!_offline(e)) rethrow;
+      }
+    }
+    if (needs != null && _store.read(needs) == null) throw KmError(KmProblem.network, 'nothing kept for $fn');
+    await _store.add(PendingAction(
+      fn: fn,
+      jobId: jobId,
+      at: at,
+      args: {...args, if (withTime) 'p_device_time': at.toUtc().toIso8601String()},
+    ));
+    _onPendingChanged?.call();
+    return null;
+  }
+
+  bool _sending = false;
+
+  @override
+  Future<int> sendPending() async {
+    if (_sending || _store.pending.isEmpty) return pendingCount;
+    _sending = true;
+    try {
+      while (true) {
+        final waiting = _store.pending;
+        if (waiting.isEmpty) break;
+        final a = waiting.first;
+        try {
+          final r = await _rpc(a.fn, a.args);
+          if (a.fn == 'check_in') {
+            final result = (r as Map)['result'] as String;
+            if (!CheckInResult(result).ok) await _store.setRefusedCheckIn(a.jobId, result);
+          }
+        } on KmError catch (e) {
+          // No signal yet, or the login needs renewing: keep it for later.
+          if (_offline(e) || e.problem == KmProblem.notSignedIn) break;
+          // Refused for good (for example the job was cancelled meanwhile).
+          if (a.fn == 'check_in') await _store.setRefusedCheckIn(a.jobId, 'other');
+        }
+        await _store.removeFirst();
+        _onPendingChanged?.call();
+      }
+    } finally {
+      _sending = false;
+    }
+    return pendingCount;
+  }
 
   // ---- both ----
 

@@ -1558,4 +1558,35 @@ class LMr extends L {
 
   @override
   String get voiceConsentNo => 'नको, टाइप करतो';
+
+  @override
+  String get savedOnPhone =>
+      'इंटरनेट नाही. फोनमध्ये जतन केले; सिग्नल आल्यावर आपोआप पाठवले जाईल.';
+
+  @override
+  String get savedOnPhoneSub =>
+      'No internet. Saved on the phone; sent by itself when the signal comes.';
+
+  @override
+  String waitingToSend(String count) {
+    return '$count पाठवायचे बाकी. फोन चालू ठेवा; पुन्हा दाबायची गरज नाही.';
+  }
+
+  @override
+  String waitingToSendSub(String count) {
+    return '$count waiting to be sent. No need to press again.';
+  }
+
+  @override
+  String get checkInSaved => 'हजेरी फोनमध्ये जतन झाली';
+
+  @override
+  String get checkInSavedSub => 'Check-in saved on the phone';
+
+  @override
+  String get finishSaved => 'काम संपले. सिग्नल आल्यावर मजुरांना पावती जाईल.';
+
+  @override
+  String get finishSavedSub =>
+      'Work finished. Receipts go out when the signal comes.';
 }

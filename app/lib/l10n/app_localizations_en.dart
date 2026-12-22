@@ -1557,4 +1557,34 @@ class LEn extends L {
 
   @override
   String get voiceConsentNo => 'No, I will type';
+
+  @override
+  String get savedOnPhone =>
+      'No internet. Saved on the phone; it will be sent by itself when the signal comes.';
+
+  @override
+  String get savedOnPhoneSub => '';
+
+  @override
+  String waitingToSend(String count) {
+    return '$count waiting to be sent. Keep the phone on; no need to press again.';
+  }
+
+  @override
+  String waitingToSendSub(String count) {
+    return '';
+  }
+
+  @override
+  String get checkInSaved => 'Check-in saved on the phone';
+
+  @override
+  String get checkInSavedSub => '';
+
+  @override
+  String get finishSaved =>
+      'Work finished. Receipts go to the workers when the signal comes.';
+
+  @override
+  String get finishSavedSub => '';
 }

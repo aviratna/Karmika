@@ -15,10 +15,13 @@ import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
 import '../widgets/problems.dart';
 import '../widgets/parts.dart';
+import '../widgets/pending_note.dart';
 
 /// Screen 21 · The worker types the farmer's code. The phone checks the code
 /// and the GPS distance first; the server then checks everything again
 /// (code, distance, fake GPS, time) and keeps a record of every try.
+/// Without internet the check-in is kept on the phone, with the time it was
+/// made, and sent by itself when the signal comes (step 7).
 class CheckInScreen extends StatefulWidget {
   const CheckInScreen({super.key});
 
@@ -58,6 +61,8 @@ class _CheckInScreenState extends State<CheckInScreen> {
       _loaded = true;
       _work = work;
       _doneAt = work?.checkedInAt;
+      // A check-in kept on the phone that the server refused once sent.
+      if (work != null && work.checkedInAt == null) _refused = st.repo.refusedCheckIn(work.jobId);
     });
     if (work == null || work.checkedInAt != null || work.finished) return;
     final s = st.settings;
@@ -140,7 +145,8 @@ class _CheckInScreenState extends State<CheckInScreen> {
 
     final done = _doneAt;
     if (done != null) {
-      return KmScreen(header: header, children: [_DoneCard(at: done)]);
+      final waiting = st.repo.waitingToSend(work.jobId);
+      return KmScreen(header: header, children: [_DoneCard(at: done, savedOnPhone: waiting), const PendingNote()]);
     }
 
     final fix = _fix;
@@ -172,6 +178,7 @@ class _CheckInScreenState extends State<CheckInScreen> {
           NoteBox(icon: KmIcon.pin, main: t.gpsWeak, sub: t.gpsWeakSub, bg: KmColors.redLight, fg: KmColors.red)
         else
           _GpsCard(fix: fix, near: near, mockBlocked: mockBlocked, radius: radius),
+      const PendingNote(),
         if (refused != null)
           NoteBox(icon: KmIcon.warning, main: refused.$1, sub: refused.$2, bg: KmColors.redLight, fg: KmColors.red),
         TwoLine(t.enterCode, t.enterCodeSub,
@@ -337,8 +344,11 @@ class _Dot extends StatelessWidget {
 }
 
 class _DoneCard extends StatelessWidget {
-  const _DoneCard({required this.at});
+  const _DoneCard({required this.at, this.savedOnPhone = false});
   final DateTime at;
+
+  /// No internet yet: kept on the phone, the server has not seen it.
+  final bool savedOnPhone;
 
   @override
   Widget build(BuildContext context) {
@@ -355,7 +365,10 @@ class _DoneCard extends StatelessWidget {
         child: Column(children: [
           const Ico(KmIcon.checkCircle, size: 64, color: KmColors.green),
           const SizedBox(height: 8),
-          Text(t.checkedIn, style: km(32, weight: w8, color: KmColors.greenText)),
+          Text(savedOnPhone ? t.checkInSaved : t.checkedIn,
+              textAlign: TextAlign.center, style: km(savedOnPhone ? 26 : 32, weight: w8, color: KmColors.greenText)),
+          if (savedOnPhone && t.checkInSavedSub.isNotEmpty)
+            Text(t.checkInSavedSub, style: km(14, color: KmColors.greenText)),
           Text(dayTime(t, at), style: km(26, weight: w8, color: KmColors.greenText)),
           const SizedBox(height: 6),
           Text('GPS ✓ ${t.tagCode} ✓ · ${t.checkedInSub}',

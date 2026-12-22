@@ -1082,5 +1082,27 @@
   "voiceConsentBody": "Your voice is sent to Sarvam AI, an Indian company, only to turn it into words. Kaam Mitra does not keep your voice. Always check the words before you continue.",
   "voiceConsentBodySub": "",
   "voiceConsentYes": "Yes, speak",
-  "voiceConsentNo": "No, I will type"
+  "voiceConsentNo": "No, I will type",
+  "savedOnPhone": "No internet. Saved on the phone; it will be sent by itself when the signal comes.",
+  "savedOnPhoneSub": "",
+  "waitingToSend": "{count} waiting to be sent. Keep the phone on; no need to press again.",
+  "@waitingToSend": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "waitingToSendSub": "",
+  "@waitingToSendSub": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInSaved": "Check-in saved on the phone",
+  "checkInSavedSub": "",
+  "finishSaved": "Work finished. Receipts go to the workers when the signal comes.",
+  "finishSavedSub": ""
 }

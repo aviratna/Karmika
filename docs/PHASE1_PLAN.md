@@ -17,7 +17,7 @@ Marathi text to be checked by a native speaker.
 | 4 | Database (Supabase): tables, settings table, no Aadhaar fields | done |
 | 5 | Server rules (start code, 200 m, fake GPS, strikes, auto-accept, rating reveal) | done |
 | 6 | Connect screens to real data | done (needs the owner's Supabase steps in `docs/DATABASE.md` to run for real) |
-| 7 | Offline check-in with later sync | |
+| 7 | Offline check-in with later sync | done: check-in, start, attendance and finish work without internet |
 | 8 | Push notifications, SMS fallback, SMS receipts | |
 | 9 | Admin website | stats page done (`docs/ADMIN.md`); complaints, disputes, users and settings screens to come |
 | 10 | Privacy: consent screens, delete account | |
@@ -85,3 +85,17 @@ Marathi text to be checked by a native speaker.
 - Speak-to-type on text boxes with Sarvam AI through our server (daily limit is a setting);
   the phone's own recognition is used only until Sarvam is set up.
 - Admin stats page.
+
+## Step 7: working without internet
+
+- The phone keeps a copy of today's work, the start-code secret, the workers list,
+  settings and work types, and the person's name and village (not the e-Shram number).
+- With no signal, the worker's check-in and the farmer's Start, attendance marks, Confirm
+  and Finish are kept on the phone with the time they were pressed, shown as done, and sent
+  by themselves (every 30 seconds and when the app is opened) in the order they were made.
+- The server checks each one for the time the phone recorded: the start code of that
+  time, and at most `offline_sync_max_hours` old (setting). A check-in made before the
+  farmer's finish still counts even if it reaches the server after it.
+- If the server refuses a kept check-in once it arrives (for example too far), the check-in
+  screen says why and the worker can try again.
+- Logging out or deleting the account removes everything kept on the phone.

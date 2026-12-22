@@ -15,6 +15,7 @@ import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
 import '../widgets/problems.dart';
 import '../widgets/parts.dart';
+import '../widgets/pending_note.dart';
 
 /// Screen 20 · The farmer shows a start code that workers type in (screen 21).
 class StartCodeScreen extends StatefulWidget {
@@ -152,6 +153,7 @@ class _StartCodeScreenState extends State<StartCodeScreen> {
         speak: t.speakStartCode(digits.split('').join(' '), t.digits(mins)),
       ),
       children: [
+        const PendingNote(),
         NoteBox(
           icon: KmIcon.pin,
           main: _noGps ? t.gpsOff : (atFarm ? t.atFarm : t.notAtFarm),

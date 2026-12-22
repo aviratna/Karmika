@@ -77,6 +77,25 @@ abstract class Repository {
   Future<void> rate(String jobId, String toUserId, Face face, Set<String> tags);
   Future<List<Complaint>> myComplaints();
   Future<void> sendComplaint(ComplaintCategory category, {String? jobId});
+
+  // Working without internet (step 7). Check-in, start, attendance and
+  // finish made with no signal are kept on the phone and sent later.
+
+  /// How many actions are waiting to be sent.
+  int get pendingCount;
+
+  /// True while an action for this job is waiting to be sent.
+  bool waitingToSend(String jobId);
+
+  /// Tries to send the waiting actions; returns how many are still waiting.
+  Future<int> sendPending();
+
+  /// Called when the number of waiting actions changes.
+  set onPendingChanged(void Function()? f);
+
+  /// The server's answer when a check-in kept on the phone was refused
+  /// once it was sent (for example too far, or sent too late), or null.
+  String? refusedCheckIn(String jobId);
 }
 
 class CancelResult {
@@ -87,6 +106,18 @@ class CancelResult {
 
 class DemoRepository implements Repository {
   final _files = <String, dynamic>{};
+
+  // Sample data is on the phone: nothing ever waits to be sent.
+  @override
+  int get pendingCount => 0;
+  @override
+  bool waitingToSend(String jobId) => false;
+  @override
+  Future<int> sendPending() async => 0;
+  @override
+  set onPendingChanged(void Function()? f) {}
+  @override
+  String? refusedCheckIn(String jobId) => null;
 
   /// Sample files, read once per repository.
   Future<dynamic> _json(String name) async =>

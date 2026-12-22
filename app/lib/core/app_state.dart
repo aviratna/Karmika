@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -16,6 +18,40 @@ class AppState extends ChangeNotifier {
       rememberVillages(found);
       notifyListeners();
     };
+    repo.onPendingChanged = _pendingChanged;
+  }
+
+  // ---- actions kept on the phone without internet (step 7) ----
+
+  Timer? _sendTimer;
+  AppLifecycleListener? _lifecycle;
+
+  /// How many work-day actions are waiting for a signal.
+  int get pendingCount => repo.pendingCount;
+
+  void _pendingChanged() {
+    if (repo.pendingCount > 0) {
+      // Try again every 30 seconds, and whenever the app comes back.
+      _sendTimer ??= Timer.periodic(const Duration(seconds: 30), (_) => sendPending());
+      _lifecycle ??= AppLifecycleListener(onResume: sendPending);
+    } else {
+      _sendTimer?.cancel();
+      _sendTimer = null;
+      _lifecycle?.dispose();
+      _lifecycle = null;
+    }
+    notifyListeners();
+  }
+
+  Future<void> sendPending() async {
+    await repo.sendPending();
+  }
+
+  @override
+  void dispose() {
+    _sendTimer?.cancel();
+    _lifecycle?.dispose();
+    super.dispose();
   }
 
   /// "Speak to type" for text boxes.
@@ -77,6 +113,9 @@ class AppState extends ChangeNotifier {
     } catch (_) {
       // No internet at start-up: the saved login still works; screens retry.
     }
+    // Actions kept from last time (the phone was switched off offline).
+    _pendingChanged();
+    unawaited(sendPending());
   }
 
   Future<void> _loadAlertTypes() async {

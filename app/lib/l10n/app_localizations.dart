@@ -2827,6 +2827,54 @@ abstract class L {
   /// In en, this message translates to:
   /// **'No, I will type'**
   String get voiceConsentNo;
+
+  /// No description provided for @savedOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet. Saved on the phone; it will be sent by itself when the signal comes.'**
+  String get savedOnPhone;
+
+  /// No description provided for @savedOnPhoneSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get savedOnPhoneSub;
+
+  /// No description provided for @waitingToSend.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} waiting to be sent. Keep the phone on; no need to press again.'**
+  String waitingToSend(String count);
+
+  /// No description provided for @waitingToSendSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String waitingToSendSub(String count);
+
+  /// No description provided for @checkInSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in saved on the phone'**
+  String get checkInSaved;
+
+  /// No description provided for @checkInSavedSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get checkInSavedSub;
+
+  /// No description provided for @finishSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Work finished. Receipts go to the workers when the signal comes.'**
+  String get finishSaved;
+
+  /// No description provided for @finishSavedSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get finishSavedSub;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
