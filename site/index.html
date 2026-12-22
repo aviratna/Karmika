@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>काम मित्र · Kaam Mitra</title>
+<meta name="description" content="Kaam Mitra: a simple job and labour app for farmers and workers in Vidarbha, Maharashtra. Marathi, Hindi, English.">
+<link rel="icon" href="app/favicon.png">
+<style>
+@font-face { font-family: Mukta; src: url(fonts/Mukta-Regular.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: Mukta; src: url(fonts/Mukta-SemiBold.ttf); font-weight: 600; font-display: swap; }
+@font-face { font-family: Mukta; src: url(fonts/Mukta-ExtraBold.ttf); font-weight: 800; font-display: swap; }
+:root { --green:#1E6B3A; --greenText:#14502A; --greenLight:#E3F1E7; --orange:#B45309; --orangeText:#9A4A07;
+  --orangeLight:#FDEBD3; --orangeNote:#FFF6E8; --teal:#0F766E; --tealLight:#E1F3F0; --page:#FAF7F0; --card:#fff;
+  --border:#E5DFD0; --text:#1C1C1C; --text2:#4A4A4A; --neutral:#ECE7DC; --purple:#6D28D9; --purpleLight:#EDE7FB; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--page); color:var(--text); font-family:Mukta, 'Noto Sans Devanagari', sans-serif; font-size:19px; line-height:1.45; }
+main { max-width:720px; margin:0 auto; padding:16px 18px 40px; }
+.ico { width:28px; height:28px; flex:none; }
+.top { display:flex; align-items:center; gap:8px; justify-content:space-between; }
+.langs { display:flex; gap:6px; }
+.langs button, .speak { font:inherit; border:2px solid var(--border); background:var(--card); border-radius:14px; padding:6px 14px; font-weight:800; cursor:pointer; min-height:48px; }
+.langs button[aria-pressed=true] { background:var(--green); border-color:var(--green); color:#fff; }
+.speak { background:var(--orangeLight); border-color:var(--orangeLight); color:var(--orange); display:flex; align-items:center; gap:6px; }
+.test { margin:14px 0 4px; background:var(--orangeNote); color:var(--orangeText); border-radius:14px; padding:8px 14px; font-weight:600; font-size:16px; }
+h1 { font-size:52px; line-height:1.05; margin:18px 0 0; color:var(--green); font-weight:800; }
+h1 small { display:block; font-size:18px; color:var(--text2); font-weight:600; margin-top:4px; }
+.tag { font-size:28px; font-weight:800; margin:10px 0 4px; line-height:1.2; }
+.intro { color:var(--text2); margin:0 0 18px; }
+.en { display:block; font-size:15px; color:var(--text2); font-weight:400; }
+html[lang=en] .en { display:none; }
+.btn { display:flex; align-items:center; gap:14px; text-decoration:none; border-radius:22px; padding:14px 20px; margin:12px 0; min-height:84px; color:#fff; }
+.btn b { font-size:25px; font-weight:800; display:block; line-height:1.15; }
+.btn small { font-size:16px; opacity:.9; }
+.btn.green { background:var(--green); }
+.btn.outline { background:var(--card); color:var(--green); border:3px solid var(--green); }
+.btn .ico { width:36px; height:36px; }
+h2 { font-size:26px; font-weight:800; margin:30px 0 10px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+@media (max-width:520px) { .grid { grid-template-columns:1fr; } h1 { font-size:44px; } }
+.card { background:var(--card); border:2px solid var(--border); border-radius:20px; padding:14px; }
+.feat { display:flex; gap:12px; align-items:center; }
+.feat b { font-size:20px; font-weight:800; display:block; line-height:1.2; }
+.feat small { font-size:15px; color:var(--text2); display:block; }
+.bubble { width:56px; height:56px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex:none; }
+.bubble.green { background:var(--greenLight); color:var(--green); }
+.bubble.orange { background:var(--orangeLight); color:var(--orange); }
+.bubble.teal { background:var(--tealLight); color:var(--teal); }
+.bubble.purple { background:var(--purpleLight); color:var(--purple); }
+ol.steps { list-style:none; padding:0; margin:0; counter-reset:s; }
+ol.steps li { counter-increment:s; display:flex; gap:12px; align-items:flex-start; margin:10px 0; font-weight:600; }
+ol.steps li::before { content:counter(s); flex:none; width:40px; height:40px; border-radius:50%; background:var(--green); color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; }
+ul.list { list-style:none; padding:0; margin:0; }
+ul.list li { display:flex; gap:12px; align-items:flex-start; padding:8px 0; font-weight:600; }
+ul.list .ico.green { color:var(--green); } ul.list .ico.teal { color:var(--teal); } ul.list .ico.orange { color:var(--orange); }
+.box { border-radius:20px; padding:12px 16px; }
+.box.teal { background:var(--tealLight); } .box.orange { background:var(--orangeNote); }
+.note { background:var(--neutral); border-radius:18px; padding:12px 16px; margin-top:26px; }
+.note b { font-weight:800; }
+footer { text-align:center; color:var(--text2); font-size:15px; margin-top:30px; }
+a:focus-visible, button:focus-visible { outline:4px solid var(--orange); outline-offset:2px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="langs" role="group" aria-label="Language">
+      <button data-lang="mr" aria-pressed="true">मराठी</button>
+      <button data-lang="hi" aria-pressed="false">हिंदी</button>
+      <button data-lang="en" aria-pressed="false">English</button>
+    </div>
+    <button class="speak" id="speak"><svg aria-hidden="true" class="ico " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span data-t="listen">ऐका</span></button>
+  </div>
+  <div class="test"><span data-t="test">चाचणी आवृत्ती · सध्या फक्त चाचणी नंबरने लॉगिन</span></div>
+
+  <h1>काम मित्र<small>Kaam Mitra</small></h1>
+  <p class="tag"><span data-t="tagline">जवळचे काम, जवळचे मजूर</span><span class="en" data-en="tagline">Work nearby, workers nearby</span></p>
+  <p class="intro"><span data-t="intro">विदर्भातील शेतकरी, मजूर, चालक आणि छोट्या दुकानांसाठी सोपे ॲप. मोठी बटणे, कमी वाचन, आणि प्रत्येक पानावर ऐकण्याचे बटण.</span></p>
+
+  <a class="btn green" href="__APK_URL__"><svg aria-hidden="true" class="ico " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><span><b><span data-t="android">Android ॲप डाउनलोड करा</span></b><small><span data-t="androidSub">कामाच्या सूचनांसाठी उत्तम</span></small></span></a>
+  <a class="btn outline" href="app/"><svg aria-hidden="true" class="ico " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l14 8-14 8z"/></svg><span><b><span data-t="web">ब्राउझरमध्ये उघडा</span></b><small><span data-t="webSub">काहीही इन्स्टॉल न करता</span></small></span></a>
+
+  <h2><span data-t="whoT">कोणासाठी?</span></h2>
+  <div class="grid">
+    <div class="card feat"><div class="bubble green"><svg aria-hidden="true" class="ico " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></div>
+      <div><b><span data-t="who1">मजूर</span></b><small><span data-t="who1s">जवळचे काम शोधा, एका टॅपने स्वीकारा</span></small></div></div>
+    <div class="card feat"><div class="bubble orange"><svg aria-hidden="true" class="ico " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.8 0 4.5 2.2 4.5 5"/></svg></div>
+      <div><b><span data-t="who2">शेतकरी</span></b><small><span data-t="who2s">४ टॅपमध्ये मजूर मागा</span></small></div></div>
+    <div class="card feat"><div class="bubble purple"><svg aria-hidden="true" class="ico " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+      <div><b><span data-t="who3">चालक व दुकानदार</span></b><small><span data-t="who3s">गाडी बुकिंग व दुकानासाठी मजूर — लवकरच</span></small></div></div>
+  </div>
+
+  <h2><span data-t="howT">कसे चालते?</span></h2>
+  <ol class="steps">
+    <li><span><span data-t="how1">शेतकरी काम, मजूर किती, दिवस आणि रोज टाकतो</span><span class="en" data-en="how1">The farmer picks the work, how many workers, the day and the pay</span></span></li>
+    <li><span><span data-t="how2">जवळच्या मजुरांना सूचना येते; ते “मी येईन” दाबतात</span><span class="en" data-en="how2">Workers nearby get an alert and press “I will come”</span></span></li>
+    <li><span><span data-t="how3">शेतावर शेतकरी कोड दाखवतो; मजूर तो टाकून हजेरी लावतो (GPS सह)</span><span class="en" data-en="how3">At the farm the farmer shows a code; workers type it to check in (with GPS)</span></span></li>
+    <li><span><span data-t="how4">काम संपल्यावर वेळ व पैशाची पावती; दोघे एकमेकांना रेटिंग देतात</span><span class="en" data-en="how4">When work is finished: a receipt with hours and pay; both sides rate each other</span></span></li>
+  </ol>
+
+  <h2><span data-t="featT">काय काय आहे?</span></h2>
+  <div class="grid">
+    <div class="card feat"><div class="bubble orange"><svg aria-hidden="true" class="ico " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg></div>
+      <div><b><span data-t="f1">ऐकण्याचे बटण</span></b><small><span data-t="f1s">प्रत्येक पान वाचून दाखवते</span></small></div></div>
+    <div class="card feat"><div class="bubble green"><svg aria-hidden="true" class="ico " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg></div>
+      <div><b><span data-t="f2">मराठी, हिंदी, English</span></b><small><span data-t="f2s">तुमची भाषा निवडा</span></small></div></div>
+    <div class="card feat"><div class="bubble green"><svg aria-hidden="true" class="ico " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6"/></svg></div>
+      <div><b><span data-t="f3">खरी हजेरी</span></b><small><span data-t="f3s">शेतावरच कोड आणि GPS ने</span></small></div></div>
+    <div class="card feat"><div class="bubble teal"><svg aria-hidden="true" class="ico " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l2.5 2.5"/></svg></div>
+      <div><b><span data-t="f4">साफ पावती</span></b><small><span data-t="f4s">वेळ, तास आणि पैसे लिहिलेले</span></small></div></div>
+    <div class="card feat"><div class="bubble orange"><svg aria-hidden="true" class="ico " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+      <div><b><span data-t="f5">योग्य नियम</span></b><small><span data-t="f5s">न येणाऱ्यांना व उशिरा रद्द करणाऱ्यांना स्ट्राइक</span></small></div></div>
+    <div class="card feat"><div class="bubble teal"><svg aria-hidden="true" class="ico " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
+      <div><b><span data-t="f6">मदत व तक्रार</span></b><small><span data-t="f6s">एका टॅपमध्ये तक्रार; टीम उत्तर देते</span></small></div></div>
+  </div>
+
+  <h2><span data-t="noPhoneT">स्मार्टफोन नाही?</span></h2>
+  <div class="box orange"><ul class="list">
+    <li><svg aria-hidden="true" class="ico orange" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6"/></svg><span><span data-t="np1">शेतकरी त्यांच्या फोनवर तुमची हजेरी लावू शकतो</span><span class="en" data-en="np1">The farmer can mark your attendance on their phone</span></span></li>
+    <li><svg aria-hidden="true" class="ico orange" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span><span data-t="np2">कामाची पावती तुम्हाला SMS ने मिळेल (लवकरच)</span><span class="en" data-en="np2">Your work receipt will come by SMS (soon)</span></span></li>
+    <li><svg aria-hidden="true" class="ico orange" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.8 0 4.5 2.2 4.5 5"/></svg><span><span data-t="np3">घरच्यांच्या किंवा शेजाऱ्यांच्या फोनवरून नोंदणी करू शकता</span><span class="en" data-en="np3">You can sign up on a family member’s or neighbour’s phone</span></span></li>
+    <li><svg aria-hidden="true" class="ico orange" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span><span data-t="np4">मिस्ड कॉलने काम स्वीकारण्याची सोय — पुढच्या टप्प्यात</span><span class="en" data-en="np4">Accepting work by missed call — in a later phase</span></span></li>
+  </ul></div>
+
+  <h2><span data-t="privT">तुमची माहिती सुरक्षित</span></h2>
+  <div class="box teal"><ul class="list">
+    <li><svg aria-hidden="true" class="ico teal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span><span data-t="p1">आधार नंबर किंवा आधार कार्डचा फोटो कधीच ठेवत नाही</span><span class="en" data-en="p1">We never keep Aadhaar numbers or Aadhaar card photos</span></span></li>
+    <li><svg aria-hidden="true" class="ico teal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><span data-t="p2">लोकेशन फक्त हजेरी, काम सुरू करताना आणि काम टाकताना</span><span class="en" data-en="p2">Location only at check-in, when work starts and when posting work</span></span></li>
+    <li><svg aria-hidden="true" class="ico teal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span><span data-t="p3">तुमचा फोन नंबर फक्त काम स्वीकारल्यावर समोरच्याला दिसतो</span><span class="en" data-en="p3">Your phone number is shown only after work is accepted</span></span></li>
+    <li><svg aria-hidden="true" class="ico teal" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span><span data-t="p4">प्रोफाइलमधून कधीही तुमचे खाते आणि माहिती काढून टाका</span><span class="en" data-en="p4">Delete your account and data any time from your profile</span></span></li>
+  </ul></div>
+
+  <div class="note"><b><span data-t="webNoteT">ब्राउझर आवृत्ती</span></b> · <span data-t="webNote">कोणत्याही फोनवर किंवा कॉम्प्युटरवर चालते. ॲप बंद असताना कामाच्या सूचना येण्यासाठी Android ॲप वापरा.</span></div>
+  <footer><span data-t="foot">काम मित्र · विदर्भ, महाराष्ट्र · चाचणी आवृत्ती</span></footer>
+</main>
+<script>
+const T = {"mr": {"test": "चाचणी आवृत्ती · सध्या फक्त चाचणी नंबरने लॉगिन", "tagline": "जवळचे काम, जवळचे मजूर", "intro": "विदर्भातील शेतकरी, मजूर, चालक आणि छोट्या दुकानांसाठी सोपे ॲप. मोठी बटणे, कमी वाचन, आणि प्रत्येक पानावर ऐकण्याचे बटण.", "android": "Android ॲप डाउनलोड करा", "androidSub": "कामाच्या सूचनांसाठी उत्तम", "web": "ब्राउझरमध्ये उघडा", "webSub": "काहीही इन्स्टॉल न करता", "listen": "ऐका", "whoT": "कोणासाठी?", "who1": "मजूर", "who1s": "जवळचे काम शोधा, एका टॅपने स्वीकारा", "who2": "शेतकरी", "who2s": "४ टॅपमध्ये मजूर मागा", "who3": "चालक व दुकानदार", "who3s": "गाडी बुकिंग व दुकानासाठी मजूर — लवकरच", "howT": "कसे चालते?", "how1": "शेतकरी काम, मजूर किती, दिवस आणि रोज टाकतो", "how2": "जवळच्या मजुरांना सूचना येते; ते “मी येईन” दाबतात", "how3": "शेतावर शेतकरी कोड दाखवतो; मजूर तो टाकून हजेरी लावतो (GPS सह)", "how4": "काम संपल्यावर वेळ व पैशाची पावती; दोघे एकमेकांना रेटिंग देतात", "featT": "काय काय आहे?", "f1": "ऐकण्याचे बटण", "f1s": "प्रत्येक पान वाचून दाखवते", "f2": "मराठी, हिंदी, English", "f2s": "तुमची भाषा निवडा", "f3": "खरी हजेरी", "f3s": "शेतावरच कोड आणि GPS ने", "f4": "साफ पावती", "f4s": "वेळ, तास आणि पैसे लिहिलेले", "f5": "योग्य नियम", "f5s": "न येणाऱ्यांना व उशिरा रद्द करणाऱ्यांना स्ट्राइक", "f6": "मदत व तक्रार", "f6s": "एका टॅपमध्ये तक्रार; टीम उत्तर देते", "noPhoneT": "स्मार्टफोन नाही?", "np1": "शेतकरी त्यांच्या फोनवर तुमची हजेरी लावू शकतो", "np2": "कामाची पावती तुम्हाला SMS ने मिळेल (लवकरच)", "np3": "घरच्यांच्या किंवा शेजाऱ्यांच्या फोनवरून नोंदणी करू शकता", "np4": "मिस्ड कॉलने काम स्वीकारण्याची सोय — पुढच्या टप्प्यात", "privT": "तुमची माहिती सुरक्षित", "p1": "आधार नंबर किंवा आधार कार्डचा फोटो कधीच ठेवत नाही", "p2": "लोकेशन फक्त हजेरी, काम सुरू करताना आणि काम टाकताना", "p3": "तुमचा फोन नंबर फक्त काम स्वीकारल्यावर समोरच्याला दिसतो", "p4": "प्रोफाइलमधून कधीही तुमचे खाते आणि माहिती काढून टाका", "webNoteT": "ब्राउझर आवृत्ती", "webNote": "कोणत्याही फोनवर किंवा कॉम्प्युटरवर चालते. ॲप बंद असताना कामाच्या सूचना येण्यासाठी Android ॲप वापरा.", "foot": "काम मित्र · विदर्भ, महाराष्ट्र · चाचणी आवृत्ती"}, "hi": {"test": "टेस्ट संस्करण · अभी सिर्फ़ टेस्ट नंबर से लॉगिन", "tagline": "पास का काम, पास के मज़दूर", "intro": "विदर्भ के किसान, मज़दूर, ड्राइवर और छोटी दुकानों के लिए आसान ऐप. बड़े बटन, कम पढ़ना, और हर पेज पर सुनने का बटन.", "android": "Android ऐप डाउनलोड करें", "androidSub": "काम की सूचना के लिए सबसे अच्छा", "web": "ब्राउज़र में खोलें", "webSub": "बिना कुछ इंस्टॉल किए", "listen": "सुनें", "whoT": "किसके लिए?", "who1": "मज़दूर", "who1s": "पास का काम ढूँढें, एक टैप में स्वीकार करें", "who2": "किसान", "who2s": "4 टैप में मज़दूर माँगें", "who3": "ड्राइवर और दुकानदार", "who3s": "गाड़ी बुकिंग और दुकान के लिए मज़दूर — जल्द ही", "howT": "कैसे चलता है?", "how1": "किसान काम, कितने मज़दूर, दिन और रोज़ी डालता है", "how2": "पास के मज़दूरों को सूचना आती है; वे “मंज़ूर है” दबाते हैं", "how3": "खेत पर किसान कोड दिखाता है; मज़दूर उसे डालकर हाज़िरी लगाता है (GPS के साथ)", "how4": "काम खत्म होने पर समय और पैसे की रसीद; दोनों एक-दूसरे को रेटिंग देते हैं", "featT": "क्या-क्या है?", "f1": "सुनने का बटन", "f1s": "हर पेज पढ़कर सुनाता है", "f2": "मराठी, हिंदी, English", "f2s": "अपनी भाषा चुनें", "f3": "सच्ची हाज़िरी", "f3s": "खेत पर ही कोड और GPS से", "f4": "साफ़ रसीद", "f4s": "समय, घंटे और पैसे लिखे हुए", "f5": "सही नियम", "f5s": "न आने वालों और देर से रद्द करने वालों को स्ट्राइक", "f6": "मदद और शिकायत", "f6s": "एक टैप में शिकायत; टीम जवाब देती है", "noPhoneT": "स्मार्टफ़ोन नहीं है?", "np1": "किसान अपने फ़ोन पर आपकी हाज़िरी लगा सकता है", "np2": "काम की रसीद आपको SMS से मिलेगी (जल्द ही)", "np3": "घर वालों या पड़ोसी के फ़ोन से रजिस्टर कर सकते हैं", "np4": "मिस्ड कॉल से काम स्वीकार करने की सुविधा — अगले चरण में", "privT": "आपकी जानकारी सुरक्षित", "p1": "आधार नंबर या आधार कार्ड की फ़ोटो कभी नहीं रखते", "p2": "लोकेशन सिर्फ़ हाज़िरी, काम शुरू करते समय और काम डालते समय", "p3": "आपका फ़ोन नंबर सिर्फ़ काम स्वीकार होने पर सामने वाले को दिखता है", "p4": "प्रोफ़ाइल से कभी भी अपना खाता और जानकारी हटा दें", "webNoteT": "ब्राउज़र संस्करण", "webNote": "किसी भी फ़ोन या कंप्यूटर पर चलता है. ऐप बंद होने पर काम की सूचना पाने के लिए Android ऐप इस्तेमाल करें.", "foot": "काम मित्र · विदर्भ, महाराष्ट्र · टेस्ट संस्करण"}, "en": {"test": "Test version · login works only with test numbers for now", "tagline": "Work nearby, workers nearby", "intro": "A simple app for farmers, workers, drivers and small shops in Vidarbha. Big buttons, little reading, and a speaker button on every screen.", "android": "Download the Android app", "androidSub": "Best for work alerts", "web": "Open in your browser", "webSub": "Nothing to install", "listen": "Listen", "whoT": "Who is it for?", "who1": "Workers", "who1s": "Find work nearby, accept with one tap", "who2": "Farmers", "who2s": "Ask for workers in 4 taps", "who3": "Drivers and shops", "who3s": "Vehicle booking and shop workers — coming later", "howT": "How does it work?", "how1": "The farmer picks the work, how many workers, the day and the pay", "how2": "Workers nearby get an alert and press “I will come”", "how3": "At the farm the farmer shows a code; workers type it to check in (with GPS)", "how4": "When work is finished: a receipt with hours and pay; both sides rate each other", "featT": "What is inside?", "f1": "Speaker button", "f1s": "Reads every screen aloud", "f2": "Marathi, Hindi, English", "f2s": "Pick your language", "f3": "Honest attendance", "f3s": "Code and GPS, at the farm", "f4": "Clear receipt", "f4s": "Times, hours and pay written down", "f5": "Fair rules", "f5s": "Strikes for no-shows and late cancels", "f6": "Help and complaints", "f6s": "Complain in one tap; our team answers", "noPhoneT": "No smartphone?", "np1": "The farmer can mark your attendance on their phone", "np2": "Your work receipt will come by SMS (soon)", "np3": "You can sign up on a family member’s or neighbour’s phone", "np4": "Accepting work by missed call — in a later phase", "privT": "Your information is safe", "p1": "We never keep Aadhaar numbers or Aadhaar card photos", "p2": "Location only at check-in, when work starts and when posting work", "p3": "Your phone number is shown only after work is accepted", "p4": "Delete your account and data any time from your profile", "webNoteT": "Browser version", "webNote": "Works on any phone or computer. To get work alerts while the app is closed, use the Android app.", "foot": "Kaam Mitra · Vidarbha, Maharashtra · test version"}};
+const speechLang = { mr: 'mr-IN', hi: 'hi-IN', en: 'en-IN' };
+function setLang(l) {
+  if (!T[l]) l = 'mr';
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = T[l][e.dataset.t]);
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  try { localStorage.setItem('km_site_lang', l); } catch (e) {}
+  // The web app opens in the same language.
+  try { localStorage.setItem('flutter.language', JSON.stringify(l)); } catch (e) {}
+}
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+document.getElementById('speak').onclick = () => {
+  if (!('speechSynthesis' in window)) return;
+  const l = document.documentElement.lang, t = T[l];
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance([t.tagline, t.intro, t.how1, t.how2, t.how3, t.how4].join('. '));
+  u.lang = speechLang[l]; u.rate = 0.9;
+  speechSynthesis.speak(u);
+};
+let saved = null;
+try { saved = localStorage.getItem('km_site_lang'); } catch (e) {}
+setLang(saved || (navigator.language || '').slice(0, 2));
+</script>
+</body>
+</html>

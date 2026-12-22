@@ -1,11 +1,11 @@
 {
-    "name": "kaam_mitra",
-    "short_name": "kaam_mitra",
+    "name": "काम मित्र · Kaam Mitra",
+    "short_name": "काम मित्र",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FAF7F0",
+    "theme_color": "#1E6B3A",
+    "description": "Work and workers near you",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
