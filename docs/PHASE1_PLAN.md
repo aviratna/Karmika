@@ -69,3 +69,9 @@ Marathi text to be checked by a native speaker.
 - Sign-up saves the person's "yes" to the privacy text (with its version) in the `consents` table.
 - After **Work finished** the farmer rates each worker who came, one after another; the worker answers the receipt, then rates the farmer.
 - Not yet: saving check-ins made without internet (step 7), SMS codes via MSG91 (step 8), the real village list.
+
+## Website (added after step 6)
+
+- `https://aviratna.github.io/Karmika/`: info page in Marathi, Hindi and English (who it is for, how it works, features, help for people without a smartphone, privacy), with the Android download and a link to the web app.
+- `https://aviratna.github.io/Karmika/app/`: the app in the browser, on the real database. Work alerts while closed need the Android app.
+- Published from main by the **Website** workflow; the Android download is refreshed by **App build** on main.
