@@ -59,13 +59,14 @@ jobs:
       # (a "test-latest" release, replaced on every build). Anyone can
       # download it without a GitHub login.
       # kaam-mitra.apk is one file for every phone (32-bit and 64-bit-only
-      # phones such as Pixel 7 and newer); the two smaller files are for
-      # people who know their phone type.
+      # phones such as Pixel 7 and newer). Only the two phone chip types are
+      # inside (no x86, which no real phone here uses) to keep it small; the
+      # two smaller files are for people who know their phone type.
       - if: github.ref == 'refs/heads/main' && vars.SUPABASE_URL != '' && vars.SUPABASE_PUBLISHABLE_KEY != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          flutter build apk --release \
+          flutter build apk --release --target-platform android-arm,android-arm64 \
             --dart-define=SUPABASE_URL=${{ vars.SUPABASE_URL }} \
             --dart-define=SUPABASE_PUBLISHABLE_KEY=${{ vars.SUPABASE_PUBLISHABLE_KEY }}
           cp build/app/outputs/flutter-apk/app-release.apk kaam-mitra.apk
