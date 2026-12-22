@@ -116,4 +116,81 @@ void main() {
     expect(KmError.fromCode('KM010', 'too early'), KmProblem.wrongTime);
     expect(KmError.fromCode('23505', 'duplicate'), KmProblem.other);
   });
+
+  // Lets real async work (loading sample files) run until [f] shows up.
+  Future<void> waitFor(WidgetTester tester, Finder f) async {
+    for (var i = 0; i < 30 && f.evaluate().isEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
+      await tester.pump(const Duration(milliseconds: 400));
+    }
+  }
+
+  testWidgets('village: speak to search, then pick from the list', (tester) async {
+    await _start(tester, {'flutter.language': 'en'}, signedIn: true);
+    await open(tester, '/signup');
+    await tester.tap(find.text('Change village'));
+    await tester.pumpAndSettle();
+    // The test microphone "hears" हिंगणघाट.
+    await tester.tap(find.bySemanticsLabel('Speak to type').first);
+    await waitFor(tester, find.text('Hinganghat'));
+    expect(find.text('Hinganghat'), findsOneWidget);
+    expect(find.text('Wadner'), findsOneWidget, reason: 'same taluka');
+    await tester.tap(find.text('Hinganghat'));
+    await tester.pumpAndSettle();
+    expect(find.text('Hinganghat, Wardha'), findsOneWidget);
+    expect(find.text('Change village'), findsOneWidget);
+  });
+
+  testWidgets('village not in the list can be typed', (tester) async {
+    await _start(tester, {'flutter.language': 'en'}, signedIn: true);
+    await open(tester, '/signup');
+    await tester.tap(find.text('Change village'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'Navagaon');
+    await waitFor(tester, find.text('Use “Navagaon” as my village'));
+    await tester.tap(find.text('Use “Navagaon” as my village'));
+    await tester.pumpAndSettle();
+    expect(find.text('Navagaon'), findsOneWidget);
+  });
+
+  testWidgets('farmer asks for "Other work" in their own words', (tester) async {
+    final state = await _start(tester, {'flutter.language': 'en'}, signedIn: true);
+    await open(tester, '/post');
+    await tester.tap(find.text('More work'));
+    await tester.pumpAndSettle();
+    expect(find.text('Driving'), findsOneWidget);
+    expect(find.text('Truck driver'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, 'fence');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('No work type found'), findsOneWidget);
+    await tester.tap(find.text('Other work'));
+    await tester.pumpAndSettle();
+    expect(find.text('What work?'), findsOneWidget);
+    expect(find.text('Type or say what work it is'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, 'Fence repair');
+    await tester.enterText(find.byType(TextField).last, 'Bring a hammer');
+    await tester.pumpAndSettle();
+    expect(find.text('Type or say what work it is'), findsNothing);
+    await tester.ensureVisible(find.text('Send'));
+    await tester.tap(find.text('Send'));
+    final job = await tester.runAsync(() async {
+      for (var i = 0; i < 40; i++) {
+        final j = await state.repo.myCurrentJob();
+        if (j != null && j.workTypeId == 'other') return j;
+        await Future<void>.delayed(const Duration(milliseconds: 25));
+      }
+      return null;
+    });
+    expect(job?.workTitle, 'Fence repair');
+    expect(job?.description, 'Bring a hammer');
+    expect(state.workName('other', job?.workTitle), 'Fence repair');
+  });
+
+  test('every work type has an icon and is in one of the five groups', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final types = await DemoRepository().loadWorkTypes();
+    expect(types.length, 29);
+    expect(types.map((w) => w.group).toSet(), {'farm', 'driving', 'building', 'home_shop', 'other'});
+    expect(types.last.id, WorkType.otherId);
+  });
 }

@@ -359,3 +359,13 @@ class TextLink extends StatelessWidget {
         ),
       );
 }
+
+
+/// Work groups in the order they are shown: (group id, heading, English line).
+List<(String, String, String)> workGroups(L t) => [
+      ('farm', t.grpFarm, t.grpFarmSub),
+      ('driving', t.grpDriving, t.grpDrivingSub),
+      ('building', t.grpBuilding, t.grpBuildingSub),
+      ('home_shop', t.grpHomeShop, t.grpHomeShopSub),
+      ('other', t.grpOther, t.grpOtherSub),
+    ];

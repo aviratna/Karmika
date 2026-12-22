@@ -2551,6 +2551,204 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Could not send the code. Try again.'**
   String get otpSendFailed;
+
+  /// No description provided for @micSpeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak to type'**
+  String get micSpeak;
+
+  /// No description provided for @micStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop listening'**
+  String get micStop;
+
+  /// No description provided for @listening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening… speak now'**
+  String get listening;
+
+  /// No description provided for @voiceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaking is not available here. Please type.'**
+  String get voiceUnavailable;
+
+  /// No description provided for @voiceUnavailableSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get voiceUnavailableSub;
+
+  /// No description provided for @grpFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm work'**
+  String get grpFarm;
+
+  /// No description provided for @grpFarmSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get grpFarmSub;
+
+  /// No description provided for @grpDriving.
+  ///
+  /// In en, this message translates to:
+  /// **'Driving'**
+  String get grpDriving;
+
+  /// No description provided for @grpDrivingSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get grpDrivingSub;
+
+  /// No description provided for @grpBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Building and labour'**
+  String get grpBuilding;
+
+  /// No description provided for @grpBuildingSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get grpBuildingSub;
+
+  /// No description provided for @grpHomeShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Home and shop'**
+  String get grpHomeShop;
+
+  /// No description provided for @grpHomeShopSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get grpHomeShopSub;
+
+  /// No description provided for @grpOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else'**
+  String get grpOther;
+
+  /// No description provided for @grpOtherSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the work in your own words'**
+  String get grpOtherSub;
+
+  /// No description provided for @moreWork.
+  ///
+  /// In en, this message translates to:
+  /// **'More work'**
+  String get moreWork;
+
+  /// No description provided for @pickWorkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the work'**
+  String get pickWorkTitle;
+
+  /// No description provided for @pickWorkSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap one, or search'**
+  String get pickWorkSub;
+
+  /// No description provided for @searchWorkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search work…'**
+  String get searchWorkHint;
+
+  /// No description provided for @noWorkFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No work type found. Choose “Other work” below.'**
+  String get noWorkFound;
+
+  /// No description provided for @otherWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What work?'**
+  String get otherWhat;
+
+  /// No description provided for @otherWhatSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get otherWhatSub;
+
+  /// No description provided for @otherWhatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. fence repair'**
+  String get otherWhatHint;
+
+  /// No description provided for @otherDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'A few details (optional)'**
+  String get otherDetails;
+
+  /// No description provided for @otherDetailsSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get otherDetailsSub;
+
+  /// No description provided for @otherDetailsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. bring a hammer'**
+  String get otherDetailsHint;
+
+  /// No description provided for @otherNeedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Type or say what work it is'**
+  String get otherNeedTitle;
+
+  /// No description provided for @changeWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get changeWork;
+
+  /// No description provided for @villageSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type or say your village'**
+  String get villageSearchHint;
+
+  /// No description provided for @villageNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Village not in the list?'**
+  String get villageNotFound;
+
+  /// No description provided for @villageUseTyped.
+  ///
+  /// In en, this message translates to:
+  /// **'Use “{name}” as my village'**
+  String villageUseTyped(String name);
+
+  /// No description provided for @villageChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change village'**
+  String get villageChange;
+
+  /// No description provided for @villageNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No village found. Check the spelling or use the name as typed.'**
+  String get villageNoMatch;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

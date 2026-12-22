@@ -38,7 +38,7 @@ end $$;
 -- ---------------- not signed in ----------------
 select pg_temp.act_as('');
 select ok((select count(*) from public.settings) > 30, 'before login: settings can be read');
-select ok((select count(*) from public.work_types) = 6, 'before login: work types can be read');
+select ok((select count(*) from public.work_types) = 29, 'before login: work types can be read');
 select throws_ok($$ select * from public.profiles $$, '42501', null,
   'before login: no access to profiles');
 reset role;

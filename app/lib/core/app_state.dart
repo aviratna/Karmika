@@ -5,10 +5,21 @@ import '../data/models.dart';
 import '../data/repository.dart';
 import '../data/settings.dart';
 import 'location.dart';
+import 'voice.dart';
 
 /// App-wide state: chosen language, rule settings and the list of work types.
 class AppState extends ChangeNotifier {
-  AppState(this.repo, {Locator? locator}) : locator = locator ?? DemoLocator();
+  AppState(this.repo, {Locator? locator, Voice? voice})
+      : locator = locator ?? DemoLocator(),
+        voice = voice ?? FakeVoice() {
+    repo.onVillagesSeen = (found) {
+      rememberVillages(found);
+      notifyListeners();
+    };
+  }
+
+  /// "Speak to type" for text boxes.
+  final Voice voice;
 
   final Repository repo;
 
@@ -31,7 +42,7 @@ class AppState extends ChangeNotifier {
   /// The logged-in person, or null before login.
   UserProfile? profile;
   bool get loggedIn => profile != null;
-  bool get signedUp => (profile?.name ?? '').isNotEmpty && profile?.villageId != null;
+  bool get signedUp => (profile?.name ?? '').isNotEmpty && (profile?.hasVillage ?? false);
 
   /// Null until the person picks a language on screen 1.
   String? get language => _language;
@@ -127,6 +138,22 @@ class AppState extends ChangeNotifier {
     await _prefs?.setStringList(_alertTypesKey, alertWorkTypes.toList());
     await repo.saveAlertWorkTypes(alertWorkTypes);
     notifyListeners();
+  }
+
+  /// The work's name in the chosen language; for "Other work" the
+  /// farmer's own words.
+  String workName(String id, [String? title, bool short = false]) {
+    if ((title ?? '').trim().isNotEmpty) return title!.trim();
+    final w = workType(id);
+    if (w == null) return '';
+    return short ? w.shortName(lang) : w.name(lang);
+  }
+
+  /// Remembers villages seen in searches so their names show later.
+  void rememberVillages(Iterable<Village> found) {
+    final known = {for (final v in villages) v.id};
+    final extra = found.where((v) => !known.contains(v.id)).toList();
+    if (extra.isNotEmpty) villages = [...villages, ...extra];
   }
 
   WorkType? workType(String id) {

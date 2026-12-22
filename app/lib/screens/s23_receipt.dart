@@ -61,8 +61,7 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
         children: [EmptyState(title: t.receiptNotYet, sub: t.receiptNotYetSub, icon: KmIcon.clock)],
       );
     }
-    final wt = st.workType(r.workTypeId);
-    final work = wt?.name(st.lang) ?? '';
+    final work = st.workName(r.workTypeId, r.workTitle);
     final hours = hoursMinutes(t, r.worked);
     final autoH = s.integer('receipt_auto_accept_hours');
     final place = '${st.villageName(r.place)} · ${t.farmWord}';

@@ -74,7 +74,7 @@ class _ResponsesScreenState extends State<ResponsesScreen> {
     final bids = _all.where((r) => r.status == ResponseStatus.bid).toList();
     final wt = state.workType(job.workTypeId);
     final dayOffset = job.date.difference(DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day)).inDays;
-    final sub = '${wt?.name('en') ?? ''} · ${en.dayWord(dayOffset.clamp(0, 2)).toLowerCase()} · ${t.money(job.rate)}';
+    final sub = '${job.workTitle ?? wt?.name('en') ?? ''} · ${en.dayWord(dayOffset.clamp(0, 2)).toLowerCase()} · ${t.money(job.rate)}';
     final showBids = bidding && _tab == 1;
 
     return KmScreen(

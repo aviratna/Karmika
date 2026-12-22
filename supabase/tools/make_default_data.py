@@ -14,7 +14,10 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DEMO = ROOT / "app" / "assets" / "demo"
-OUT = ROOT / "supabase" / "migrations" / "20261221000300_default_data.sql"
+# The newest default-data migration. Files already sent to Supabase must never
+# change, so after a deploy, point OUT at a new file name for the next change.
+# (20261221000300_default_data.sql was the first; it is frozen.)
+OUT = ROOT / "supabase" / "migrations" / "20261222000200_default_data_2.sql"
 
 # key: (what it means, smallest allowed, largest allowed)
 INFO = {
@@ -100,15 +103,17 @@ def main() -> None:
 
     types = json.loads((DEMO / "work_types.json").read_text(encoding="utf-8"))
     lines.append(
-        "insert into public.work_types (id, name_mr, name_hi, name_en, short_mr, short_hi, short_en, icon, category, sort) values"
+        "insert into public.work_types (id, name_mr, name_hi, name_en, short_mr, short_hi, short_en, icon, category, sort, grp) values"
     )
     rows = []
     for w in types:
         cols = [w["id"], w["name_mr"], w["name_hi"], w["name_en"], w["short_mr"], w["short_hi"],
                 w["short_en"], w["icon"], w["category"]]
-        rows.append("  (" + ", ".join(q(c) for c in cols) + f", {w['sort']})")
+        rows.append("  (" + ", ".join(q(c) for c in cols) + f", {w['sort']}, {q(w['grp'])})")
     lines.append(",\n".join(rows))
-    lines.append("on conflict (id) do nothing;")
+    # Existing work types keep their names (admins may have changed them);
+    # only their order and group follow this file.
+    lines.append("on conflict (id) do update set sort = excluded.sort, grp = excluded.grp;")
     lines.append("")
     OUT.write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)} ({len(settings)} settings, {len(types)} work types)")

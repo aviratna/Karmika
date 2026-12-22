@@ -1414,4 +1414,107 @@ class LHi extends L {
 
   @override
   String get otpSendFailed => 'कोड नहीं भेज सके. फिर से कोशिश करें.';
+
+  @override
+  String get micSpeak => 'बोलकर लिखें';
+
+  @override
+  String get micStop => 'सुनना बंद करें';
+
+  @override
+  String get listening => 'सुन रहा है… अब बोलिए';
+
+  @override
+  String get voiceUnavailable => 'यहाँ बोलकर नहीं लिख सकते. कृपया टाइप करें.';
+
+  @override
+  String get voiceUnavailableSub =>
+      'Speaking is not available here. Please type.';
+
+  @override
+  String get grpFarm => 'खेती के काम';
+
+  @override
+  String get grpFarmSub => 'Farm work';
+
+  @override
+  String get grpDriving => 'गाड़ी चलाना';
+
+  @override
+  String get grpDrivingSub => 'Driving';
+
+  @override
+  String get grpBuilding => 'निर्माण और मज़दूरी';
+
+  @override
+  String get grpBuildingSub => 'Building and labour';
+
+  @override
+  String get grpHomeShop => 'घर और दुकान';
+
+  @override
+  String get grpHomeShopSub => 'Home and shop';
+
+  @override
+  String get grpOther => 'कुछ और';
+
+  @override
+  String get grpOtherSub => 'Type the work in your own words';
+
+  @override
+  String get moreWork => 'और काम';
+
+  @override
+  String get pickWorkTitle => 'काम का प्रकार चुनें';
+
+  @override
+  String get pickWorkSub => 'Tap one, or search';
+
+  @override
+  String get searchWorkHint => 'काम खोजें…';
+
+  @override
+  String get noWorkFound => 'ऐसा काम नहीं मिला. नीचे “अन्य काम” चुनें.';
+
+  @override
+  String get otherWhat => 'कौन सा काम?';
+
+  @override
+  String get otherWhatSub => 'What work?';
+
+  @override
+  String get otherWhatHint => 'जैसे बाड़ की मरम्मत';
+
+  @override
+  String get otherDetails => 'थोड़ी जानकारी (चाहें तो)';
+
+  @override
+  String get otherDetailsSub => 'A few details (optional)';
+
+  @override
+  String get otherDetailsHint => 'जैसे साथ में हथौड़ा लाएँ';
+
+  @override
+  String get otherNeedTitle => 'कौन सा काम है, लिखें या बोलें';
+
+  @override
+  String get changeWork => 'बदलें';
+
+  @override
+  String get villageSearchHint => 'गाँव का नाम लिखें या बोलें';
+
+  @override
+  String get villageNotFound => 'गाँव सूची में नहीं है?';
+
+  @override
+  String villageUseTyped(String name) {
+    return '“$name” मेरा गाँव है';
+  }
+
+  @override
+  String get villageChange => 'गाँव बदलें';
+
+  @override
+  String get villageNoMatch =>
+      'गाँव नहीं मिला. नाम जाँचें या लिखा हुआ नाम इस्तेमाल करें.';
 }

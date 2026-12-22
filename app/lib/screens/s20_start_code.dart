@@ -158,7 +158,7 @@ class _StartCodeScreenState extends State<StartCodeScreen> {
           sub: _noGps
               ? t.gpsOffSub
               : atFarm
-                  ? t.atFarmSub(wt?.name('en') ?? '')
+                  ? t.atFarmSub(job.workTitle ?? wt?.name('en') ?? '')
                   : t.notAtFarmSub('${fix.distanceM}'),
           bg: atFarm ? KmColors.greenLight : KmColors.redLight,
           fg: atFarm ? KmColors.greenText : KmColors.red,

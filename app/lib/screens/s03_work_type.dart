@@ -9,6 +9,7 @@ import '../core/theme.dart';
 import '../data/models.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
+import '../widgets/parts.dart';
 
 /// Screen 3 · Pick work by picture. The worker taps every kind of work they
 /// want alerts for. The list comes from the admin-editable work_types table.
@@ -32,16 +33,24 @@ class _WorkTypeScreenState extends State<WorkTypeScreen> {
   Widget build(BuildContext context) {
     final t = L.of(context);
     final state = context.watch<AppState>();
-    final types = state.workTypes.where((w) => w.category == 'daily').take(6).toList();
+    final types = state.workTypes.where((w) => w.category == 'daily').toList();
 
     return KmScreen(
-      scroll: false,
       gap: 12,
       header: KmHeader(title: t.workTypeTitle, sub: t.workTypeSub, speak: t.speakWorkType),
       children: [
         if (state.settings.flag('feature_permanent'))
           _VerifyBanner(onTap: () => context.push('/verify')),
-        Expanded(child: _Grid(types: types, picked: _picked, lang: state.lang, onToggle: _toggle)),
+        for (final (group, label, sub) in workGroups(t)) ...[
+          if (types.any((w) => w.group == group)) ...[
+            StepLabel(label, sub),
+            _Grid(
+                types: types.where((w) => w.group == group).toList(),
+                picked: _picked,
+                lang: state.lang,
+                onToggle: _toggle),
+          ],
+        ],
       ],
       bottom: [
         if (_picked.isNotEmpty)
@@ -88,7 +97,8 @@ class _Grid extends StatelessWidget {
     final rows = <Widget>[];
     for (var i = 0; i < types.length; i += 2) {
       if (i > 0) rows.add(const SizedBox(height: 12));
-      rows.add(Expanded(
+      rows.add(SizedBox(
+        height: 150,
         child: Row(children: [
           Expanded(child: _tile(types[i])),
           const SizedBox(width: 12),

@@ -18,6 +18,13 @@ abstract class Repository {
   Future<List<WorkType>> loadWorkTypes();
   Future<List<Village>> loadVillages();
 
+  /// Villages whose name (Marathi, Hindi or English) contains [query].
+  Future<List<Village>> searchVillages(String query);
+
+  /// Called with villages the repository looked up, so the app can show
+  /// their names (the full list is too big to download).
+  set onVillagesSeen(void Function(List<Village>)? f);
+
   // Login and profile
   Future<void> sendOtp(String phone);
   Future<bool> verifyOtp(String phone, String code);
@@ -113,9 +120,34 @@ class DemoRepository implements Repository {
   }
 
   @override
-  Future<List<Village>> loadVillages() async => (await _json('villages') as List)
-      .map((e) => Village(e['id'] as String, {'mr': e['name'] as String}))
-      .toList();
+  Future<List<Village>> loadVillages() async => (await _json('villages') as List).map((e) {
+        final r = e as Map<String, dynamic>;
+        return Village(
+          r['id'] as String,
+          {'mr': r['name_mr'] as String, 'hi': r['name_hi'] as String, 'en': r['name_en'] as String},
+          taluka: {'mr': (r['taluka_mr'] ?? '') as String, 'en': (r['taluka'] ?? '') as String},
+          district: {'mr': (r['district_mr'] ?? '') as String, 'en': (r['district'] ?? '') as String},
+        );
+      }).toList();
+
+  @override
+  void Function(List<Village>)? onVillagesSeen;
+
+  /// Same matching as the server's search_villages(): any part of a name,
+  /// or the start of the taluka; names starting with the text first.
+  @override
+  Future<List<Village>> searchVillages(String query) async {
+    final q = query.trim().toLowerCase();
+    if (q.isEmpty) return [];
+    bool starts(Village v) => v.names.values.any((n) => n.toLowerCase().startsWith(q));
+    final found = (await loadVillages())
+        .where((v) =>
+            v.names.values.any((n) => n.toLowerCase().contains(q)) ||
+            v.taluka.values.any((n) => n.toLowerCase().startsWith(q)))
+        .toList()
+      ..sort((a, b) => (starts(b) ? 1 : 0) - (starts(a) ? 1 : 0));
+    return found.take(30).toList();
+  }
 
   // ---- login and profile (demo: any code is accepted) ----
   @override
@@ -217,6 +249,8 @@ class DemoRepository implements Repository {
       startCodeSecret: _demoSecret,
       pinLat: demoPinLat,
       pinLng: demoPinLng,
+      workTitle: request.workTitle,
+      description: request.description,
     );
     _responders.clear();
     _attendance.clear();

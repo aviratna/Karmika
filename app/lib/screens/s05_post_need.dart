@@ -10,6 +10,8 @@ import '../data/models.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
 import '../widgets/problems.dart';
+import '../widgets/voice_field.dart';
+import '../widgets/work_picker.dart';
 
 /// Screen 5 · Ask for workers in 4 taps. Steps, limits and defaults come from
 /// the settings table (workers 1–50, ₹50 steps, etc.).
@@ -27,6 +29,20 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
   late int _rate;
   bool _sent = false;
   bool _sending = false;
+  final _title = TextEditingController();
+  final _details = TextEditingController();
+
+  @override
+  void dispose() {
+    _title.dispose();
+    _details.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pickMore() async {
+    final id = await showWorkPicker(context, selected: _work);
+    if (id != null && mounted) _set(() => _work = id);
+  }
 
   @override
   void initState() {
@@ -48,10 +64,18 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
     final state = context.watch<AppState>();
     final s = state.settings;
     final lang = state.lang;
+    // The first few kinds of work as tiles (setting), then "More work".
+    // A kind chosen from the full list takes the last tile's place.
     final types = state.workTypes
         .where((w) => w.category == 'daily')
         .take(s.integer('post_need_work_types'))
         .toList();
+    if (types.isNotEmpty && !types.any((w) => w.id == _work)) {
+      final chosen = state.workType(_work);
+      if (chosen != null) types[types.length - 1] = chosen;
+    }
+    final isOther = _work == WorkType.otherId;
+    final ready = !isOther || _title.text.trim().isNotEmpty;
     final minW = s.integer('workers_min'), maxW = s.integer('workers_max');
     final step = s.integer('post_rate_step'), minRate = s.integer('post_rate_min');
     // Short phones (e.g. 360×640): make tiles a little smaller so all four
@@ -110,7 +134,26 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
           for (final w in types)
             chip(w.shortName(lang), _work == w.id, () => _set(() => _work = w.id),
                 icon: iconByName(w.icon)),
+          chip(t.moreWork, false, _pickMore, icon: KmIcon.grid),
         ]))),
+        if (isOther) ...[
+          StepLabel(t.otherWhat, t.otherWhatSub),
+          VoiceTextField(
+            controller: _title,
+            hint: t.otherWhatHint,
+            maxLength: 60,
+            onChanged: (_) => _set(() {}),
+          ),
+          StepLabel(t.otherDetails, t.otherDetailsSub),
+          VoiceTextField(
+            controller: _details,
+            hint: t.otherDetailsHint,
+            maxLength: 300,
+            maxLines: 3,
+            fontSize: 18,
+            onChanged: (_) => _set(() {}),
+          ),
+        ],
         _step(t.stepHowMany, t.stepHowManySub, KmBox(
           borderColor: KmColors.border,
           radius: 22,
@@ -156,12 +199,20 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
             onTap: () => context.push('/responses'),
           )
         else
-          BigButton(
-            label: t.send,
-            icon: KmIcon.send,
-            height: compact ? 72 : 84,
-            onTap: _sending ? null : _send,
-          ),
+          ...[
+            if (!ready)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(t.otherNeedTitle,
+                    textAlign: TextAlign.center, style: km(16, weight: w8, color: KmColors.orangeText)),
+              ),
+            BigButton(
+              label: t.send,
+              icon: KmIcon.send,
+              height: compact ? 72 : 84,
+              onTap: _sending || !ready ? null : _send,
+            ),
+          ],
       ],
     );
   }
@@ -181,7 +232,14 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
     final id = await guard(
         context,
         () => st.repo.postJob(
-            JobRequest(workTypeId: _work, workersNeeded: _count, dayOffset: _day, rate: _rate),
+            JobRequest(
+              workTypeId: _work,
+              workersNeeded: _count,
+              dayOffset: _day,
+              rate: _rate,
+              workTitle: _work == WorkType.otherId ? _title.text.trim() : null,
+              description: _details.text.trim().isEmpty ? null : _details.text.trim(),
+            ),
             reading: reading));
     if (!mounted) return;
     setState(() {

@@ -1,6 +1,11 @@
 [
-  {"id": "v1", "name": "[गाव १]"},
-  {"id": "v2", "name": "[गाव २]"},
-  {"id": "v3", "name": "[गाव ३]"},
-  {"id": "v4", "name": "[गाव ४]"}
+  {"id": "v1", "name_mr": "[गाव १]", "name_hi": "[गाँव 1]", "name_en": "[Village 1]"},
+  {"id": "v2", "name_mr": "[गाव २]", "name_hi": "[गाँव 2]", "name_en": "[Village 2]"},
+  {"id": "v3", "name_mr": "[गाव ३]", "name_hi": "[गाँव 3]", "name_en": "[Village 3]"},
+  {"id": "v4", "name_mr": "[गाव ४]", "name_hi": "[गाँव 4]", "name_en": "[Village 4]"},
+  {"id": "d1", "name_mr": "हिंगणघाट", "name_hi": "हिंगणघाट", "name_en": "Hinganghat", "taluka_mr": "हिंगणघाट", "taluka": "Hinganghat", "district_mr": "वर्धा", "district": "Wardha"},
+  {"id": "d2", "name_mr": "वडनेर", "name_hi": "वडनेर", "name_en": "Wadner", "taluka_mr": "हिंगणघाट", "taluka": "Hinganghat", "district_mr": "वर्धा", "district": "Wardha"},
+  {"id": "d3", "name_mr": "पोहणा", "name_hi": "पोहणा", "name_en": "Pohna", "taluka_mr": "हिंगणघाट", "taluka": "Hinganghat", "district_mr": "वर्धा", "district": "Wardha"},
+  {"id": "d4", "name_mr": "समुद्रपूर", "name_hi": "समुद्रपूर", "name_en": "Samudrapur", "taluka_mr": "समुद्रपूर", "taluka": "Samudrapur", "district_mr": "वर्धा", "district": "Wardha"},
+  {"id": "d5", "name_mr": "अल्लीपूर", "name_hi": "अल्लीपूर", "name_en": "Allipur", "taluka_mr": "हिंगणघाट", "taluka": "Hinganghat", "district_mr": "वर्धा", "district": "Wardha"}
 ]

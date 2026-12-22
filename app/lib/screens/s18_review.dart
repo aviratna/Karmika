@@ -25,7 +25,7 @@ class ReviewScreen extends StatefulWidget {
 }
 
 /// One person to rate.
-typedef _Target = ({String jobId, String userId, String name, String workTypeId, int rate});
+typedef _Target = ({String jobId, String userId, String name, String workTypeId, String? workTitle, int rate});
 
 class _ReviewScreenState extends State<ReviewScreen> {
   Face? _face;
@@ -55,12 +55,12 @@ class _ReviewScreenState extends State<ReviewScreen> {
         return [
           for (final r in await repo.responses(job.id))
             if (r.hasReceipt && !r.rated)
-              (jobId: job.id, userId: r.workerId, name: r.name, workTypeId: job.workTypeId, rate: job.rate),
+              (jobId: job.id, userId: r.workerId, name: r.name, workTypeId: job.workTypeId, workTitle: job.workTitle, rate: job.rate),
         ];
       }
       final w = await repo.myWork();
       if (w == null || w.receiptId == null || w.ratedFarmer) return <_Target>[];
-      return [(jobId: w.jobId, userId: w.farmerId, name: w.farmerName, workTypeId: w.workTypeId, rate: w.rate)];
+      return [(jobId: w.jobId, userId: w.farmerId, name: w.farmerName, workTypeId: w.workTypeId, workTitle: w.workTitle, rate: w.rate)];
     });
     if (!mounted) return;
     setState(() {
@@ -96,7 +96,6 @@ class _ReviewScreenState extends State<ReviewScreen> {
             : [('paid_late', t.tagWfBad1), ('paid_less', t.tagWfBad2), ('extra_work', t.tagWfBad3), ('bad_behaviour', t.tagWfBad4)];
     final tagColor = good ? KmColors.green : KmColors.red;
     final who = target == null ? '' : (farmer ? personName(t, target.name) : t.farmerName(target.name));
-    final wt = st.workType(target?.workTypeId ?? '');
 
     Widget face(Face f, KmIcon icon, String label, Color c) {
       final on = _face == f;
@@ -139,7 +138,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
             Expanded(
               child: TwoLine(
                 t.rateWho(who),
-                '${wt?.name(st.lang) ?? ''} · ${t.money(target?.rate ?? 0)}',
+                '${st.workName(target?.workTypeId ?? '', target?.workTitle)} · ${t.money(target?.rate ?? 0)}',
                 style: km(20, weight: w8, height: 1.2),
                 subStyle: km(15, color: KmColors.textSecondary),
               ),

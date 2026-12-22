@@ -29,6 +29,7 @@ class _CancelScreenState extends State<CancelScreen> {
   String _jobId = '';
   // Raw job facts; the words are made in build() so language changes apply.
   String? _workTypeId;
+  String? _workTitle;
   int _rate = 0;
   String _place = '';
   DateTime? _startsAt;
@@ -46,10 +47,10 @@ class _CancelScreenState extends State<CancelScreen> {
     final job = await guard(context, () async {
       if (widget.side == Side.farmer) {
         final j = await st.repo.myCurrentJob();
-        return j == null || j.status == 'finished' ? null : (j.id, j.workTypeId, j.rate, j.village, j.startsAt);
+        return j == null || j.status == 'finished' ? null : (j.id, j.workTypeId, j.rate, j.village, j.startsAt, j.workTitle);
       }
       final w = await st.repo.myWork();
-      return w == null || w.finished ? null : (w.jobId, w.workTypeId, w.rate, w.villageId ?? '', w.startsAt);
+      return w == null || w.finished ? null : (w.jobId, w.workTypeId, w.rate, w.villageId ?? '', w.startsAt, w.workTitle);
     });
     if (!mounted) return;
     setState(() {
@@ -60,6 +61,7 @@ class _CancelScreenState extends State<CancelScreen> {
       _rate = job.$3;
       _place = job.$4;
       _startsAt = job.$5;
+      _workTitle = job.$6;
     });
   }
 
@@ -78,7 +80,7 @@ class _CancelScreenState extends State<CancelScreen> {
     final late = _startsAt != null &&
         _startsAt!.difference(DateTime.now()).inMinutes < freeH * 60;
     final starts = _startsAt;
-    final work = st.workType(_workTypeId ?? '')?.name(st.lang) ?? '';
+    final work = st.workName(_workTypeId ?? '', _workTitle);
     final jobLine = starts == null ? '' : '$work · ${t.when(starts, starts.hour, starts.minute)}';
     final rateLine = starts == null ? '' : t.rateLine(st.villageName(_place), t.money(_rate));
     final reasons = isWorker

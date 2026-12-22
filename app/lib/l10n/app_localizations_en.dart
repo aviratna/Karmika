@@ -1414,4 +1414,106 @@ class LEn extends L {
 
   @override
   String get otpSendFailed => 'Could not send the code. Try again.';
+
+  @override
+  String get micSpeak => 'Speak to type';
+
+  @override
+  String get micStop => 'Stop listening';
+
+  @override
+  String get listening => 'Listening… speak now';
+
+  @override
+  String get voiceUnavailable => 'Speaking is not available here. Please type.';
+
+  @override
+  String get voiceUnavailableSub => '';
+
+  @override
+  String get grpFarm => 'Farm work';
+
+  @override
+  String get grpFarmSub => '';
+
+  @override
+  String get grpDriving => 'Driving';
+
+  @override
+  String get grpDrivingSub => '';
+
+  @override
+  String get grpBuilding => 'Building and labour';
+
+  @override
+  String get grpBuildingSub => '';
+
+  @override
+  String get grpHomeShop => 'Home and shop';
+
+  @override
+  String get grpHomeShopSub => '';
+
+  @override
+  String get grpOther => 'Something else';
+
+  @override
+  String get grpOtherSub => 'Type the work in your own words';
+
+  @override
+  String get moreWork => 'More work';
+
+  @override
+  String get pickWorkTitle => 'Choose the work';
+
+  @override
+  String get pickWorkSub => 'Tap one, or search';
+
+  @override
+  String get searchWorkHint => 'Search work…';
+
+  @override
+  String get noWorkFound => 'No work type found. Choose “Other work” below.';
+
+  @override
+  String get otherWhat => 'What work?';
+
+  @override
+  String get otherWhatSub => '';
+
+  @override
+  String get otherWhatHint => 'e.g. fence repair';
+
+  @override
+  String get otherDetails => 'A few details (optional)';
+
+  @override
+  String get otherDetailsSub => '';
+
+  @override
+  String get otherDetailsHint => 'e.g. bring a hammer';
+
+  @override
+  String get otherNeedTitle => 'Type or say what work it is';
+
+  @override
+  String get changeWork => 'Change';
+
+  @override
+  String get villageSearchHint => 'Type or say your village';
+
+  @override
+  String get villageNotFound => 'Village not in the list?';
+
+  @override
+  String villageUseTyped(String name) {
+    return 'Use “$name” as my village';
+  }
+
+  @override
+  String get villageChange => 'Change village';
+
+  @override
+  String get villageNoMatch =>
+      'No village found. Check the spelling or use the name as typed.';
 }

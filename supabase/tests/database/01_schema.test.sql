@@ -38,7 +38,7 @@ select set_eq(
         'reconfirm_job', 'cancel_my_place', 'cancel_job', 'start_work', 'check_in',
         'mark_attendance', 'confirm_attendance', 'finish_work', 'answer_receipt', 'rate',
         'jobs_near_me', 'my_farm_place', 'farmer_current_job', 'job_workers',
-        'worker_current_job', 'set_alert_work_types', 'delete_my_account'],
+        'worker_current_job', 'set_alert_work_types', 'delete_my_account', 'search_villages'],
   'signed in: only the intended server functions can be called');
 
 -- Every section 5 rule is in the settings table with its starting value.
@@ -56,7 +56,7 @@ select is(public.setting_int('rating_reveal_hours'), 48, 'ratings shown after 48
 select is(public.setting_int('workers_min') || '-' || public.setting_int('workers_max'), '1-50',
   '1 to 50 workers per post');
 select is(public.setting('bid_limits'), '["1h", "3h", "6h", "next_morning"]'::jsonb, 'bid time choices');
-select is((select count(*)::int from public.work_types), 6, 'six work types to start');
+select is((select count(*)::int from public.work_types), 29, '29 work types to start, in 5 groups');
 
 select throws_ok($$ select public.setting_int('no_such_rule') $$, 'P0002', null,
   'a missing setting fails loudly instead of guessing');

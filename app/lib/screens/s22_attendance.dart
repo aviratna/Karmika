@@ -62,13 +62,12 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
     }
     final present = _rows.where((r) => r.present).length;
     final absent = _rows.where((r) => !r.present).map((r) => personName(t, r.name)).toList();
-    final wt = st.workType(job.workTypeId);
 
     return KmScreen(
       gap: 12,
       header: KmHeader(
         title: t.attendTitle,
-        sub: t.attendSub(wt?.name(st.lang) ?? ''),
+        sub: t.attendSub(st.workName(job.workTypeId, job.workTitle)),
         speak: t.speakAttend(t.digits(present), t.digits(job.workersNeeded)),
         trailing: Row(mainAxisSize: MainAxisSize.min, children: [
           Container(

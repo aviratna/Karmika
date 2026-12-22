@@ -10,6 +10,7 @@ class WorkType {
     required this.icon,
     required this.category,
     required this.sort,
+    this.group = 'farm',
   });
 
   final String id;
@@ -18,6 +19,13 @@ class WorkType {
   final String icon;
   final String category; // daily / permanent
   final int sort;
+
+  /// farm / driving / building / home_shop / other
+  final String group;
+  bool get isOther => id == WorkType.otherId;
+
+  /// The work type where the farmer types the work in their own words.
+  static const otherId = 'other';
 
   String name(String lang) => names[lang] ?? names['en'] ?? id;
   String shortName(String lang) => shortNames[lang] ?? name(lang);
@@ -37,6 +45,7 @@ class WorkType {
         icon: j['icon'] as String,
         category: j['category'] as String,
         sort: (j['sort'] as num).toInt(),
+        group: (j['grp'] ?? 'farm') as String,
       );
 }
 
@@ -55,10 +64,16 @@ class JobOffer {
     required this.farmerName,
     required this.farmerRating,
     required this.farmerPhone,
+    this.workTitle,
+    this.description,
   });
 
   final String id;
   final String workTypeId;
+
+  /// The farmer's own words for "Other work" (and an optional note).
+  final String? workTitle;
+  final String? description;
   final int workersNeeded;
   final DateTime date;
   final int startHour;
@@ -85,6 +100,8 @@ class JobOffer {
       farmerName: j['farmer_name'] as String,
       farmerRating: (j['farmer_rating'] as num).toDouble(),
       farmerPhone: j['farmer_phone'] as String,
+      workTitle: j['work_title'] as String?,
+      description: j['description'] as String?,
     );
   }
 }
@@ -96,12 +113,18 @@ class JobRequest {
     required this.workersNeeded,
     required this.dayOffset,
     required this.rate,
+    this.workTitle,
+    this.description,
   });
 
   final String workTypeId;
   final int workersNeeded;
   final int dayOffset; // 0 today, 1 tomorrow, 2 day after
   final int rate;
+
+  /// For "Other work": what the work is, and an optional description.
+  final String? workTitle;
+  final String? description;
 }
 
 /// A farmer's own posted job (screens 6, 20, 22).
@@ -121,10 +144,14 @@ class PostedJob {
     this.pinLat,
     this.pinLng,
     this.radiusM = 200,
+    this.workTitle,
+    this.description,
   });
 
   final String id;
   final String workTypeId;
+  final String? workTitle;
+  final String? description;
   final int workersNeeded;
   final DateTime date;
   final int startHour;
@@ -235,11 +262,13 @@ class WorkReceipt {
     required this.amount,
     required this.place,
     this.answer = ReceiptAnswer.pending,
+    this.workTitle,
   });
   final String id;
   final String jobId;
   final String workerName;
   final String workTypeId;
+  final String? workTitle;
   final DateTime startAt;
   final DateTime endAt;
   final int amount;
@@ -275,10 +304,20 @@ enum Face { good, ok, bad }
 enum Side { worker, farmer }
 
 class Village {
-  Village(this.id, this.names);
+  Village(this.id, this.names, {this.taluka = const {}, this.district = const {}});
   final String id;
   final Map<String, String> names; // language code -> name
+  final Map<String, String> taluka; // 'mr' and 'en'
+  final Map<String, String> district;
   String name(String lang) => names[lang] ?? names['mr'] ?? id;
+
+  /// "Hinganghat, Wardha" in Marathi for mr/hi, English for en.
+  String area(String lang) {
+    final key = lang == 'en' ? 'en' : 'mr';
+    return [taluka[key] ?? taluka['en'] ?? '', district[key] ?? district['en'] ?? '']
+        .where((x) => x.isNotEmpty)
+        .join(', ');
+  }
 }
 
 /// The worker's accepted job (check-in, cancel, receipt, rating).
@@ -302,8 +341,12 @@ class MyWork {
     this.receiptId,
     this.receiptAnswer,
     this.ratedFarmer = false,
+    this.workTitle,
+    this.description,
   });
   final String jobId;
+  final String? workTitle;
+  final String? description;
   final String workTypeId;
   final DateTime startsAt;
   final int rate;
@@ -329,11 +372,16 @@ class UserProfile {
     required this.phone,
     this.name = '',
     this.villageId,
+    this.villageOther,
     this.eShramUan,
   });
   final String phone;
   String name;
   String? villageId;
+
+  /// Typed by the person when their village is not in the list.
+  String? villageOther;
+  bool get hasVillage => villageId != null || (villageOther ?? '').trim().isNotEmpty;
 
   /// Optional e-Shram Universal Account Number (12 digits). Never Aadhaar.
   String? eShramUan;

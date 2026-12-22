@@ -10,6 +10,7 @@ import '../data/models.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
 import '../widgets/problems.dart';
+import '../widgets/village_picker.dart';
 import '../widgets/parts.dart';
 
 /// Sign-up after the first login: name, village and plain-language consent.
@@ -22,7 +23,7 @@ class SignupScreen extends StatefulWidget {
 
 class _SignupScreenState extends State<SignupScreen> {
   final _name = TextEditingController();
-  String? _village;
+  VillageChoice _village = (id: null, typed: null);
   bool _consent = false;
 
   @override
@@ -30,7 +31,7 @@ class _SignupScreenState extends State<SignupScreen> {
     super.initState();
     final p = context.read<AppState>().profile;
     _name.text = p?.name ?? '';
-    _village = p?.villageId;
+    _village = (id: p?.villageId, typed: p?.villageOther);
     _name.addListener(() => setState(() {}));
   }
 
@@ -43,8 +44,8 @@ class _SignupScreenState extends State<SignupScreen> {
   @override
   Widget build(BuildContext context) {
     final t = L.of(context);
-    final st = context.watch<AppState>();
-    final ready = _name.text.trim().isNotEmpty && _village != null && _consent;
+    final hasVillage = _village.id != null || (_village.typed ?? '').trim().isNotEmpty;
+    final ready = _name.text.trim().isNotEmpty && hasVillage && _consent;
 
     return KmScreen(
       gap: 12,
@@ -80,19 +81,7 @@ class _SignupScreenState extends State<SignupScreen> {
           ),
         ),
         StepLabel(t.yourVillage, t.yourVillageSub),
-        TwoColumns(
-          gap: 10,
-          children: [
-            for (final v in st.villages)
-              OptionTile(
-                main: v.name(st.lang),
-                selected: _village == v.id,
-                color: KmColors.green,
-                height: 60,
-                onTap: () => setState(() => _village = v.id),
-              ),
-          ],
-        ),
+        VillagePicker(value: _village, onChanged: (v) => setState(() => _village = v)),
         Semantics(
           checked: _consent,
           child: KmBox(
@@ -155,7 +144,12 @@ class _SignupScreenState extends State<SignupScreen> {
   Future<void> _save() async {
     final st = context.read<AppState>();
     final old = st.profile ?? UserProfile(phone: '');
-    final p = UserProfile(phone: old.phone, name: _name.text.trim(), villageId: _village, eShramUan: old.eShramUan);
+    final p = UserProfile(
+        phone: old.phone,
+        name: _name.text.trim(),
+        villageId: _village.id,
+        villageOther: _village.id == null ? _village.typed?.trim() : null,
+        eShramUan: old.eShramUan);
     final ok = await guard(context, () async {
       await st.saveProfile(p);
       await st.repo.recordConsent('core', consentVersion);
@@ -251,7 +245,7 @@ class ProfileScreen extends StatelessWidget {
                   child: TwoLine(
                     p.name,
                     [
-                      st.villageName(p.villageId),
+                      p.villageId != null ? st.villageName(p.villageId) : (p.villageOther ?? ''),
                       p.phone,
                     ].where((x) => x.isNotEmpty).join(' · '),
                     style: km(22, weight: w8),
@@ -518,7 +512,12 @@ class _EShramScreenState extends State<EShramScreen> {
     final t = L.of(context);
     final old = st.profile;
     if (old == null) return;
-    final p = UserProfile(phone: old.phone, name: old.name, villageId: old.villageId, eShramUan: remove ? null : _uan);
+    final p = UserProfile(
+        phone: old.phone,
+        name: old.name,
+        villageId: old.villageId,
+        villageOther: old.villageOther,
+        eShramUan: remove ? null : _uan);
     final ok = await guard(context, () async {
       await st.saveProfile(p);
       return true;

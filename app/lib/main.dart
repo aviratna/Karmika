@@ -7,6 +7,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/app_state.dart';
 import 'core/config.dart';
 import 'core/location.dart';
+import 'core/voice.dart';
 import 'core/speech.dart';
 import 'core/theme.dart';
 import 'data/repository.dart';
@@ -36,9 +37,9 @@ Future<void> main() async {
   final AppState state;
   if (AppConfig.useSupabase) {
     await Supabase.initialize(url: AppConfig.supabaseUrl, publishableKey: AppConfig.supabaseKey);
-    state = AppState(SupabaseRepository(Supabase.instance.client), locator: DeviceLocator());
+    state = AppState(SupabaseRepository(Supabase.instance.client), locator: DeviceLocator(), voice: DeviceVoice());
   } else {
-    state = AppState(DemoRepository());
+    state = AppState(DemoRepository(), voice: DeviceVoice());
   }
   await state.load();
   runApp(ChangeNotifierProvider.value(value: state, child: KaamMitraApp(state: state)));

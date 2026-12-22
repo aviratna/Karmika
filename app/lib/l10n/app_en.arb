@@ -1029,5 +1029,45 @@
   "receiptNotYet": "The farmer has not finished the work yet",
   "receiptNotYetSub": "",
   "allRated": "All ratings given. Thank you!",
-  "otpSendFailed": "Could not send the code. Try again."
+  "otpSendFailed": "Could not send the code. Try again.",
+  "micSpeak": "Speak to type",
+  "micStop": "Stop listening",
+  "listening": "Listening… speak now",
+  "voiceUnavailable": "Speaking is not available here. Please type.",
+  "voiceUnavailableSub": "",
+  "grpFarm": "Farm work",
+  "grpFarmSub": "",
+  "grpDriving": "Driving",
+  "grpDrivingSub": "",
+  "grpBuilding": "Building and labour",
+  "grpBuildingSub": "",
+  "grpHomeShop": "Home and shop",
+  "grpHomeShopSub": "",
+  "grpOther": "Something else",
+  "grpOtherSub": "Type the work in your own words",
+  "moreWork": "More work",
+  "pickWorkTitle": "Choose the work",
+  "pickWorkSub": "Tap one, or search",
+  "searchWorkHint": "Search work…",
+  "noWorkFound": "No work type found. Choose “Other work” below.",
+  "otherWhat": "What work?",
+  "otherWhatSub": "",
+  "otherWhatHint": "e.g. fence repair",
+  "otherDetails": "A few details (optional)",
+  "otherDetailsSub": "",
+  "otherDetailsHint": "e.g. bring a hammer",
+  "otherNeedTitle": "Type or say what work it is",
+  "changeWork": "Change",
+  "villageSearchHint": "Type or say your village",
+  "villageNotFound": "Village not in the list?",
+  "villageUseTyped": "Use “{name}” as my village",
+  "@villageUseTyped": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "villageChange": "Change village",
+  "villageNoMatch": "No village found. Check the spelling or use the name as typed."
 }

@@ -1,5 +1,6 @@
 // GENERATED from docs/build-kit/designs/source by a one-off script.
-// Line icons (stroke 2) copied from the screen designs.
+// Line icons (stroke 2) copied from the screen designs; the icons after
+// faceBad were drawn later in the same style for the extra work types.
 // ignore_for_file: constant_identifier_names
 
 enum KmIcon {
@@ -56,6 +57,24 @@ enum KmIcon {
   faceGood,
   faceOk,
   faceBad,
+  wheat,
+  sack,
+  droplet,
+  fruit,
+  cow,
+  truck,
+  excavator,
+  trowel,
+  roller,
+  zap,
+  wrench,
+  shovel,
+  pot,
+  broom,
+  warehouse,
+  pencil,
+  search,
+  grid,
 }
 
 const Map<KmIcon, String> kIconSvg = {
@@ -112,4 +131,22 @@ const Map<KmIcon, String> kIconSvg = {
   KmIcon.faceGood: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="20"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/><circle cx="31" cy="20" r="1.5" fill="currentColor"/><path d="M15 29c3 5 15 5 18 0"/></svg>',
   KmIcon.faceOk: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="20"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/><circle cx="31" cy="20" r="1.5" fill="currentColor"/><path d="M16 31h16"/></svg>',
   KmIcon.faceBad: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="20"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/><circle cx="31" cy="20" r="1.5" fill="currentColor"/><path d="M15 33c3-5 15-5 18 0"/></svg>',
+  KmIcon.wheat: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V9"/><path d="M12 9c-2-1-3-3-3-6 2 1 3 3 3 6z"/><path d="M12 9c2-1 3-3 3-6-2 1-3 3-3 6z"/><path d="M12 14c-2-.5-3.5-2-3.5-4.5 2 .5 3.5 2 3.5 4.5z"/><path d="M12 14c2-.5 3.5-2 3.5-4.5-2 .5-3.5 2-3.5 4.5z"/><path d="M12 19c-2-.5-3.5-2-3.5-4.5 2 .5 3.5 2 3.5 4.5z"/><path d="M12 19c2-.5 3.5-2 3.5-4.5-2 .5-3.5 2-3.5 4.5z"/></svg>',
+  KmIcon.sack: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l-1.5 3.5c3 1.5 4.5 4.5 4.5 8 0 4-2.5 6.5-6 6.5s-6-2.5-6-6.5c0-3.5 1.5-6.5 4.5-8z"/><path d="M10.5 6.5h3"/></svg>',
+  KmIcon.droplet: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>',
+  KmIcon.fruit: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="7"/><path d="M12 7V4"/><path d="M12 5.5c1.5-2 4-2.5 5.5-1.5-1.5 2-4 2.5-5.5 1.5z"/></svg>',
+  KmIcon.cow: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5l4 3h8l4-3"/><path d="M8 8v6.5a4 4 0 0 0 8 0V8"/><path d="M10 11h.01M14 11h.01"/><path d="M10.5 16.5h3"/></svg>',
+  KmIcon.truck: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="11" height="10" rx="1"/><path d="M13 9h4l4 4v3h-8z"/><circle cx="6.5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
+  KmIcon.excavator: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h12"/><rect x="3" y="12" width="9" height="5" rx="1"/><path d="M6 12V9h4l2 3"/><path d="M12 12l5-6 4 3"/><path d="M21 9l-1 4h-3"/></svg>',
+  KmIcon.trowel: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l5-5"/><path d="M8 14l7-10 5 5-10 7z"/></svg>',
+  KmIcon.roller: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="15" height="5" rx="1"/><path d="M18 5.5h2.5v5H11v3"/><rect x="9.5" y="13.5" width="3" height="7" rx="1"/></svg>',
+  KmIcon.zap: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+  KmIcon.wrench: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg>',
+  KmIcon.shovel: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4l-9 9"/><path d="M8 10l6 6-2.5 2.5a3.5 3.5 0 0 1-5 0l-1-1a3.5 3.5 0 0 1 0-5z"/><path d="M18 2l4 4"/></svg>',
+  KmIcon.pot: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M2 10h20"/><path d="M9 6.5c0-1 1-1.2 1-2.5M14 6.5c0-1 1-1.2 1-2.5"/></svg>',
+  KmIcon.broom: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3l-7.5 7.5"/><path d="M12.5 10.5l2 2c0 3.5-2 6.5-5 8.5-2.5-1-5-3.5-6-6 2-3 5-4.5 9-4.5z"/><path d="M7 16l-2.5 2.5"/></svg>',
+  KmIcon.warehouse: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-8h10v8"/><path d="M7 17h10"/></svg>',
+  KmIcon.pencil: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>',
+  KmIcon.search: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+  KmIcon.grid: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
 };

@@ -84,9 +84,8 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
       );
     }
     final village = state.villageName(job.village);
-    final lang = state.lang;
     final wt = state.workType(job.workTypeId);
-    final workName = wt?.name(lang) ?? job.workTypeId;
+    final workName = state.workName(job.workTypeId, job.workTitle);
     final when = t.when(job.date, job.startHour, job.startMinute);
     final speak = t.speakJobAlert(workName, t.digits(job.workersNeeded),
         job.rate.toString(), when, village, t.km(job.distanceKm));
@@ -118,12 +117,16 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
               Expanded(
                 child: TwoLine(
                   workName,
-                  t.jobWorkSub(wt?.name('en') ?? '', job.workersNeeded.toString()),
+                  t.jobWorkSub(job.workTitle ?? wt?.name('en') ?? '', job.workersNeeded.toString()),
                   style: km(28, weight: w8, height: 1.1),
                   subStyle: km(15, color: KmColors.textSecondary),
                 ),
               ),
             ]),
+            if ((job.description ?? '').isNotEmpty) ...[
+              const SizedBox(height: 10),
+              Text(job.description!, style: km(18, weight: w6, color: KmColors.textSecondary, height: 1.3)),
+            ],
             const SizedBox(height: 14),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),

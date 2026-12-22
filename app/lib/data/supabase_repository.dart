@@ -14,6 +14,10 @@ class SupabaseRepository implements Repository {
 
   final SupabaseClient _db;
   Settings? _settings;
+  final _knownVillages = <String>{};
+
+  @override
+  void Function(List<Village>)? onVillagesSeen;
 
   String? get _uid => _db.auth.currentUser?.id;
 
@@ -72,17 +76,45 @@ class SupabaseRepository implements Repository {
         return rows.map(WorkType.fromJson).toList();
       });
 
+  static Village _village(Map<String, dynamic> r) => Village(
+        r['id'] as String,
+        {'mr': r['name_mr'] as String, 'hi': r['name_hi'] as String, 'en': r['name_en'] as String},
+        taluka: {'mr': (r['taluka_mr'] ?? '') as String, 'en': (r['taluka'] ?? '') as String},
+        district: {'mr': (r['district_mr'] ?? '') as String, 'en': (r['district'] ?? '') as String},
+      );
+
+  static const _villageCols = 'id, name_mr, name_hi, name_en, taluka, taluka_mr, district, district_mr';
+
+  /// The full list has thousands of villages: start empty and look up
+  /// names as jobs and profiles need them.
   @override
-  Future<List<Village>> loadVillages() => _run(() async {
-        final rows = await _db.from('villages').select('id, name_mr, name_hi, name_en').order('sort');
-        return rows
-            .map((r) => Village(r['id'] as String, {
-                  'mr': r['name_mr'] as String,
-                  'hi': r['name_hi'] as String,
-                  'en': r['name_en'] as String,
-                }))
-            .toList();
-      });
+  Future<List<Village>> loadVillages() async => [];
+
+  @override
+  Future<List<Village>> searchVillages(String query) async {
+    final q = query.trim();
+    if (q.isEmpty) return [];
+    final found = (await _rows('search_villages', {'p_q': q, 'p_limit': 30})).map(_village).toList();
+    _seen(found);
+    return found;
+  }
+
+  void _seen(List<Village> vs) {
+    _knownVillages.addAll(vs.map((v) => v.id));
+    if (vs.isNotEmpty) onVillagesSeen?.call(vs);
+  }
+
+  /// Looks up the names of villages not seen yet.
+  Future<void> _lookUpVillages(Iterable<String?> ids) async {
+    final missing = ids.whereType<String>().where((id) => !_knownVillages.contains(id)).toSet().toList();
+    if (missing.isEmpty) return;
+    try {
+      final rows = await _db.from('villages').select(_villageCols).inFilter('id', missing);
+      _seen(rows.map(_village).toList());
+    } catch (_) {
+      // Names are a nicety; the screens still work without them.
+    }
+  }
 
   // ---- login and profile ----
 
@@ -105,12 +137,18 @@ class SupabaseRepository implements Repository {
     final id = _uid;
     if (id == null) return null;
     return _run(() async {
-      final r = await _db.from('profiles').select('phone, name, village_id, e_shram_uan').eq('id', id).maybeSingle();
+      final r = await _db
+          .from('profiles')
+          .select('phone, name, village_id, village_other, e_shram_uan')
+          .eq('id', id)
+          .maybeSingle();
       if (r == null) return null;
+      await _lookUpVillages([r['village_id'] as String?]);
       return UserProfile(
         phone: r['phone'] as String,
         name: r['name'] as String? ?? '',
         villageId: r['village_id'] as String?,
+        villageOther: r['village_other'] as String?,
         eShramUan: r['e_shram_uan'] as String?,
       );
     });
@@ -120,6 +158,7 @@ class SupabaseRepository implements Repository {
   Future<void> saveProfile(UserProfile p) => _run(() => _db.from('profiles').update({
         'name': p.name.trim(),
         'village_id': p.villageId,
+        'village_other': p.villageId == null ? (p.villageOther ?? '').trim() : null,
         'e_shram_uan': p.eShramUan,
       }).eq('id', _uid!));
 
@@ -141,6 +180,7 @@ class SupabaseRepository implements Repository {
   @override
   Future<List<JobOffer>> loadJobOffers() async {
     final rows = await _rows('jobs_near_me');
+    await _lookUpVillages(rows.map((r) => r['village_id'] as String?));
     return rows.map((r) {
       final starts = _time(r['starts_at'])!;
       return JobOffer(
@@ -156,6 +196,8 @@ class SupabaseRepository implements Repository {
         farmerName: r['employer_name'] as String? ?? '',
         farmerRating: _num(r['employer_rating']),
         farmerPhone: '', // given only after accepting
+        workTitle: r['work_title'] as String?,
+        description: r['description'] as String?,
       );
     }).toList();
   }
@@ -185,6 +227,7 @@ class SupabaseRepository implements Repository {
     final rows = await _rows('worker_current_job');
     if (rows.isEmpty) return null;
     final r = rows.first;
+    await _lookUpVillages([r['village_id'] as String?]);
     return MyWork(
       jobId: r['job_id'] as String,
       workTypeId: r['work_type_id'] as String,
@@ -204,6 +247,8 @@ class SupabaseRepository implements Repository {
       receiptId: r['receipt_id'] as String?,
       receiptAnswer: _answer(r['receipt_answer']),
       ratedFarmer: r['rated_farmer'] == true,
+      workTitle: r['work_title'] as String?,
+      description: r['description'] as String?,
     );
   }
 
@@ -250,6 +295,8 @@ class SupabaseRepository implements Repository {
       'p_starts_at': starts.toUtc().toIso8601String(),
       'p_rate': request.rate,
       'p_place_id': placeId,
+      'p_work_title': request.workTitle,
+      'p_description': request.description,
     })) as String;
   }
 
@@ -258,6 +305,7 @@ class SupabaseRepository implements Repository {
     final rows = await _rows('farmer_current_job');
     if (rows.isEmpty) return null;
     final r = rows.first;
+    await _lookUpVillages([r['village_id'] as String?]);
     final starts = _time(r['starts_at'])!;
     return PostedJob(
       id: r['job_id'] as String,
@@ -273,6 +321,8 @@ class SupabaseRepository implements Repository {
       pinLat: _num(r['place_lat']),
       pinLng: _num(r['place_lng']),
       radiusM: (r['radius_m'] as num).toInt(),
+      workTitle: r['work_title'] as String?,
+      description: r['description'] as String?,
     );
   }
 
@@ -371,6 +421,7 @@ class SupabaseRepository implements Repository {
         amount: (r['amount'] as num).toInt(),
         place: work.villageId ?? '',
         answer: _answer(r['worker_response']) ?? ReceiptAnswer.pending,
+        workTitle: work.workTitle,
       );
     });
   }
