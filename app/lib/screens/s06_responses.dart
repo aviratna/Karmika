@@ -72,6 +72,8 @@ class _ResponsesScreenState extends State<ResponsesScreen> {
     }
     final bidding = s.flag('feature_bidding');
     final accepted = _all.where((r) => r.status == ResponseStatus.accepted).toList();
+    // Places taken: a contractor's group counts as its size.
+    final taken = accepted.fold<int>(0, (n, r) => n + r.groupSize);
     final bids = _all.where((r) => r.status == ResponseStatus.bid).toList();
     final wt = state.workType(job.workTypeId);
     final dayOffset = job.date.difference(indiaToday()).inDays;
@@ -88,7 +90,7 @@ class _ResponsesScreenState extends State<ResponsesScreen> {
         KmHeader(
           title: t.responsesTitle,
           sub: sub,
-          speak: t.speakResponses(t.digits(accepted.length), t.digits(job.workersNeeded)),
+          speak: t.speakResponses(t.digits(taken), t.digits(job.workersNeeded)),
         ),
       ]),
       children: [
@@ -97,10 +99,10 @@ class _ResponsesScreenState extends State<ResponsesScreen> {
           child: Row(children: [
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(t.confirmedOf(t.digits(accepted.length), t.digits(job.workersNeeded)),
+                Text(t.confirmedOf(t.digits(taken), t.digits(job.workersNeeded)),
                     style: km(22, weight: w8)),
                 const SizedBox(height: 6),
-                _Dots(done: accepted.length, total: job.workersNeeded),
+                _Dots(done: taken, total: job.workersNeeded),
               ]),
             ),
             if (bidding && job.bidClosesAt != null) _BidTimer(closes: job.bidClosesAt!),
@@ -265,7 +267,8 @@ class _PersonRow extends StatelessWidget {
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(personName(t, r.name), style: km(20, weight: w8, height: 1.2)),
+            Text(r.groupSize > 1 ? '${personName(t, r.name)} · ${t.groupOf(t.digits(r.groupSize))}' : personName(t, r.name),
+                style: km(20, weight: w8, height: 1.2)),
             Text(
               '★ ${ratingText(t, r.rating)} · ${t.kmShort(t.km(r.distanceKm))} · ${t.jobsDone(t.digits(r.jobsDone))}'
               '${r.bidAmount != null ? ' · ${t.money(r.bidAmount!)}' : ''}',
@@ -299,7 +302,8 @@ class _BidRow extends StatelessWidget {
       child: Row(children: [
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(personName(t, r.name), style: km(20, weight: w8, height: 1.2)),
+            Text(r.groupSize > 1 ? '${personName(t, r.name)} · ${t.groupOf(t.digits(r.groupSize))}' : personName(t, r.name),
+                style: km(20, weight: w8, height: 1.2)),
             Text('★ ${ratingText(t, r.rating)} · ${t.kmShort(t.km(r.distanceKm))}',
                 style: km(15, color: KmColors.textSecondary)),
             Text.rich(TextSpan(children: [

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/format.dart';
 import '../core/icons.dart';
 import '../core/theme.dart';
 import '../l10n/app_localizations.dart';
@@ -369,3 +370,50 @@ List<(String, String, String)> workGroups(L t) => [
       ('home_shop', t.grpHomeShop, t.grpHomeShopSub),
       ('other', t.grpOther, t.grpOtherSub),
     ];
+
+/// Asks a number with big − / + buttons (a contractor's group size, or
+/// how many of the group came). Null if the person goes back.
+Future<int?> askCount(BuildContext context,
+    {required String title, required String sub, required int min, required int max, required int start}) {
+  final t = L.of(context);
+  var n = start.clamp(min, max);
+  Widget btn(String label, KmIcon icon, Color bg, Color fg, VoidCallback? onTap) => SizedBox(width: 72, child: KmBox(
+        height: 72,
+        radius: 18,
+        color: onTap == null ? KmColors.neutral : bg,
+        button: true,
+        onTap: onTap,
+        semanticLabel: label,
+        child: Center(child: Ico(icon, size: 32, color: onTap == null ? KmColors.textSecondary : fg)),
+      ));
+  return showDialog<int>(
+    context: context,
+    builder: (c) => StatefulBuilder(
+      builder: (c, set) => AlertDialog(
+        backgroundColor: KmColors.page,
+        title: TwoLine(title, sub, style: km(22, weight: w8), subStyle: km(14, color: KmColors.textSecondary)),
+        content: Row(children: [
+          btn(t.fewer, KmIcon.minus, KmColors.card, KmColors.text, n > min ? () => set(() => n--) : null),
+          Expanded(
+            child: Semantics(
+              liveRegion: true,
+              child: Text(t.digits(n), textAlign: TextAlign.center, style: km(56, weight: w8, height: 1)),
+            ),
+          ),
+          btn(t.more, KmIcon.plus, KmColors.green, Colors.white, n < max ? () => set(() => n++) : null),
+        ]),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(c),
+            child: Text(t.goBack, style: km(18, weight: w8)),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: KmColors.green, minimumSize: const Size(120, 52)),
+            onPressed: () => Navigator.pop(c, n),
+            child: Text(t.okWord, style: km(18, weight: w8, color: Colors.white)),
+          ),
+        ],
+      ),
+    ),
+  );
+}

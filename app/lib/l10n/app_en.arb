@@ -33,7 +33,6 @@
   "speakInsteadSub": "Speak or write",
   "callHelp": "Call help",
   "callHelpSub": "Call for help",
-  "speakHome": "Hello. If you need work, press the green button. If you need workers, press the orange button. To see work you took or work you gave, press the buttons below them. For a complaint, press the button with the microphone. To call for help, press the black button.",
   "workTypeTitle": "Which work?",
   "workTypeSub": "Tap a picture",
   "verifyBanner": "Want a permanent job? Get verified",
@@ -1196,5 +1195,40 @@
   "logoutConfirm": "Log out?",
   "logoutConfirmSub": "",
   "logoutConfirmBody": "You will need the SMS code to log in again.",
-  "logoutYes": "Log out"
+  "logoutYes": "Log out",
+  "roleWorker": "Worker",
+  "roleEmployer": "Employer",
+  "roleContractor": "Contractor",
+  "groupWork": "Work for my group",
+  "groupWorkSub": "",
+  "groupMyWork": "My group's work",
+  "groupMyWorkSub": "",
+  "speakHomeContractor": "You bring a group of workers. Press the green button to find work for your group. You say how many people you will bring.",
+  "howManyBring": "How many people will you bring?",
+  "howManyBringSub": "",
+  "howManyCame": "How many people came?",
+  "howManyCameSub": "",
+  "okWord": "OK",
+  "groupOf": "Group of {n}",
+  "@groupOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "peopleCame": "{came} of {n} came",
+  "@peopleCame": {
+    "placeholders": {
+      "came": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "speakHomeTabs": "At the top, choose: Worker, Employer or Contractor.",
+  "speakHomeWorker": "Press the green button to find work. Below it, see the work you took. For a complaint, press the microphone button. To call for help, press the black button.",
+  "speakHomeEmployer": "Press the orange button to ask for workers. Below it, see the work you gave. For a complaint, press the microphone button. To call for help, press the black button."
 }

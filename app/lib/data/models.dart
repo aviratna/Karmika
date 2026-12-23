@@ -198,6 +198,7 @@ class Responder {
     this.bidAmount,
     this.rated = false,
     this.hasReceipt = false,
+    this.groupSize = 1,
   });
 
   final String workerId;
@@ -214,6 +215,9 @@ class Responder {
 
   /// The worker came and has a receipt (so can be rated).
   final bool hasReceipt;
+
+  /// A contractor's group takes this many places (1 for one worker).
+  final int groupSize;
 }
 
 /// How a worker was marked present (screen 22).
@@ -225,12 +229,18 @@ class AttendanceRow {
     required this.name,
     required this.method,
     this.time,
+    this.groupSize = 1,
+    this.people = 0,
   });
 
   final String workerId;
   final String name;
   AttendMethod method;
   DateTime? time;
+
+  /// A contractor's group size, and how many of them came.
+  final int groupSize;
+  final int people;
 
   bool get present => method != AttendMethod.absent;
 }
@@ -367,10 +377,14 @@ class MyWork {
     this.ratedFarmer = false,
     this.workTitle,
     this.description,
+    this.groupSize = 1,
   });
   final String jobId;
   final String? workTitle;
   final String? description;
+
+  /// More than 1: a contractor bringing a group.
+  final int groupSize;
   final String workTypeId;
   final DateTime startsAt;
   final int rate;
@@ -427,6 +441,7 @@ class MyJobItem {
     this.farmerName = '',
     this.checkedIn = false,
     this.receiptAnswer,
+    this.groupSize = 1,
   });
   final String jobId;
   final String workTypeId;
@@ -446,6 +461,9 @@ class MyJobItem {
   final String farmerName;
   final bool checkedIn;
   final ReceiptAnswer? receiptAnswer;
+
+  /// More than 1: a group the contractor brings.
+  final int groupSize;
 
   bool get active => status == 'open' || status == 'filled' || status == 'started';
 }

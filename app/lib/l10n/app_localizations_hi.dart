@@ -100,10 +100,6 @@ class LHi extends L {
   String get callHelpSub => 'Call for help';
 
   @override
-  String get speakHome =>
-      'नमस्ते. काम चाहिए तो हरा बटन दबाएँ. मज़दूर चाहिए तो नारंगी बटन दबाएँ. आपने लिया या दिया काम देखने के लिए उनके नीचे के बटन दबाएँ. शिकायत के लिए माइक वाला बटन दबाएँ. मदद के लिए काला बटन दबाएँ.';
-
-  @override
   String get workTypeTitle => 'कौन सा काम?';
 
   @override
@@ -1776,4 +1772,65 @@ class LHi extends L {
 
   @override
   String get logoutYes => 'लॉग आउट';
+
+  @override
+  String get roleWorker => 'मज़दूर';
+
+  @override
+  String get roleEmployer => 'मालिक';
+
+  @override
+  String get roleContractor => 'ठेकेदार';
+
+  @override
+  String get groupWork => 'ग्रुप के लिए काम';
+
+  @override
+  String get groupWorkSub => 'Work for my group';
+
+  @override
+  String get groupMyWork => 'ग्रुप का काम';
+
+  @override
+  String get groupMyWorkSub => 'My group\'s work';
+
+  @override
+  String get speakHomeContractor =>
+      'आप मज़दूरों का ग्रुप लेकर आते हैं. ग्रुप के लिए काम देखने के लिए हरा बटन दबाएँ. कितने लोग लाएँगे वह बताएँ.';
+
+  @override
+  String get howManyBring => 'कितने लोग लाएँगे?';
+
+  @override
+  String get howManyBringSub => 'How many people will you bring?';
+
+  @override
+  String get howManyCame => 'कितने लोग आए?';
+
+  @override
+  String get howManyCameSub => 'How many people came?';
+
+  @override
+  String get okWord => 'ठीक है';
+
+  @override
+  String groupOf(String n) {
+    return '$n लोगों का ग्रुप';
+  }
+
+  @override
+  String peopleCame(String came, String n) {
+    return '$n में से $came आए';
+  }
+
+  @override
+  String get speakHomeTabs => 'ऊपर चुनें: मज़दूर, मालिक या ठेकेदार.';
+
+  @override
+  String get speakHomeWorker =>
+      'काम ढूँढने के लिए हरा बटन दबाएँ. उसके नीचे आपके लिए हुए काम दिखते हैं. शिकायत के लिए माइक वाला बटन दबाएँ. मदद के लिए काला बटन दबाएँ.';
+
+  @override
+  String get speakHomeEmployer =>
+      'मज़दूर चाहिए तो नारंगी बटन दबाएँ. उसके नीचे आपके दिए हुए काम दिखते हैं. शिकायत के लिए माइक वाला बटन दबाएँ. मदद के लिए काला बटन दबाएँ.';
 }

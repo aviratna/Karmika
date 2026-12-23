@@ -9,6 +9,7 @@ import '../core/theme.dart';
 import '../data/models.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
+import '../widgets/parts.dart';
 import '../widgets/problems.dart';
 
 /// Screen 4 · Work near you: every job near the worker, one big card at a
@@ -50,8 +51,17 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
   }
 
   Future<void> _accept(AppState state, JobOffer job) async {
+    // A contractor takes places for their whole group.
+    var count = 1;
+    if (state.homeRole == HomeRole.contractor && job.placesLeft > 1) {
+      final t = L.of(context);
+      final n = await askCount(context,
+          title: t.howManyBring, sub: t.howManyBringSub, min: 1, max: job.placesLeft, start: job.placesLeft);
+      if (n == null || !mounted) return;
+      count = n;
+    }
     final ok = await guard(context, () async {
-      await state.repo.acceptJob(job.id);
+      await state.repo.acceptJob(job.id, count: count);
       state.repo.focusJobId = job.id; // check-in and cancel open this job
       return true;
     });

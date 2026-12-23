@@ -286,8 +286,21 @@ class _CheckInScreenState extends State<CheckInScreen> {
       return;
     }
 
+    // A contractor says how many of the group came; they are paid for those.
+    int? people;
+    if (work.groupSize > 1) {
+      final t = L.of(context);
+      people = await askCount(context,
+          title: t.howManyCame, sub: t.howManyCameSub, min: 1, max: work.groupSize, start: work.groupSize);
+      if (!mounted) return;
+      if (people == null) {
+        setState(() => _code = '');
+        return;
+      }
+    }
+
     setState(() => _sending = true);
-    final r = await guard(context, () => st.repo.checkIn(work.jobId, code: next, reading: _reading!));
+    final r = await guard(context, () => st.repo.checkIn(work.jobId, code: next, reading: _reading!, people: people));
     if (!mounted) return;
     setState(() {
       _sending = false;

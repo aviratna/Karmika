@@ -100,10 +100,6 @@ class LMr extends L {
   String get callHelpSub => 'Call for help';
 
   @override
-  String get speakHome =>
-      'नमस्कार. काम पाहिजे असेल तर हिरवे बटण दाबा. मजूर पाहिजे असतील तर केशरी बटण दाबा. तुम्ही घेतलेली किंवा दिलेली कामे पाहण्यासाठी त्याखालची बटणे दाबा. तक्रारीसाठी माईकचे बटण दाबा. मदतीसाठी काळे बटण दाबा.';
-
-  @override
   String get workTypeTitle => 'कोणते काम?';
 
   @override
@@ -1776,4 +1772,65 @@ class LMr extends L {
 
   @override
   String get logoutYes => 'लॉग आउट';
+
+  @override
+  String get roleWorker => 'कामगार';
+
+  @override
+  String get roleEmployer => 'मालक';
+
+  @override
+  String get roleContractor => 'मुकादम';
+
+  @override
+  String get groupWork => 'गटासाठी काम';
+
+  @override
+  String get groupWorkSub => 'Work for my group';
+
+  @override
+  String get groupMyWork => 'गटाचे काम';
+
+  @override
+  String get groupMyWorkSub => 'My group\'s work';
+
+  @override
+  String get speakHomeContractor =>
+      'तुम्ही कामगारांचा गट घेऊन येता. गटासाठी काम पाहण्यासाठी हिरवे बटण दाबा. किती लोक आणणार ते सांगा.';
+
+  @override
+  String get howManyBring => 'किती लोक आणणार?';
+
+  @override
+  String get howManyBringSub => 'How many people will you bring?';
+
+  @override
+  String get howManyCame => 'किती लोक आले?';
+
+  @override
+  String get howManyCameSub => 'How many people came?';
+
+  @override
+  String get okWord => 'ठीक आहे';
+
+  @override
+  String groupOf(String n) {
+    return '$n लोकांचा गट';
+  }
+
+  @override
+  String peopleCame(String came, String n) {
+    return '$n पैकी $came आले';
+  }
+
+  @override
+  String get speakHomeTabs => 'वर निवडा: कामगार, मालक किंवा मुकादम.';
+
+  @override
+  String get speakHomeWorker =>
+      'काम शोधण्यासाठी हिरवे बटण दाबा. त्याखाली तुम्ही घेतलेली कामे दिसतात. तक्रारीसाठी माईकचे बटण दाबा. मदतीसाठी काळे बटण दाबा.';
+
+  @override
+  String get speakHomeEmployer =>
+      'मजूर पाहिजे असतील तर केशरी बटण दाबा. त्याखाली तुम्ही दिलेली कामे दिसतात. तक्रारीसाठी माईकचे बटण दाबा. मदतीसाठी काळे बटण दाबा.';
 }

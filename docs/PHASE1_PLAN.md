@@ -134,3 +134,31 @@ New database changes, not yet applied to the real project: `20261223000100_job_l
 - **Item 10:** "we will call you within N hours" on Help stays, because it is the support team's own promise, not an app message. Login codes really are sent by SMS.
 - **Item 11:** short messages show near the top of the screen. Flutter has no built-in top position, so a large bottom margin is used.
 - **Item 12:** the Speak button is renamed "Complaint" (with the microphone icon) because Help is where speaking now records something. When `feature_vehicles` is switched on, the vehicle buttons say "coming soon" until their screens exist.
+
+## Home tabs, contractors and admin numbers (December 2026)
+
+- **Home tabs:** Worker (कामगार), Employer (मालक) and Contractor (मुकादम) at the top of home.
+  Each tab shows only its own big button and work list. The phone remembers the last tab;
+  log-out resets it to Worker.
+- **Contractors bring a group** (new; not in the build guide):
+  - When accepting a job, a contractor says how many people they will bring (from 1 up to
+    the places left). They take that many places in one go.
+  - The farmer sees one name with "Group of 8".
+  - At check-in, the contractor types the start code and says how many came.
+  - The receipt is for all of them (rate × people).
+  - Every "how many are coming" count, the stats page included, adds up group sizes.
+  - Database change: `20261223000400_contractors_and_admin_phones` (new columns
+    `job_responses.group_size`, `attendance.people`, `receipts.people`).
+- **Admin numbers:** the new list `admin_phones` makes anyone who logs in with a listed
+  number an admin. The owner adds numbers in Supabase's SQL Editor (`docs/ADMIN.md`), so no
+  phone number is in this public repository.
+- **Home scrolls** on small phones: the big button is about a third of the screen, so the
+  tabs, the next-work card and help still fit.
+
+Choices made:
+- A group is one entry. Cancelling frees all its places, and a farmer marking the
+  contractor present counts the whole group.
+- Ratings, no-shows and strikes apply to the contractor, not to each person in the group.
+- The group's names are not collected. The contractor answers for the group.
+- On the worker's own screens (today card, "My work"), a contractor's job looks the same as
+  a worker's, apart from the check-in question. The farmer's screens show the group size.

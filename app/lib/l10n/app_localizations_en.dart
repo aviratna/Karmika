@@ -101,10 +101,6 @@ class LEn extends L {
   String get callHelpSub => 'Call for help';
 
   @override
-  String get speakHome =>
-      'Hello. If you need work, press the green button. If you need workers, press the orange button. To see work you took or work you gave, press the buttons below them. For a complaint, press the button with the microphone. To call for help, press the black button.';
-
-  @override
   String get workTypeTitle => 'Which work?';
 
   @override
@@ -1770,4 +1766,66 @@ class LEn extends L {
 
   @override
   String get logoutYes => 'Log out';
+
+  @override
+  String get roleWorker => 'Worker';
+
+  @override
+  String get roleEmployer => 'Employer';
+
+  @override
+  String get roleContractor => 'Contractor';
+
+  @override
+  String get groupWork => 'Work for my group';
+
+  @override
+  String get groupWorkSub => '';
+
+  @override
+  String get groupMyWork => 'My group\'s work';
+
+  @override
+  String get groupMyWorkSub => '';
+
+  @override
+  String get speakHomeContractor =>
+      'You bring a group of workers. Press the green button to find work for your group. You say how many people you will bring.';
+
+  @override
+  String get howManyBring => 'How many people will you bring?';
+
+  @override
+  String get howManyBringSub => '';
+
+  @override
+  String get howManyCame => 'How many people came?';
+
+  @override
+  String get howManyCameSub => '';
+
+  @override
+  String get okWord => 'OK';
+
+  @override
+  String groupOf(String n) {
+    return 'Group of $n';
+  }
+
+  @override
+  String peopleCame(String came, String n) {
+    return '$came of $n came';
+  }
+
+  @override
+  String get speakHomeTabs =>
+      'At the top, choose: Worker, Employer or Contractor.';
+
+  @override
+  String get speakHomeWorker =>
+      'Press the green button to find work. Below it, see the work you took. For a complaint, press the microphone button. To call for help, press the black button.';
+
+  @override
+  String get speakHomeEmployer =>
+      'Press the orange button to ask for workers. Below it, see the work you gave. For a complaint, press the microphone button. To call for help, press the black button.';
 }

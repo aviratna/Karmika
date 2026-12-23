@@ -206,7 +206,11 @@ class _Row extends StatelessWidget {
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: TwoLine(personName(t, row.name), how,
+              child: TwoLine(
+                  row.groupSize > 1 ? '${personName(t, row.name)} · ${t.groupOf(t.digits(row.groupSize))}' : personName(t, row.name),
+                  row.groupSize > 1 && row.people > 0
+                      ? '${t.peopleCame(t.digits(row.people), t.digits(row.groupSize))} · $how'
+                      : how,
                   style: km(19, weight: w8, height: 1.2), subStyle: km(14, color: KmColors.textSecondary)),
             ),
             TagChip(tag, fg: fg, bg: bg),

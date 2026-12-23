@@ -50,12 +50,19 @@ void main() {
   testWidgets('home: "My work" and "Work I gave" instead of vehicles (Phase 1)', (tester) async {
     await _start(tester, {'flutter.language': 'en'}, signedIn: true);
     expect(find.text('Book vehicle'), findsNothing);
+    await tester.ensureVisible(find.text('My work'));
     await tester.tap(find.text('My work'));
     await tester.pumpAndSettle();
     expect(find.text('See new work near you'), findsOneWidget);
     expect(find.text('Work you accepted'), findsOneWidget);
     GoRouter.of(tester.element(find.text('Work you accepted'))).pop();
     await tester.pumpAndSettle();
+    // "Work I gave" is on the Employer tab.
+    expect(find.text('Work I gave'), findsNothing);
+    await tester.ensureVisible(find.text('Employer'));
+    await tester.tap(find.text('Employer'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Work I gave'));
     await tester.tap(find.text('Work I gave'));
     await tester.pumpAndSettle();
     expect(find.text('Ask for workers'), findsOneWidget);

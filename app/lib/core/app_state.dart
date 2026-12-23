@@ -10,6 +10,9 @@ import 'location.dart';
 import 'voice.dart';
 
 /// App-wide state: chosen language, rule settings and the list of work types.
+/// The home screen's tabs.
+enum HomeRole { worker, employer, contractor }
+
 class AppState extends ChangeNotifier {
   AppState(this.repo, {Locator? locator, Voice? voice})
       : locator = locator ?? DemoLocator(),
@@ -77,6 +80,20 @@ class AppState extends ChangeNotifier {
 
   /// Set once the worker has seen the work-type step (picked or skipped).
   static const _workTypesAskedKey = 'work_types_asked';
+  static const _homeRoleKey = 'home_role';
+
+  /// Which tab home shows: worker, employer or contractor (मुकादम, who
+  /// brings a group of workers). Remembered on the phone.
+  HomeRole get homeRole => _homeRole ??=
+      HomeRole.values.firstWhere((r) => r.name == _prefs?.getString(_homeRoleKey), orElse: () => HomeRole.worker);
+  HomeRole? _homeRole;
+
+  Future<void> setHomeRole(HomeRole role) async {
+    _homeRole = role;
+    notifyListeners();
+    await _prefs?.setString(_homeRoleKey, role.name);
+  }
+
 
   /// "I need work" asks for work types the first time only.
   bool get workTypesAsked => alertWorkTypes.isNotEmpty || (_prefs?.getBool(_workTypesAskedKey) ?? false);
@@ -199,8 +216,9 @@ class AppState extends ChangeNotifier {
     profile = null;
     alertWorkTypes = {};
     voiceAgreed = false;
+    _homeRole = null;
     repo.focusJobId = null;
-    for (final k in [_alertTypesKey, _workTypesAskedKey, _lastWorkKey, _voiceKey]) {
+    for (final k in [_alertTypesKey, _workTypesAskedKey, _lastWorkKey, _voiceKey, _homeRoleKey]) {
       await _prefs?.remove(k);
     }
     notifyListeners();

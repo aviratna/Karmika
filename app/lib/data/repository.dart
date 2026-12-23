@@ -43,7 +43,8 @@ abstract class Repository {
   Future<void> saveAlertWorkTypes(Set<String> workTypeIds);
 
   /// Returns the start-code secret so the phone can check codes offline.
-  Future<String> acceptJob(String jobId);
+  /// [count] above 1: a contractor takes that many places for their group.
+  Future<String> acceptJob(String jobId, {int count = 1});
   Future<void> declineJob(String jobId);
 
   /// The worker's accepted job, or null. With [focusJobId] set, that job.
@@ -60,7 +61,8 @@ abstract class Repository {
   Future<List<MyJobItem>> myPostedJobs();
   Future<void> reconfirm(String jobId);
   Future<String> startCodeSecretFor(String jobId);
-  Future<CheckInResult> checkIn(String jobId, {required String code, required GpsReading reading});
+  /// [people]: for a contractor, how many of the group came.
+  Future<CheckInResult> checkIn(String jobId, {required String code, required GpsReading reading, int? people});
 
   // Farmer side
   Future<String> postJob(JobRequest request, {GpsReading? reading});
@@ -272,7 +274,16 @@ class DemoRepository implements Repository {
         ..addAll(workTypeIds);
 
   @override
-  Future<String> acceptJob(String jobId) async => _demoSecret;
+  Future<String> acceptJob(String jobId, {int count = 1}) async {
+    demoGroupSize = count;
+    return _demoSecret;
+  }
+
+  /// Places the last demo accept took (a contractor's group).
+  int demoGroupSize = 1;
+
+  /// How many people the last demo check-in said came.
+  int? demoPeopleCame;
 
   /// Demo farm pin, about 60 m from where [DemoLocator] says the phone is.
   static const demoPinLat = 20.39096;
@@ -296,6 +307,7 @@ class DemoRepository implements Repository {
       pinLng: demoPinLng,
       radiusM: (await loadSettings()).integer('checkin_radius_m'),
       receiptId: 'demo-receipt',
+      groupSize: demoGroupSize,
     );
   }
 
@@ -309,8 +321,10 @@ class DemoRepository implements Repository {
   Future<String> startCodeSecretFor(String jobId) async => _demoSecret;
 
   @override
-  Future<CheckInResult> checkIn(String jobId, {required String code, required GpsReading reading}) async =>
-      CheckInResult('checked_in');
+  Future<CheckInResult> checkIn(String jobId, {required String code, required GpsReading reading, int? people}) async {
+    demoPeopleCame = people;
+    return CheckInResult('checked_in');
+  }
 
   // ---- farmer ----
   @override

@@ -40,7 +40,9 @@ class TodayWork {
       job = await st.repo.myCurrentJob();
       if (job != null && (job.status == 'finished' || job.status == 'cancelled')) job = null;
       if (job != null) {
-        coming = (await st.repo.responses(job.id)).where((r) => r.status == ResponseStatus.accepted).length;
+        coming = (await st.repo.responses(job.id))
+            .where((r) => r.status == ResponseStatus.accepted)
+            .fold<int>(0, (n, r) => n + r.groupSize);
       }
     } on KmError {
       job = null;

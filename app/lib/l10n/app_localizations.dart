@@ -276,12 +276,6 @@ abstract class L {
   /// **'Call for help'**
   String get callHelpSub;
 
-  /// No description provided for @speakHome.
-  ///
-  /// In en, this message translates to:
-  /// **'Hello. If you need work, press the green button. If you need workers, press the orange button. To see work you took or work you gave, press the buttons below them. For a complaint, press the button with the microphone. To call for help, press the black button.'**
-  String get speakHome;
-
   /// No description provided for @workTypeTitle.
   ///
   /// In en, this message translates to:
@@ -3205,6 +3199,114 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Log out'**
   String get logoutYes;
+
+  /// No description provided for @roleWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'Worker'**
+  String get roleWorker;
+
+  /// No description provided for @roleEmployer.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer'**
+  String get roleEmployer;
+
+  /// No description provided for @roleContractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Contractor'**
+  String get roleContractor;
+
+  /// No description provided for @groupWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work for my group'**
+  String get groupWork;
+
+  /// No description provided for @groupWorkSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get groupWorkSub;
+
+  /// No description provided for @groupMyWork.
+  ///
+  /// In en, this message translates to:
+  /// **'My group\'s work'**
+  String get groupMyWork;
+
+  /// No description provided for @groupMyWorkSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get groupMyWorkSub;
+
+  /// No description provided for @speakHomeContractor.
+  ///
+  /// In en, this message translates to:
+  /// **'You bring a group of workers. Press the green button to find work for your group. You say how many people you will bring.'**
+  String get speakHomeContractor;
+
+  /// No description provided for @howManyBring.
+  ///
+  /// In en, this message translates to:
+  /// **'How many people will you bring?'**
+  String get howManyBring;
+
+  /// No description provided for @howManyBringSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get howManyBringSub;
+
+  /// No description provided for @howManyCame.
+  ///
+  /// In en, this message translates to:
+  /// **'How many people came?'**
+  String get howManyCame;
+
+  /// No description provided for @howManyCameSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get howManyCameSub;
+
+  /// No description provided for @okWord.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get okWord;
+
+  /// No description provided for @groupOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Group of {n}'**
+  String groupOf(String n);
+
+  /// No description provided for @peopleCame.
+  ///
+  /// In en, this message translates to:
+  /// **'{came} of {n} came'**
+  String peopleCame(String came, String n);
+
+  /// No description provided for @speakHomeTabs.
+  ///
+  /// In en, this message translates to:
+  /// **'At the top, choose: Worker, Employer or Contractor.'**
+  String get speakHomeTabs;
+
+  /// No description provided for @speakHomeWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'Press the green button to find work. Below it, see the work you took. For a complaint, press the microphone button. To call for help, press the black button.'**
+  String get speakHomeWorker;
+
+  /// No description provided for @speakHomeEmployer.
+  ///
+  /// In en, this message translates to:
+  /// **'Press the orange button to ask for workers. Below it, see the work you gave. For a complaint, press the microphone button. To call for help, press the black button.'**
+  String get speakHomeEmployer;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

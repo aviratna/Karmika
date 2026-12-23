@@ -294,8 +294,8 @@ class SupabaseRepository implements Repository {
       _rpc('set_alert_work_types', {'p_ids': ids.toList()});
 
   @override
-  Future<String> acceptJob(String jobId) async {
-    final secret = (await _rpc('accept_job', {'p_job': jobId})) as String;
+  Future<String> acceptJob(String jobId, {int count = 1}) async {
+    final secret = (await _rpc('accept_job', {'p_job': jobId, 'p_count': count})) as String;
     await _store.write('secret.$jobId', secret);
     return secret;
   }
@@ -334,6 +334,7 @@ class SupabaseRepository implements Repository {
       ratedFarmer: r['rated_farmer'] == true,
       workTitle: r['work_title'] as String?,
       description: r['description'] as String?,
+      groupSize: (r['group_size'] as num?)?.toInt() ?? 1,
     );
   }
 
@@ -372,7 +373,7 @@ class SupabaseRepository implements Repository {
   }
 
   @override
-  Future<CheckInResult> checkIn(String jobId, {required String code, required GpsReading reading}) async {
+  Future<CheckInResult> checkIn(String jobId, {required String code, required GpsReading reading, int? people}) async {
     final args = {
       'p_job': jobId,
       'p_code': code,
@@ -380,6 +381,7 @@ class SupabaseRepository implements Repository {
       'p_lng': reading.lng,
       'p_accuracy_m': reading.accuracyM,
       'p_mock': reading.mocked,
+      'p_people': ?people,
     };
     await _store.setRefusedCheckIn(jobId, null);
     final sent = await _sendOrKeep('check_in', jobId, args);
@@ -482,6 +484,7 @@ class SupabaseRepository implements Repository {
             bidAmount: (r['bid_amount'] as num?)?.toInt(),
             rated: r['rated'] == true,
             hasReceipt: r['receipt_id'] != null,
+            groupSize: (r['group_size'] as num?)?.toInt() ?? 1,
           ))
       .toList();
 
@@ -508,6 +511,8 @@ class SupabaseRepository implements Repository {
                   ? AttendMethod.code
                   : AttendMethod.manual,
           time: absent ? null : at,
+          groupSize: (r['group_size'] as num?)?.toInt() ?? 1,
+          people: (r['people'] as num?)?.toInt() ?? 0,
         );
       })
       .toList();
@@ -544,6 +549,7 @@ class SupabaseRepository implements Repository {
               farmerName: r['farmer_name'] as String? ?? '',
               checkedIn: r['checked_in'] == true || _store.pendingFor('check_in', r['job_id'] as String) != null,
               receiptAnswer: _answer(r['receipt_answer']),
+              groupSize: (r['group_size'] as num?)?.toInt() ?? 1,
             ))
         .toList();
   }
