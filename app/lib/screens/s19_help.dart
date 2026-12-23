@@ -10,6 +10,7 @@ import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
 import '../widgets/problems.dart';
 import '../widgets/parts.dart';
+import '../core/india_time.dart';
 
 /// Screen 19 · Help, complaints and ideas, with the 112 emergency button.
 class HelpScreen extends StatefulWidget {
@@ -158,7 +159,7 @@ class _ComplaintRow extends StatelessWidget {
       ComplaintStatus.checking => (t.statusOpen, KmColors.orangeText, KmColors.orangeNote),
       ComplaintStatus.solved => (t.statusDone, KmColors.greenText, KmColors.greenLight),
     };
-    final days = DateTime.now().difference(c.createdAt).inDays;
+    final days = indiaNow().difference(c.createdAt).inDays;
     final when = t.daysAgo(t.digits(days));
     return KmCard(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),

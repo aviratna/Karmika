@@ -11,6 +11,7 @@ import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
 import '../widgets/problems.dart';
 import '../widgets/parts.dart';
+import '../core/india_time.dart';
 
 /// Screen 9 · Cancel or reject work with a reason. Worker and farmer see
 /// different reasons. The red button works only after a reason is picked.
@@ -78,7 +79,7 @@ class _CancelScreenState extends State<CancelScreen> {
     }
     final freeH = s.integer('free_cancel_hours');
     final late = _startsAt != null &&
-        _startsAt!.difference(DateTime.now()).inMinutes < freeH * 60;
+        _startsAt!.difference(indiaNow()).inMinutes < freeH * 60;
     final starts = _startsAt;
     final work = st.workName(_workTypeId ?? '', _workTitle);
     final jobLine = starts == null ? '' : '$work · ${t.when(starts, starts.hour, starts.minute)}';

@@ -16,6 +16,7 @@ import '../widgets/common.dart';
 import '../widgets/problems.dart';
 import '../widgets/parts.dart';
 import '../widgets/pending_note.dart';
+import '../core/india_time.dart';
 
 /// Screen 21 · The worker types the farmer's code. The phone checks the code
 /// and the GPS distance first; the server then checks everything again
@@ -293,7 +294,7 @@ class _CheckInScreenState extends State<CheckInScreen> {
       if (r == null) {
         _code = ''; // network problem: shown at the bottom; type again
       } else if (r.ok) {
-        _doneAt = DateTime.now();
+        _doneAt = indiaNow();
       } else if (r.result == 'wrong_code' || r.result == 'locked') {
         _code = '';
         _wrong = true;

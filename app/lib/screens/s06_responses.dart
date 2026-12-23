@@ -11,6 +11,7 @@ import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
 import '../widgets/problems.dart';
 import '../widgets/parts.dart';
+import '../core/india_time.dart';
 
 /// Screen 6 · Who accepted. Bids, the bid countdown, "change price" and the
 /// map button are Phase 2: they show only when their settings switch is on.
@@ -73,7 +74,7 @@ class _ResponsesScreenState extends State<ResponsesScreen> {
     final accepted = _all.where((r) => r.status == ResponseStatus.accepted).toList();
     final bids = _all.where((r) => r.status == ResponseStatus.bid).toList();
     final wt = state.workType(job.workTypeId);
-    final dayOffset = job.date.difference(DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day)).inDays;
+    final dayOffset = job.date.difference(indiaToday()).inDays;
     final sub = '${job.workTitle ?? wt?.name('en') ?? ''} · ${en.dayWord(dayOffset.clamp(0, 2)).toLowerCase()} · ${t.money(job.rate)}';
     final showBids = bidding && _tab == 1;
 
@@ -232,7 +233,7 @@ class _BidTimer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = L.of(context);
-    final left = closes.difference(DateTime.now());
+    final left = closes.difference(indiaNow());
     final d = left.isNegative ? Duration.zero : left;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),

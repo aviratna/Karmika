@@ -2,6 +2,8 @@
 /// BUILD_GUIDE.md section 6; the backend step will fill them from Supabase.
 library;
 
+import '../core/india_time.dart';
+
 class WorkType {
   WorkType({
     required this.id,
@@ -234,7 +236,7 @@ class StrikeStatus {
   StrikeStatus({required this.strikes, this.blockedUntil});
   final int strikes;
   final DateTime? blockedUntil;
-  bool get blocked => blockedUntil != null && blockedUntil!.isAfter(DateTime.now());
+  bool get blocked => blockedUntil != null && blockedUntil!.isAfter(indiaNow());
 }
 
 enum ComplaintCategory { pay, behave, app, idea }

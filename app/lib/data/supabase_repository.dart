@@ -1,5 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../core/india_time.dart';
 import '../core/location.dart';
 import 'errors.dart';
 import 'models.dart';
@@ -74,7 +75,8 @@ class SupabaseRepository implements Repository {
 
   static bool _offline(KmError e) => e.problem == KmProblem.network;
 
-  static DateTime? _time(dynamic v) => v == null ? null : DateTime.parse(v as String).toLocal();
+  /// Server times are shown in India time, whatever the phone's zone.
+  static DateTime? _time(dynamic v) => v == null ? null : toIndia(DateTime.parse(v as String));
   static double _num(dynamic v, [double fallback = 0]) => v == null ? fallback : (v as num).toDouble();
 
   // ---- setup lists ----
@@ -377,9 +379,8 @@ class SupabaseRepository implements Repository {
     final s = await loadSettings();
     final placeId = (await _rpc('my_farm_place', {'p_lat': reading?.lat, 'p_lng': reading?.lng})) as String;
     final hm = s.text('default_start_time').split(':');
-    final now = DateTime.now();
-    final day = DateTime(now.year, now.month, now.day).add(Duration(days: request.dayOffset));
-    final starts = DateTime(day.year, day.month, day.day, int.parse(hm[0]), int.parse(hm[1]));
+    final day = indiaToday().add(Duration(days: request.dayOffset));
+    final starts = fromIndia(day.year, day.month, day.day, int.parse(hm[0]), int.parse(hm[1]));
     return (await _rpc('post_job', {
       'p_work_type_id': request.workTypeId,
       'p_workers_needed': request.workersNeeded,

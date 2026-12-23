@@ -12,6 +12,7 @@ import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
 import '../widgets/problems.dart';
 import '../widgets/parts.dart';
+import '../core/india_time.dart';
 
 /// Screen 10 · No-show warning, or the blocked state with the reopening date.
 /// All numbers (3 strikes, 3 days, 6 hours, 30 days) come from settings.
@@ -38,7 +39,7 @@ class _NoShowScreenState extends State<NoShowScreen> {
       setState(() => _status = widget.previewBlocked
           ? StrikeStatus(
               strikes: max,
-              blockedUntil: DateTime.now().add(Duration(days: st.settings.integer('block_days'))))
+              blockedUntil: indiaNow().add(Duration(days: st.settings.integer('block_days'))))
           : s);
     });
   }

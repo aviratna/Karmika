@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import '../core/location.dart';
 import 'models.dart';
 import 'settings.dart';
+import '../core/india_time.dart';
 
 /// Everything the screens need from the server. [DemoRepository] answers
 /// from sample files (web preview, tests); [SupabaseRepository] talks to the
@@ -179,10 +180,7 @@ class DemoRepository implements Repository {
   PostedJob? _job;
   static const _demoSecret = 'demo-job-secret';
 
-  DateTime get _today {
-    final n = DateTime.now();
-    return DateTime(n.year, n.month, n.day);
-  }
+  DateTime get _today => indiaToday();
 
   @override
   Future<Settings> loadSettings() async =>
@@ -349,7 +347,7 @@ class DemoRepository implements Repository {
         rate: 400,
         village: '[गाव]',
         startCodeSecret: _demoSecret,
-        bidClosesAt: DateTime.now().add(const Duration(hours: 1, minutes: 45)),
+        bidClosesAt: indiaNow().add(const Duration(hours: 1, minutes: 45)),
         pinLat: demoPinLat,
         pinLng: demoPinLng,
       );
@@ -404,7 +402,7 @@ class DemoRepository implements Repository {
   Future<void> markManual(String jobId, String workerId, bool present) async {
     final row = _attendance.firstWhere((r) => r.workerId == workerId);
     row.method = present ? AttendMethod.manual : AttendMethod.absent;
-    row.time = present ? DateTime.now() : null;
+    row.time = present ? indiaNow() : null;
   }
 
   @override
@@ -420,7 +418,7 @@ class DemoRepository implements Repository {
     // `free_cancel_hours` before the start gets a strike.
     final s = await loadSettings();
     final job = (await myCurrentJob())!;
-    final hoursLeft = job.startsAt.difference(DateTime.now()).inMinutes / 60;
+    final hoursLeft = job.startsAt.difference(indiaNow()).inMinutes / 60;
     return CancelResult(
         strikeGiven: side == Side.worker && hoursLeft < s.integer('free_cancel_hours'));
   }
@@ -454,7 +452,7 @@ class DemoRepository implements Repository {
           id: '1024',
           category: ComplaintCategory.pay,
           status: ComplaintStatus.checking,
-          createdAt: DateTime.now().subtract(const Duration(days: 2)),
+          createdAt: indiaNow().subtract(const Duration(days: 2)),
           note: 'Team called the farmer'));
     }
     return List.of(_complaints);
@@ -468,6 +466,6 @@ class DemoRepository implements Repository {
             id: '${1025 + _complaints.length}',
             category: category,
             status: ComplaintStatus.received,
-            createdAt: DateTime.now()));
+            createdAt: indiaNow()));
   }
 }
