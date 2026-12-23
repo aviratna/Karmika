@@ -286,7 +286,7 @@ class SupabaseRepository implements Repository {
 
   @override
   Future<MyWork?> myWork() async {
-    final rows = await _rowsKept('my_work', 'worker_current_job');
+    final rows = await _rowsKept('my_work.${focusJobId ?? 'next'}', 'worker_current_job', {'p_job': focusJobId});
     if (rows.isEmpty) return null;
     final r = rows.first;
     final jobId = r['job_id'] as String;
@@ -392,7 +392,7 @@ class SupabaseRepository implements Repository {
 
   @override
   Future<PostedJob?> myCurrentJob() async {
-    final rows = await _rowsKept('my_job', 'farmer_current_job');
+    final rows = await _rowsKept('my_job.${focusJobId ?? 'next'}', 'farmer_current_job', {'p_job': focusJobId});
     if (rows.isEmpty) return null;
     final r = rows.first;
     final jobId = r['job_id'] as String;
@@ -504,6 +504,50 @@ class SupabaseRepository implements Repository {
 
   @override
   Future<void> finishWork(String jobId) => _sendOrKeep('finish_work', jobId, {'p_job': jobId});
+
+  // ---- "My work" lists ----
+
+  @override
+  String? focusJobId;
+
+  @override
+  Future<List<MyJobItem>> myAcceptedJobs() async {
+    final rows = await _rowsKept('accepted_list', 'worker_my_jobs');
+    await _lookUpVillages(rows.map((r) => r['village_id'] as String?));
+    return rows
+        .map((r) => MyJobItem(
+              jobId: r['job_id'] as String,
+              workTypeId: r['work_type_id'] as String,
+              workTitle: r['work_title'] as String?,
+              startsAt: _time(r['starts_at'])!,
+              rate: (r['rate'] as num).toInt(),
+              status: r['status'] as String,
+              villageId: r['village_id'] as String?,
+              farmerName: r['farmer_name'] as String? ?? '',
+              checkedIn: r['checked_in'] == true || _store.pendingFor('check_in', r['job_id'] as String) != null,
+              receiptAnswer: _answer(r['receipt_answer']),
+            ))
+        .toList();
+  }
+
+  @override
+  Future<List<MyJobItem>> myPostedJobs() async {
+    final rows = await _rowsKept('posted_list', 'farmer_my_jobs');
+    await _lookUpVillages(rows.map((r) => r['village_id'] as String?));
+    return rows
+        .map((r) => MyJobItem(
+              jobId: r['job_id'] as String,
+              workTypeId: r['work_type_id'] as String,
+              workTitle: r['work_title'] as String?,
+              startsAt: _time(r['starts_at'])!,
+              rate: (r['rate'] as num).toInt(),
+              status: r['status'] as String,
+              villageId: r['village_id'] as String?,
+              workersNeeded: (r['workers_needed'] as num).toInt(),
+              accepted: (r['accepted'] as num).toInt(),
+            ))
+        .toList();
+  }
 
   // ---- working without internet ----
 

@@ -46,6 +46,7 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
   Future<void> _accept(AppState state, JobOffer job) async {
     final ok = await guard(context, () async {
       await state.repo.acceptJob(job.id);
+      state.repo.focusJobId = job.id; // check-in and cancel open this job
       return true;
     });
     if (ok != true || !mounted) return;

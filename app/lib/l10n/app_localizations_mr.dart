@@ -1604,4 +1604,84 @@ class LMr extends L {
   @override
   String get errTooManyCodesSub =>
       'Too many codes asked for. Wait a few minutes.';
+
+  @override
+  String get homeMyWork => 'माझी कामे';
+
+  @override
+  String get homeMyWorkSub => 'My work';
+
+  @override
+  String get homeMyPosts => 'मी दिलेली कामे';
+
+  @override
+  String get homeMyPostsSub => 'Work I gave';
+
+  @override
+  String get myWorkSub => 'My work';
+
+  @override
+  String get myPostsSub => 'Work I gave';
+
+  @override
+  String get speakMyWork =>
+      'माझी कामे. वर जवळची नवीन कामे पहा. खाली तुम्ही स्वीकारलेली कामे आहेत. हजेरी किंवा रद्द करण्यासाठी कामावर दाबा.';
+
+  @override
+  String get speakMyPosts =>
+      'मी दिलेली कामे. प्रत्येक कामावर किती मजूर येत आहेत ते दिसते. कोण येत आहे, काम सुरू करणे किंवा हजेरीसाठी कामावर दाबा.';
+
+  @override
+  String get seeNewWork => 'जवळची नवीन कामे पहा';
+
+  @override
+  String get seeNewWorkSub => 'See new work near you';
+
+  @override
+  String get acceptedHeading => 'तुम्ही स्वीकारलेली कामे';
+
+  @override
+  String get acceptedHeadingSub => 'Work you accepted';
+
+  @override
+  String get noAccepted => 'तुम्ही अजून कोणतेही काम स्वीकारले नाही.';
+
+  @override
+  String get noAcceptedSub => 'No work accepted yet.';
+
+  @override
+  String get noPosted => 'तुम्ही अजून मजूर मागवले नाहीत.';
+
+  @override
+  String get noPostedSub => 'You have not asked for workers yet.';
+
+  @override
+  String get askWorkers => 'मजूर मागवा';
+
+  @override
+  String get stOpen => 'मजुरांची वाट पाहत आहे';
+
+  @override
+  String get stFilled => 'सर्व मजूर मिळाले';
+
+  @override
+  String get stStarted => 'काम सुरू आहे';
+
+  @override
+  String get stFinished => 'काम संपले';
+
+  @override
+  String get stCancelled => 'रद्द झाले';
+
+  @override
+  String get stCheckedIn => 'तुमची हजेरी झाली';
+
+  @override
+  String get stComing => 'तुम्ही जाणार आहात';
+
+  @override
+  String get seeReceipt => 'पावती पहा';
+
+  @override
+  String get callFarmer => 'शेतकऱ्याला फोन करा';
 }

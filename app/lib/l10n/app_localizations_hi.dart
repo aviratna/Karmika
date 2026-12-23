@@ -1605,4 +1605,84 @@ class LHi extends L {
   @override
   String get errTooManyCodesSub =>
       'Too many codes asked for. Wait a few minutes.';
+
+  @override
+  String get homeMyWork => 'मेरे काम';
+
+  @override
+  String get homeMyWorkSub => 'My work';
+
+  @override
+  String get homeMyPosts => 'मेरे दिए काम';
+
+  @override
+  String get homeMyPostsSub => 'Work I gave';
+
+  @override
+  String get myWorkSub => 'My work';
+
+  @override
+  String get myPostsSub => 'Work I gave';
+
+  @override
+  String get speakMyWork =>
+      'मेरे काम. ऊपर पास के नए काम देखें. नीचे आपके स्वीकार किए काम हैं. हाज़िरी या रद्द करने के लिए काम पर दबाएँ.';
+
+  @override
+  String get speakMyPosts =>
+      'मेरे दिए काम. हर काम पर कितने मज़दूर आ रहे हैं, दिखता है. कौन आ रहा है, काम शुरू करने या हाज़िरी के लिए काम पर दबाएँ.';
+
+  @override
+  String get seeNewWork => 'पास के नए काम देखें';
+
+  @override
+  String get seeNewWorkSub => 'See new work near you';
+
+  @override
+  String get acceptedHeading => 'आपके स्वीकार किए काम';
+
+  @override
+  String get acceptedHeadingSub => 'Work you accepted';
+
+  @override
+  String get noAccepted => 'आपने अभी कोई काम स्वीकार नहीं किया.';
+
+  @override
+  String get noAcceptedSub => 'No work accepted yet.';
+
+  @override
+  String get noPosted => 'आपने अभी मज़दूर नहीं बुलाए.';
+
+  @override
+  String get noPostedSub => 'You have not asked for workers yet.';
+
+  @override
+  String get askWorkers => 'मज़दूर बुलाएँ';
+
+  @override
+  String get stOpen => 'मज़दूरों का इंतज़ार';
+
+  @override
+  String get stFilled => 'सभी मज़दूर मिल गए';
+
+  @override
+  String get stStarted => 'काम चल रहा है';
+
+  @override
+  String get stFinished => 'काम ख़त्म';
+
+  @override
+  String get stCancelled => 'रद्द हुआ';
+
+  @override
+  String get stCheckedIn => 'आपकी हाज़िरी हो गई';
+
+  @override
+  String get stComing => 'आप जाने वाले हैं';
+
+  @override
+  String get seeReceipt => 'रसीद देखें';
+
+  @override
+  String get callFarmer => 'किसान को फ़ोन करें';
 }

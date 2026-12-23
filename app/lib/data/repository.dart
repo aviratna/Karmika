@@ -45,8 +45,18 @@ abstract class Repository {
   Future<String> acceptJob(String jobId);
   Future<void> declineJob(String jobId);
 
-  /// The worker's accepted job, or null.
+  /// The worker's accepted job, or null. With [focusJobId] set, that job.
   Future<MyWork?> myWork();
+
+  /// The job picked in a "My work" list; the work-day screens then show it
+  /// instead of the next one. Null: the next one.
+  String? focusJobId;
+
+  /// Work the worker accepted (coming first, then the last 30 days).
+  Future<List<MyJobItem>> myAcceptedJobs();
+
+  /// Work the farmer asked for (coming first, then the last 30 days).
+  Future<List<MyJobItem>> myPostedJobs();
   Future<void> reconfirm(String jobId);
   Future<String> startCodeSecretFor(String jobId);
   Future<CheckInResult> checkIn(String jobId, {required String code, required GpsReading reading});
@@ -54,7 +64,7 @@ abstract class Repository {
   // Farmer side
   Future<String> postJob(JobRequest request, {GpsReading? reading});
 
-  /// The farmer's current job, or null.
+  /// The farmer's current job, or null. With [focusJobId] set, that job.
   Future<PostedJob?> myCurrentJob();
 
   /// Starts work at the farm; the GPS reading becomes the farm pin.
@@ -106,6 +116,43 @@ class CancelResult {
 
 class DemoRepository implements Repository {
   final _files = <String, dynamic>{};
+
+  @override
+  String? focusJobId;
+
+  @override
+  Future<List<MyJobItem>> myAcceptedJobs() async {
+    final w = await myWork();
+    if (w == null) return [];
+    return [
+      MyJobItem(
+          jobId: w.jobId,
+          workTypeId: w.workTypeId,
+          workTitle: w.workTitle,
+          startsAt: w.startsAt,
+          rate: w.rate,
+          status: w.status,
+          villageId: w.villageId,
+          farmerName: w.farmerName),
+    ];
+  }
+
+  @override
+  Future<List<MyJobItem>> myPostedJobs() async {
+    final j = await myCurrentJob();
+    if (j == null) return [];
+    return [
+      MyJobItem(
+          jobId: j.id,
+          workTypeId: j.workTypeId,
+          workTitle: j.workTitle,
+          startsAt: j.startsAt,
+          rate: j.rate,
+          status: j.status,
+          workersNeeded: j.workersNeeded,
+          accepted: _responders.where((r) => r.status == ResponseStatus.accepted).length),
+    ];
+  }
 
   // Sample data is on the phone: nothing ever waits to be sent.
   @override

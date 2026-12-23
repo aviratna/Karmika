@@ -2899,6 +2899,162 @@ abstract class L {
   /// In en, this message translates to:
   /// **''**
   String get errTooManyCodesSub;
+
+  /// No description provided for @homeMyWork.
+  ///
+  /// In en, this message translates to:
+  /// **'My work'**
+  String get homeMyWork;
+
+  /// No description provided for @homeMyWorkSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get homeMyWorkSub;
+
+  /// No description provided for @homeMyPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Work I gave'**
+  String get homeMyPosts;
+
+  /// No description provided for @homeMyPostsSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get homeMyPostsSub;
+
+  /// No description provided for @myWorkSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Work you accepted, and new work near you'**
+  String get myWorkSub;
+
+  /// No description provided for @myPostsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Work you asked workers for'**
+  String get myPostsSub;
+
+  /// No description provided for @speakMyWork.
+  ///
+  /// In en, this message translates to:
+  /// **'My work. At the top, see new work near you. Below is the work you accepted. Tap a job to check in or cancel.'**
+  String get speakMyWork;
+
+  /// No description provided for @speakMyPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Work I gave. Each job shows how many workers are coming. Tap a job to see who is coming, start work or take attendance.'**
+  String get speakMyPosts;
+
+  /// No description provided for @seeNewWork.
+  ///
+  /// In en, this message translates to:
+  /// **'See new work near you'**
+  String get seeNewWork;
+
+  /// No description provided for @seeNewWorkSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get seeNewWorkSub;
+
+  /// No description provided for @acceptedHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Work you accepted'**
+  String get acceptedHeading;
+
+  /// No description provided for @acceptedHeadingSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get acceptedHeadingSub;
+
+  /// No description provided for @noAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not accepted any work yet.'**
+  String get noAccepted;
+
+  /// No description provided for @noAcceptedSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get noAcceptedSub;
+
+  /// No description provided for @noPosted.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not asked for workers yet.'**
+  String get noPosted;
+
+  /// No description provided for @noPostedSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get noPostedSub;
+
+  /// No description provided for @askWorkers.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for workers'**
+  String get askWorkers;
+
+  /// No description provided for @stOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for workers'**
+  String get stOpen;
+
+  /// No description provided for @stFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'All workers found'**
+  String get stFilled;
+
+  /// No description provided for @stStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Work going on'**
+  String get stStarted;
+
+  /// No description provided for @stFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get stFinished;
+
+  /// No description provided for @stCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get stCancelled;
+
+  /// No description provided for @stCheckedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'You checked in'**
+  String get stCheckedIn;
+
+  /// No description provided for @stComing.
+  ///
+  /// In en, this message translates to:
+  /// **'You are going'**
+  String get stComing;
+
+  /// No description provided for @seeReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'See receipt'**
+  String get seeReceipt;
+
+  /// No description provided for @callFarmer.
+  ///
+  /// In en, this message translates to:
+  /// **'Call farmer'**
+  String get callFarmer;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

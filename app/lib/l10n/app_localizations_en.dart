@@ -1601,4 +1601,84 @@ class LEn extends L {
 
   @override
   String get errTooManyCodesSub => '';
+
+  @override
+  String get homeMyWork => 'My work';
+
+  @override
+  String get homeMyWorkSub => '';
+
+  @override
+  String get homeMyPosts => 'Work I gave';
+
+  @override
+  String get homeMyPostsSub => '';
+
+  @override
+  String get myWorkSub => 'Work you accepted, and new work near you';
+
+  @override
+  String get myPostsSub => 'Work you asked workers for';
+
+  @override
+  String get speakMyWork =>
+      'My work. At the top, see new work near you. Below is the work you accepted. Tap a job to check in or cancel.';
+
+  @override
+  String get speakMyPosts =>
+      'Work I gave. Each job shows how many workers are coming. Tap a job to see who is coming, start work or take attendance.';
+
+  @override
+  String get seeNewWork => 'See new work near you';
+
+  @override
+  String get seeNewWorkSub => '';
+
+  @override
+  String get acceptedHeading => 'Work you accepted';
+
+  @override
+  String get acceptedHeadingSub => '';
+
+  @override
+  String get noAccepted => 'You have not accepted any work yet.';
+
+  @override
+  String get noAcceptedSub => '';
+
+  @override
+  String get noPosted => 'You have not asked for workers yet.';
+
+  @override
+  String get noPostedSub => '';
+
+  @override
+  String get askWorkers => 'Ask for workers';
+
+  @override
+  String get stOpen => 'Waiting for workers';
+
+  @override
+  String get stFilled => 'All workers found';
+
+  @override
+  String get stStarted => 'Work going on';
+
+  @override
+  String get stFinished => 'Finished';
+
+  @override
+  String get stCancelled => 'Cancelled';
+
+  @override
+  String get stCheckedIn => 'You checked in';
+
+  @override
+  String get stComing => 'You are going';
+
+  @override
+  String get seeReceipt => 'See receipt';
+
+  @override
+  String get callFarmer => 'Call farmer';
 }

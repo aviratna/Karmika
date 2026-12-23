@@ -28,6 +28,7 @@ import 'screens/s09_cancel.dart';
 import 'screens/s10_no_show.dart';
 import 'screens/s18_review.dart';
 import 'screens/s19_help.dart';
+import 'screens/my_jobs.dart';
 import 'screens/s20_start_code.dart';
 import 'screens/s21_check_in.dart';
 import 'screens/s22_attendance.dart';
@@ -70,6 +71,8 @@ class _KaamMitraAppState extends State<KaamMitraApp> {
       GoRoute(path: '/work-types', builder: (_, _) => const WorkTypeScreen()),
       GoRoute(path: '/alert', builder: (_, _) => const JobAlertScreen()),
       GoRoute(path: '/post', builder: (_, _) => const PostNeedScreen()),
+      GoRoute(path: '/my-work', builder: (_, _) => const MyWorkScreen()),
+      GoRoute(path: '/my-posts', builder: (_, _) => const MyPostsScreen()),
       GoRoute(path: '/responses', builder: (_, _) => const ResponsesScreen()),
       GoRoute(
           path: '/cancel',

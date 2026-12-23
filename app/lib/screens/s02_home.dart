@@ -8,7 +8,9 @@ import '../core/theme.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
 
-/// Screen 2 · Home: "I need work" / "I need workers" / vehicle / driver.
+/// Screen 2 · Home: "I need work" / "I need workers", then "My work" /
+/// "Work I gave". The vehicle and driver buttons come back when vehicles
+/// are switched on (setting feature_vehicles, Phase 2).
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -97,16 +99,29 @@ class HomeScreen extends StatelessWidget {
         huge(t.needWork, t.needWorkSub, KmIcon.briefcase, KmColors.green,
             KmColors.greenLight, () => context.push('/work-types')),
         huge(t.needWorkers, t.needWorkersSub, KmIcon.users, KmColors.orange,
-            const Color(0xFFFFF1E0), () => context.push('/post')),
+            const Color(0xFFFFF1E0), () {
+          context.read<AppState>().repo.focusJobId = null;
+          context.push('/post');
+        }),
+        // Lists of my own jobs: what I accepted, and what I asked for.
         Row(children: [
+          small(t.homeMyWork, t.homeMyWorkSub, KmIcon.briefcase,
+              bg: KmColors.card, fg: KmColors.green, subColor: KmColors.textSecondary,
+              border: KmColors.green, onTap: () => context.push('/my-work')),
+          const SizedBox(width: 12),
+          small(t.homeMyPosts, t.homeMyPostsSub, KmIcon.users,
+              bg: KmColors.card, fg: KmColors.orange, subColor: KmColors.textSecondary,
+              border: KmColors.orange, onTap: () => context.push('/my-posts')),
+        ]),
+        if (vehiclesOn) Row(children: [
           small(t.bookVehicle, t.bookVehicleSub, KmIcon.pickup,
               bg: KmColors.purple, fg: Colors.white, subColor: KmColors.purpleLight,
-              onTap: vehiclesOn ? () {} : () => showComingSoon(context)),
+              onTap: () {}),
           const SizedBox(width: 12),
           small(t.imDriver, t.imDriverSub, KmIcon.steering,
               bg: KmColors.card, fg: KmColors.purpleDark,
               subColor: KmColors.textSecondary, border: KmColors.purple,
-              onTap: vehiclesOn ? () {} : () => showComingSoon(context)),
+              onTap: () {}),
         ]),
         Column(children: [
           Row(children: [

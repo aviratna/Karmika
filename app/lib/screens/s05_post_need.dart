@@ -244,6 +244,7 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
             ),
             reading: reading));
     if (!mounted) return;
+    if (id != null) st.repo.focusJobId = id; // "who is coming" opens this job
     setState(() {
       _sending = false;
       _sent = id != null;

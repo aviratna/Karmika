@@ -390,3 +390,42 @@ class UserProfile {
   /// Optional e-Shram Universal Account Number (12 digits). Never Aadhaar.
   String? eShramUan;
 }
+
+/// One job in the "My work" lists on the home screen: work the worker
+/// accepted, or work the farmer asked for.
+class MyJobItem {
+  MyJobItem({
+    required this.jobId,
+    required this.workTypeId,
+    required this.startsAt,
+    required this.rate,
+    required this.status,
+    this.workTitle,
+    this.villageId,
+    this.workersNeeded = 0,
+    this.accepted = 0,
+    this.farmerName = '',
+    this.checkedIn = false,
+    this.receiptAnswer,
+  });
+  final String jobId;
+  final String workTypeId;
+  final String? workTitle;
+  final DateTime startsAt;
+  final int rate;
+
+  /// open filled started finished cancelled
+  final String status;
+  final String? villageId;
+
+  // Farmer's list
+  final int workersNeeded;
+  final int accepted;
+
+  // Worker's list
+  final String farmerName;
+  final bool checkedIn;
+  final ReceiptAnswer? receiptAnswer;
+
+  bool get active => status == 'open' || status == 'filled' || status == 'started';
+}

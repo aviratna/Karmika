@@ -47,6 +47,21 @@ void main() {
     expect(state.settings.integer('post_rate_step'), 50);
   });
 
+  testWidgets('home: "My work" and "Work I gave" instead of vehicles (Phase 1)', (tester) async {
+    await _start(tester, {'flutter.language': 'en'}, signedIn: true);
+    expect(find.text('Book vehicle'), findsNothing);
+    await tester.tap(find.text('My work'));
+    await tester.pumpAndSettle();
+    expect(find.text('See new work near you'), findsOneWidget);
+    expect(find.text('Work you accepted'), findsOneWidget);
+    GoRouter.of(tester.element(find.text('Work you accepted'))).pop();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Work I gave'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ask for workers'), findsOneWidget);
+    expect(find.textContaining('confirmed'), findsWidgets); // each job shows how many are coming
+  });
+
   testWidgets('profile has no Aadhaar field, only optional e-Shram UAN', (tester) async {
     await _start(tester, {'flutter.language': 'en'}, signedIn: true);
     await tester.tap(find.bySemanticsLabel('My profile'));
