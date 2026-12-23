@@ -1695,4 +1695,26 @@ class LEn extends L {
   String comingOf(String done, String need) {
     return '$done of $need coming';
   }
+
+  @override
+  String placesLeft(String count) {
+    return '$count places left';
+  }
+
+  @override
+  String get nextJob => 'Next work';
+
+  @override
+  String get nextJobSub => '';
+
+  @override
+  String jobNumberOf(String n, String total) {
+    return 'Work $n of $total';
+  }
+
+  @override
+  String get showAllWork => 'Show all work';
+
+  @override
+  String get showAllWorkSub => '';
 }

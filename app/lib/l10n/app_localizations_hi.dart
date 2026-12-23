@@ -1699,4 +1699,26 @@ class LHi extends L {
   String comingOf(String done, String need) {
     return '$need में से $done आ रहे हैं';
   }
+
+  @override
+  String placesLeft(String count) {
+    return '$count जगह बाकी';
+  }
+
+  @override
+  String get nextJob => 'अगला काम';
+
+  @override
+  String get nextJobSub => 'Next work';
+
+  @override
+  String jobNumberOf(String n, String total) {
+    return 'काम $n / $total';
+  }
+
+  @override
+  String get showAllWork => 'सभी काम दिखाएँ';
+
+  @override
+  String get showAllWorkSub => 'Show all work';
 }

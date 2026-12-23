@@ -1148,5 +1148,28 @@
         "type": "String"
       }
     }
-  }
+  },
+  "placesLeft": "{count} places left",
+  "@placesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "nextJob": "Next work",
+  "nextJobSub": "",
+  "jobNumberOf": "Work {n} of {total}",
+  "@jobNumberOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "showAllWork": "Show all work",
+  "showAllWorkSub": ""
 }

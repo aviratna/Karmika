@@ -256,6 +256,7 @@ class SupabaseRepository implements Repository {
         farmerPhone: '', // given only after accepting
         workTitle: r['work_title'] as String?,
         description: r['description'] as String?,
+        workersTaken: (r['workers_taken'] as num?)?.toInt() ?? 0,
       );
     }).toList();
   }

@@ -66,7 +66,14 @@ class JobOffer {
     required this.farmerPhone,
     this.workTitle,
     this.description,
+    this.workersTaken = 0,
   });
+
+  /// Workers who already said yes.
+  final int workersTaken;
+
+  /// Places still open for this job.
+  int get placesLeft => (workersNeeded - workersTaken).clamp(0, workersNeeded);
 
   final String id;
   final String workTypeId;
@@ -102,6 +109,7 @@ class JobOffer {
       farmerPhone: j['farmer_phone'] as String,
       workTitle: j['work_title'] as String?,
       description: j['description'] as String?,
+      workersTaken: (j['workers_taken'] as num?)?.toInt() ?? 0,
     );
   }
 }

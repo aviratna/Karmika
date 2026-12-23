@@ -11,7 +11,8 @@ import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
 import '../widgets/problems.dart';
 
-/// Screen 4 · Job alert: the worker sees the work and accepts with one tap.
+/// Screen 4 · Work near you: every job near the worker, one big card at a
+/// time with Next. The worker accepts with one tap.
 class JobAlertScreen extends StatefulWidget {
   const JobAlertScreen({super.key});
 
@@ -20,12 +21,17 @@ class JobAlertScreen extends StatefulWidget {
 }
 
 class _JobAlertScreenState extends State<JobAlertScreen> {
-  JobOffer? _job;
+  List<JobOffer> _jobs = const [];
+  int _i = 0;
   bool _loaded = false;
-  bool _accepted = false;
 
-  /// The farmer's number, given by the server only after accepting.
-  String _farmerPhone = '';
+  /// Jobs accepted on this screen, with the farmer's number (given by the
+  /// server only after accepting).
+  final Map<String, String> _acceptedPhone = {};
+
+  JobOffer? get _job => _jobs.isEmpty ? null : _jobs[_i];
+  bool get _accepted => _job != null && _acceptedPhone.containsKey(_job!.id);
+  String get _farmerPhone => _job == null ? '' : (_acceptedPhone[_job!.id] ?? _job!.farmerPhone);
 
   @override
   void initState() {
@@ -38,8 +44,8 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
     if (!mounted) return;
     setState(() {
       _loaded = true;
-      _job = (jobs == null || jobs.isEmpty) ? null : jobs.first;
-      _farmerPhone = _job?.farmerPhone ?? '';
+      _jobs = jobs ?? const [];
+      _i = 0;
     });
   }
 
@@ -52,11 +58,16 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
     if (ok != true || !mounted) return;
     final work = await guard(context, () => state.repo.myWork());
     if (!mounted) return;
-    setState(() {
-      _accepted = true;
-      if (work != null && work.jobId == job.id) _farmerPhone = work.farmerPhone;
-    });
+    setState(() => _acceptedPhone[job.id] = (work != null && work.jobId == job.id) ? work.farmerPhone : '');
   }
+
+  void _next() => setState(() => _i = (_i + 1) % _jobs.length);
+
+  /// "No": the job leaves the list; the next one shows.
+  void _drop(JobOffer job) => setState(() {
+        _jobs = [..._jobs]..removeWhere((j) => j.id == job.id);
+        if (_i >= _jobs.length) _i = 0;
+      });
 
   @override
   Widget build(BuildContext context) {
@@ -101,6 +112,9 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
     return KmScreen(
       header: KmHeader(title: t.jobAlertTitle, sub: t.jobAlertSub, speak: speak),
       children: [
+        if (_jobs.length > 1)
+          Text(t.jobNumberOf(t.digits(_i + 1), t.digits(_jobs.length)),
+              textAlign: TextAlign.center, style: km(17, weight: w8, color: KmColors.textSecondary)),
         KmBox(
           radius: 26,
           borderColor: KmColors.border,
@@ -148,6 +162,8 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
               ),
             ),
             const SizedBox(height: 14),
+            row(KmIcon.users, Text(t.placesLeft(t.digits(job.placesLeft)), style: rowStyle)),
+            const SizedBox(height: 10),
             row(KmIcon.calendar, Text(when, style: rowStyle)),
             const SizedBox(height: 10),
             row(KmIcon.pin, Text(t.placeKm(village, t.km(job.distanceKm)), style: rowStyle)),
@@ -228,7 +244,7 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
                           return true;
                         });
                         if (ok != true || !context.mounted) return;
-                        context.canPop() ? context.pop() : context.go('/home');
+                        _drop(job);
                       },
                     ),
             ),
@@ -248,6 +264,18 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
             ]),
           ],
         ]),
+        if (_jobs.length > 1)
+          BigButton(
+            label: t.nextJob,
+            sub: t.nextJobSub,
+            icon: KmIcon.chevronRight,
+            height: 60,
+            fontSize: 22,
+            color: KmColors.card,
+            textColor: KmColors.text,
+            borderColor: KmColors.border,
+            onTap: _next,
+          ),
       ],
     );
   }

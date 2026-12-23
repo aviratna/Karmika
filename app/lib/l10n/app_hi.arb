@@ -494,5 +494,11 @@
   "nextWork": "आपका अगला काम",
   "nextWorkSub": "Your next work",
   "confirmPay": "मज़दूरी जाँचें",
-  "comingOf": "{need} में से {done} आ रहे हैं"
+  "comingOf": "{need} में से {done} आ रहे हैं",
+  "placesLeft": "{count} जगह बाकी",
+  "nextJob": "अगला काम",
+  "nextJobSub": "Next work",
+  "jobNumberOf": "काम {n} / {total}",
+  "showAllWork": "सभी काम दिखाएँ",
+  "showAllWorkSub": "Show all work"
 }

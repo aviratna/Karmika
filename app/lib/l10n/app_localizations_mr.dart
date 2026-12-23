@@ -1698,4 +1698,26 @@ class LMr extends L {
   String comingOf(String done, String need) {
     return '$need पैकी $done येत आहेत';
   }
+
+  @override
+  String placesLeft(String count) {
+    return '$count जागा शिल्लक';
+  }
+
+  @override
+  String get nextJob => 'पुढचे काम';
+
+  @override
+  String get nextJobSub => 'Next work';
+
+  @override
+  String jobNumberOf(String n, String total) {
+    return 'काम $n / $total';
+  }
+
+  @override
+  String get showAllWork => 'सर्व कामे दाखवा';
+
+  @override
+  String get showAllWorkSub => 'Show all work';
 }

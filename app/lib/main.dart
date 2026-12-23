@@ -68,7 +68,9 @@ class _KaamMitraAppState extends State<KaamMitraApp> {
       GoRoute(path: '/preview', builder: (_, _) => const PreviewIndexScreen()),
       GoRoute(path: '/language', builder: (_, _) => const LanguageScreen()),
       GoRoute(path: '/home', builder: (_, _) => const HomeScreen()),
-      GoRoute(path: '/work-types', builder: (_, _) => const WorkTypeScreen()),
+      GoRoute(
+          path: '/work-types',
+          builder: (_, s) => WorkTypeScreen(first: s.uri.queryParameters['first'] == '1')),
       GoRoute(path: '/alert', builder: (_, _) => const JobAlertScreen()),
       GoRoute(path: '/post', builder: (_, _) => const PostNeedScreen()),
       GoRoute(path: '/my-work', builder: (_, _) => const MyWorkScreen()),

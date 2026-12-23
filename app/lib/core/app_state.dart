@@ -75,6 +75,17 @@ class AppState extends ChangeNotifier {
   bool voiceAgreed = false;
   static const _voiceKey = 'voice_agreed';
 
+  /// Set once the worker has seen the work-type step (picked or skipped).
+  static const _workTypesAskedKey = 'work_types_asked';
+
+  /// "I need work" asks for work types the first time only.
+  bool get workTypesAsked => alertWorkTypes.isNotEmpty || (_prefs?.getBool(_workTypesAskedKey) ?? false);
+
+  Future<void> markWorkTypesAsked() async {
+    await _prefs?.setBool(_workTypesAskedKey, true);
+    notifyListeners();
+  }
+
   /// The kind of work this farmer asked for last time (post screen).
   static const _lastWorkKey = 'last_work_type';
 
@@ -199,6 +210,7 @@ class AppState extends ChangeNotifier {
 
   Future<void> setAlertWorkTypes(Set<String> ids) async {
     alertWorkTypes = {...ids};
+    await _prefs?.setBool(_workTypesAskedKey, true);
     await _prefs?.setStringList(_alertTypesKey, alertWorkTypes.toList());
     await repo.saveAlertWorkTypes(alertWorkTypes);
     notifyListeners();

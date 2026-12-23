@@ -3079,6 +3079,42 @@ abstract class L {
   /// In en, this message translates to:
   /// **'{done} of {need} coming'**
   String comingOf(String done, String need);
+
+  /// No description provided for @placesLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} places left'**
+  String placesLeft(String count);
+
+  /// No description provided for @nextJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Next work'**
+  String get nextJob;
+
+  /// No description provided for @nextJobSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get nextJobSub;
+
+  /// No description provided for @jobNumberOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Work {n} of {total}'**
+  String jobNumberOf(String n, String total);
+
+  /// No description provided for @showAllWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all work'**
+  String get showAllWork;
+
+  /// No description provided for @showAllWorkSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get showAllWorkSub;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

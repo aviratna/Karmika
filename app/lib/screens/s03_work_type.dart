@@ -13,8 +13,13 @@ import '../widgets/parts.dart';
 
 /// Screen 3 · Pick work by picture. The worker taps every kind of work they
 /// want alerts for. The list comes from the admin-editable work_types table.
+///
+/// Opened two ways: the first time a worker presses "I need work" ([first]:
+/// after saving, the job list opens; "Show all work" skips), and from the
+/// profile (after saving, back to the profile).
 class WorkTypeScreen extends StatefulWidget {
-  const WorkTypeScreen({super.key});
+  const WorkTypeScreen({super.key, this.first = false});
+  final bool first;
 
   @override
   State<WorkTypeScreen> createState() => _WorkTypeScreenState();
@@ -61,6 +66,20 @@ class _WorkTypeScreenState extends State<WorkTypeScreen> {
             height: 76,
             fontSize: 26,
             onTap: _save,
+          )
+        else if (widget.first)
+          BigButton(
+            label: t.showAllWork,
+            sub: t.showAllWorkSub,
+            height: 64,
+            fontSize: 22,
+            color: KmColors.card,
+            textColor: KmColors.green,
+            borderColor: KmColors.green,
+            onTap: () async {
+              await context.read<AppState>().markWorkTypesAsked();
+              if (context.mounted) context.pushReplacement('/alert');
+            },
           ),
       ],
     );
@@ -80,8 +99,11 @@ class _WorkTypeScreenState extends State<WorkTypeScreen> {
           style: km(18, weight: w8, color: Colors.white),
           subStyle: km(14, color: KmColors.greenLight)),
     ));
-    // In the real app the next screen is reached from a push alert.
-    context.push('/alert');
+    if (widget.first) {
+      context.pushReplacement('/alert');
+    } else {
+      context.pop();
+    }
   }
 }
 

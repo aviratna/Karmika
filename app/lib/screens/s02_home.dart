@@ -124,7 +124,7 @@ class _HomeScreenState extends State<HomeScreen> {
       children: [
         if (_today != null && !_today!.isEmpty) TodayCard(today: _today!, onReturn: _loadToday),
         huge(t.needWork, t.needWorkSub, KmIcon.briefcase, KmColors.green,
-            KmColors.greenLight, () => _open('/work-types')),
+            KmColors.greenLight, () => _open(context.read<AppState>().workTypesAsked ? '/alert' : '/work-types?first=1')),
         huge(t.needWorkers, t.needWorkersSub, KmIcon.users, KmColors.orange,
             const Color(0xFFFFF1E0), () {
           context.read<AppState>().repo.focusJobId = null;
