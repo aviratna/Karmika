@@ -230,9 +230,13 @@ class SupabaseRepository implements Repository {
 
   @override
   Future<void> logout() async {
-    await _run(() => _db.auth.signOut());
-    await _store.clear();
-    onPendingChanged?.call();
+    try {
+      await _run(() => _db.auth.signOut());
+    } finally {
+      // Even with no signal: the next person on this phone sees nothing.
+      await _store.clear();
+      onPendingChanged?.call();
+    }
   }
 
   // ---- worker ----

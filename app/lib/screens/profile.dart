@@ -293,7 +293,11 @@ class ProfileScreen extends StatelessWidget {
         ),
         row(KmIcon.phone, t.helpTitle, t.helpSub, () => context.push('/help')),
         row(KmIcon.back, t.logout, '', () async {
-          await st.logout();
+          try {
+            await st.logout();
+          } catch (_) {
+            // No signal: this phone is cleared anyway; go to login.
+          }
           if (context.mounted) context.go('/login');
         }),
         row(

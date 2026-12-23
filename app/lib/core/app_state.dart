@@ -176,18 +176,32 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Logs out. Phones are often shared in a family, so everything about
+  /// this person kept on the phone goes too (work types, last work asked
+  /// for, voice consent, cached profile and jobs); the next person starts
+  /// clean. Only the language stays.
   Future<void> logout() async {
-    await repo.logout();
-    profile = null;
-    notifyListeners();
+    try {
+      await repo.logout();
+    } finally {
+      await _forgetPerson();
+    }
   }
 
   /// Deletes the account on the server and everything kept on this phone.
   Future<void> deleteAccount() async {
     await repo.deleteAccount();
+    await _forgetPerson();
+  }
+
+  Future<void> _forgetPerson() async {
     profile = null;
     alertWorkTypes = {};
-    await _prefs?.remove(_alertTypesKey);
+    voiceAgreed = false;
+    repo.focusJobId = null;
+    for (final k in [_alertTypesKey, _workTypesAskedKey, _lastWorkKey, _voiceKey]) {
+      await _prefs?.remove(k);
+    }
     notifyListeners();
   }
 
