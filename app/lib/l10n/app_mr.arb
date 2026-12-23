@@ -500,5 +500,10 @@
   "nextJobSub": "Next work",
   "jobNumberOf": "काम {n} / {total}",
   "showAllWork": "सर्व कामे दाखवा",
-  "showAllWorkSub": "Show all work"
+  "showAllWorkSub": "Show all work",
+  "findingLocation": "तुमचे ठिकाण शोधत आहे…",
+  "findingLocationSub": "Finding your location…",
+  "findingLocationHelp": "मोकळ्या जागेत उभे रहा. १० सेकंद लागू शकतात.",
+  "findingLocationHelpSub": "Stand in the open. This takes up to 10 seconds.",
+  "sending": "पाठवत आहे…"
 }

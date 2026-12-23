@@ -1171,5 +1171,10 @@
     }
   },
   "showAllWork": "Show all work",
-  "showAllWorkSub": ""
+  "showAllWorkSub": "",
+  "findingLocation": "Finding your location…",
+  "findingLocationSub": "",
+  "findingLocationHelp": "Stand in the open, away from walls. This takes up to 10 seconds.",
+  "findingLocationHelpSub": "",
+  "sending": "Sending…"
 }

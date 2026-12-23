@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../core/app_state.dart';
+import '../core/location.dart';
 import '../core/format.dart';
 import '../core/icons.dart';
 import '../core/theme.dart';
@@ -209,8 +210,9 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
                     textAlign: TextAlign.center, style: km(16, weight: w8, color: KmColors.orangeText)),
               ),
             BigButton(
-              label: t.send,
+              label: _sending ? t.sending : t.send,
               icon: KmIcon.send,
+              busy: _sending,
               height: compact ? 72 : 84,
               onTap: _sending || !ready ? null : _send,
             ),
@@ -229,7 +231,7 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
     final st = context.read<AppState>();
     // The first job also marks the farm (from GPS, else the village); the
     // pin moves to the real spot when the farmer presses Start work.
-    final reading = await st.locator.read();
+    final reading = await readWithin(st.locator.read);
     if (!mounted) return;
     final id = await guard(
         context,

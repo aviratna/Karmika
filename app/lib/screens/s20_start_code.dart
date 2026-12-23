@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../core/app_state.dart';
+import '../core/location.dart';
 import '../core/format.dart';
 import '../core/icons.dart';
 import '../core/start_code.dart';
@@ -65,7 +66,7 @@ class _StartCodeScreenState extends State<StartCodeScreen> {
       }
       // The farmer stands in the farm: this reading becomes the farm pin
       // that workers' check-ins are measured against.
-      final reading = await st.locator.read();
+      final reading = await readWithin(st.locator.read);
       final secret = await st.repo.startWork(job.id, reading: reading);
       job = await st.repo.myCurrentJob() ?? job;
       if (!mounted) return;

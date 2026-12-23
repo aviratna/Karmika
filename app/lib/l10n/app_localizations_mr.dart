@@ -1720,4 +1720,21 @@ class LMr extends L {
 
   @override
   String get showAllWorkSub => 'Show all work';
+
+  @override
+  String get findingLocation => 'तुमचे ठिकाण शोधत आहे…';
+
+  @override
+  String get findingLocationSub => 'Finding your location…';
+
+  @override
+  String get findingLocationHelp =>
+      'मोकळ्या जागेत उभे रहा. १० सेकंद लागू शकतात.';
+
+  @override
+  String get findingLocationHelpSub =>
+      'Stand in the open. This takes up to 10 seconds.';
+
+  @override
+  String get sending => 'पाठवत आहे…';
 }

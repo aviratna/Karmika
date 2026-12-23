@@ -290,11 +290,15 @@ class BigButton extends StatelessWidget {
     this.fontSize = 30,
     this.subColor,
     this.subInline = false,
+    this.busy = false,
   });
 
   final String label;
   final String sub;
   final KmIcon? icon;
+
+  /// Shows a spinner in place of the icon (and the button cannot be pressed).
+  final bool busy;
   final VoidCallback? onTap;
   final Color color;
   final Color textColor;
@@ -334,7 +338,13 @@ class BigButton extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          if (icon != null) ...[
+          if (busy) ...[
+            SizedBox(
+                width: fontSize,
+                height: fontSize,
+                child: CircularProgressIndicator(strokeWidth: 3, color: fg)),
+            const SizedBox(width: 12),
+          ] else if (icon != null) ...[
             Ico(icon!, size: fontSize * 1.05, color: fg),
             const SizedBox(width: 12),
           ],

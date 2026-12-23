@@ -87,7 +87,7 @@ class _CheckInScreenState extends State<CheckInScreen> {
     final work = _work;
     if (work == null) return;
     setState(() => _gpsTried = false);
-    final reading = await context.read<AppState>().locator.read();
+    final reading = await readWithin(context.read<AppState>().locator.read);
     if (!mounted) return;
     setState(() {
       _gpsTried = true;
@@ -151,7 +151,41 @@ class _CheckInScreenState extends State<CheckInScreen> {
 
     final fix = _fix;
     if (fix == null) {
-      if (!_gpsTried) return const LoadingScreen();
+      if (!_gpsTried) {
+        // Reading takes at most locationTimeout; then the code entry or
+        // "location is off" shows. Try again restarts it.
+        return KmScreen(
+          header: header,
+          children: [
+            Semantics(
+              liveRegion: true,
+              child: Column(children: [
+                const SizedBox(height: 24),
+                const SizedBox(
+                    width: 56, height: 56, child: CircularProgressIndicator(color: KmColors.green, strokeWidth: 5)),
+                const SizedBox(height: 20),
+                TwoLine(t.findingLocation, t.findingLocationSub,
+                    style: km(24, weight: w8), subStyle: km(15, color: KmColors.textSecondary),
+                    align: CrossAxisAlignment.center),
+                const SizedBox(height: 8),
+                TwoLine(t.findingLocationHelp, t.findingLocationHelpSub,
+                    style: km(17, color: KmColors.textSecondary), subStyle: km(14, color: KmColors.textSecondary),
+                    align: CrossAxisAlignment.center),
+              ]),
+            ),
+          ],
+          bottom: [
+            BigButton(
+                label: t.tryAgain,
+                height: 64,
+                fontSize: 22,
+                color: KmColors.card,
+                textColor: KmColors.green,
+                borderColor: KmColors.green,
+                onTap: _readGps),
+          ],
+        );
+      }
       return KmScreen(
         header: header,
         children: [

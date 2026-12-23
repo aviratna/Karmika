@@ -1717,4 +1717,20 @@ class LEn extends L {
 
   @override
   String get showAllWorkSub => '';
+
+  @override
+  String get findingLocation => 'Finding your location…';
+
+  @override
+  String get findingLocationSub => '';
+
+  @override
+  String get findingLocationHelp =>
+      'Stand in the open, away from walls. This takes up to 10 seconds.';
+
+  @override
+  String get findingLocationHelpSub => '';
+
+  @override
+  String get sending => 'Sending…';
 }

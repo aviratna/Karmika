@@ -1721,4 +1721,21 @@ class LHi extends L {
 
   @override
   String get showAllWorkSub => 'Show all work';
+
+  @override
+  String get findingLocation => 'आपकी जगह ढूँढ रहे हैं…';
+
+  @override
+  String get findingLocationSub => 'Finding your location…';
+
+  @override
+  String get findingLocationHelp =>
+      'खुली जगह में खड़े रहें. १० सेकंड लग सकते हैं.';
+
+  @override
+  String get findingLocationHelpSub =>
+      'Stand in the open. This takes up to 10 seconds.';
+
+  @override
+  String get sending => 'भेज रहे हैं…';
 }

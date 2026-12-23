@@ -3115,6 +3115,36 @@ abstract class L {
   /// In en, this message translates to:
   /// **''**
   String get showAllWorkSub;
+
+  /// No description provided for @findingLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your location…'**
+  String get findingLocation;
+
+  /// No description provided for @findingLocationSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get findingLocationSub;
+
+  /// No description provided for @findingLocationHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand in the open, away from walls. This takes up to 10 seconds.'**
+  String get findingLocationHelp;
+
+  /// No description provided for @findingLocationHelpSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get findingLocationHelpSub;
+
+  /// No description provided for @sending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending…'**
+  String get sending;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
