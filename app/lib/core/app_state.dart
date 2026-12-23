@@ -131,7 +131,8 @@ class AppState extends ChangeNotifier {
     voiceAgreed = _prefs?.getBool(_voiceKey) ?? false;
     settings = await repo.loadSettings();
     workTypes = await repo.loadWorkTypes();
-    villages = await repo.loadVillages();
+    // Keep names already looked up (a profile loaded before this).
+    rememberVillages(await repo.loadVillages());
     try {
       profile = await repo.myProfile();
       if (profile != null) await _loadAlertTypes();
@@ -212,7 +213,7 @@ class AppState extends ChangeNotifier {
     for (final v in villages) {
       if (v.id == id) return v.name(lang);
     }
-    return id;
+    return ''; // never show the id; the name comes once it is looked up
   }
 
   Future<void> setLanguage(String code) async {

@@ -1,4 +1,5 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import '../core/india_time.dart';
 import '../core/location.dart';
@@ -136,15 +137,26 @@ class SupabaseRepository implements Repository {
     if (vs.isNotEmpty) onVillagesSeen?.call(vs);
   }
 
+  @visibleForTesting
+  Future<void> lookUpVillagesForTest(Iterable<String?> ids) => _lookUpVillages(ids);
+
   /// Looks up the names of villages not seen yet.
   Future<void> _lookUpVillages(Iterable<String?> ids) async {
     final missing = ids.whereType<String>().where((id) => !_knownVillages.contains(id)).toSet().toList();
     if (missing.isEmpty) return;
+    // Names found before are kept on the phone (cleared at log-out), so the
+    // profile and jobs show the village name even without internet.
+    final kept = ((_store.read('villages') as Map?) ?? const {}).cast<String, dynamic>();
     try {
       final rows = await _db.from('villages').select(_villageCols).inFilter('id', missing);
+      await _store.write('villages', {...kept, for (final r in rows) r['id'] as String: r});
       _seen(rows.map(_village).toList());
     } catch (_) {
-      // Names are a nicety; the screens still work without them.
+      // No internet: use the kept names; the screens work without them.
+      _seen([
+        for (final id in missing)
+          if (kept[id] is Map) _village((kept[id] as Map).cast<String, dynamic>())
+      ]);
     }
   }
 
