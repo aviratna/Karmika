@@ -93,7 +93,7 @@ class _WorkTypeScreenState extends State<WorkTypeScreen> {
     final t = L.of(context);
     await context.read<AppState>().setAlertWorkTypes(_picked);
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+    ScaffoldMessenger.of(context).showSnackBar(topSnack(context,
       backgroundColor: KmColors.green,
       content: TwoLine(t.workTypeSaved, t.workTypeSavedSub,
           style: km(18, weight: w8, color: Colors.white),
@@ -140,6 +140,7 @@ class _Grid extends StatelessWidget {
       borderColor: on ? KmColors.green : KmColors.border,
       borderWidth: on ? 3 : 2,
       semanticLabel: w.name(lang),
+      selected: on,
       onTap: () => onToggle(w.id),
       padding: const EdgeInsets.all(6),
       child: Stack(children: [

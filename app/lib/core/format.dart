@@ -88,3 +88,6 @@ String dayTime(L t, DateTime at) {
           ? t.timeAfternoon(c)
           : t.timeEvening(c);
 }
+
+/// A rating like "4.5", or "New" for someone with no ratings yet (never 0.0).
+String ratingText(L t, double rating) => rating <= 0 ? t.ratingNew : t.digits(rating.toStringAsFixed(1));

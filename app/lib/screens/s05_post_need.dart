@@ -101,6 +101,8 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
           borderColor: on ? KmColors.orange : KmColors.border,
           borderWidth: on ? 3 : 2,
           onTap: onTap,
+          button: true,
+          selected: on,
           semanticLabel: label,
           padding: const EdgeInsets.symmetric(horizontal: 4),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [

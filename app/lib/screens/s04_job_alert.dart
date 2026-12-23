@@ -176,7 +176,7 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
                     alignment: PlaceholderAlignment.middle,
                     child: Ico(KmIcon.star, size: 18, color: KmColors.orangeText, filled: true)),
                 TextSpan(
-                    text: ' ${job.farmerRating.toStringAsFixed(1)}',
+                    text: ' ${ratingText(t, job.farmerRating)}',
                     style: rowStyle.copyWith(color: KmColors.orangeText)),
               ])),
             ),

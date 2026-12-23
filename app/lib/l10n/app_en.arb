@@ -1191,5 +1191,10 @@
       }
     }
   },
-  "aboutJobSub": ""
+  "aboutJobSub": "",
+  "ratingNew": "New",
+  "logoutConfirm": "Log out?",
+  "logoutConfirmSub": "",
+  "logoutConfirmBody": "You will need the SMS code to log in again.",
+  "logoutYes": "Log out"
 }

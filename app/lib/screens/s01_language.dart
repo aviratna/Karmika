@@ -25,6 +25,7 @@ class LanguageScreen extends StatelessWidget {
         color: on ? KmColors.green : KmColors.card,
         borderColor: on ? null : KmColors.green,
         borderWidth: 3,
+        selected: on,
         semanticLabel: label,
         padding: const EdgeInsets.symmetric(horizontal: 24),
         onTap: () async {

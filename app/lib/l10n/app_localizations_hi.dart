@@ -1761,4 +1761,19 @@ class LHi extends L {
 
   @override
   String get aboutJobSub => 'This is about my work';
+
+  @override
+  String get ratingNew => 'नया';
+
+  @override
+  String get logoutConfirm => 'लॉग आउट करें?';
+
+  @override
+  String get logoutConfirmSub => 'Log out?';
+
+  @override
+  String get logoutConfirmBody => 'फिर से लॉग इन करने के लिए SMS कोड लगेगा.';
+
+  @override
+  String get logoutYes => 'लॉग आउट';
 }

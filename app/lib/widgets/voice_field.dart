@@ -52,8 +52,7 @@ class VoiceTextFieldState extends State<VoiceTextField> {
   void _say(String main, String sub) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-        backgroundColor: KmColors.black,
+      ..showSnackBar(topSnack(context,
         content: TwoLine(main, sub,
             style: km(18, weight: w8, color: Colors.white), subStyle: km(14, color: Colors.white70)),
       ));

@@ -34,7 +34,7 @@ void showProblem(BuildContext context, KmError e) {
   final (main, sub) = problemWords(context, e);
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(
+    ..showSnackBar(topSnack(context,
       backgroundColor: KmColors.red,
       duration: const Duration(seconds: 6),
       content: TwoLine(main, sub,

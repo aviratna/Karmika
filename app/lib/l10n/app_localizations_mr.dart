@@ -1761,4 +1761,19 @@ class LMr extends L {
 
   @override
   String get aboutJobSub => 'This is about my work';
+
+  @override
+  String get ratingNew => 'नवीन';
+
+  @override
+  String get logoutConfirm => 'लॉग आउट करायचे?';
+
+  @override
+  String get logoutConfirmSub => 'Log out?';
+
+  @override
+  String get logoutConfirmBody => 'पुन्हा लॉग इन करण्यासाठी SMS कोड लागेल.';
+
+  @override
+  String get logoutYes => 'लॉग आउट';
 }

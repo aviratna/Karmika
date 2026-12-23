@@ -22,12 +22,12 @@ class SegTabs extends StatelessWidget {
         for (var i = 0; i < labels.length; i++)
           Expanded(
             child: Semantics(
-              selected: i == index,
               child: KmBox(
                 height: height,
                 radius: 13,
                 color: i == index ? KmColors.card : Colors.transparent,
                 onTap: () => onChanged(i),
+                selected: i == index,
                 semanticLabel: labels[i],
                 child: Center(
                   child: Text(labels[i],
@@ -64,7 +64,6 @@ class OptionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      selected: selected,
       child: KmBox(
         height: height,
         radius: 18,
@@ -72,6 +71,7 @@ class OptionTile extends StatelessWidget {
         borderColor: selected ? color : KmColors.border,
         borderWidth: selected ? 3 : 2,
         onTap: onTap,
+        selected: selected,
         semanticLabel: main,
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
         child: Center(

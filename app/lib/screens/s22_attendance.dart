@@ -129,7 +129,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
               if (st.repo.waitingToSend(job.id)) {
                 // No internet: rating needs the server, so go home; the
                 // finish is sent by itself and receipts follow.
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                ScaffoldMessenger.of(context).showSnackBar(topSnack(context,
                     content: Text([t.finishSaved, t.finishSavedSub].where((x) => x.isNotEmpty).join('\n'),
                         style: km(16, weight: w6, color: Colors.white))));
                 context.go('/home');

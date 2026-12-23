@@ -1755,4 +1755,19 @@ class LEn extends L {
 
   @override
   String get aboutJobSub => '';
+
+  @override
+  String get ratingNew => 'New';
+
+  @override
+  String get logoutConfirm => 'Log out?';
+
+  @override
+  String get logoutConfirmSub => '';
+
+  @override
+  String get logoutConfirmBody => 'You will need the SMS code to log in again.';
+
+  @override
+  String get logoutYes => 'Log out';
 }

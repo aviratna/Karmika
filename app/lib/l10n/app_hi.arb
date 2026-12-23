@@ -510,5 +510,10 @@
   "stepStartTimeSub": "Start time",
   "complaintHint": "क्या हुआ लिखें या बोलें (चाहें तो)",
   "aboutJob": "इसके बारे में: {work}, {when}",
-  "aboutJobSub": "This is about my work"
+  "aboutJobSub": "This is about my work",
+  "ratingNew": "नया",
+  "logoutConfirm": "लॉग आउट करें?",
+  "logoutConfirmSub": "Log out?",
+  "logoutConfirmBody": "फिर से लॉग इन करने के लिए SMS कोड लगेगा.",
+  "logoutYes": "लॉग आउट"
 }

@@ -3175,6 +3175,36 @@ abstract class L {
   /// In en, this message translates to:
   /// **''**
   String get aboutJobSub;
+
+  /// No description provided for @ratingNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get ratingNew;
+
+  /// No description provided for @logoutConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out?'**
+  String get logoutConfirm;
+
+  /// No description provided for @logoutConfirmSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get logoutConfirmSub;
+
+  /// No description provided for @logoutConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You will need the SMS code to log in again.'**
+  String get logoutConfirmBody;
+
+  /// No description provided for @logoutYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get logoutYes;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

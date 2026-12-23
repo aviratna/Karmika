@@ -267,7 +267,7 @@ class _PersonRow extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(personName(t, r.name), style: km(20, weight: w8, height: 1.2)),
             Text(
-              '★ ${r.rating.toStringAsFixed(1)} · ${t.kmShort(t.km(r.distanceKm))} · ${t.jobsDone(t.digits(r.jobsDone))}'
+              '★ ${ratingText(t, r.rating)} · ${t.kmShort(t.km(r.distanceKm))} · ${t.jobsDone(t.digits(r.jobsDone))}'
               '${r.bidAmount != null ? ' · ${t.money(r.bidAmount!)}' : ''}',
               style: km(15, color: KmColors.textSecondary),
             ),
@@ -300,7 +300,7 @@ class _BidRow extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(personName(t, r.name), style: km(20, weight: w8, height: 1.2)),
-            Text('★ ${r.rating.toStringAsFixed(1)} · ${t.kmShort(t.km(r.distanceKm))}',
+            Text('★ ${ratingText(t, r.rating)} · ${t.kmShort(t.km(r.distanceKm))}',
                 style: km(15, color: KmColors.textSecondary)),
             Text.rich(TextSpan(children: [
               TextSpan(text: t.money(r.bidAmount ?? 0), style: km(22, weight: w8, color: KmColors.orangeText)),
