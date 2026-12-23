@@ -75,6 +75,20 @@ class AppState extends ChangeNotifier {
   bool voiceAgreed = false;
   static const _voiceKey = 'voice_agreed';
 
+  /// The kind of work this farmer asked for last time (post screen).
+  static const _lastWorkKey = 'last_work_type';
+
+  String? get lastWorkType => _prefs?.getString(_lastWorkKey);
+
+  Future<void> rememberLastWorkType(String id) async {
+    if (id == WorkType.otherId) return; // "Other work" is never pre-selected
+    await _prefs?.setString(_lastWorkKey, id);
+  }
+
+  /// The work type the post screen starts with: the farmer's last one,
+  /// else the first farm work. Never "Other work".
+  String defaultPostWorkType() => pickDefaultWorkType(workTypes, lastWorkType);
+
   Future<void> agreeToVoice() async {
     voiceAgreed = true;
     await _prefs?.setBool(_voiceKey, true);
@@ -212,4 +226,19 @@ class AppState extends ChangeNotifier {
     }
     return null;
   }
+}
+
+/// See [AppState.defaultPostWorkType].
+String pickDefaultWorkType(List<WorkType> types, String? last) {
+  bool usable(WorkType w) => !w.isOther && w.category == 'daily';
+  for (final w in types) {
+    if (w.id == last && usable(w)) return w.id;
+  }
+  for (final w in types) {
+    if (usable(w) && w.group == 'farm') return w.id;
+  }
+  for (final w in types) {
+    if (usable(w)) return w.id;
+  }
+  return types.isEmpty ? WorkType.otherId : types.first.id;
 }

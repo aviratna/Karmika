@@ -98,7 +98,7 @@ class SupabaseRepository implements Repository {
   Future<List<WorkType>> loadWorkTypes() async {
     List rows;
     try {
-      rows = await _run(() => _db.from('work_types').select().order('sort'));
+      rows = await _run(() => _db.from('work_types').select().order('sort', ascending: true));
       await _store.write('work_types', rows);
     } on KmError catch (e) {
       rows = (_offline(e) ? _store.read('work_types') as List? : null) ?? (throw e);

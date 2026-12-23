@@ -49,7 +49,7 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
   void initState() {
     super.initState();
     final st = context.read<AppState>();
-    _work = st.workTypes.first.id;
+    _work = st.defaultPostWorkType();
     _count = st.settings.integer('workers_default');
     _rate = st.settings.integer('post_rate_default');
   }
@@ -244,7 +244,11 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
             ),
             reading: reading));
     if (!mounted) return;
-    if (id != null) st.repo.focusJobId = id; // "who is coming" opens this job
+    if (id != null) {
+      st.repo.focusJobId = id; // "who is coming" opens this job
+      await st.rememberLastWorkType(_work);
+    }
+    if (!mounted) return;
     setState(() {
       _sending = false;
       _sent = id != null;
