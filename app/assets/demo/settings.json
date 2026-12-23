@@ -56,5 +56,11 @@
   "admin_attention_complaints": 3,
   "admin_growth_pct": 50,
   "speech_max_seconds": 15,
-  "speech_max_per_day": 60
+  "speech_max_per_day": 60,
+  "post_start_times": [
+    "07:00",
+    "08:00",
+    "09:00",
+    "14:00"
+  ]
 }

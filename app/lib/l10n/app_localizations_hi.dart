@@ -1306,10 +1306,11 @@ class LHi extends L {
   String get errLimitsSub => 'Please check the numbers';
 
   @override
-  String get errTimePassed => 'यह समय निकल गया. दूसरा दिन चुनें.';
+  String get errTimePassed => 'यह समय निकल गया. बाद का समय या दूसरा दिन चुनें.';
 
   @override
-  String get errTimePassedSub => 'That time has passed. Choose another day.';
+  String get errTimePassedSub =>
+      'That time has passed. Choose a later time or another day.';
 
   @override
   String errTooEarlyStart(String h) {
@@ -1738,4 +1739,10 @@ class LHi extends L {
 
   @override
   String get sending => 'भेज रहे हैं…';
+
+  @override
+  String get stepStartTime => 'कितने बजे?';
+
+  @override
+  String get stepStartTimeSub => 'Start time';
 }

@@ -375,8 +375,8 @@
   "errJobClosedSub": "This work is closed",
   "errLimits": "आकडे तपासा",
   "errLimitsSub": "Please check the numbers",
-  "errTimePassed": "ही वेळ निघून गेली. दुसरा दिवस निवडा.",
-  "errTimePassedSub": "That time has passed. Choose another day.",
+  "errTimePassed": "ही वेळ निघून गेली. नंतरची वेळ किंवा दुसरा दिवस निवडा.",
+  "errTimePassedSub": "That time has passed. Choose a later time or another day.",
   "errTooEarlyStart": "अजून लवकर आहे. कामाच्या {h} तास आधीपासून सुरू करता येईल.",
   "errTooEarlyStartSub": "Too early. You can start {h} hours before the work time.",
   "errNotYours": "हे तुमचे काम नाही",
@@ -505,5 +505,7 @@
   "findingLocationSub": "Finding your location…",
   "findingLocationHelp": "मोकळ्या जागेत उभे रहा. १० सेकंद लागू शकतात.",
   "findingLocationHelpSub": "Stand in the open. This takes up to 10 seconds.",
-  "sending": "पाठवत आहे…"
+  "sending": "पाठवत आहे…",
+  "stepStartTime": "किती वाजता?",
+  "stepStartTimeSub": "Start time"
 }

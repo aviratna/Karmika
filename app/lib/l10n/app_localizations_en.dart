@@ -1307,7 +1307,8 @@ class LEn extends L {
   String get errLimitsSub => '';
 
   @override
-  String get errTimePassed => 'That time has passed. Choose another day.';
+  String get errTimePassed =>
+      'That time has passed. Choose a later time or another day.';
 
   @override
   String get errTimePassedSub => '';
@@ -1733,4 +1734,10 @@ class LEn extends L {
 
   @override
   String get sending => 'Sending…';
+
+  @override
+  String get stepStartTime => 'Start time';
+
+  @override
+  String get stepStartTimeSub => '';
 }

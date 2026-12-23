@@ -236,11 +236,15 @@ class KmBox extends StatelessWidget {
     this.borderWidth = 2,
     this.radius = 20,
     this.height,
+    this.minHeight,
     this.padding = EdgeInsets.zero,
     this.semanticLabel,
   });
 
   final Widget child;
+
+  /// Grows past this height when the content needs it.
+  final double? minHeight;
   final VoidCallback? onTap;
   final Color color;
   final Color? borderColor;
@@ -268,6 +272,7 @@ class KmBox extends StatelessWidget {
       ),
     );
     if (height != null) box = SizedBox(height: height, child: box);
+    if (minHeight != null) box = ConstrainedBox(constraints: BoxConstraints(minHeight: minHeight!), child: box);
     if (onTap != null) {
       box = Semantics(button: true, label: semanticLabel, child: box);
     }
@@ -374,10 +379,12 @@ class SuccessBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       liveRegion: true,
+      // height is the smallest height: long Marathi text on a narrow phone
+      // may need a third line, so the banner grows instead of cutting it.
       child: KmBox(
         color: KmColors.greenLight,
         borderColor: KmColors.green,
-        height: height,
+        minHeight: height,
         onTap: onTap,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: Row(

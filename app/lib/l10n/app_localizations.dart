@@ -2363,7 +2363,7 @@ abstract class L {
   /// No description provided for @errTimePassed.
   ///
   /// In en, this message translates to:
-  /// **'That time has passed. Choose another day.'**
+  /// **'That time has passed. Choose a later time or another day.'**
   String get errTimePassed;
 
   /// No description provided for @errTimePassedSub.
@@ -3145,6 +3145,18 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Sending…'**
   String get sending;
+
+  /// No description provided for @stepStartTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Start time'**
+  String get stepStartTime;
+
+  /// No description provided for @stepStartTimeSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get stepStartTimeSub;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

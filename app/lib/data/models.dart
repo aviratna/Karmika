@@ -125,12 +125,16 @@ class JobRequest {
     required this.rate,
     this.workTitle,
     this.description,
+    this.startTime,
   });
 
   final String workTypeId;
   final int workersNeeded;
   final int dayOffset; // 0 today, 1 tomorrow, 2 day after
   final int rate;
+
+  /// "HH:MM" India time; null: the default_start_time setting.
+  final String? startTime;
 
   /// For "Other work": what the work is, and an optional description.
   final String? workTitle;

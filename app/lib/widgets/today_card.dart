@@ -97,16 +97,32 @@ class TodayCard extends StatelessWidget {
             : BigButton(label: t.checkInTitle, icon: KmIcon.pin, height: 60, fontSize: 22, onTap: () => open('/check-in'));
       }
       if (work.farmerPhone.isNotEmpty) {
-        second = BigButton(
-          label: t.callFarmer,
-          icon: KmIcon.phone,
-          height: 52,
-          fontSize: 18,
-          color: KmColors.card,
-          textColor: KmColors.green,
-          borderColor: KmColors.green,
-          onTap: () => callPhone(work.farmerPhone),
-        );
+        final checkedIn = work.checkedInAt != null && !work.finished;
+        second = checkedIn
+            // Nothing else to press: a full-width labelled call button.
+            ? BigButton(
+                label: t.callFarmer,
+                icon: KmIcon.phone,
+                height: 56,
+                fontSize: 20,
+                color: KmColors.card,
+                textColor: KmColors.green,
+                borderColor: KmColors.green,
+                onTap: () => callPhone(work.farmerPhone),
+              )
+            : SizedBox(
+                width: 60,
+                child: KmBox(
+                  height: 60,
+                  radius: 18,
+                  color: KmColors.card,
+                  borderColor: KmColors.green,
+                  borderWidth: 3,
+                  semanticLabel: t.callFarmer,
+                  onTap: () => callPhone(work.farmerPhone),
+                  child: const Center(child: Ico(KmIcon.phone, size: 28, color: KmColors.green)),
+                ),
+              );
       }
     } else {
       final j = job!;
@@ -141,13 +157,16 @@ class TodayCard extends StatelessWidget {
             ]),
           ),
           const SizedBox(height: 8),
-          if (second != null)
-            Row(children: [
-              Expanded(child: second),
-              if (action is! SizedBox) ...[const SizedBox(width: 8), Expanded(flex: 2, child: action)],
-            ])
-          else
-            action,
+          // The call button is a square phone icon beside the main button:
+          // two labelled buttons in a row squeeze Marathi on a 360-wide phone,
+          // and stacking them pushes "I need work" off small screens.
+          Row(children: [
+            if (action is! SizedBox) Expanded(child: action),
+            if (second != null) ...[
+              if (action is! SizedBox) const SizedBox(width: 8),
+              action is SizedBox ? Expanded(child: second) : second,
+            ],
+          ]),
         ]),
       ),
     );

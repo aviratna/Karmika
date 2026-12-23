@@ -66,7 +66,7 @@ void main() {
     await _home(tester, _Repo(work: _work()));
     expect(find.textContaining('Your next work'), findsOneWidget);
     expect(find.text('Check in'), findsOneWidget);
-    expect(find.text('Call farmer'), findsOneWidget);
+    expect(find.bySemanticsLabel('Call farmer'), findsOneWidget);
     await tester.tap(find.text('Check in'));
     await tester.pumpAndSettle();
     expect(find.text('Ask the farmer for the code'), findsNothing); // opened the check-in screen

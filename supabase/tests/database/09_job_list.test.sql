@@ -1,6 +1,10 @@
--- "I need work" list: accepted jobs left out, places left, early cancel.
+-- "I need work" list: accepted jobs left out, places left, early cancel;
+-- start-time choices for the post screen.
 begin;
-select plan(7);
+select plan(8);
+
+select is((select value from public.settings where key = 'post_start_times'),
+  '["07:00", "08:00", "09:00", "14:00"]'::jsonb, 'start-time choices are a setting (7, 8, 9 AM and 2 PM)');
 
 insert into auth.users (id, phone) values
   ('00000000-0000-0000-0000-0000000009f0', '919800000900'),

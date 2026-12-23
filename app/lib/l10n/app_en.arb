@@ -956,7 +956,7 @@
   "errJobClosedSub": "",
   "errLimits": "Please check the numbers",
   "errLimitsSub": "",
-  "errTimePassed": "That time has passed. Choose another day.",
+  "errTimePassed": "That time has passed. Choose a later time or another day.",
   "errTimePassedSub": "",
   "errTooEarlyStart": "Too early. You can start {h} hours before the work time.",
   "@errTooEarlyStart": {
@@ -1176,5 +1176,7 @@
   "findingLocationSub": "",
   "findingLocationHelp": "Stand in the open, away from walls. This takes up to 10 seconds.",
   "findingLocationHelpSub": "",
-  "sending": "Sending…"
+  "sending": "Sending…",
+  "stepStartTime": "Start time",
+  "stepStartTimeSub": ""
 }

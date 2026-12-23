@@ -378,7 +378,7 @@ class SupabaseRepository implements Repository {
   Future<String> postJob(JobRequest request, {GpsReading? reading}) async {
     final s = await loadSettings();
     final placeId = (await _rpc('my_farm_place', {'p_lat': reading?.lat, 'p_lng': reading?.lng})) as String;
-    final hm = s.text('default_start_time').split(':');
+    final hm = (request.startTime ?? s.text('default_start_time')).split(':');
     final day = indiaToday().add(Duration(days: request.dayOffset));
     final starts = fromIndia(day.year, day.month, day.day, int.parse(hm[0]), int.parse(hm[1]));
     return (await _rpc('post_job', {
