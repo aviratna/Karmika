@@ -116,10 +116,10 @@ class LMr extends L {
   String get verifyBannerSub => 'Get verified to see shop & permanent jobs';
 
   @override
-  String get workTypeSave => 'मला सूचना पाठवा';
+  String get workTypeSave => 'माझी कामे जतन करा';
 
   @override
-  String get workTypeSaveSub => 'Send me alerts';
+  String get workTypeSaveSub => 'Save my work types';
 
   @override
   String workTypeChosen(String count) {
@@ -127,10 +127,12 @@ class LMr extends L {
   }
 
   @override
-  String get workTypeSaved => 'झाले! जवळचे काम आले की कळवू';
+  String get workTypeSaved =>
+      'जतन केले. जवळची कामे पाहण्यासाठी \"मला काम पाहिजे\" उघडा.';
 
   @override
-  String get workTypeSavedSub => 'Done! We will send you nearby work';
+  String get workTypeSavedSub =>
+      'Saved. Open \"I need work\" to see work near you.';
 
   @override
   String get speakWorkType =>
@@ -208,10 +210,10 @@ class LMr extends L {
   String get declineSub => 'Not interested';
 
   @override
-  String get acceptedTitle => 'शेतकऱ्याला कळवले!';
+  String get acceptedTitle => 'जतन केले. शेतकऱ्याला ॲपमध्ये दिसेल.';
 
   @override
-  String get acceptedSub => 'Farmer has been told you will come';
+  String get acceptedSub => 'Saved. The farmer will see it in the app.';
 
   @override
   String get checkInLink => 'शेतात पोहोचल्यावर हजेरी लावा →';
@@ -268,7 +270,7 @@ class LMr extends L {
   String get send => 'पाठवा';
 
   @override
-  String get sentTitle => 'जवळच्या मजुरांना कळवले';
+  String get sentTitle => 'जतन केले. जवळच्या मजुरांना ॲपमध्ये दिसेल.';
 
   @override
   String get sentSub => 'Sent · tap to see who accepted';
@@ -362,7 +364,7 @@ class LMr extends L {
 
   @override
   String get noOneYet =>
-      'अजून कोणी स्वीकारले नाही. जवळच्या मजुरांना कळवत आहोत.';
+      'अजून कोणी स्वीकारले नाही. जवळच्या मजुरांना तुमचे काम ॲपमध्ये दिसते.';
 
   @override
   String newAccept(String name) {
@@ -481,22 +483,25 @@ class LMr extends L {
   }
 
   @override
-  String get ruleFarmer => 'रद्द केल्यास सर्व मजुरांना लगेच कळवले जाईल.';
+  String get ruleFarmer =>
+      'रद्द केल्यास, स्वीकारलेल्या मजुरांना ते ॲपमध्ये दिसेल.';
 
   @override
-  String get ruleFarmerSub => 'All accepted workers get an alert right away.';
+  String get ruleFarmerSub =>
+      'If you cancel, the workers who accepted will see it in the app.';
 
   @override
   String get cancelBtn => 'रद्द करा';
 
   @override
-  String get cancelledToldFarmer => 'रद्द झाले — शेतकऱ्याला कळवले';
+  String get cancelledToldFarmer => 'रद्द झाले. शेतकऱ्याला ॲपमध्ये दिसेल.';
 
   @override
-  String get cancelledToldWorkers => 'रद्द झाले — मजुरांना कळवले';
+  String get cancelledToldWorkers => 'रद्द झाले. मजुरांना ॲपमध्ये दिसेल.';
 
   @override
-  String get cancelledSub => 'Cancelled · the other side has been told';
+  String get cancelledSub =>
+      'Cancelled. The other side will see it in the app.';
 
   @override
   String strikeAdded(String n) {
@@ -510,7 +515,7 @@ class LMr extends L {
 
   @override
   String get speakCancel =>
-      'काम रद्द करा. एक कारण निवडा, मग लाल रद्द करा बटण दाबा. दुसऱ्या बाजूला लगेच कळवले जाईल.';
+      'काम रद्द करा. एक कारण निवडा, मग लाल रद्द करा बटण दाबा. दुसऱ्या बाजूला ते ॲपमध्ये दिसेल.';
 
   @override
   String get noShowWarnTitle => 'लक्ष द्या!';
@@ -1073,10 +1078,10 @@ class LMr extends L {
       'We compare the saved GPS times and code check-in, then decide fairly.';
 
   @override
-  String get receiptSent => 'पावती SMS ने पाठवली';
+  String get receiptSent => 'पावती जतन केली. ती ॲपमध्ये आहे.';
 
   @override
-  String get receiptSentSub => 'Receipt sent to both phones';
+  String get receiptSentSub => 'Receipt saved. It is in the app.';
 
   @override
   String smsText(
@@ -1389,7 +1394,7 @@ class LMr extends L {
   String get noJobsNear => 'जवळपास सध्या नवीन काम नाही';
 
   @override
-  String get noJobsNearSub => 'We will tell you when work comes';
+  String get noJobsNearSub => 'Look again later';
 
   @override
   String rateLowered(String rate) {

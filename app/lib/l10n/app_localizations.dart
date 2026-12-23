@@ -309,7 +309,7 @@ abstract class L {
   /// No description provided for @workTypeSave.
   ///
   /// In en, this message translates to:
-  /// **'Send me alerts'**
+  /// **'Save my work types'**
   String get workTypeSave;
 
   /// No description provided for @workTypeSaveSub.
@@ -327,7 +327,7 @@ abstract class L {
   /// No description provided for @workTypeSaved.
   ///
   /// In en, this message translates to:
-  /// **'Done! We will send you nearby work'**
+  /// **'Saved. Open \"I need work\" to see work near you.'**
   String get workTypeSaved;
 
   /// No description provided for @workTypeSavedSub.
@@ -459,7 +459,7 @@ abstract class L {
   /// No description provided for @acceptedTitle.
   ///
   /// In en, this message translates to:
-  /// **'Farmer has been told!'**
+  /// **'Saved. The farmer will see it in the app.'**
   String get acceptedTitle;
 
   /// No description provided for @acceptedSub.
@@ -568,7 +568,7 @@ abstract class L {
   /// No description provided for @sentTitle.
   ///
   /// In en, this message translates to:
-  /// **'Nearby workers told'**
+  /// **'Saved. Nearby workers will see it in the app.'**
   String get sentTitle;
 
   /// No description provided for @sentSub.
@@ -724,7 +724,7 @@ abstract class L {
   /// No description provided for @noOneYet.
   ///
   /// In en, this message translates to:
-  /// **'No one has accepted yet. We are telling nearby workers.'**
+  /// **'No one has accepted yet. Nearby workers see your work in the app.'**
   String get noOneYet;
 
   /// No description provided for @newAccept.
@@ -934,7 +934,7 @@ abstract class L {
   /// No description provided for @ruleFarmer.
   ///
   /// In en, this message translates to:
-  /// **'All accepted workers get an alert right away.'**
+  /// **'If you cancel, the workers who accepted will see it in the app.'**
   String get ruleFarmer;
 
   /// No description provided for @ruleFarmerSub.
@@ -952,13 +952,13 @@ abstract class L {
   /// No description provided for @cancelledToldFarmer.
   ///
   /// In en, this message translates to:
-  /// **'Cancelled — farmer has been told'**
+  /// **'Cancelled. The farmer will see it in the app.'**
   String get cancelledToldFarmer;
 
   /// No description provided for @cancelledToldWorkers.
   ///
   /// In en, this message translates to:
-  /// **'Cancelled — workers have been told'**
+  /// **'Cancelled. The workers will see it in the app.'**
   String get cancelledToldWorkers;
 
   /// No description provided for @cancelledSub.
@@ -982,7 +982,7 @@ abstract class L {
   /// No description provided for @speakCancel.
   ///
   /// In en, this message translates to:
-  /// **'Cancel work. Pick a reason, then press the red Cancel button. The other side is told at once.'**
+  /// **'Cancel work. Pick a reason, then press the red Cancel button. The other side will see it in the app.'**
   String get speakCancel;
 
   /// No description provided for @noShowWarnTitle.
@@ -1942,13 +1942,13 @@ abstract class L {
   /// No description provided for @receiptSent.
   ///
   /// In en, this message translates to:
-  /// **'Receipt sent by SMS'**
+  /// **'Receipt saved. It is in the app.'**
   String get receiptSent;
 
   /// No description provided for @receiptSentSub.
   ///
   /// In en, this message translates to:
-  /// **'To both phones'**
+  /// **''**
   String get receiptSentSub;
 
   /// No description provided for @smsText.
@@ -2507,7 +2507,7 @@ abstract class L {
   /// No description provided for @noJobsNearSub.
   ///
   /// In en, this message translates to:
-  /// **'We will tell you when work comes'**
+  /// **'Look again later'**
   String get noJobsNearSub;
 
   /// No description provided for @rateLowered.

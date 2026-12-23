@@ -38,7 +38,7 @@
   "workTypeSub": "Tap a picture",
   "verifyBanner": "Want a permanent job? Get verified",
   "verifyBannerSub": "To see shop & permanent jobs",
-  "workTypeSave": "Send me alerts",
+  "workTypeSave": "Save my work types",
   "workTypeSaveSub": "",
   "workTypeChosen": "{count} chosen",
   "@workTypeChosen": {
@@ -48,7 +48,7 @@
       }
     }
   },
-  "workTypeSaved": "Done! We will send you nearby work",
+  "workTypeSaved": "Saved. Open \"I need work\" to see work near you.",
   "workTypeSavedSub": "",
   "speakWorkType": "Which work can you do? Tap all the pictures that fit, then press the green button.",
   "jobAlertTitle": "New work!",
@@ -128,7 +128,7 @@
   "callSub": "Call farmer",
   "decline": "No",
   "declineSub": "Not interested",
-  "acceptedTitle": "Farmer has been told!",
+  "acceptedTitle": "Saved. The farmer will see it in the app.",
   "acceptedSub": "",
   "checkInLink": "Check in when you reach the farm →",
   "speakJobAlert": "New work. {work}. {count} workers needed. {rate} rupees per day. {when}. {place}, {km} kilometres away. To accept, press I will come.",
@@ -167,7 +167,7 @@
   "fewer": "Fewer",
   "more": "More",
   "send": "Send",
-  "sentTitle": "Nearby workers told",
+  "sentTitle": "Saved. Nearby workers will see it in the app.",
   "sentSub": "Tap to see who accepted",
   "speakPostNeed": "Ask for workers. First pick the work. Then how many workers, which day, and pay per day. Then press Send.",
   "previewTitle": "Screen preview",
@@ -248,7 +248,7 @@
   },
   "asked": "asked",
   "noBids": "No bids waiting",
-  "noOneYet": "No one has accepted yet. We are telling nearby workers.",
+  "noOneYet": "No one has accepted yet. Nearby workers see your work in the app.",
   "newAccept": "{name} accepted the work",
   "@newAccept": {
     "placeholders": {
@@ -341,11 +341,11 @@
       }
     }
   },
-  "ruleFarmer": "All accepted workers get an alert right away.",
+  "ruleFarmer": "If you cancel, the workers who accepted will see it in the app.",
   "ruleFarmerSub": "",
   "cancelBtn": "Cancel",
-  "cancelledToldFarmer": "Cancelled — farmer has been told",
-  "cancelledToldWorkers": "Cancelled — workers have been told",
+  "cancelledToldFarmer": "Cancelled. The farmer will see it in the app.",
+  "cancelledToldWorkers": "Cancelled. The workers will see it in the app.",
   "cancelledSub": "",
   "strikeAdded": "{n} strike added",
   "@strikeAdded": {
@@ -366,7 +366,7 @@
       }
     }
   },
-  "speakCancel": "Cancel work. Pick a reason, then press the red Cancel button. The other side is told at once.",
+  "speakCancel": "Cancel work. Pick a reason, then press the red Cancel button. The other side will see it in the app.",
   "noShowWarnTitle": "Warning!",
   "noShowWarnSub": "You missed work",
   "noShowBlockedTitle": "Account blocked for {days} days",
@@ -841,8 +841,8 @@
   "sendComplaint": "Send complaint",
   "disputeFiled": "Complaint filed · team will call both",
   "disputeFiledSub": "We compare the saved GPS times and code check-in, then decide fairly.",
-  "receiptSent": "Receipt sent by SMS",
-  "receiptSentSub": "To both phones",
+  "receiptSent": "Receipt saved. It is in the app.",
+  "receiptSentSub": "",
   "smsText": "Kaam Mitra receipt: {work}, {place}. {start} to {end}. Wage {amount}. Receipt no. {no}",
   "@smsText": {
     "placeholders": {
@@ -1008,7 +1008,7 @@
   "noWorkWorker": "You have no accepted work right now",
   "noWorkWorkerSub": "Work alerts will come on your phone",
   "noJobsNear": "No new work near you right now",
-  "noJobsNearSub": "We will tell you when work comes",
+  "noJobsNearSub": "Look again later",
   "rateLowered": "The farmer lowered the rate to {rate}. Will you still come?",
   "@rateLowered": {
     "placeholders": {

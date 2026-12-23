@@ -117,7 +117,7 @@ class LEn extends L {
   String get verifyBannerSub => 'To see shop & permanent jobs';
 
   @override
-  String get workTypeSave => 'Send me alerts';
+  String get workTypeSave => 'Save my work types';
 
   @override
   String get workTypeSaveSub => '';
@@ -128,7 +128,8 @@ class LEn extends L {
   }
 
   @override
-  String get workTypeSaved => 'Done! We will send you nearby work';
+  String get workTypeSaved =>
+      'Saved. Open \"I need work\" to see work near you.';
 
   @override
   String get workTypeSavedSub => '';
@@ -209,7 +210,7 @@ class LEn extends L {
   String get declineSub => 'Not interested';
 
   @override
-  String get acceptedTitle => 'Farmer has been told!';
+  String get acceptedTitle => 'Saved. The farmer will see it in the app.';
 
   @override
   String get acceptedSub => '';
@@ -269,7 +270,7 @@ class LEn extends L {
   String get send => 'Send';
 
   @override
-  String get sentTitle => 'Nearby workers told';
+  String get sentTitle => 'Saved. Nearby workers will see it in the app.';
 
   @override
   String get sentSub => 'Tap to see who accepted';
@@ -363,7 +364,7 @@ class LEn extends L {
 
   @override
   String get noOneYet =>
-      'No one has accepted yet. We are telling nearby workers.';
+      'No one has accepted yet. Nearby workers see your work in the app.';
 
   @override
   String newAccept(String name) {
@@ -482,7 +483,8 @@ class LEn extends L {
   }
 
   @override
-  String get ruleFarmer => 'All accepted workers get an alert right away.';
+  String get ruleFarmer =>
+      'If you cancel, the workers who accepted will see it in the app.';
 
   @override
   String get ruleFarmerSub => '';
@@ -491,10 +493,12 @@ class LEn extends L {
   String get cancelBtn => 'Cancel';
 
   @override
-  String get cancelledToldFarmer => 'Cancelled — farmer has been told';
+  String get cancelledToldFarmer =>
+      'Cancelled. The farmer will see it in the app.';
 
   @override
-  String get cancelledToldWorkers => 'Cancelled — workers have been told';
+  String get cancelledToldWorkers =>
+      'Cancelled. The workers will see it in the app.';
 
   @override
   String get cancelledSub => '';
@@ -511,7 +515,7 @@ class LEn extends L {
 
   @override
   String get speakCancel =>
-      'Cancel work. Pick a reason, then press the red Cancel button. The other side is told at once.';
+      'Cancel work. Pick a reason, then press the red Cancel button. The other side will see it in the app.';
 
   @override
   String get noShowWarnTitle => 'Warning!';
@@ -1075,10 +1079,10 @@ class LEn extends L {
       'We compare the saved GPS times and code check-in, then decide fairly.';
 
   @override
-  String get receiptSent => 'Receipt sent by SMS';
+  String get receiptSent => 'Receipt saved. It is in the app.';
 
   @override
-  String get receiptSentSub => 'To both phones';
+  String get receiptSentSub => '';
 
   @override
   String smsText(
@@ -1389,7 +1393,7 @@ class LEn extends L {
   String get noJobsNear => 'No new work near you right now';
 
   @override
-  String get noJobsNearSub => 'We will tell you when work comes';
+  String get noJobsNearSub => 'Look again later';
 
   @override
   String rateLowered(String rate) {
