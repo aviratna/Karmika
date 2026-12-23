@@ -1745,4 +1745,15 @@ class LMr extends L {
 
   @override
   String get stepStartTimeSub => 'Start time';
+
+  @override
+  String get complaintHint => 'काय झाले ते लिहा किंवा बोला (हवे तर)';
+
+  @override
+  String aboutJob(String work, String when) {
+    return 'याबद्दल: $work, $when';
+  }
+
+  @override
+  String get aboutJobSub => 'This is about my work';
 }

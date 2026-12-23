@@ -1178,5 +1178,18 @@
   "findingLocationHelpSub": "",
   "sending": "Sending…",
   "stepStartTime": "Start time",
-  "stepStartTimeSub": ""
+  "stepStartTimeSub": "",
+  "complaintHint": "Write or speak what happened (optional)",
+  "aboutJob": "About: {work}, {when}",
+  "@aboutJob": {
+    "placeholders": {
+      "work": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutJobSub": ""
 }

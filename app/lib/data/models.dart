@@ -254,12 +254,18 @@ class Complaint {
     required this.status,
     required this.createdAt,
     this.note = '',
+    this.message = '',
+    this.jobId,
   });
   final String id;
   final ComplaintCategory category;
   final ComplaintStatus status;
   final DateTime createdAt;
   final String note; // short English note from the support team
+
+  /// The person's own words (typed or spoken).
+  final String message;
+  final String? jobId;
 }
 
 enum ReceiptAnswer { pending, correct, wrong, auto }

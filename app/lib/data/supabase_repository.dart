@@ -709,6 +709,11 @@ class SupabaseRepository implements Repository {
   }
 
   @override
-  Future<void> sendComplaint(ComplaintCategory category, {String? jobId}) => _run(() =>
-      _db.from('complaints').insert({'user_id': _uid, 'job_id': jobId, 'category': category.name}));
+  Future<void> sendComplaint(ComplaintCategory category, {String? jobId, String? message}) => _run(() =>
+      _db.from('complaints').insert({
+        'user_id': _uid,
+        'job_id': jobId,
+        'category': category.name,
+        if ((message ?? '').trim().isNotEmpty) 'message': message!.trim(),
+      }));
 }

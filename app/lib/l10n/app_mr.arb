@@ -507,5 +507,8 @@
   "findingLocationHelpSub": "Stand in the open. This takes up to 10 seconds.",
   "sending": "पाठवत आहे…",
   "stepStartTime": "किती वाजता?",
-  "stepStartTimeSub": "Start time"
+  "stepStartTimeSub": "Start time",
+  "complaintHint": "काय झाले ते लिहा किंवा बोला (हवे तर)",
+  "aboutJob": "याबद्दल: {work}, {when}",
+  "aboutJobSub": "This is about my work"
 }

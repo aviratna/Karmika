@@ -87,7 +87,9 @@ abstract class Repository {
   Future<void> answerReceipt(String receiptId, ReceiptAnswer answer, {String? reason});
   Future<void> rate(String jobId, String toUserId, Face face, Set<String> tags);
   Future<List<Complaint>> myComplaints();
-  Future<void> sendComplaint(ComplaintCategory category, {String? jobId});
+  /// [message]: the person's words (typed or spoken); [jobId]: the job it
+  /// is about, if they chose to link it.
+  Future<void> sendComplaint(ComplaintCategory category, {String? jobId, String? message});
 
   // Working without internet (step 7). Check-in, start, attendance and
   // finish made with no signal are kept on the phone and sent later.
@@ -459,13 +461,15 @@ class DemoRepository implements Repository {
   }
 
   @override
-  Future<void> sendComplaint(ComplaintCategory category, {String? jobId}) async {
+  Future<void> sendComplaint(ComplaintCategory category, {String? jobId, String? message}) async {
     _complaints.insert(
         0,
         Complaint(
             id: '${1025 + _complaints.length}',
             category: category,
             status: ComplaintStatus.received,
-            createdAt: indiaNow()));
+            createdAt: indiaNow(),
+            message: message ?? '',
+            jobId: jobId));
   }
 }

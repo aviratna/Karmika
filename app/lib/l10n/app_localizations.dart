@@ -3157,6 +3157,24 @@ abstract class L {
   /// In en, this message translates to:
   /// **''**
   String get stepStartTimeSub;
+
+  /// No description provided for @complaintHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write or speak what happened (optional)'**
+  String get complaintHint;
+
+  /// No description provided for @aboutJob.
+  ///
+  /// In en, this message translates to:
+  /// **'About: {work}, {when}'**
+  String aboutJob(String work, String when);
+
+  /// No description provided for @aboutJobSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get aboutJobSub;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

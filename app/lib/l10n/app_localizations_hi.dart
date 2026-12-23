@@ -1745,4 +1745,15 @@ class LHi extends L {
 
   @override
   String get stepStartTimeSub => 'Start time';
+
+  @override
+  String get complaintHint => 'क्या हुआ लिखें या बोलें (चाहें तो)';
+
+  @override
+  String aboutJob(String work, String when) {
+    return 'इसके बारे में: $work, $when';
+  }
+
+  @override
+  String get aboutJobSub => 'This is about my work';
 }

@@ -1740,4 +1740,15 @@ class LEn extends L {
 
   @override
   String get stepStartTimeSub => '';
+
+  @override
+  String get complaintHint => 'Write or speak what happened (optional)';
+
+  @override
+  String aboutJob(String work, String when) {
+    return 'About: $work, $when';
+  }
+
+  @override
+  String get aboutJobSub => '';
 }

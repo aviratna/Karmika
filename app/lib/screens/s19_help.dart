@@ -10,6 +10,7 @@ import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
 import '../widgets/problems.dart';
 import '../widgets/parts.dart';
+import '../widgets/voice_field.dart';
 import '../core/india_time.dart';
 
 /// Screen 19 · Help, complaints and ideas, with the 112 emergency button.
@@ -22,14 +23,45 @@ class HelpScreen extends StatefulWidget {
 
 class _HelpScreenState extends State<HelpScreen> {
   ComplaintCategory? _cat;
-  bool _voice = false;
   bool _sent = false;
   List<Complaint> _mine = [];
+  final _words = TextEditingController();
+  final _field = GlobalKey<VoiceTextFieldState>();
+
+  /// The person's current job (worker or farmer side), if any; linked to
+  /// the complaint unless they untick it.
+  ({String id, String work, DateTime at})? _job;
+  bool _linkJob = true;
 
   @override
   void initState() {
     super.initState();
     _load();
+    _loadJob();
+  }
+
+  @override
+  void dispose() {
+    _words.dispose();
+    super.dispose();
+  }
+
+  Future<void> _loadJob() async {
+    final st = context.read<AppState>();
+    st.repo.focusJobId = null;
+    ({String id, String work, DateTime at})? job;
+    try {
+      final w = await st.repo.myWork();
+      if (w != null) {
+        job = (id: w.jobId, work: st.workName(w.workTypeId, w.workTitle), at: w.startsAt);
+      } else {
+        final j = await st.repo.myCurrentJob();
+        if (j != null) job = (id: j.id, work: st.workName(j.workTypeId, j.workTitle), at: j.startsAt);
+      }
+    } catch (_) {
+      // No job link without internet; the complaint still goes.
+    }
+    if (mounted) setState(() => _job = job);
   }
 
   Future<void> _load() async {
@@ -85,18 +117,38 @@ class _HelpScreenState extends State<HelpScreen> {
               }),
             ),
         ]),
+        // The big Speak button starts the microphone of the box below;
+        // the words appear in the box (speak-to-type), and can be fixed.
         VoiceButton(
           height: 76,
-          recorded: _voice,
-          onTap: () => setState(() {
-            _voice = !_voice;
-            _sent = false;
-          }),
+          recorded: _words.text.trim().isNotEmpty,
+          onTap: () {
+            setState(() => _sent = false);
+            _field.currentState?.toggle();
+          },
           label: t.speakWords,
           sub: t.speakWordsSub,
           recordedLabel: t.recordedTick,
           recordedSub: t.recordedTickSub,
         ),
+        VoiceTextField(
+          key: _field,
+          controller: _words,
+          hint: t.complaintHint,
+          maxLength: 500,
+          maxLines: 3,
+          fontSize: 18,
+          onChanged: (_) => setState(() => _sent = false),
+        ),
+        if (_job != null)
+          OptionTile(
+            main: t.aboutJob(_job!.work, t.when(_job!.at, _job!.at.hour, _job!.at.minute)),
+            sub: t.aboutJobSub,
+            color: KmColors.green,
+            height: 64,
+            selected: _linkJob,
+            onTap: () => setState(() => _linkJob = !_linkJob),
+          ),
         StepLabel(t.myComplaints, t.myComplaintsSub),
         if (_mine.isEmpty)
           Text(t.noComplaints, style: km(16, color: KmColors.textSecondary))
@@ -126,7 +178,8 @@ class _HelpScreenState extends State<HelpScreen> {
   Future<void> _send() async {
     final repo = context.read<AppState>().repo;
     final ok = await guard(context, () async {
-      await repo.sendComplaint(_cat!);
+      await repo.sendComplaint(_cat!,
+          jobId: _linkJob ? _job?.id : null, message: _words.text.trim().isEmpty ? null : _words.text.trim());
       return true;
     });
     if (ok != true) return;
@@ -135,7 +188,7 @@ class _HelpScreenState extends State<HelpScreen> {
       setState(() {
         _sent = true;
         _cat = null;
-        _voice = false;
+        _words.clear();
       });
     }
   }
