@@ -1587,4 +1587,18 @@ class LEn extends L {
 
   @override
   String get finishSavedSub => '';
+
+  @override
+  String get errSmsNotReady =>
+      'SMS codes are not switched on for this number yet.';
+
+  @override
+  String get errSmsNotReadySub => '';
+
+  @override
+  String get errTooManyCodes =>
+      'Too many codes asked for. Wait a few minutes and try again.';
+
+  @override
+  String get errTooManyCodesSub => '';
 }

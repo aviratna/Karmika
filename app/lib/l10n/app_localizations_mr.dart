@@ -1589,4 +1589,19 @@ class LMr extends L {
   @override
   String get finishSavedSub =>
       'Work finished. Receipts go out when the signal comes.';
+
+  @override
+  String get errSmsNotReady => 'या नंबरसाठी SMS कोड अजून सुरू झालेले नाहीत.';
+
+  @override
+  String get errSmsNotReadySub =>
+      'SMS codes are not switched on for this number yet.';
+
+  @override
+  String get errTooManyCodes =>
+      'खूप वेळा कोड मागितला. थोडा वेळ थांबा आणि पुन्हा प्रयत्न करा.';
+
+  @override
+  String get errTooManyCodesSub =>
+      'Too many codes asked for. Wait a few minutes.';
 }

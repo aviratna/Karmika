@@ -460,5 +460,9 @@
   "checkInSaved": "हाज़िरी फ़ोन में सेव हुई",
   "checkInSavedSub": "Check-in saved on the phone",
   "finishSaved": "काम ख़त्म. सिग्नल आने पर मज़दूरों को रसीद जाएगी.",
-  "finishSavedSub": "Work finished. Receipts go out when the signal comes."
+  "finishSavedSub": "Work finished. Receipts go out when the signal comes.",
+  "errSmsNotReady": "इस नंबर के लिए SMS कोड अभी चालू नहीं हुए हैं.",
+  "errSmsNotReadySub": "SMS codes are not switched on for this number yet.",
+  "errTooManyCodes": "बहुत बार कोड माँगा. कुछ मिनट रुककर फिर कोशिश करें.",
+  "errTooManyCodesSub": "Too many codes asked for. Wait a few minutes."
 }

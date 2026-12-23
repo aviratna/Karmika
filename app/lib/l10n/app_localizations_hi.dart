@@ -1590,4 +1590,19 @@ class LHi extends L {
   @override
   String get finishSavedSub =>
       'Work finished. Receipts go out when the signal comes.';
+
+  @override
+  String get errSmsNotReady => 'इस नंबर के लिए SMS कोड अभी चालू नहीं हुए हैं.';
+
+  @override
+  String get errSmsNotReadySub =>
+      'SMS codes are not switched on for this number yet.';
+
+  @override
+  String get errTooManyCodes =>
+      'बहुत बार कोड माँगा. कुछ मिनट रुककर फिर कोशिश करें.';
+
+  @override
+  String get errTooManyCodesSub =>
+      'Too many codes asked for. Wait a few minutes.';
 }

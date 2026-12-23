@@ -1,6 +1,22 @@
 /// A refusal from the server rules (supabase/migrations/..._server_rules.sql)
 /// or a network problem, in a form the screens can turn into words.
-enum KmProblem { network, notSignedIn, blocked, limits, notOpen, notYours, wrongTime, needLocation, other }
+enum KmProblem {
+  network,
+  notSignedIn,
+  blocked,
+  limits,
+  notOpen,
+  notYours,
+  wrongTime,
+  needLocation,
+
+  /// The login code could not be sent by SMS (SMS not set up for this number yet).
+  smsNotReady,
+
+  /// Too many login codes asked for in a short time.
+  tooManyCodes,
+  other,
+}
 
 class KmError implements Exception {
   KmError(this.problem, [this.detail = '']);

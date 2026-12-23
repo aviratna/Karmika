@@ -149,7 +149,21 @@ class SupabaseRepository implements Repository {
   // ---- login and profile ----
 
   @override
-  Future<void> sendOtp(String phone) => _run(() => _db.auth.signInWithOtp(phone: phone));
+  Future<void> sendOtp(String phone) async {
+    try {
+      await _db.auth.signInWithOtp(phone: phone);
+    } on AuthException catch (e) {
+      // No answer from the server at all: no internet. A server answer
+      // (even an error such as 500) means the SMS itself could not go out.
+      if (e.statusCode == null && _looksOffline(e)) throw KmError(KmProblem.network, e.message);
+      final tooMany = e.statusCode == '429' || e.message.toLowerCase().contains('rate limit');
+      // Any other refusal here means the SMS could not go out: until real
+      // SMS is set up (step 8) only the test numbers in Supabase get in.
+      throw KmError(tooMany ? KmProblem.tooManyCodes : KmProblem.smsNotReady, e.message);
+    } catch (e) {
+      throw KmError(_looksOffline(e) ? KmProblem.network : KmProblem.smsNotReady, e.toString());
+    }
+  }
 
   @override
   Future<bool> verifyOtp(String phone, String code) async {

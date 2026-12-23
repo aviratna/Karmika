@@ -2875,6 +2875,30 @@ abstract class L {
   /// In en, this message translates to:
   /// **''**
   String get finishSavedSub;
+
+  /// No description provided for @errSmsNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'SMS codes are not switched on for this number yet.'**
+  String get errSmsNotReady;
+
+  /// No description provided for @errSmsNotReadySub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get errSmsNotReadySub;
+
+  /// No description provided for @errTooManyCodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many codes asked for. Wait a few minutes and try again.'**
+  String get errTooManyCodes;
+
+  /// No description provided for @errTooManyCodesSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get errTooManyCodesSub;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

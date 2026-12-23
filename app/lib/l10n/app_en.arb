@@ -1104,5 +1104,9 @@
   "checkInSaved": "Check-in saved on the phone",
   "checkInSavedSub": "",
   "finishSaved": "Work finished. Receipts go to the workers when the signal comes.",
-  "finishSavedSub": ""
+  "finishSavedSub": "",
+  "errSmsNotReady": "SMS codes are not switched on for this number yet.",
+  "errSmsNotReadySub": "",
+  "errTooManyCodes": "Too many codes asked for. Wait a few minutes and try again.",
+  "errTooManyCodesSub": ""
 }
