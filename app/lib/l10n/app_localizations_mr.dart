@@ -88,10 +88,10 @@ class LMr extends L {
   String get imDriverSub => 'I\'m a driver';
 
   @override
-  String get speakInstead => 'बोलून सांगा';
+  String get speakInstead => 'तक्रार सांगा';
 
   @override
-  String get speakInsteadSub => 'Speak instead';
+  String get speakInsteadSub => 'Complaint: speak or write';
 
   @override
   String get callHelp => 'मदत कॉल';
@@ -101,7 +101,7 @@ class LMr extends L {
 
   @override
   String get speakHome =>
-      'नमस्कार. काम पाहिजे असेल तर हिरवे बटण दाबा. मजूर पाहिजे असतील तर केशरी बटण दाबा. मदतीसाठी काळे बटण दाबा.';
+      'नमस्कार. काम पाहिजे असेल तर हिरवे बटण दाबा. मजूर पाहिजे असतील तर केशरी बटण दाबा. तुम्ही घेतलेली किंवा दिलेली कामे पाहण्यासाठी त्याखालची बटणे दाबा. तक्रारीसाठी माईकचे बटण दाबा. मदतीसाठी काळे बटण दाबा.';
 
   @override
   String get workTypeTitle => 'कोणते काम?';

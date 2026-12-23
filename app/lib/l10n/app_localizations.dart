@@ -255,13 +255,13 @@ abstract class L {
   /// No description provided for @speakInstead.
   ///
   /// In en, this message translates to:
-  /// **'Speak'**
+  /// **'Complaint'**
   String get speakInstead;
 
   /// No description provided for @speakInsteadSub.
   ///
   /// In en, this message translates to:
-  /// **'Speak instead'**
+  /// **'Speak or write'**
   String get speakInsteadSub;
 
   /// No description provided for @callHelp.
@@ -279,7 +279,7 @@ abstract class L {
   /// No description provided for @speakHome.
   ///
   /// In en, this message translates to:
-  /// **'Hello. If you need work, press the green button. If you need workers, press the orange button. To call for help, press the black button.'**
+  /// **'Hello. If you need work, press the green button. If you need workers, press the orange button. To see work you took or work you gave, press the buttons below them. For a complaint, press the button with the microphone. To call for help, press the black button.'**
   String get speakHome;
 
   /// No description provided for @workTypeTitle.

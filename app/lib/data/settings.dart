@@ -6,6 +6,9 @@ class Settings {
 
   final Map<String, dynamic> _values;
 
+  /// All values (read-only copy), e.g. to start a changed copy in tests.
+  Map<String, dynamic> get values => Map.unmodifiable(_values);
+
   int integer(String key) {
     final v = _values[key];
     if (v is num) return v.toInt();

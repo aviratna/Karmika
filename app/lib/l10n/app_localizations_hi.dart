@@ -88,10 +88,10 @@ class LHi extends L {
   String get imDriverSub => 'I\'m a driver';
 
   @override
-  String get speakInstead => 'बोलकर बताएँ';
+  String get speakInstead => 'शिकायत बताएँ';
 
   @override
-  String get speakInsteadSub => 'Speak instead';
+  String get speakInsteadSub => 'Complaint: speak or write';
 
   @override
   String get callHelp => 'मदद कॉल';
@@ -101,7 +101,7 @@ class LHi extends L {
 
   @override
   String get speakHome =>
-      'नमस्ते. काम चाहिए तो हरा बटन दबाएँ. मज़दूर चाहिए तो नारंगी बटन दबाएँ. मदद के लिए काला बटन दबाएँ.';
+      'नमस्ते. काम चाहिए तो हरा बटन दबाएँ. मज़दूर चाहिए तो नारंगी बटन दबाएँ. आपने लिया या दिया काम देखने के लिए उनके नीचे के बटन दबाएँ. शिकायत के लिए माइक वाला बटन दबाएँ. मदद के लिए काला बटन दबाएँ.';
 
   @override
   String get workTypeTitle => 'कौन सा काम?';

@@ -143,18 +143,19 @@ class _HomeScreenState extends State<HomeScreen> {
         if (vehiclesOn) Row(children: [
           small(t.bookVehicle, t.bookVehicleSub, KmIcon.pickup,
               bg: KmColors.purple, fg: Colors.white, subColor: KmColors.purpleLight,
-              onTap: () {}),
+              onTap: () => showComingSoon(context)), // screens come in Phase 2
           const SizedBox(width: 12),
           small(t.imDriver, t.imDriverSub, KmIcon.steering,
               bg: KmColors.card, fg: KmColors.purpleDark,
               subColor: KmColors.textSecondary, border: KmColors.purple,
-              onTap: () {}),
+              onTap: () => showComingSoon(context)), // screens come in Phase 2
         ]),
         Column(children: [
           Row(children: [
+            // Opens Help, where the big Speak button records the complaint.
             small(t.speakInstead, '', KmIcon.mic,
                 bg: KmColors.card, fg: KmColors.green, border: KmColors.green,
-                onTap: () => context.push('/help')),
+                onTap: () => _open('/help')),
             const SizedBox(width: 12),
             small(t.callHelp, '', KmIcon.phone,
                 bg: KmColors.black, fg: Colors.white,

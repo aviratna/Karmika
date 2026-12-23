@@ -89,10 +89,10 @@ class LEn extends L {
   String get imDriverSub => '';
 
   @override
-  String get speakInstead => 'Speak';
+  String get speakInstead => 'Complaint';
 
   @override
-  String get speakInsteadSub => 'Speak instead';
+  String get speakInsteadSub => 'Speak or write';
 
   @override
   String get callHelp => 'Call help';
@@ -102,7 +102,7 @@ class LEn extends L {
 
   @override
   String get speakHome =>
-      'Hello. If you need work, press the green button. If you need workers, press the orange button. To call for help, press the black button.';
+      'Hello. If you need work, press the green button. If you need workers, press the orange button. To see work you took or work you gave, press the buttons below them. For a complaint, press the button with the microphone. To call for help, press the black button.';
 
   @override
   String get workTypeTitle => 'Which work?';
