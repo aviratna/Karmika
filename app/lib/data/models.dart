@@ -2,6 +2,8 @@
 /// BUILD_GUIDE.md section 6; the backend step will fill them from Supabase.
 library;
 
+import '../core/india_time.dart';
+
 class WorkType {
   WorkType({
     required this.id,
@@ -66,7 +68,14 @@ class JobOffer {
     required this.farmerPhone,
     this.workTitle,
     this.description,
+    this.workersTaken = 0,
   });
+
+  /// Workers who already said yes.
+  final int workersTaken;
+
+  /// Places still open for this job.
+  int get placesLeft => (workersNeeded - workersTaken).clamp(0, workersNeeded);
 
   final String id;
   final String workTypeId;
@@ -102,6 +111,7 @@ class JobOffer {
       farmerPhone: j['farmer_phone'] as String,
       workTitle: j['work_title'] as String?,
       description: j['description'] as String?,
+      workersTaken: (j['workers_taken'] as num?)?.toInt() ?? 0,
     );
   }
 }
@@ -115,12 +125,16 @@ class JobRequest {
     required this.rate,
     this.workTitle,
     this.description,
+    this.startTime,
   });
 
   final String workTypeId;
   final int workersNeeded;
   final int dayOffset; // 0 today, 1 tomorrow, 2 day after
   final int rate;
+
+  /// "HH:MM" India time; null: the default_start_time setting.
+  final String? startTime;
 
   /// For "Other work": what the work is, and an optional description.
   final String? workTitle;
@@ -184,6 +198,7 @@ class Responder {
     this.bidAmount,
     this.rated = false,
     this.hasReceipt = false,
+    this.groupSize = 1,
   });
 
   final String workerId;
@@ -200,6 +215,9 @@ class Responder {
 
   /// The worker came and has a receipt (so can be rated).
   final bool hasReceipt;
+
+  /// A contractor's group takes this many places (1 for one worker).
+  final int groupSize;
 }
 
 /// How a worker was marked present (screen 22).
@@ -211,12 +229,18 @@ class AttendanceRow {
     required this.name,
     required this.method,
     this.time,
+    this.groupSize = 1,
+    this.people = 0,
   });
 
   final String workerId;
   final String name;
   AttendMethod method;
   DateTime? time;
+
+  /// A contractor's group size, and how many of them came.
+  final int groupSize;
+  final int people;
 
   bool get present => method != AttendMethod.absent;
 }
@@ -226,7 +250,7 @@ class StrikeStatus {
   StrikeStatus({required this.strikes, this.blockedUntil});
   final int strikes;
   final DateTime? blockedUntil;
-  bool get blocked => blockedUntil != null && blockedUntil!.isAfter(DateTime.now());
+  bool get blocked => blockedUntil != null && blockedUntil!.isAfter(indiaNow());
 }
 
 enum ComplaintCategory { pay, behave, app, idea }
@@ -240,12 +264,18 @@ class Complaint {
     required this.status,
     required this.createdAt,
     this.note = '',
+    this.message = '',
+    this.jobId,
   });
   final String id;
   final ComplaintCategory category;
   final ComplaintStatus status;
   final DateTime createdAt;
   final String note; // short English note from the support team
+
+  /// The person's own words (typed or spoken).
+  final String message;
+  final String? jobId;
 }
 
 enum ReceiptAnswer { pending, correct, wrong, auto }
@@ -347,10 +377,14 @@ class MyWork {
     this.ratedFarmer = false,
     this.workTitle,
     this.description,
+    this.groupSize = 1,
   });
   final String jobId;
   final String? workTitle;
   final String? description;
+
+  /// More than 1: a contractor bringing a group.
+  final int groupSize;
   final String workTypeId;
   final DateTime startsAt;
   final int rate;
@@ -389,4 +423,47 @@ class UserProfile {
 
   /// Optional e-Shram Universal Account Number (12 digits). Never Aadhaar.
   String? eShramUan;
+}
+
+/// One job in the "My work" lists on the home screen: work the worker
+/// accepted, or work the farmer asked for.
+class MyJobItem {
+  MyJobItem({
+    required this.jobId,
+    required this.workTypeId,
+    required this.startsAt,
+    required this.rate,
+    required this.status,
+    this.workTitle,
+    this.villageId,
+    this.workersNeeded = 0,
+    this.accepted = 0,
+    this.farmerName = '',
+    this.checkedIn = false,
+    this.receiptAnswer,
+    this.groupSize = 1,
+  });
+  final String jobId;
+  final String workTypeId;
+  final String? workTitle;
+  final DateTime startsAt;
+  final int rate;
+
+  /// open filled started finished cancelled
+  final String status;
+  final String? villageId;
+
+  // Farmer's list
+  final int workersNeeded;
+  final int accepted;
+
+  // Worker's list
+  final String farmerName;
+  final bool checkedIn;
+  final ReceiptAnswer? receiptAnswer;
+
+  /// More than 1: a group the contractor brings.
+  final int groupSize;
+
+  bool get active => status == 'open' || status == 'filled' || status == 'started';
 }

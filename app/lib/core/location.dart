@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:geolocator/geolocator.dart';
 
 import '../data/models.dart';
@@ -26,9 +28,28 @@ abstract class Locator {
   Future<GpsReading?> read();
 }
 
+/// How long a reading may take, permission question included. After this
+/// the screen goes on without it (village instead, or "Try again").
+const locationTimeout = Duration(seconds: 10);
+
+/// Runs [read] but gives up after [limit]: never hangs a screen.
+Future<GpsReading?> readWithin(Future<GpsReading?> Function() read, {Duration limit = locationTimeout}) async {
+  try {
+    // then<GpsReading?> so a Future<GpsReading> can still end as null.
+    return await read().then<GpsReading?>((r) => r).timeout(limit, onTimeout: () => null);
+  } catch (_) {
+    return null;
+  }
+}
+
 class DeviceLocator implements Locator {
+  DeviceLocator({this.limit = locationTimeout});
+  final Duration limit;
+
   @override
-  Future<GpsReading?> read() async {
+  Future<GpsReading?> read() => readWithin(_read, limit: limit);
+
+  Future<GpsReading?> _read() async {
     try {
       if (!await Geolocator.isLocationServiceEnabled()) return null;
       var perm = await Geolocator.checkPermission();
@@ -37,7 +58,7 @@ class DeviceLocator implements Locator {
       final p = await Geolocator.getCurrentPosition(
         locationSettings: const LocationSettings(
           accuracy: LocationAccuracy.high,
-          timeLimit: Duration(seconds: 25),
+          timeLimit: locationTimeout,
         ),
       );
       return GpsReading(lat: p.latitude, lng: p.longitude, accuracyM: p.accuracy.round(), mocked: p.isMocked);

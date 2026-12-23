@@ -19,22 +19,28 @@ It shows, for the last 7, 30 or 90 days compared with the period before:
 It shows counts only, never names or phone numbers. The limits for "needs attention" and
 "growing" are settings (`admin_attention_*`, `admin_growth_pct`).
 
-### Making yourself an admin (once per person)
+### Making someone an admin (once per number)
 
-1. **Allow your number to log in.** Real SMS is not set up yet (step 8), so add your number
-   as a test number: Supabase → **Authentication** → **Sign In / Providers** → **Phone** →
-   *Test Phone Numbers and OTPs*. Add a line `91XXXXXXXXXX=CODE` with your number and a
-   6-digit code **only you know** (not 123456). Save.
-2. **Log in once** on the admin page with that number and code. It will say "Not an admin".
-3. **Add the number to the admin list.** Supabase → **SQL Editor** → **New query**, paste
-   this with your number, and press **Run**:
+The repository is public, so admin numbers are **never written in git**. They are kept in
+a list inside the database (`admin_phones`) that the app cannot read or change. Whoever
+logs in with a number on that list is an admin. This list exists once the "contractors and
+admin numbers" change is on main.
+
+1. **Allow the number to log in.** Real SMS is not set up yet (step 8), so add it as a
+   test number: Supabase → **Authentication** → **Sign In / Providers** → **Phone** →
+   *Test Phone Numbers and OTPs*. Add a line `91XXXXXXXXXX=CODE` with the number and a
+   6-digit code **only that person knows** (not 123456). Save.
+2. **Put the number on the admin list.** Supabase → **SQL Editor** → **New query**, paste
+   this with the 10-digit number (no +91, no spaces), and press **Run**:
 
    ```sql
-   insert into public.admins (user_id)
-   select id from public.profiles where phone = '+91XXXXXXXXXX';
+   insert into public.admin_phones (phone) values ('XXXXXXXXXX');
    ```
 
-4. Reload the admin page. The numbers appear.
+   It does not matter whether the person has logged in before.
+3. **Log in** on the admin page with that number and code. The numbers appear.
+
+To remove someone: `delete from public.admin_phones where phone = 'XXXXXXXXXX';`
 
 ## 2. Speak-to-type with Sarvam AI
 

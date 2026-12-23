@@ -24,6 +24,8 @@ import 'common.dart';
         ? (t.errTooEarlyStart(t.digits(hours)), t.errTooEarlyStartSub('$hours'))
         : (t.errTimePassed, t.errTimePassedSub),
     KmProblem.needLocation => (t.errNeedLocation, t.errNeedLocationSub),
+    KmProblem.smsNotReady => (t.errSmsNotReady, t.errSmsNotReadySub),
+    KmProblem.tooManyCodes => (t.errTooManyCodes, t.errTooManyCodesSub),
     KmProblem.notSignedIn || KmProblem.other => (t.errGeneric, t.errGenericSub),
   };
 }
@@ -32,7 +34,7 @@ void showProblem(BuildContext context, KmError e) {
   final (main, sub) = problemWords(context, e);
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(
+    ..showSnackBar(topSnack(context,
       backgroundColor: KmColors.red,
       duration: const Duration(seconds: 6),
       content: TwoLine(main, sub,

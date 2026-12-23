@@ -16,8 +16,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 DEMO = ROOT / "app" / "assets" / "demo"
 # The newest default-data migration. Files already sent to Supabase must never
 # change, so after a deploy, point OUT at a new file name for the next change.
-# (20261221000300_default_data.sql was the first; it is frozen.)
-OUT = ROOT / "supabase" / "migrations" / "20261222000200_default_data_2.sql"
+# (20261221000300_default_data.sql and 20261222000200_default_data_2.sql are frozen.)
+OUT = ROOT / "supabase" / "migrations" / "20261223000200_default_data_3.sql"
 
 # key: (what it means, smallest allowed, largest allowed)
 INFO = {
@@ -49,6 +49,7 @@ INFO = {
     "permanent_requires_verification": ("Permanent jobs only for verified workers", None, None),
     "alert_radius_km": ("Job alerts reach workers within N km", 1, 100),
     "default_start_time": ("Starting work time on the post screen", None, None),
+    "post_start_times": ("Start times the farmer can pick on the post screen (HH:MM, India time)", None, None),
     "post_need_work_types": ("Work types shown on the post screen", 1, 12),
     "helpline_phone": ("Help-centre phone number", None, None),
     "emergency_phone": ("Emergency number on the help screen", None, None),

@@ -97,6 +97,7 @@ class _WorkPickerState extends State<_WorkPicker> {
       borderWidth: on ? 3 : 2,
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       semanticLabel: w.name(lang),
+      selected: on,
       onTap: () => Navigator.of(context).pop(w.id),
       child: Row(children: [
         Container(

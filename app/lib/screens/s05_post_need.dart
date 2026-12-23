@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../core/app_state.dart';
+import '../core/india_time.dart';
+import '../core/location.dart';
 import '../core/format.dart';
 import '../core/icons.dart';
 import '../core/theme.dart';
@@ -27,6 +29,7 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
   late String _work;
   late int _count;
   int _day = 1;
+  late String _time;
   late int _rate;
   bool _sent = false;
   bool _sending = false;
@@ -49,8 +52,10 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
   void initState() {
     super.initState();
     final st = context.read<AppState>();
-    _work = st.workTypes.first.id;
+    _work = st.defaultPostWorkType();
     _count = st.settings.integer('workers_default');
+    final times = startTimes(st.settings.list('post_start_times'), st.settings.text('default_start_time'));
+    _time = times.contains(st.settings.text('default_start_time')) ? st.settings.text('default_start_time') : times.first;
     _rate = st.settings.integer('post_rate_default');
   }
 
@@ -75,6 +80,8 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
       final chosen = state.workType(_work);
       if (chosen != null) types[types.length - 1] = chosen;
     }
+    final times = startTimes(s.list('post_start_times'), s.text('default_start_time'));
+    final openToday = timesStillOpen(times, indiaNow());
     final isOther = _work == WorkType.otherId;
     final ready = !isOther || _title.text.trim().isNotEmpty;
     final minW = s.integer('workers_min'), maxW = s.integer('workers_max');
@@ -83,16 +90,19 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
     // steps and the send button fit without scrolling.
     final compact = MediaQuery.sizeOf(context).height < 720;
 
-    Widget chip(String label, bool on, VoidCallback onTap,
+    Widget chip(String label, bool on, VoidCallback? onTap,
         {KmIcon? icon, double? height, double font = 18}) {
+      final off = onTap == null;
       return Expanded(
         child: KmBox(
           height: height ?? (compact ? 68 : 84),
           radius: 18,
-          color: on ? KmColors.orange : KmColors.card,
+          color: on ? KmColors.orange : (off ? KmColors.neutral : KmColors.card),
           borderColor: on ? KmColors.orange : KmColors.border,
           borderWidth: on ? 3 : 2,
           onTap: onTap,
+          button: true,
+          selected: on,
           semanticLabel: label,
           padding: const EdgeInsets.symmetric(horizontal: 4),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -100,7 +110,8 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(label,
-                  style: km(font, weight: w8, color: on ? Colors.white : KmColors.text, height: 1.2)),
+                  style: km(font, weight: w8, color: on ? Colors.white : (off ? KmColors.disabled : KmColors.text), height: 1.2)
+                      .copyWith(decoration: off ? TextDecoration.lineThrough : null)),
             ),
           ]),
         ),
@@ -173,7 +184,16 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
         )),
         _step(t.stepWhen, t.stepWhenSub, Row(children: spaced([
           for (var d = 0; d < 3; d++)
-            chip(t.dayWord(d), _day == d, () => _set(() => _day = d), height: compact ? 52 : 60, font: 22),
+            chip(t.dayWord(d), _day == d, d == 0 && openToday.isEmpty ? null : () => _set(() {
+                  _day = d;
+                  // Today: a time already passed moves to the next open one.
+                  if (d == 0 && !openToday.contains(_time)) _time = openToday.first;
+                }), height: compact ? 52 : 60, font: 22),
+        ]))),
+        _step(t.stepStartTime, t.stepStartTimeSub, Row(children: spaced([
+          for (final tm in times)
+            chip(timeLabel(t, tm), _time == tm, _day == 0 && !openToday.contains(tm) ? null : () => _set(() => _time = tm),
+                height: compact ? 52 : 60, font: 17),
         ]))),
         _step(t.stepPay, t.stepPaySub, Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -209,8 +229,9 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
                     textAlign: TextAlign.center, style: km(16, weight: w8, color: KmColors.orangeText)),
               ),
             BigButton(
-              label: t.send,
+              label: _sending ? t.sending : t.send,
               icon: KmIcon.send,
+              busy: _sending,
               height: compact ? 72 : 84,
               onTap: _sending || !ready ? null : _send,
             ),
@@ -229,7 +250,7 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
     final st = context.read<AppState>();
     // The first job also marks the farm (from GPS, else the village); the
     // pin moves to the real spot when the farmer presses Start work.
-    final reading = await st.locator.read();
+    final reading = await readWithin(st.locator.read);
     if (!mounted) return;
     final id = await guard(
         context,
@@ -238,15 +259,50 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
               workTypeId: _work,
               workersNeeded: _count,
               dayOffset: _day,
+              startTime: _time,
               rate: _rate,
               workTitle: _work == WorkType.otherId ? _title.text.trim() : null,
               description: _details.text.trim().isEmpty ? null : _details.text.trim(),
             ),
             reading: reading));
     if (!mounted) return;
+    if (id != null) {
+      st.repo.focusJobId = id; // "who is coming" opens this job
+      await st.rememberLastWorkType(_work);
+    }
+    if (!mounted) return;
     setState(() {
       _sending = false;
       _sent = id != null;
     });
   }
+}
+
+/// The start times offered on the post screen (setting post_start_times,
+/// "HH:MM" India time), earliest first; the default time if the list is empty.
+List<String> startTimes(List<String> setting, String fallback) {
+  final ok = setting.where((x) => RegExp(r'^\d{1,2}:\d{2}$').hasMatch(x)).toList()
+    ..sort((a, b) => _minutes(a).compareTo(_minutes(b)));
+  return ok.isEmpty ? [fallback] : ok;
+}
+
+/// The times today that have not passed yet ([now] is India time).
+List<String> timesStillOpen(List<String> times, DateTime now) =>
+    times.where((x) => _minutes(x) > now.hour * 60 + now.minute).toList();
+
+int _minutes(String hm) {
+  final p = hm.split(':');
+  return int.parse(p[0]) * 60 + int.parse(p[1]);
+}
+
+/// "सकाळी ८ वाजता" style label for an "HH:MM" time.
+String timeLabel(L t, String hm) {
+  final m = _minutes(hm), h = m ~/ 60, min = m % 60;
+  final h12 = h % 12 == 0 ? 12 : h % 12;
+  final c = min == 0 ? t.digits(h12) : t.digits('$h12:${min.toString().padLeft(2, '0')}');
+  return h < 12
+      ? t.timeMorning(c)
+      : h < 17
+          ? t.timeAfternoon(c)
+          : t.timeEvening(c);
 }

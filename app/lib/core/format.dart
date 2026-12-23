@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
+import 'india_time.dart';
 
 /// Number and date helpers. Marathi shows times, dates and distances in
 /// Marathi digits (१२३); money, codes and phone numbers stay 0-9 so they
@@ -32,8 +33,7 @@ extension KmFormat on L {
 
   /// "उद्या, सकाळी ८ वाजता" style.
   String when(DateTime date, int hour, int minute) {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
+    final today = indiaToday();
     final offset = DateTime(date.year, date.month, date.day).difference(today).inDays;
     final h12 = hour % 12 == 0 ? 12 : hour % 12;
     final clock = minute == 0 ? digits(h12) : digits('$h12:${minute.toString().padLeft(2, '0')}');
@@ -88,3 +88,6 @@ String dayTime(L t, DateTime at) {
           ? t.timeAfternoon(c)
           : t.timeEvening(c);
 }
+
+/// A rating like "4.5", or "New" for someone with no ratings yet (never 0.0).
+String ratingText(L t, double rating) => rating <= 0 ? t.ratingNew : t.digits(rating.toStringAsFixed(1));

@@ -36,20 +36,23 @@ class VoiceTextField extends StatefulWidget {
   final Widget? prefix;
 
   @override
-  State<VoiceTextField> createState() => _VoiceTextFieldState();
+  State<VoiceTextField> createState() => VoiceTextFieldState();
 }
 
 enum _Mic { idle, listening, thinking }
 
-class _VoiceTextFieldState extends State<VoiceTextField> {
+/// Public so a big "Speak" button elsewhere on the screen can start the
+/// microphone of this box ([toggle]).
+class VoiceTextFieldState extends State<VoiceTextField> {
+  bool get listening => _mic != _Mic.idle;
+
   _Mic _mic = _Mic.idle;
   String _before = '';
 
   void _say(String main, String sub) {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-        backgroundColor: KmColors.black,
+      ..showSnackBar(topSnack(context,
         content: TwoLine(main, sub,
             style: km(18, weight: w8, color: Colors.white), subStyle: km(14, color: Colors.white70)),
       ));
@@ -85,7 +88,8 @@ class _VoiceTextFieldState extends State<VoiceTextField> {
     return yes == true;
   }
 
-  Future<void> _toggle() async {
+  /// Starts listening, or stops it when already listening.
+  Future<void> toggle() async {
     final st = context.read<AppState>();
     if (_mic == _Mic.listening) {
       await st.voice.stop();
@@ -186,7 +190,7 @@ class _VoiceTextFieldState extends State<VoiceTextField> {
             height: 60,
             radius: 18,
             color: on ? KmColors.green : KmColors.greenLight,
-            onTap: _toggle,
+            onTap: toggle,
             child: Center(
               child: _mic == _Mic.thinking
                   ? const SizedBox(

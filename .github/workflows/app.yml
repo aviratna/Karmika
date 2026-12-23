@@ -28,6 +28,8 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
+      # Job times must be India time even on a phone set to another zone.
+      - run: TZ=America/New_York flutter test test/india_time_test.dart test/today_card_test.dart
       # 1) Sample-data app: works without any account, for trying the screens.
       # One small APK per phone type; old/cheap phones use armeabi-v7a.
       - run: flutter build apk --release --split-per-abi

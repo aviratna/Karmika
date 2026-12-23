@@ -7,19 +7,52 @@ import '../core/icons.dart';
 import '../core/theme.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
+import '../widgets/parts.dart';
+import '../widgets/today_card.dart';
 
-/// Screen 2 · Home: "I need work" / "I need workers" / vehicle / driver.
-class HomeScreen extends StatelessWidget {
+/// Screen 2 · Home: "I need work" / "I need workers", then "My work" /
+/// "Work I gave". The vehicle and driver buttons come back when vehicles
+/// are switched on (setting feature_vehicles, Phase 2).
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  /// "Your next work" card; null while loading or when there is none.
+  TodayWork? _today;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadToday();
+  }
+
+  Future<void> _loadToday() async {
+    final today = await TodayWork.load(context.read<AppState>());
+    if (mounted) setState(() => _today = today);
+  }
+
+  /// Opens a screen; the card reloads when the person comes back.
+  Future<void> _open(String route) async {
+    await context.push(route);
+    _loadToday();
+  }
 
   @override
   Widget build(BuildContext context) {
     final t = L.of(context);
     final s = context.watch<AppState>().settings;
 
+    // One big button per tab: about a third of the screen, so the tabs,
+    // the next-work card and help still fit; home scrolls on small phones.
+    final hugeHeight = (MediaQuery.sizeOf(context).height * 0.34).clamp(170.0, 300.0);
     Widget huge(String label, String sub, KmIcon icon, Color bg, Color subColor,
         VoidCallback onTap) {
-      return Expanded(
+      return SizedBox(
+        height: hugeHeight,
         child: KmBox(
           color: bg,
           radius: 28,
@@ -78,41 +111,82 @@ class HomeScreen extends StatelessWidget {
     }
 
     final vehiclesOn = s.flag('feature_vehicles');
+    final st = context.watch<AppState>();
+    final role = st.homeRole;
+    final speak = '${t.speakHomeTabs} ${switch (role) {
+      HomeRole.worker => t.speakHomeWorker,
+      HomeRole.employer => t.speakHomeEmployer,
+      HomeRole.contractor => t.speakHomeContractor,
+    }}';
+    void findWork() => _open(st.workTypesAsked ? '/alert' : '/work-types?first=1');
     return KmScreen(
-      scroll: false,
       gap: 14,
       header: KmHeader(
         showBack: false,
         titleSize: 30,
         title: t.homeHello,
         sub: t.homeHelloSub,
-        speak: t.speakHome,
+        speak: speak,
         trailing: Row(mainAxisSize: MainAxisSize.min, children: [
           ProfileButton(onTap: () => context.push('/profile')),
           const SizedBox(width: 10),
-          SpeakerButton(text: t.speakHome, size: 56),
+          SpeakerButton(text: speak, size: 56),
         ]),
       ),
       children: [
-        huge(t.needWork, t.needWorkSub, KmIcon.briefcase, KmColors.green,
-            KmColors.greenLight, () => context.push('/work-types')),
-        huge(t.needWorkers, t.needWorkersSub, KmIcon.users, KmColors.orange,
-            const Color(0xFFFFF1E0), () => context.push('/post')),
-        Row(children: [
+        // Worker, employer or contractor: home shows only that side.
+        SegTabs(
+          labels: [t.roleWorker, t.roleEmployer, t.roleContractor],
+          index: role.index,
+          height: 56,
+          onChanged: (i) => st.setHomeRole(HomeRole.values[i]),
+        ),
+        if (_today != null && !_today!.isEmpty) TodayCard(today: _today!, onReturn: _loadToday),
+        ...switch (role) {
+          HomeRole.worker => [
+              huge(t.needWork, t.needWorkSub, KmIcon.briefcase, KmColors.green, KmColors.greenLight, findWork),
+              Row(children: [
+                small(t.homeMyWork, t.homeMyWorkSub, KmIcon.briefcase,
+                    bg: KmColors.card, fg: KmColors.green, subColor: KmColors.textSecondary,
+                    border: KmColors.green, onTap: () => _open('/my-work')),
+              ]),
+            ],
+          HomeRole.employer => [
+              huge(t.needWorkers, t.needWorkersSub, KmIcon.users, KmColors.orange, const Color(0xFFFFF1E0), () {
+                st.repo.focusJobId = null;
+                _open('/post');
+              }),
+              Row(children: [
+                small(t.homeMyPosts, t.homeMyPostsSub, KmIcon.users,
+                    bg: KmColors.card, fg: KmColors.orange, subColor: KmColors.textSecondary,
+                    border: KmColors.orange, onTap: () => _open('/my-posts')),
+              ]),
+            ],
+          HomeRole.contractor => [
+              huge(t.groupWork, t.groupWorkSub, KmIcon.users, KmColors.green, KmColors.greenLight, findWork),
+              Row(children: [
+                small(t.groupMyWork, t.groupMyWorkSub, KmIcon.briefcase,
+                    bg: KmColors.card, fg: KmColors.green, subColor: KmColors.textSecondary,
+                    border: KmColors.green, onTap: () => _open('/my-work')),
+              ]),
+            ],
+        },
+        if (vehiclesOn) Row(children: [
           small(t.bookVehicle, t.bookVehicleSub, KmIcon.pickup,
               bg: KmColors.purple, fg: Colors.white, subColor: KmColors.purpleLight,
-              onTap: vehiclesOn ? () {} : () => showComingSoon(context)),
+              onTap: () => showComingSoon(context)), // screens come in Phase 2
           const SizedBox(width: 12),
           small(t.imDriver, t.imDriverSub, KmIcon.steering,
               bg: KmColors.card, fg: KmColors.purpleDark,
               subColor: KmColors.textSecondary, border: KmColors.purple,
-              onTap: vehiclesOn ? () {} : () => showComingSoon(context)),
+              onTap: () => showComingSoon(context)), // screens come in Phase 2
         ]),
         Column(children: [
           Row(children: [
+            // Opens Help, where the big Speak button records the complaint.
             small(t.speakInstead, '', KmIcon.mic,
                 bg: KmColors.card, fg: KmColors.green, border: KmColors.green,
-                onTap: () => context.push('/help')),
+                onTap: () => _open('/help')),
             const SizedBox(width: 12),
             small(t.callHelp, '', KmIcon.phone,
                 bg: KmColors.black, fg: Colors.white,

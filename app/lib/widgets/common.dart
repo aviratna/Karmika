@@ -236,11 +236,23 @@ class KmBox extends StatelessWidget {
     this.borderWidth = 2,
     this.radius = 20,
     this.height,
+    this.minHeight,
     this.padding = EdgeInsets.zero,
     this.semanticLabel,
+    this.button = false,
+    this.selected,
   });
 
+  /// A button even while [onTap] is null: read out as a disabled button.
+  final bool button;
+
+  /// For choice tiles: read out as selected / not selected.
+  final bool? selected;
+
   final Widget child;
+
+  /// Grows past this height when the content needs it.
+  final double? minHeight;
   final VoidCallback? onTap;
   final Color color;
   final Color? borderColor;
@@ -268,8 +280,19 @@ class KmBox extends StatelessWidget {
       ),
     );
     if (height != null) box = SizedBox(height: height, child: box);
-    if (onTap != null) {
-      box = Semantics(button: true, label: semanticLabel, child: box);
+    if (minHeight != null) box = ConstrainedBox(constraints: BoxConstraints(minHeight: minHeight!), child: box);
+    final isButton = button || onTap != null;
+    if (isButton || semanticLabel != null || selected != null) {
+      // With a label, the label is what is read: the words inside are not
+      // read a second time (number keys were read twice).
+      box = Semantics(
+        button: isButton,
+        enabled: isButton ? onTap != null : null,
+        selected: selected,
+        label: semanticLabel,
+        excludeSemantics: semanticLabel != null,
+        child: box,
+      );
     }
     return box;
   }
@@ -290,11 +313,15 @@ class BigButton extends StatelessWidget {
     this.fontSize = 30,
     this.subColor,
     this.subInline = false,
+    this.busy = false,
   });
 
   final String label;
   final String sub;
   final KmIcon? icon;
+
+  /// Shows a spinner in place of the icon (and the button cannot be pressed).
+  final bool busy;
   final VoidCallback? onTap;
   final Color color;
   final Color textColor;
@@ -329,12 +356,19 @@ class BigButton extends StatelessWidget {
       borderColor: enabled ? borderColor : null,
       borderWidth: 3,
       onTap: onTap,
+      button: true,
       semanticLabel: label,
       padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          if (icon != null) ...[
+          if (busy) ...[
+            SizedBox(
+                width: fontSize,
+                height: fontSize,
+                child: CircularProgressIndicator(strokeWidth: 3, color: fg)),
+            const SizedBox(width: 12),
+          ] else if (icon != null) ...[
             Ico(icon!, size: fontSize * 1.05, color: fg),
             const SizedBox(width: 12),
           ],
@@ -364,10 +398,12 @@ class SuccessBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       liveRegion: true,
+      // height is the smallest height: long Marathi text on a narrow phone
+      // may need a third line, so the banner grows instead of cutting it.
       child: KmBox(
         color: KmColors.greenLight,
         borderColor: KmColors.green,
-        height: height,
+        minHeight: height,
         onTap: onTap,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: Row(
@@ -404,13 +440,30 @@ class StepLabel extends StatelessWidget {
   }
 }
 
+/// A short message shown at the top of the screen, so it never covers the
+/// big buttons at the bottom (Send, Check in...).
+SnackBar topSnack(BuildContext context,
+    {required Widget content, Color backgroundColor = KmColors.black, Duration duration = const Duration(seconds: 4)}) {
+  final h = MediaQuery.sizeOf(context).height;
+  final top = MediaQuery.paddingOf(context).top;
+  return SnackBar(
+    content: content,
+    backgroundColor: backgroundColor,
+    duration: duration,
+    behavior: SnackBarBehavior.floating,
+    dismissDirection: DismissDirection.up,
+    // Floating snack bars sit above their bottom margin: a margin of almost
+    // the whole screen puts it just below the status bar.
+    margin: EdgeInsets.fromLTRB(12, 0, 12, (h - top - 150).clamp(0, h)),
+  );
+}
+
 /// Short message for buttons whose screens come in a later phase.
 void showComingSoon(BuildContext context) {
   final t = L.of(context);
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(
-      backgroundColor: KmColors.black,
+    ..showSnackBar(topSnack(context,
       content: TwoLine(t.comingSoon, t.comingSoonSub,
           style: km(18, weight: w8, color: Colors.white),
           subStyle: km(14, color: Colors.white70)),

@@ -88,20 +88,16 @@ class LHi extends L {
   String get imDriverSub => 'I\'m a driver';
 
   @override
-  String get speakInstead => 'बोलकर बताएँ';
+  String get speakInstead => 'शिकायत बताएँ';
 
   @override
-  String get speakInsteadSub => 'Speak instead';
+  String get speakInsteadSub => 'Complaint: speak or write';
 
   @override
   String get callHelp => 'मदद कॉल';
 
   @override
   String get callHelpSub => 'Call for help';
-
-  @override
-  String get speakHome =>
-      'नमस्ते. काम चाहिए तो हरा बटन दबाएँ. मज़दूर चाहिए तो नारंगी बटन दबाएँ. मदद के लिए काला बटन दबाएँ.';
 
   @override
   String get workTypeTitle => 'कौन सा काम?';
@@ -116,10 +112,10 @@ class LHi extends L {
   String get verifyBannerSub => 'Get verified to see shop & permanent jobs';
 
   @override
-  String get workTypeSave => 'मुझे सूचना भेजें';
+  String get workTypeSave => 'मेरे काम सेव करें';
 
   @override
-  String get workTypeSaveSub => 'Send me alerts';
+  String get workTypeSaveSub => 'Save my work types';
 
   @override
   String workTypeChosen(String count) {
@@ -127,10 +123,12 @@ class LHi extends L {
   }
 
   @override
-  String get workTypeSaved => 'हो गया! पास में काम आते ही बताएँगे';
+  String get workTypeSaved =>
+      'सेव हो गया. पास का काम देखने के लिए \"मुझे काम चाहिए\" खोलें.';
 
   @override
-  String get workTypeSavedSub => 'Done! We will send you nearby work';
+  String get workTypeSavedSub =>
+      'Saved. Open \"I need work\" to see work near you.';
 
   @override
   String get speakWorkType =>
@@ -208,10 +206,10 @@ class LHi extends L {
   String get declineSub => 'Not interested';
 
   @override
-  String get acceptedTitle => 'किसान को बता दिया!';
+  String get acceptedTitle => 'सेव हो गया. किसान को ऐप में दिखेगा.';
 
   @override
-  String get acceptedSub => 'Farmer has been told you will come';
+  String get acceptedSub => 'Saved. The farmer will see it in the app.';
 
   @override
   String get checkInLink => 'खेत पहुँचकर हाज़िरी लगाएँ →';
@@ -268,7 +266,7 @@ class LHi extends L {
   String get send => 'भेजें';
 
   @override
-  String get sentTitle => 'पास के मज़दूरों को बता दिया';
+  String get sentTitle => 'सेव हो गया. पास के मज़दूरों को ऐप में दिखेगा.';
 
   @override
   String get sentSub => 'Sent · tap to see who accepted';
@@ -362,7 +360,7 @@ class LHi extends L {
 
   @override
   String get noOneYet =>
-      'अभी किसी ने स्वीकार नहीं किया. पास के मज़दूरों को बता रहे हैं.';
+      'अभी किसी ने स्वीकार नहीं किया. पास के मज़दूरों को आपका काम ऐप में दिखता है.';
 
   @override
   String newAccept(String name) {
@@ -481,22 +479,25 @@ class LHi extends L {
   }
 
   @override
-  String get ruleFarmer => 'रद्द करने पर सभी मज़दूरों को तुरंत बताया जाएगा.';
+  String get ruleFarmer =>
+      'रद्द करने पर, स्वीकार करने वाले मज़दूरों को ऐप में दिखेगा.';
 
   @override
-  String get ruleFarmerSub => 'All accepted workers get an alert right away.';
+  String get ruleFarmerSub =>
+      'If you cancel, the workers who accepted will see it in the app.';
 
   @override
   String get cancelBtn => 'रद्द करें';
 
   @override
-  String get cancelledToldFarmer => 'रद्द हुआ — किसान को बता दिया';
+  String get cancelledToldFarmer => 'रद्द हुआ. किसान को ऐप में दिखेगा.';
 
   @override
-  String get cancelledToldWorkers => 'रद्द हुआ — मज़दूरों को बता दिया';
+  String get cancelledToldWorkers => 'रद्द हुआ. मज़दूरों को ऐप में दिखेगा.';
 
   @override
-  String get cancelledSub => 'Cancelled · the other side has been told';
+  String get cancelledSub =>
+      'Cancelled. The other side will see it in the app.';
 
   @override
   String strikeAdded(String n) {
@@ -510,7 +511,7 @@ class LHi extends L {
 
   @override
   String get speakCancel =>
-      'काम रद्द करें. एक कारण चुनें, फिर लाल रद्द करें बटन दबाएँ. दूसरी तरफ़ तुरंत बताया जाएगा.';
+      'काम रद्द करें. एक कारण चुनें, फिर लाल रद्द करें बटन दबाएँ. दूसरी तरफ़ को ऐप में दिखेगा.';
 
   @override
   String get noShowWarnTitle => 'ध्यान दें!';
@@ -1073,10 +1074,10 @@ class LHi extends L {
       'We compare the saved GPS times and code check-in, then decide fairly.';
 
   @override
-  String get receiptSent => 'रसीद SMS से भेजी';
+  String get receiptSent => 'रसीद सेव हो गई. वह ऐप में है.';
 
   @override
-  String get receiptSentSub => 'Receipt sent to both phones';
+  String get receiptSentSub => 'Receipt saved. It is in the app.';
 
   @override
   String smsText(
@@ -1306,10 +1307,11 @@ class LHi extends L {
   String get errLimitsSub => 'Please check the numbers';
 
   @override
-  String get errTimePassed => 'यह समय निकल गया. दूसरा दिन चुनें.';
+  String get errTimePassed => 'यह समय निकल गया. बाद का समय या दूसरा दिन चुनें.';
 
   @override
-  String get errTimePassedSub => 'That time has passed. Choose another day.';
+  String get errTimePassedSub =>
+      'That time has passed. Choose a later time or another day.';
 
   @override
   String errTooEarlyStart(String h) {
@@ -1388,7 +1390,7 @@ class LHi extends L {
   String get noJobsNear => 'आस-पास अभी नया काम नहीं है';
 
   @override
-  String get noJobsNearSub => 'We will tell you when work comes';
+  String get noJobsNearSub => 'Look again later';
 
   @override
   String rateLowered(String rate) {
@@ -1590,4 +1592,245 @@ class LHi extends L {
   @override
   String get finishSavedSub =>
       'Work finished. Receipts go out when the signal comes.';
+
+  @override
+  String get errSmsNotReady => 'इस नंबर के लिए SMS कोड अभी चालू नहीं हुए हैं.';
+
+  @override
+  String get errSmsNotReadySub =>
+      'SMS codes are not switched on for this number yet.';
+
+  @override
+  String get errTooManyCodes =>
+      'बहुत बार कोड माँगा. कुछ मिनट रुककर फिर कोशिश करें.';
+
+  @override
+  String get errTooManyCodesSub =>
+      'Too many codes asked for. Wait a few minutes.';
+
+  @override
+  String get homeMyWork => 'मेरे काम';
+
+  @override
+  String get homeMyWorkSub => 'My work';
+
+  @override
+  String get homeMyPosts => 'मेरे दिए काम';
+
+  @override
+  String get homeMyPostsSub => 'Work I gave';
+
+  @override
+  String get myWorkSub => 'My work';
+
+  @override
+  String get myPostsSub => 'Work I gave';
+
+  @override
+  String get speakMyWork =>
+      'मेरे काम. ऊपर पास के नए काम देखें. नीचे आपके स्वीकार किए काम हैं. हाज़िरी या रद्द करने के लिए काम पर दबाएँ.';
+
+  @override
+  String get speakMyPosts =>
+      'मेरे दिए काम. हर काम पर कितने मज़दूर आ रहे हैं, दिखता है. कौन आ रहा है, काम शुरू करने या हाज़िरी के लिए काम पर दबाएँ.';
+
+  @override
+  String get seeNewWork => 'पास के नए काम देखें';
+
+  @override
+  String get seeNewWorkSub => 'See new work near you';
+
+  @override
+  String get acceptedHeading => 'आपके स्वीकार किए काम';
+
+  @override
+  String get acceptedHeadingSub => 'Work you accepted';
+
+  @override
+  String get noAccepted => 'आपने अभी कोई काम स्वीकार नहीं किया.';
+
+  @override
+  String get noAcceptedSub => 'No work accepted yet.';
+
+  @override
+  String get noPosted => 'आपने अभी मज़दूर नहीं बुलाए.';
+
+  @override
+  String get noPostedSub => 'You have not asked for workers yet.';
+
+  @override
+  String get askWorkers => 'मज़दूर बुलाएँ';
+
+  @override
+  String get stOpen => 'मज़दूरों का इंतज़ार';
+
+  @override
+  String get stFilled => 'सभी मज़दूर मिल गए';
+
+  @override
+  String get stStarted => 'काम चल रहा है';
+
+  @override
+  String get stFinished => 'काम ख़त्म';
+
+  @override
+  String get stCancelled => 'रद्द हुआ';
+
+  @override
+  String get stCheckedIn => 'आपकी हाज़िरी हो गई';
+
+  @override
+  String get stComing => 'आप जाने वाले हैं';
+
+  @override
+  String get seeReceipt => 'रसीद देखें';
+
+  @override
+  String get callFarmer => 'किसान को फ़ोन करें';
+
+  @override
+  String get nextWork => 'आपका अगला काम';
+
+  @override
+  String get nextWorkSub => 'Your next work';
+
+  @override
+  String get confirmPay => 'मज़दूरी जाँचें';
+
+  @override
+  String comingOf(String done, String need) {
+    return '$need में से $done आ रहे हैं';
+  }
+
+  @override
+  String placesLeft(String count) {
+    return '$count जगह बाकी';
+  }
+
+  @override
+  String get nextJob => 'अगला काम';
+
+  @override
+  String get nextJobSub => 'Next work';
+
+  @override
+  String jobNumberOf(String n, String total) {
+    return 'काम $n / $total';
+  }
+
+  @override
+  String get showAllWork => 'सभी काम दिखाएँ';
+
+  @override
+  String get showAllWorkSub => 'Show all work';
+
+  @override
+  String get findingLocation => 'आपकी जगह ढूँढ रहे हैं…';
+
+  @override
+  String get findingLocationSub => 'Finding your location…';
+
+  @override
+  String get findingLocationHelp =>
+      'खुली जगह में खड़े रहें. १० सेकंड लग सकते हैं.';
+
+  @override
+  String get findingLocationHelpSub =>
+      'Stand in the open. This takes up to 10 seconds.';
+
+  @override
+  String get sending => 'भेज रहे हैं…';
+
+  @override
+  String get stepStartTime => 'कितने बजे?';
+
+  @override
+  String get stepStartTimeSub => 'Start time';
+
+  @override
+  String get complaintHint => 'क्या हुआ लिखें या बोलें (चाहें तो)';
+
+  @override
+  String aboutJob(String work, String when) {
+    return 'इसके बारे में: $work, $when';
+  }
+
+  @override
+  String get aboutJobSub => 'This is about my work';
+
+  @override
+  String get ratingNew => 'नया';
+
+  @override
+  String get logoutConfirm => 'लॉग आउट करें?';
+
+  @override
+  String get logoutConfirmSub => 'Log out?';
+
+  @override
+  String get logoutConfirmBody => 'फिर से लॉग इन करने के लिए SMS कोड लगेगा.';
+
+  @override
+  String get logoutYes => 'लॉग आउट';
+
+  @override
+  String get roleWorker => 'मज़दूर';
+
+  @override
+  String get roleEmployer => 'मालिक';
+
+  @override
+  String get roleContractor => 'ठेकेदार';
+
+  @override
+  String get groupWork => 'ग्रुप के लिए काम';
+
+  @override
+  String get groupWorkSub => 'Work for my group';
+
+  @override
+  String get groupMyWork => 'ग्रुप का काम';
+
+  @override
+  String get groupMyWorkSub => 'My group\'s work';
+
+  @override
+  String get speakHomeContractor =>
+      'आप मज़दूरों का ग्रुप लेकर आते हैं. ग्रुप के लिए काम देखने के लिए हरा बटन दबाएँ. कितने लोग लाएँगे वह बताएँ.';
+
+  @override
+  String get howManyBring => 'कितने लोग लाएँगे?';
+
+  @override
+  String get howManyBringSub => 'How many people will you bring?';
+
+  @override
+  String get howManyCame => 'कितने लोग आए?';
+
+  @override
+  String get howManyCameSub => 'How many people came?';
+
+  @override
+  String get okWord => 'ठीक है';
+
+  @override
+  String groupOf(String n) {
+    return '$n लोगों का ग्रुप';
+  }
+
+  @override
+  String peopleCame(String came, String n) {
+    return '$n में से $came आए';
+  }
+
+  @override
+  String get speakHomeTabs => 'ऊपर चुनें: मज़दूर, मालिक या ठेकेदार.';
+
+  @override
+  String get speakHomeWorker =>
+      'काम ढूँढने के लिए हरा बटन दबाएँ. उसके नीचे आपके लिए हुए काम दिखते हैं. शिकायत के लिए माइक वाला बटन दबाएँ. मदद के लिए काला बटन दबाएँ.';
+
+  @override
+  String get speakHomeEmployer =>
+      'मज़दूर चाहिए तो नारंगी बटन दबाएँ. उसके नीचे आपके दिए हुए काम दिखते हैं. शिकायत के लिए माइक वाला बटन दबाएँ. मदद के लिए काला बटन दबाएँ.';
 }

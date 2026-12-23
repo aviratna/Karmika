@@ -10,6 +10,9 @@ import 'location.dart';
 import 'voice.dart';
 
 /// App-wide state: chosen language, rule settings and the list of work types.
+/// The home screen's tabs.
+enum HomeRole { worker, employer, contractor }
+
 class AppState extends ChangeNotifier {
   AppState(this.repo, {Locator? locator, Voice? voice})
       : locator = locator ?? DemoLocator(),
@@ -75,6 +78,45 @@ class AppState extends ChangeNotifier {
   bool voiceAgreed = false;
   static const _voiceKey = 'voice_agreed';
 
+  /// Set once the worker has seen the work-type step (picked or skipped).
+  static const _workTypesAskedKey = 'work_types_asked';
+  static const _homeRoleKey = 'home_role';
+
+  /// Which tab home shows: worker, employer or contractor (मुकादम, who
+  /// brings a group of workers). Remembered on the phone.
+  HomeRole get homeRole => _homeRole ??=
+      HomeRole.values.firstWhere((r) => r.name == _prefs?.getString(_homeRoleKey), orElse: () => HomeRole.worker);
+  HomeRole? _homeRole;
+
+  Future<void> setHomeRole(HomeRole role) async {
+    _homeRole = role;
+    notifyListeners();
+    await _prefs?.setString(_homeRoleKey, role.name);
+  }
+
+
+  /// "I need work" asks for work types the first time only.
+  bool get workTypesAsked => alertWorkTypes.isNotEmpty || (_prefs?.getBool(_workTypesAskedKey) ?? false);
+
+  Future<void> markWorkTypesAsked() async {
+    await _prefs?.setBool(_workTypesAskedKey, true);
+    notifyListeners();
+  }
+
+  /// The kind of work this farmer asked for last time (post screen).
+  static const _lastWorkKey = 'last_work_type';
+
+  String? get lastWorkType => _prefs?.getString(_lastWorkKey);
+
+  Future<void> rememberLastWorkType(String id) async {
+    if (id == WorkType.otherId) return; // "Other work" is never pre-selected
+    await _prefs?.setString(_lastWorkKey, id);
+  }
+
+  /// The work type the post screen starts with: the farmer's last one,
+  /// else the first farm work. Never "Other work".
+  String defaultPostWorkType() => pickDefaultWorkType(workTypes, lastWorkType);
+
   Future<void> agreeToVoice() async {
     voiceAgreed = true;
     await _prefs?.setBool(_voiceKey, true);
@@ -106,7 +148,8 @@ class AppState extends ChangeNotifier {
     voiceAgreed = _prefs?.getBool(_voiceKey) ?? false;
     settings = await repo.loadSettings();
     workTypes = await repo.loadWorkTypes();
-    villages = await repo.loadVillages();
+    // Keep names already looked up (a profile loaded before this).
+    rememberVillages(await repo.loadVillages());
     try {
       profile = await repo.myProfile();
       if (profile != null) await _loadAlertTypes();
@@ -151,18 +194,33 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Logs out. Phones are often shared in a family, so everything about
+  /// this person kept on the phone goes too (work types, last work asked
+  /// for, voice consent, cached profile and jobs); the next person starts
+  /// clean. Only the language stays.
   Future<void> logout() async {
-    await repo.logout();
-    profile = null;
-    notifyListeners();
+    try {
+      await repo.logout();
+    } finally {
+      await _forgetPerson();
+    }
   }
 
   /// Deletes the account on the server and everything kept on this phone.
   Future<void> deleteAccount() async {
     await repo.deleteAccount();
+    await _forgetPerson();
+  }
+
+  Future<void> _forgetPerson() async {
     profile = null;
     alertWorkTypes = {};
-    await _prefs?.remove(_alertTypesKey);
+    voiceAgreed = false;
+    _homeRole = null;
+    repo.focusJobId = null;
+    for (final k in [_alertTypesKey, _workTypesAskedKey, _lastWorkKey, _voiceKey, _homeRoleKey]) {
+      await _prefs?.remove(k);
+    }
     notifyListeners();
   }
 
@@ -173,7 +231,7 @@ class AppState extends ChangeNotifier {
     for (final v in villages) {
       if (v.id == id) return v.name(lang);
     }
-    return id;
+    return ''; // never show the id; the name comes once it is looked up
   }
 
   Future<void> setLanguage(String code) async {
@@ -185,6 +243,7 @@ class AppState extends ChangeNotifier {
 
   Future<void> setAlertWorkTypes(Set<String> ids) async {
     alertWorkTypes = {...ids};
+    await _prefs?.setBool(_workTypesAskedKey, true);
     await _prefs?.setStringList(_alertTypesKey, alertWorkTypes.toList());
     await repo.saveAlertWorkTypes(alertWorkTypes);
     notifyListeners();
@@ -212,4 +271,19 @@ class AppState extends ChangeNotifier {
     }
     return null;
   }
+}
+
+/// See [AppState.defaultPostWorkType].
+String pickDefaultWorkType(List<WorkType> types, String? last) {
+  bool usable(WorkType w) => !w.isOther && w.category == 'daily';
+  for (final w in types) {
+    if (w.id == last && usable(w)) return w.id;
+  }
+  for (final w in types) {
+    if (usable(w) && w.group == 'farm') return w.id;
+  }
+  for (final w in types) {
+    if (usable(w)) return w.id;
+  }
+  return types.isEmpty ? WorkType.otherId : types.first.id;
 }

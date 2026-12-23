@@ -1,3 +1,30 @@
 [
-  {"id": "demo-job-1", "work_type_id": "cotton", "workers_needed": 5, "day_offset": 1, "start_time": "08:00", "rate": 400, "village": "[गावाचे नाव]", "distance_km": 3, "farmer_name": "[नाव]", "farmer_rating": 4.5, "farmer_phone": "+910000000000"}
+  {
+    "id": "demo-job-1",
+    "work_type_id": "cotton",
+    "workers_needed": 5,
+    "day_offset": 1,
+    "start_time": "08:00",
+    "rate": 400,
+    "village": "[गावाचे नाव]",
+    "distance_km": 3,
+    "farmer_name": "[नाव]",
+    "farmer_rating": 4.5,
+    "farmer_phone": "+910000000000",
+    "workers_taken": 2
+  },
+  {
+    "id": "demo-job-2",
+    "work_type_id": "spray",
+    "workers_needed": 2,
+    "workers_taken": 0,
+    "day_offset": 2,
+    "start_time": "07:00",
+    "rate": 450,
+    "village": "[गावाचे नाव]",
+    "distance_km": 5,
+    "farmer_name": "[नाव]",
+    "farmer_rating": 4.0,
+    "farmer_phone": "+910000000000"
+  }
 ]

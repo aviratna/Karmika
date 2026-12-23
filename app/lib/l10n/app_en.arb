@@ -29,16 +29,15 @@
   "bookVehicleSub": "",
   "imDriver": "I'm a driver",
   "imDriverSub": "",
-  "speakInstead": "Speak",
-  "speakInsteadSub": "Speak instead",
+  "speakInstead": "Complaint",
+  "speakInsteadSub": "Speak or write",
   "callHelp": "Call help",
   "callHelpSub": "Call for help",
-  "speakHome": "Hello. If you need work, press the green button. If you need workers, press the orange button. To call for help, press the black button.",
   "workTypeTitle": "Which work?",
   "workTypeSub": "Tap a picture",
   "verifyBanner": "Want a permanent job? Get verified",
   "verifyBannerSub": "To see shop & permanent jobs",
-  "workTypeSave": "Send me alerts",
+  "workTypeSave": "Save my work types",
   "workTypeSaveSub": "",
   "workTypeChosen": "{count} chosen",
   "@workTypeChosen": {
@@ -48,7 +47,7 @@
       }
     }
   },
-  "workTypeSaved": "Done! We will send you nearby work",
+  "workTypeSaved": "Saved. Open \"I need work\" to see work near you.",
   "workTypeSavedSub": "",
   "speakWorkType": "Which work can you do? Tap all the pictures that fit, then press the green button.",
   "jobAlertTitle": "New work!",
@@ -128,7 +127,7 @@
   "callSub": "Call farmer",
   "decline": "No",
   "declineSub": "Not interested",
-  "acceptedTitle": "Farmer has been told!",
+  "acceptedTitle": "Saved. The farmer will see it in the app.",
   "acceptedSub": "",
   "checkInLink": "Check in when you reach the farm →",
   "speakJobAlert": "New work. {work}. {count} workers needed. {rate} rupees per day. {when}. {place}, {km} kilometres away. To accept, press I will come.",
@@ -167,7 +166,7 @@
   "fewer": "Fewer",
   "more": "More",
   "send": "Send",
-  "sentTitle": "Nearby workers told",
+  "sentTitle": "Saved. Nearby workers will see it in the app.",
   "sentSub": "Tap to see who accepted",
   "speakPostNeed": "Ask for workers. First pick the work. Then how many workers, which day, and pay per day. Then press Send.",
   "previewTitle": "Screen preview",
@@ -248,7 +247,7 @@
   },
   "asked": "asked",
   "noBids": "No bids waiting",
-  "noOneYet": "No one has accepted yet. We are telling nearby workers.",
+  "noOneYet": "No one has accepted yet. Nearby workers see your work in the app.",
   "newAccept": "{name} accepted the work",
   "@newAccept": {
     "placeholders": {
@@ -341,11 +340,11 @@
       }
     }
   },
-  "ruleFarmer": "All accepted workers get an alert right away.",
+  "ruleFarmer": "If you cancel, the workers who accepted will see it in the app.",
   "ruleFarmerSub": "",
   "cancelBtn": "Cancel",
-  "cancelledToldFarmer": "Cancelled — farmer has been told",
-  "cancelledToldWorkers": "Cancelled — workers have been told",
+  "cancelledToldFarmer": "Cancelled. The farmer will see it in the app.",
+  "cancelledToldWorkers": "Cancelled. The workers will see it in the app.",
   "cancelledSub": "",
   "strikeAdded": "{n} strike added",
   "@strikeAdded": {
@@ -366,7 +365,7 @@
       }
     }
   },
-  "speakCancel": "Cancel work. Pick a reason, then press the red Cancel button. The other side is told at once.",
+  "speakCancel": "Cancel work. Pick a reason, then press the red Cancel button. The other side will see it in the app.",
   "noShowWarnTitle": "Warning!",
   "noShowWarnSub": "You missed work",
   "noShowBlockedTitle": "Account blocked for {days} days",
@@ -841,8 +840,8 @@
   "sendComplaint": "Send complaint",
   "disputeFiled": "Complaint filed · team will call both",
   "disputeFiledSub": "We compare the saved GPS times and code check-in, then decide fairly.",
-  "receiptSent": "Receipt sent by SMS",
-  "receiptSentSub": "To both phones",
+  "receiptSent": "Receipt saved. It is in the app.",
+  "receiptSentSub": "",
   "smsText": "Kaam Mitra receipt: {work}, {place}. {start} to {end}. Wage {amount}. Receipt no. {no}",
   "@smsText": {
     "placeholders": {
@@ -956,7 +955,7 @@
   "errJobClosedSub": "",
   "errLimits": "Please check the numbers",
   "errLimitsSub": "",
-  "errTimePassed": "That time has passed. Choose another day.",
+  "errTimePassed": "That time has passed. Choose a later time or another day.",
   "errTimePassedSub": "",
   "errTooEarlyStart": "Too early. You can start {h} hours before the work time.",
   "@errTooEarlyStart": {
@@ -1008,7 +1007,7 @@
   "noWorkWorker": "You have no accepted work right now",
   "noWorkWorkerSub": "Work alerts will come on your phone",
   "noJobsNear": "No new work near you right now",
-  "noJobsNearSub": "We will tell you when work comes",
+  "noJobsNearSub": "Look again later",
   "rateLowered": "The farmer lowered the rate to {rate}. Will you still come?",
   "@rateLowered": {
     "placeholders": {
@@ -1104,5 +1103,132 @@
   "checkInSaved": "Check-in saved on the phone",
   "checkInSavedSub": "",
   "finishSaved": "Work finished. Receipts go to the workers when the signal comes.",
-  "finishSavedSub": ""
+  "finishSavedSub": "",
+  "errSmsNotReady": "SMS codes are not switched on for this number yet.",
+  "errSmsNotReadySub": "",
+  "errTooManyCodes": "Too many codes asked for. Wait a few minutes and try again.",
+  "errTooManyCodesSub": "",
+  "homeMyWork": "My work",
+  "homeMyWorkSub": "",
+  "homeMyPosts": "Work I gave",
+  "homeMyPostsSub": "",
+  "myWorkSub": "Work you accepted, and new work near you",
+  "myPostsSub": "Work you asked workers for",
+  "speakMyWork": "My work. At the top, see new work near you. Below is the work you accepted. Tap a job to check in or cancel.",
+  "speakMyPosts": "Work I gave. Each job shows how many workers are coming. Tap a job to see who is coming, start work or take attendance.",
+  "seeNewWork": "See new work near you",
+  "seeNewWorkSub": "",
+  "acceptedHeading": "Work you accepted",
+  "acceptedHeadingSub": "",
+  "noAccepted": "You have not accepted any work yet.",
+  "noAcceptedSub": "",
+  "noPosted": "You have not asked for workers yet.",
+  "noPostedSub": "",
+  "askWorkers": "Ask for workers",
+  "stOpen": "Waiting for workers",
+  "stFilled": "All workers found",
+  "stStarted": "Work going on",
+  "stFinished": "Finished",
+  "stCancelled": "Cancelled",
+  "stCheckedIn": "You checked in",
+  "stComing": "You are going",
+  "seeReceipt": "See receipt",
+  "callFarmer": "Call farmer",
+  "nextWork": "Your next work",
+  "nextWorkSub": "",
+  "confirmPay": "Confirm pay",
+  "comingOf": "{done} of {need} coming",
+  "@comingOf": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "need": {
+        "type": "String"
+      }
+    }
+  },
+  "placesLeft": "{count} places left",
+  "@placesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "nextJob": "Next work",
+  "nextJobSub": "",
+  "jobNumberOf": "Work {n} of {total}",
+  "@jobNumberOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "showAllWork": "Show all work",
+  "showAllWorkSub": "",
+  "findingLocation": "Finding your location…",
+  "findingLocationSub": "",
+  "findingLocationHelp": "Stand in the open, away from walls. This takes up to 10 seconds.",
+  "findingLocationHelpSub": "",
+  "sending": "Sending…",
+  "stepStartTime": "Start time",
+  "stepStartTimeSub": "",
+  "complaintHint": "Write or speak what happened (optional)",
+  "aboutJob": "About: {work}, {when}",
+  "@aboutJob": {
+    "placeholders": {
+      "work": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutJobSub": "",
+  "ratingNew": "New",
+  "logoutConfirm": "Log out?",
+  "logoutConfirmSub": "",
+  "logoutConfirmBody": "You will need the SMS code to log in again.",
+  "logoutYes": "Log out",
+  "roleWorker": "Worker",
+  "roleEmployer": "Employer",
+  "roleContractor": "Contractor",
+  "groupWork": "Work for my group",
+  "groupWorkSub": "",
+  "groupMyWork": "My group's work",
+  "groupMyWorkSub": "",
+  "speakHomeContractor": "You bring a group of workers. Press the green button to find work for your group. You say how many people you will bring.",
+  "howManyBring": "How many people will you bring?",
+  "howManyBringSub": "",
+  "howManyCame": "How many people came?",
+  "howManyCameSub": "",
+  "okWord": "OK",
+  "groupOf": "Group of {n}",
+  "@groupOf": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "peopleCame": "{came} of {n} came",
+  "@peopleCame": {
+    "placeholders": {
+      "came": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "speakHomeTabs": "At the top, choose: Worker, Employer or Contractor.",
+  "speakHomeWorker": "Press the green button to find work. Below it, see the work you took. For a complaint, press the microphone button. To call for help, press the black button.",
+  "speakHomeEmployer": "Press the orange button to ask for workers. Below it, see the work you gave. For a complaint, press the microphone button. To call for help, press the black button."
 }

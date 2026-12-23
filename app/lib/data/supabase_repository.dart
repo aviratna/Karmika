@@ -1,5 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 
+import '../core/india_time.dart';
 import '../core/location.dart';
 import 'errors.dart';
 import 'models.dart';
@@ -74,7 +76,8 @@ class SupabaseRepository implements Repository {
 
   static bool _offline(KmError e) => e.problem == KmProblem.network;
 
-  static DateTime? _time(dynamic v) => v == null ? null : DateTime.parse(v as String).toLocal();
+  /// Server times are shown in India time, whatever the phone's zone.
+  static DateTime? _time(dynamic v) => v == null ? null : toIndia(DateTime.parse(v as String));
   static double _num(dynamic v, [double fallback = 0]) => v == null ? fallback : (v as num).toDouble();
 
   // ---- setup lists ----
@@ -98,7 +101,7 @@ class SupabaseRepository implements Repository {
   Future<List<WorkType>> loadWorkTypes() async {
     List rows;
     try {
-      rows = await _run(() => _db.from('work_types').select().order('sort'));
+      rows = await _run(() => _db.from('work_types').select().order('sort', ascending: true));
       await _store.write('work_types', rows);
     } on KmError catch (e) {
       rows = (_offline(e) ? _store.read('work_types') as List? : null) ?? (throw e);
@@ -134,22 +137,47 @@ class SupabaseRepository implements Repository {
     if (vs.isNotEmpty) onVillagesSeen?.call(vs);
   }
 
+  @visibleForTesting
+  Future<void> lookUpVillagesForTest(Iterable<String?> ids) => _lookUpVillages(ids);
+
   /// Looks up the names of villages not seen yet.
   Future<void> _lookUpVillages(Iterable<String?> ids) async {
     final missing = ids.whereType<String>().where((id) => !_knownVillages.contains(id)).toSet().toList();
     if (missing.isEmpty) return;
+    // Names found before are kept on the phone (cleared at log-out), so the
+    // profile and jobs show the village name even without internet.
+    final kept = ((_store.read('villages') as Map?) ?? const {}).cast<String, dynamic>();
     try {
       final rows = await _db.from('villages').select(_villageCols).inFilter('id', missing);
+      await _store.write('villages', {...kept, for (final r in rows) r['id'] as String: r});
       _seen(rows.map(_village).toList());
     } catch (_) {
-      // Names are a nicety; the screens still work without them.
+      // No internet: use the kept names; the screens work without them.
+      _seen([
+        for (final id in missing)
+          if (kept[id] is Map) _village((kept[id] as Map).cast<String, dynamic>())
+      ]);
     }
   }
 
   // ---- login and profile ----
 
   @override
-  Future<void> sendOtp(String phone) => _run(() => _db.auth.signInWithOtp(phone: phone));
+  Future<void> sendOtp(String phone) async {
+    try {
+      await _db.auth.signInWithOtp(phone: phone);
+    } on AuthException catch (e) {
+      // No answer from the server at all: no internet. A server answer
+      // (even an error such as 500) means the SMS itself could not go out.
+      if (e.statusCode == null && _looksOffline(e)) throw KmError(KmProblem.network, e.message);
+      final tooMany = e.statusCode == '429' || e.message.toLowerCase().contains('rate limit');
+      // Any other refusal here means the SMS could not go out: until real
+      // SMS is set up (step 8) only the test numbers in Supabase get in.
+      throw KmError(tooMany ? KmProblem.tooManyCodes : KmProblem.smsNotReady, e.message);
+    } catch (e) {
+      throw KmError(_looksOffline(e) ? KmProblem.network : KmProblem.smsNotReady, e.toString());
+    }
+  }
 
   @override
   Future<bool> verifyOtp(String phone, String code) async {
@@ -214,9 +242,13 @@ class SupabaseRepository implements Repository {
 
   @override
   Future<void> logout() async {
-    await _run(() => _db.auth.signOut());
-    await _store.clear();
-    onPendingChanged?.call();
+    try {
+      await _run(() => _db.auth.signOut());
+    } finally {
+      // Even with no signal: the next person on this phone sees nothing.
+      await _store.clear();
+      onPendingChanged?.call();
+    }
   }
 
   // ---- worker ----
@@ -242,6 +274,7 @@ class SupabaseRepository implements Repository {
         farmerPhone: '', // given only after accepting
         workTitle: r['work_title'] as String?,
         description: r['description'] as String?,
+        workersTaken: (r['workers_taken'] as num?)?.toInt() ?? 0,
       );
     }).toList();
   }
@@ -261,8 +294,8 @@ class SupabaseRepository implements Repository {
       _rpc('set_alert_work_types', {'p_ids': ids.toList()});
 
   @override
-  Future<String> acceptJob(String jobId) async {
-    final secret = (await _rpc('accept_job', {'p_job': jobId})) as String;
+  Future<String> acceptJob(String jobId, {int count = 1}) async {
+    final secret = (await _rpc('accept_job', {'p_job': jobId, 'p_count': count})) as String;
     await _store.write('secret.$jobId', secret);
     return secret;
   }
@@ -272,7 +305,7 @@ class SupabaseRepository implements Repository {
 
   @override
   Future<MyWork?> myWork() async {
-    final rows = await _rowsKept('my_work', 'worker_current_job');
+    final rows = await _rowsKept('my_work.${focusJobId ?? 'next'}', 'worker_current_job', {'p_job': focusJobId});
     if (rows.isEmpty) return null;
     final r = rows.first;
     final jobId = r['job_id'] as String;
@@ -301,6 +334,7 @@ class SupabaseRepository implements Repository {
       ratedFarmer: r['rated_farmer'] == true,
       workTitle: r['work_title'] as String?,
       description: r['description'] as String?,
+      groupSize: (r['group_size'] as num?)?.toInt() ?? 1,
     );
   }
 
@@ -339,7 +373,7 @@ class SupabaseRepository implements Repository {
   }
 
   @override
-  Future<CheckInResult> checkIn(String jobId, {required String code, required GpsReading reading}) async {
+  Future<CheckInResult> checkIn(String jobId, {required String code, required GpsReading reading, int? people}) async {
     final args = {
       'p_job': jobId,
       'p_code': code,
@@ -347,6 +381,7 @@ class SupabaseRepository implements Repository {
       'p_lng': reading.lng,
       'p_accuracy_m': reading.accuracyM,
       'p_mock': reading.mocked,
+      'p_people': ?people,
     };
     await _store.setRefusedCheckIn(jobId, null);
     final sent = await _sendOrKeep('check_in', jobId, args);
@@ -361,10 +396,9 @@ class SupabaseRepository implements Repository {
   Future<String> postJob(JobRequest request, {GpsReading? reading}) async {
     final s = await loadSettings();
     final placeId = (await _rpc('my_farm_place', {'p_lat': reading?.lat, 'p_lng': reading?.lng})) as String;
-    final hm = s.text('default_start_time').split(':');
-    final now = DateTime.now();
-    final day = DateTime(now.year, now.month, now.day).add(Duration(days: request.dayOffset));
-    final starts = DateTime(day.year, day.month, day.day, int.parse(hm[0]), int.parse(hm[1]));
+    final hm = (request.startTime ?? s.text('default_start_time')).split(':');
+    final day = indiaToday().add(Duration(days: request.dayOffset));
+    final starts = fromIndia(day.year, day.month, day.day, int.parse(hm[0]), int.parse(hm[1]));
     return (await _rpc('post_job', {
       'p_work_type_id': request.workTypeId,
       'p_workers_needed': request.workersNeeded,
@@ -378,7 +412,7 @@ class SupabaseRepository implements Repository {
 
   @override
   Future<PostedJob?> myCurrentJob() async {
-    final rows = await _rowsKept('my_job', 'farmer_current_job');
+    final rows = await _rowsKept('my_job.${focusJobId ?? 'next'}', 'farmer_current_job', {'p_job': focusJobId});
     if (rows.isEmpty) return null;
     final r = rows.first;
     final jobId = r['job_id'] as String;
@@ -450,6 +484,7 @@ class SupabaseRepository implements Repository {
             bidAmount: (r['bid_amount'] as num?)?.toInt(),
             rated: r['rated'] == true,
             hasReceipt: r['receipt_id'] != null,
+            groupSize: (r['group_size'] as num?)?.toInt() ?? 1,
           ))
       .toList();
 
@@ -476,6 +511,8 @@ class SupabaseRepository implements Repository {
                   ? AttendMethod.code
                   : AttendMethod.manual,
           time: absent ? null : at,
+          groupSize: (r['group_size'] as num?)?.toInt() ?? 1,
+          people: (r['people'] as num?)?.toInt() ?? 0,
         );
       })
       .toList();
@@ -490,6 +527,51 @@ class SupabaseRepository implements Repository {
 
   @override
   Future<void> finishWork(String jobId) => _sendOrKeep('finish_work', jobId, {'p_job': jobId});
+
+  // ---- "My work" lists ----
+
+  @override
+  String? focusJobId;
+
+  @override
+  Future<List<MyJobItem>> myAcceptedJobs() async {
+    final rows = await _rowsKept('accepted_list', 'worker_my_jobs');
+    await _lookUpVillages(rows.map((r) => r['village_id'] as String?));
+    return rows
+        .map((r) => MyJobItem(
+              jobId: r['job_id'] as String,
+              workTypeId: r['work_type_id'] as String,
+              workTitle: r['work_title'] as String?,
+              startsAt: _time(r['starts_at'])!,
+              rate: (r['rate'] as num).toInt(),
+              status: r['status'] as String,
+              villageId: r['village_id'] as String?,
+              farmerName: r['farmer_name'] as String? ?? '',
+              checkedIn: r['checked_in'] == true || _store.pendingFor('check_in', r['job_id'] as String) != null,
+              receiptAnswer: _answer(r['receipt_answer']),
+              groupSize: (r['group_size'] as num?)?.toInt() ?? 1,
+            ))
+        .toList();
+  }
+
+  @override
+  Future<List<MyJobItem>> myPostedJobs() async {
+    final rows = await _rowsKept('posted_list', 'farmer_my_jobs');
+    await _lookUpVillages(rows.map((r) => r['village_id'] as String?));
+    return rows
+        .map((r) => MyJobItem(
+              jobId: r['job_id'] as String,
+              workTypeId: r['work_type_id'] as String,
+              workTitle: r['work_title'] as String?,
+              startsAt: _time(r['starts_at'])!,
+              rate: (r['rate'] as num).toInt(),
+              status: r['status'] as String,
+              villageId: r['village_id'] as String?,
+              workersNeeded: (r['workers_needed'] as num).toInt(),
+              accepted: (r['accepted'] as num).toInt(),
+            ))
+        .toList();
+  }
 
   // ---- working without internet ----
 
@@ -633,6 +715,11 @@ class SupabaseRepository implements Repository {
   }
 
   @override
-  Future<void> sendComplaint(ComplaintCategory category, {String? jobId}) => _run(() =>
-      _db.from('complaints').insert({'user_id': _uid, 'job_id': jobId, 'category': category.name}));
+  Future<void> sendComplaint(ComplaintCategory category, {String? jobId, String? message}) => _run(() =>
+      _db.from('complaints').insert({
+        'user_id': _uid,
+        'job_id': jobId,
+        'category': category.name,
+        if ((message ?? '').trim().isNotEmpty) 'message': message!.trim(),
+      }));
 }

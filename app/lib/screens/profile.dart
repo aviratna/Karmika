@@ -198,11 +198,13 @@ class ProfileScreen extends StatelessWidget {
       VoidCallback onTap, {
       Color color = KmColors.text,
     }) => KmBox(
-      height: 68,
+      // Grows for long values (many work types, Help's sentence) on
+      // narrow phones instead of cutting them.
+      minHeight: 68,
       borderColor: KmColors.border,
       onTap: onTap,
-      semanticLabel: main,
-      padding: const EdgeInsets.symmetric(horizontal: 14),
+      semanticLabel: value.isEmpty ? main : '$main, $value',
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       child: Row(
         children: [
           Ico(
@@ -292,8 +294,13 @@ class ProfileScreen extends StatelessWidget {
           () => context.push('/eshram'),
         ),
         row(KmIcon.phone, t.helpTitle, t.helpSub, () => context.push('/help')),
-        row(KmIcon.back, t.logout, '', () async {
-          await st.logout();
+        row(KmIcon.logout, t.logout, '', () async {
+          if (!await _confirmLogout(context) || !context.mounted) return;
+          try {
+            await st.logout();
+          } catch (_) {
+            // No signal: this phone is cleared anyway; go to login.
+          }
           if (context.mounted) context.go('/login');
         }),
         row(
@@ -305,6 +312,31 @@ class ProfileScreen extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  Future<bool> _confirmLogout(BuildContext context) async {
+    final t = L.of(context);
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        backgroundColor: KmColors.page,
+        title: TwoLine(t.logoutConfirm, t.logoutConfirmSub,
+            style: km(22, weight: w8), subStyle: km(14, color: KmColors.textSecondary)),
+        content: Text(t.logoutConfirmBody, style: km(18)),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(c, false),
+            child: Text(t.goBack, style: km(18, weight: w8)),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: KmColors.green, minimumSize: const Size(120, 52)),
+            onPressed: () => Navigator.pop(c, true),
+            child: Text(t.logoutYes, style: km(18, weight: w8, color: Colors.white)),
+          ),
+        ],
+      ),
+    );
+    return yes == true;
   }
 
   Future<void> _confirmDelete(BuildContext context) async {
@@ -342,9 +374,7 @@ class ProfileScreen extends StatelessWidget {
     });
     if (ok != true || !context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(t.accountDeleted, style: km(17, color: Colors.white)),
-      ),
+      topSnack(context, content: Text(t.accountDeleted, style: km(17, color: Colors.white))),
     );
     context.go('/login');
   }
@@ -525,7 +555,7 @@ class _EShramScreenState extends State<EShramScreen> {
     if (ok != true || !mounted) return;
     if (!remove) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        topSnack(context,
           backgroundColor: KmColors.teal,
           content: Text(
             t.eshramSaved,

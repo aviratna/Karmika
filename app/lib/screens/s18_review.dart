@@ -111,6 +111,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
               _face = f;
               _tags.clear();
             }),
+            button: true,
+            selected: on,
             semanticLabel: label,
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
               Ico(icon, size: 48, color: on ? Colors.white : c),

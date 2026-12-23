@@ -89,20 +89,16 @@ class LEn extends L {
   String get imDriverSub => '';
 
   @override
-  String get speakInstead => 'Speak';
+  String get speakInstead => 'Complaint';
 
   @override
-  String get speakInsteadSub => 'Speak instead';
+  String get speakInsteadSub => 'Speak or write';
 
   @override
   String get callHelp => 'Call help';
 
   @override
   String get callHelpSub => 'Call for help';
-
-  @override
-  String get speakHome =>
-      'Hello. If you need work, press the green button. If you need workers, press the orange button. To call for help, press the black button.';
 
   @override
   String get workTypeTitle => 'Which work?';
@@ -117,7 +113,7 @@ class LEn extends L {
   String get verifyBannerSub => 'To see shop & permanent jobs';
 
   @override
-  String get workTypeSave => 'Send me alerts';
+  String get workTypeSave => 'Save my work types';
 
   @override
   String get workTypeSaveSub => '';
@@ -128,7 +124,8 @@ class LEn extends L {
   }
 
   @override
-  String get workTypeSaved => 'Done! We will send you nearby work';
+  String get workTypeSaved =>
+      'Saved. Open \"I need work\" to see work near you.';
 
   @override
   String get workTypeSavedSub => '';
@@ -209,7 +206,7 @@ class LEn extends L {
   String get declineSub => 'Not interested';
 
   @override
-  String get acceptedTitle => 'Farmer has been told!';
+  String get acceptedTitle => 'Saved. The farmer will see it in the app.';
 
   @override
   String get acceptedSub => '';
@@ -269,7 +266,7 @@ class LEn extends L {
   String get send => 'Send';
 
   @override
-  String get sentTitle => 'Nearby workers told';
+  String get sentTitle => 'Saved. Nearby workers will see it in the app.';
 
   @override
   String get sentSub => 'Tap to see who accepted';
@@ -363,7 +360,7 @@ class LEn extends L {
 
   @override
   String get noOneYet =>
-      'No one has accepted yet. We are telling nearby workers.';
+      'No one has accepted yet. Nearby workers see your work in the app.';
 
   @override
   String newAccept(String name) {
@@ -482,7 +479,8 @@ class LEn extends L {
   }
 
   @override
-  String get ruleFarmer => 'All accepted workers get an alert right away.';
+  String get ruleFarmer =>
+      'If you cancel, the workers who accepted will see it in the app.';
 
   @override
   String get ruleFarmerSub => '';
@@ -491,10 +489,12 @@ class LEn extends L {
   String get cancelBtn => 'Cancel';
 
   @override
-  String get cancelledToldFarmer => 'Cancelled — farmer has been told';
+  String get cancelledToldFarmer =>
+      'Cancelled. The farmer will see it in the app.';
 
   @override
-  String get cancelledToldWorkers => 'Cancelled — workers have been told';
+  String get cancelledToldWorkers =>
+      'Cancelled. The workers will see it in the app.';
 
   @override
   String get cancelledSub => '';
@@ -511,7 +511,7 @@ class LEn extends L {
 
   @override
   String get speakCancel =>
-      'Cancel work. Pick a reason, then press the red Cancel button. The other side is told at once.';
+      'Cancel work. Pick a reason, then press the red Cancel button. The other side will see it in the app.';
 
   @override
   String get noShowWarnTitle => 'Warning!';
@@ -1075,10 +1075,10 @@ class LEn extends L {
       'We compare the saved GPS times and code check-in, then decide fairly.';
 
   @override
-  String get receiptSent => 'Receipt sent by SMS';
+  String get receiptSent => 'Receipt saved. It is in the app.';
 
   @override
-  String get receiptSentSub => 'To both phones';
+  String get receiptSentSub => '';
 
   @override
   String smsText(
@@ -1307,7 +1307,8 @@ class LEn extends L {
   String get errLimitsSub => '';
 
   @override
-  String get errTimePassed => 'That time has passed. Choose another day.';
+  String get errTimePassed =>
+      'That time has passed. Choose a later time or another day.';
 
   @override
   String get errTimePassedSub => '';
@@ -1388,7 +1389,7 @@ class LEn extends L {
   String get noJobsNear => 'No new work near you right now';
 
   @override
-  String get noJobsNearSub => 'We will tell you when work comes';
+  String get noJobsNearSub => 'Look again later';
 
   @override
   String rateLowered(String rate) {
@@ -1587,4 +1588,244 @@ class LEn extends L {
 
   @override
   String get finishSavedSub => '';
+
+  @override
+  String get errSmsNotReady =>
+      'SMS codes are not switched on for this number yet.';
+
+  @override
+  String get errSmsNotReadySub => '';
+
+  @override
+  String get errTooManyCodes =>
+      'Too many codes asked for. Wait a few minutes and try again.';
+
+  @override
+  String get errTooManyCodesSub => '';
+
+  @override
+  String get homeMyWork => 'My work';
+
+  @override
+  String get homeMyWorkSub => '';
+
+  @override
+  String get homeMyPosts => 'Work I gave';
+
+  @override
+  String get homeMyPostsSub => '';
+
+  @override
+  String get myWorkSub => 'Work you accepted, and new work near you';
+
+  @override
+  String get myPostsSub => 'Work you asked workers for';
+
+  @override
+  String get speakMyWork =>
+      'My work. At the top, see new work near you. Below is the work you accepted. Tap a job to check in or cancel.';
+
+  @override
+  String get speakMyPosts =>
+      'Work I gave. Each job shows how many workers are coming. Tap a job to see who is coming, start work or take attendance.';
+
+  @override
+  String get seeNewWork => 'See new work near you';
+
+  @override
+  String get seeNewWorkSub => '';
+
+  @override
+  String get acceptedHeading => 'Work you accepted';
+
+  @override
+  String get acceptedHeadingSub => '';
+
+  @override
+  String get noAccepted => 'You have not accepted any work yet.';
+
+  @override
+  String get noAcceptedSub => '';
+
+  @override
+  String get noPosted => 'You have not asked for workers yet.';
+
+  @override
+  String get noPostedSub => '';
+
+  @override
+  String get askWorkers => 'Ask for workers';
+
+  @override
+  String get stOpen => 'Waiting for workers';
+
+  @override
+  String get stFilled => 'All workers found';
+
+  @override
+  String get stStarted => 'Work going on';
+
+  @override
+  String get stFinished => 'Finished';
+
+  @override
+  String get stCancelled => 'Cancelled';
+
+  @override
+  String get stCheckedIn => 'You checked in';
+
+  @override
+  String get stComing => 'You are going';
+
+  @override
+  String get seeReceipt => 'See receipt';
+
+  @override
+  String get callFarmer => 'Call farmer';
+
+  @override
+  String get nextWork => 'Your next work';
+
+  @override
+  String get nextWorkSub => '';
+
+  @override
+  String get confirmPay => 'Confirm pay';
+
+  @override
+  String comingOf(String done, String need) {
+    return '$done of $need coming';
+  }
+
+  @override
+  String placesLeft(String count) {
+    return '$count places left';
+  }
+
+  @override
+  String get nextJob => 'Next work';
+
+  @override
+  String get nextJobSub => '';
+
+  @override
+  String jobNumberOf(String n, String total) {
+    return 'Work $n of $total';
+  }
+
+  @override
+  String get showAllWork => 'Show all work';
+
+  @override
+  String get showAllWorkSub => '';
+
+  @override
+  String get findingLocation => 'Finding your location…';
+
+  @override
+  String get findingLocationSub => '';
+
+  @override
+  String get findingLocationHelp =>
+      'Stand in the open, away from walls. This takes up to 10 seconds.';
+
+  @override
+  String get findingLocationHelpSub => '';
+
+  @override
+  String get sending => 'Sending…';
+
+  @override
+  String get stepStartTime => 'Start time';
+
+  @override
+  String get stepStartTimeSub => '';
+
+  @override
+  String get complaintHint => 'Write or speak what happened (optional)';
+
+  @override
+  String aboutJob(String work, String when) {
+    return 'About: $work, $when';
+  }
+
+  @override
+  String get aboutJobSub => '';
+
+  @override
+  String get ratingNew => 'New';
+
+  @override
+  String get logoutConfirm => 'Log out?';
+
+  @override
+  String get logoutConfirmSub => '';
+
+  @override
+  String get logoutConfirmBody => 'You will need the SMS code to log in again.';
+
+  @override
+  String get logoutYes => 'Log out';
+
+  @override
+  String get roleWorker => 'Worker';
+
+  @override
+  String get roleEmployer => 'Employer';
+
+  @override
+  String get roleContractor => 'Contractor';
+
+  @override
+  String get groupWork => 'Work for my group';
+
+  @override
+  String get groupWorkSub => '';
+
+  @override
+  String get groupMyWork => 'My group\'s work';
+
+  @override
+  String get groupMyWorkSub => '';
+
+  @override
+  String get speakHomeContractor =>
+      'You bring a group of workers. Press the green button to find work for your group. You say how many people you will bring.';
+
+  @override
+  String get howManyBring => 'How many people will you bring?';
+
+  @override
+  String get howManyBringSub => '';
+
+  @override
+  String get howManyCame => 'How many people came?';
+
+  @override
+  String get howManyCameSub => '';
+
+  @override
+  String get okWord => 'OK';
+
+  @override
+  String groupOf(String n) {
+    return 'Group of $n';
+  }
+
+  @override
+  String peopleCame(String came, String n) {
+    return '$came of $n came';
+  }
+
+  @override
+  String get speakHomeTabs =>
+      'At the top, choose: Worker, Employer or Contractor.';
+
+  @override
+  String get speakHomeWorker =>
+      'Press the green button to find work. Below it, see the work you took. For a complaint, press the microphone button. To call for help, press the black button.';
+
+  @override
+  String get speakHomeEmployer =>
+      'Press the orange button to ask for workers. Below it, see the work you gave. For a complaint, press the microphone button. To call for help, press the black button.';
 }

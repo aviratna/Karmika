@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import '../core/location.dart';
 import 'models.dart';
 import 'settings.dart';
+import '../core/india_time.dart';
 
 /// Everything the screens need from the server. [DemoRepository] answers
 /// from sample files (web preview, tests); [SupabaseRepository] talks to the
@@ -42,19 +43,31 @@ abstract class Repository {
   Future<void> saveAlertWorkTypes(Set<String> workTypeIds);
 
   /// Returns the start-code secret so the phone can check codes offline.
-  Future<String> acceptJob(String jobId);
+  /// [count] above 1: a contractor takes that many places for their group.
+  Future<String> acceptJob(String jobId, {int count = 1});
   Future<void> declineJob(String jobId);
 
-  /// The worker's accepted job, or null.
+  /// The worker's accepted job, or null. With [focusJobId] set, that job.
   Future<MyWork?> myWork();
+
+  /// The job picked in a "My work" list; the work-day screens then show it
+  /// instead of the next one. Null: the next one.
+  String? focusJobId;
+
+  /// Work the worker accepted (coming first, then the last 30 days).
+  Future<List<MyJobItem>> myAcceptedJobs();
+
+  /// Work the farmer asked for (coming first, then the last 30 days).
+  Future<List<MyJobItem>> myPostedJobs();
   Future<void> reconfirm(String jobId);
   Future<String> startCodeSecretFor(String jobId);
-  Future<CheckInResult> checkIn(String jobId, {required String code, required GpsReading reading});
+  /// [people]: for a contractor, how many of the group came.
+  Future<CheckInResult> checkIn(String jobId, {required String code, required GpsReading reading, int? people});
 
   // Farmer side
   Future<String> postJob(JobRequest request, {GpsReading? reading});
 
-  /// The farmer's current job, or null.
+  /// The farmer's current job, or null. With [focusJobId] set, that job.
   Future<PostedJob?> myCurrentJob();
 
   /// Starts work at the farm; the GPS reading becomes the farm pin.
@@ -76,7 +89,9 @@ abstract class Repository {
   Future<void> answerReceipt(String receiptId, ReceiptAnswer answer, {String? reason});
   Future<void> rate(String jobId, String toUserId, Face face, Set<String> tags);
   Future<List<Complaint>> myComplaints();
-  Future<void> sendComplaint(ComplaintCategory category, {String? jobId});
+  /// [message]: the person's words (typed or spoken); [jobId]: the job it
+  /// is about, if they chose to link it.
+  Future<void> sendComplaint(ComplaintCategory category, {String? jobId, String? message});
 
   // Working without internet (step 7). Check-in, start, attendance and
   // finish made with no signal are kept on the phone and sent later.
@@ -107,6 +122,43 @@ class CancelResult {
 class DemoRepository implements Repository {
   final _files = <String, dynamic>{};
 
+  @override
+  String? focusJobId;
+
+  @override
+  Future<List<MyJobItem>> myAcceptedJobs() async {
+    final w = await myWork();
+    if (w == null) return [];
+    return [
+      MyJobItem(
+          jobId: w.jobId,
+          workTypeId: w.workTypeId,
+          workTitle: w.workTitle,
+          startsAt: w.startsAt,
+          rate: w.rate,
+          status: w.status,
+          villageId: w.villageId,
+          farmerName: w.farmerName),
+    ];
+  }
+
+  @override
+  Future<List<MyJobItem>> myPostedJobs() async {
+    final j = await myCurrentJob();
+    if (j == null) return [];
+    return [
+      MyJobItem(
+          jobId: j.id,
+          workTypeId: j.workTypeId,
+          workTitle: j.workTitle,
+          startsAt: j.startsAt,
+          rate: j.rate,
+          status: j.status,
+          workersNeeded: j.workersNeeded,
+          accepted: _responders.where((r) => r.status == ResponseStatus.accepted).length),
+    ];
+  }
+
   // Sample data is on the phone: nothing ever waits to be sent.
   @override
   int get pendingCount => 0;
@@ -132,10 +184,7 @@ class DemoRepository implements Repository {
   PostedJob? _job;
   static const _demoSecret = 'demo-job-secret';
 
-  DateTime get _today {
-    final n = DateTime.now();
-    return DateTime(n.year, n.month, n.day);
-  }
+  DateTime get _today => indiaToday();
 
   @override
   Future<Settings> loadSettings() async =>
@@ -225,7 +274,16 @@ class DemoRepository implements Repository {
         ..addAll(workTypeIds);
 
   @override
-  Future<String> acceptJob(String jobId) async => _demoSecret;
+  Future<String> acceptJob(String jobId, {int count = 1}) async {
+    demoGroupSize = count;
+    return _demoSecret;
+  }
+
+  /// Places the last demo accept took (a contractor's group).
+  int demoGroupSize = 1;
+
+  /// How many people the last demo check-in said came.
+  int? demoPeopleCame;
 
   /// Demo farm pin, about 60 m from where [DemoLocator] says the phone is.
   static const demoPinLat = 20.39096;
@@ -249,6 +307,7 @@ class DemoRepository implements Repository {
       pinLng: demoPinLng,
       radiusM: (await loadSettings()).integer('checkin_radius_m'),
       receiptId: 'demo-receipt',
+      groupSize: demoGroupSize,
     );
   }
 
@@ -262,8 +321,10 @@ class DemoRepository implements Repository {
   Future<String> startCodeSecretFor(String jobId) async => _demoSecret;
 
   @override
-  Future<CheckInResult> checkIn(String jobId, {required String code, required GpsReading reading}) async =>
-      CheckInResult('checked_in');
+  Future<CheckInResult> checkIn(String jobId, {required String code, required GpsReading reading, int? people}) async {
+    demoPeopleCame = people;
+    return CheckInResult('checked_in');
+  }
 
   // ---- farmer ----
   @override
@@ -302,7 +363,7 @@ class DemoRepository implements Repository {
         rate: 400,
         village: '[गाव]',
         startCodeSecret: _demoSecret,
-        bidClosesAt: DateTime.now().add(const Duration(hours: 1, minutes: 45)),
+        bidClosesAt: indiaNow().add(const Duration(hours: 1, minutes: 45)),
         pinLat: demoPinLat,
         pinLng: demoPinLng,
       );
@@ -357,7 +418,7 @@ class DemoRepository implements Repository {
   Future<void> markManual(String jobId, String workerId, bool present) async {
     final row = _attendance.firstWhere((r) => r.workerId == workerId);
     row.method = present ? AttendMethod.manual : AttendMethod.absent;
-    row.time = present ? DateTime.now() : null;
+    row.time = present ? indiaNow() : null;
   }
 
   @override
@@ -373,7 +434,7 @@ class DemoRepository implements Repository {
     // `free_cancel_hours` before the start gets a strike.
     final s = await loadSettings();
     final job = (await myCurrentJob())!;
-    final hoursLeft = job.startsAt.difference(DateTime.now()).inMinutes / 60;
+    final hoursLeft = job.startsAt.difference(indiaNow()).inMinutes / 60;
     return CancelResult(
         strikeGiven: side == Side.worker && hoursLeft < s.integer('free_cancel_hours'));
   }
@@ -407,20 +468,22 @@ class DemoRepository implements Repository {
           id: '1024',
           category: ComplaintCategory.pay,
           status: ComplaintStatus.checking,
-          createdAt: DateTime.now().subtract(const Duration(days: 2)),
+          createdAt: indiaNow().subtract(const Duration(days: 2)),
           note: 'Team called the farmer'));
     }
     return List.of(_complaints);
   }
 
   @override
-  Future<void> sendComplaint(ComplaintCategory category, {String? jobId}) async {
+  Future<void> sendComplaint(ComplaintCategory category, {String? jobId, String? message}) async {
     _complaints.insert(
         0,
         Complaint(
             id: '${1025 + _complaints.length}',
             category: category,
             status: ComplaintStatus.received,
-            createdAt: DateTime.now()));
+            createdAt: indiaNow(),
+            message: message ?? '',
+            jobId: jobId));
   }
 }
