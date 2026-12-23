@@ -1681,4 +1681,18 @@ class LEn extends L {
 
   @override
   String get callFarmer => 'Call farmer';
+
+  @override
+  String get nextWork => 'Your next work';
+
+  @override
+  String get nextWorkSub => '';
+
+  @override
+  String get confirmPay => 'Confirm pay';
+
+  @override
+  String comingOf(String done, String need) {
+    return '$done of $need coming';
+  }
 }

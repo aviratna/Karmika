@@ -490,5 +490,9 @@
   "stCheckedIn": "तुमची हजेरी झाली",
   "stComing": "तुम्ही जाणार आहात",
   "seeReceipt": "पावती पहा",
-  "callFarmer": "शेतकऱ्याला फोन करा"
+  "callFarmer": "शेतकऱ्याला फोन करा",
+  "nextWork": "तुमचे पुढचे काम",
+  "nextWorkSub": "Your next work",
+  "confirmPay": "मजुरी तपासा",
+  "comingOf": "{need} पैकी {done} येत आहेत"
 }

@@ -7,12 +7,38 @@ import '../core/icons.dart';
 import '../core/theme.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
+import '../widgets/today_card.dart';
 
 /// Screen 2 · Home: "I need work" / "I need workers", then "My work" /
 /// "Work I gave". The vehicle and driver buttons come back when vehicles
 /// are switched on (setting feature_vehicles, Phase 2).
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  /// "Your next work" card; null while loading or when there is none.
+  TodayWork? _today;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadToday();
+  }
+
+  Future<void> _loadToday() async {
+    final today = await TodayWork.load(context.read<AppState>());
+    if (mounted) setState(() => _today = today);
+  }
+
+  /// Opens a screen; the card reloads when the person comes back.
+  Future<void> _open(String route) async {
+    await context.push(route);
+    _loadToday();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -96,22 +122,23 @@ class HomeScreen extends StatelessWidget {
         ]),
       ),
       children: [
+        if (_today != null && !_today!.isEmpty) TodayCard(today: _today!, onReturn: _loadToday),
         huge(t.needWork, t.needWorkSub, KmIcon.briefcase, KmColors.green,
-            KmColors.greenLight, () => context.push('/work-types')),
+            KmColors.greenLight, () => _open('/work-types')),
         huge(t.needWorkers, t.needWorkersSub, KmIcon.users, KmColors.orange,
             const Color(0xFFFFF1E0), () {
           context.read<AppState>().repo.focusJobId = null;
-          context.push('/post');
+          _open('/post');
         }),
         // Lists of my own jobs: what I accepted, and what I asked for.
         Row(children: [
           small(t.homeMyWork, t.homeMyWorkSub, KmIcon.briefcase,
               bg: KmColors.card, fg: KmColors.green, subColor: KmColors.textSecondary,
-              border: KmColors.green, onTap: () => context.push('/my-work')),
+              border: KmColors.green, onTap: () => _open('/my-work')),
           const SizedBox(width: 12),
           small(t.homeMyPosts, t.homeMyPostsSub, KmIcon.users,
               bg: KmColors.card, fg: KmColors.orange, subColor: KmColors.textSecondary,
-              border: KmColors.orange, onTap: () => context.push('/my-posts')),
+              border: KmColors.orange, onTap: () => _open('/my-posts')),
         ]),
         if (vehiclesOn) Row(children: [
           small(t.bookVehicle, t.bookVehicleSub, KmIcon.pickup,

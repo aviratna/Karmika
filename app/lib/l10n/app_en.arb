@@ -1134,5 +1134,19 @@
   "stCheckedIn": "You checked in",
   "stComing": "You are going",
   "seeReceipt": "See receipt",
-  "callFarmer": "Call farmer"
+  "callFarmer": "Call farmer",
+  "nextWork": "Your next work",
+  "nextWorkSub": "",
+  "confirmPay": "Confirm pay",
+  "comingOf": "{done} of {need} coming",
+  "@comingOf": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "need": {
+        "type": "String"
+      }
+    }
+  }
 }

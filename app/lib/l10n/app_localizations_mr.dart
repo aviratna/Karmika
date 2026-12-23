@@ -1684,4 +1684,18 @@ class LMr extends L {
 
   @override
   String get callFarmer => 'शेतकऱ्याला फोन करा';
+
+  @override
+  String get nextWork => 'तुमचे पुढचे काम';
+
+  @override
+  String get nextWorkSub => 'Your next work';
+
+  @override
+  String get confirmPay => 'मजुरी तपासा';
+
+  @override
+  String comingOf(String done, String need) {
+    return '$need पैकी $done येत आहेत';
+  }
 }

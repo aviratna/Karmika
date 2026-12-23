@@ -1685,4 +1685,18 @@ class LHi extends L {
 
   @override
   String get callFarmer => 'किसान को फ़ोन करें';
+
+  @override
+  String get nextWork => 'आपका अगला काम';
+
+  @override
+  String get nextWorkSub => 'Your next work';
+
+  @override
+  String get confirmPay => 'मज़दूरी जाँचें';
+
+  @override
+  String comingOf(String done, String need) {
+    return '$need में से $done आ रहे हैं';
+  }
 }

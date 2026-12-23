@@ -3055,6 +3055,30 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Call farmer'**
   String get callFarmer;
+
+  /// No description provided for @nextWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next work'**
+  String get nextWork;
+
+  /// No description provided for @nextWorkSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get nextWorkSub;
+
+  /// No description provided for @confirmPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm pay'**
+  String get confirmPay;
+
+  /// No description provided for @comingOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {need} coming'**
+  String comingOf(String done, String need);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {
