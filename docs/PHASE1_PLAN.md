@@ -99,3 +99,38 @@ Marathi text to be checked by a native speaker.
 - If the server refuses a kept check-in once it arrives (for example too far), the check-in
   screen says why and the worker can try again.
 - Logging out or deleting the account removes everything kept on the phone.
+
+## Review fixes (December 2026)
+
+Twelve fixes from a review, one commit each. All text is in mr, hi and en.
+
+| # | What changed |
+|---|---|
+| 1 | Work types load in the admin's order (`.order('sort', ascending: true)`); the only other `.order()` (complaints, newest first) was already explicit. The post screen starts on the farmer's last used work type (kept on the phone), else the first farm work; never "Other". |
+| 2 | Home shows a "Your next work" card. Worker: work, time, place, Check in, a phone button to call the farmer, and "Confirm pay" after the farmer finishes. Farmer: work, time, "X of Y coming", and Who is coming. It reloads when home opens and whenever a screen opened from home closes. |
+| 3 | "I need work" opens every job near the worker, one card at a time ("Work 2 of 5", Next; "No" moves on). Each card shows places left. Choosing work types is a first-time step ("Show all work" skips it) and stays in the profile. On the server, `jobs_near_me` leaves out jobs already accepted, and shows a job again after an early cancel. |
+| 4 | Every location reading gives up after 10 seconds, the permission question included. Post shows "Sending…" and uses the village if there is no reading. Check-in shows "Finding your location…" with Try again. |
+| 5 | Job times are India time (+05:30) whatever the phone's time zone: shown, posted, and used for "today/tomorrow". The CI also runs the time checks with the phone set to New York. |
+| 6 | The post screen has a start-time row (setting `post_start_times`, default 7, 8, 9 AM and 2 PM). Times already passed today are greyed out. A server refusal says "That time has passed. Choose a later time or another day." |
+| 7 | Log-out (and delete account) clears everything about the person kept on the phone, even without signal. Only the language stays. |
+| 8 | Village names are kept on the phone after they are looked up, so they show offline too. The app shows nothing, never an id, until a name is known. |
+| 9 | Help: the big Speak button really records (speak-to-type) into a new short text box. The words, and optionally a link to the current job, go with the complaint (new column `complaints.message`). |
+| 10 | No text says someone "has been told" or that an SMS was sent. It now says, for example, "Saved. The farmer will see it in the app." A check reads all three translation files. |
+| 11 | "New" instead of 0.0 for someone with no ratings. Short messages show at the top, not over the bottom buttons. Log-out asks first and has a log-out icon. For TalkBack, number keys are read once, disabled buttons are read as disabled, and chosen tiles are read as "selected". |
+| 12 | Book vehicle and I'm a driver stay hidden while `feature_vehicles` is off. The home Speak button is now "Complaint" and opens Help. |
+
+New database changes, not yet applied to the real project: `20261223000100_job_list`, `20261223000200_default_data_3` and `20261223000300_complaint_message`. They are applied when this work reaches `main` (Supabase GitHub link).
+
+### Choices where the instructions were not exact
+
+- **Item 2, one card only:** when a person has both a job as a worker and one as a farmer, the card shows the one that starts sooner, so home still fits a small phone. The call button is a square phone icon next to Check in: two labelled buttons side by side squeezed the Marathi on a 400-wide phone, and stacking them pushed "I need work" off small screens.
+- **Item 3, early cancel:** "early" means a cancel that got no strike (made at least `free_cancel_hours` before the start). After a late cancel, or after "No", the job stays hidden. The Next button wraps from the last job back to the first.
+- **Item 3, first-time step:** it shows only until the worker saves work types or presses "Show all work". Log-out resets it (item 7).
+- **Item 4, check-in timeout:** after a timeout, the check-in screen shows "Location is off or not allowed" with Try again, not the code entry. The server needs a location to accept a check-in, so a code typed without one would only be refused.
+- **Item 5:** a fixed +05:30 offset, not the timezone package, because India has no summer time. Times the phone records for offline actions are real moments, so they are unchanged.
+- **Item 6:** the start-time list is the setting `post_start_times`. It is added by a new default-data migration (older ones are already deployed and frozen). Today is switched off once all of today's times have passed.
+- **Item 7:** log-out also clears voice consent and the "work types asked" flag, so the next person is asked again.
+- **Item 9:** only the words are stored, not the recording, to keep private voice data off the server. The job link is ticked by default when the person has a current job, and can be unticked. The complaint text is not shown on the stats page (numbers only). It will be shown in the admin complaints screen (step 9).
+- **Item 10:** "we will call you within N hours" on Help stays, because it is the support team's own promise, not an app message. Login codes really are sent by SMS.
+- **Item 11:** short messages show near the top of the screen. Flutter has no built-in top position, so a large bottom margin is used.
+- **Item 12:** the Speak button is renamed "Complaint" (with the microphone icon) because Help is where speaking now records something. When `feature_vehicles` is switched on, the vehicle buttons say "coming soon" until their screens exist.
