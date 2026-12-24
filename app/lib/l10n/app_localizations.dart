@@ -3307,6 +3307,216 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Press the orange button to ask for workers. Below it, see the work you gave. For a complaint, press the microphone button. To call for help, press the black button.'**
   String get speakHomeEmployer;
+
+  /// No description provided for @rateTimerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Price and time limit'**
+  String get rateTimerTitle;
+
+  /// No description provided for @rateTimerTitleSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get rateTimerTitleSub;
+
+  /// No description provided for @rateStepPay.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Pay per day'**
+  String get rateStepPay;
+
+  /// No description provided for @rateStepPaySub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get rateStepPaySub;
+
+  /// No description provided for @rateWas.
+  ///
+  /// In en, this message translates to:
+  /// **'Was {rate}'**
+  String rateWas(String rate);
+
+  /// No description provided for @rateLowerWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'If you lower the pay, workers who already accepted will be asked again.'**
+  String get rateLowerWarn;
+
+  /// No description provided for @rateLowerWarnSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get rateLowerWarnSub;
+
+  /// No description provided for @rateRaiseNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Raising the pay puts your work first in workers\' lists.'**
+  String get rateRaiseNote;
+
+  /// No description provided for @rateRaiseNoteSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get rateRaiseNoteSub;
+
+  /// No description provided for @rateStepBids.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Let workers ask their own rate?'**
+  String get rateStepBids;
+
+  /// No description provided for @rateStepBidsSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get rateStepBidsSub;
+
+  /// No description provided for @yesWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yesWord;
+
+  /// No description provided for @yesWordSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get yesWordSub;
+
+  /// No description provided for @noWord.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get noWord;
+
+  /// No description provided for @noWordSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get noWordSub;
+
+  /// No description provided for @allowBidsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'If you choose Yes, workers can ask their own rate. You can accept or refuse each one.'**
+  String get allowBidsNote;
+
+  /// No description provided for @rateStepLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'3. How long to keep bids open?'**
+  String get rateStepLimit;
+
+  /// No description provided for @rateStepLimitSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get rateStepLimitSub;
+
+  /// No description provided for @limitHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} hours'**
+  String limitHours(String n);
+
+  /// No description provided for @limitOneHour.
+  ///
+  /// In en, this message translates to:
+  /// **'1 hour'**
+  String get limitOneHour;
+
+  /// No description provided for @limitMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Until tomorrow morning'**
+  String get limitMorning;
+
+  /// No description provided for @limitNote.
+  ///
+  /// In en, this message translates to:
+  /// **'When the time ends, bids still waiting are closed. Workers can still accept your pay.'**
+  String get limitNote;
+
+  /// No description provided for @sendChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Send changes'**
+  String get sendChanges;
+
+  /// No description provided for @sendChangesSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get sendChangesSub;
+
+  /// No description provided for @changesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Workers will see it in the app.'**
+  String get changesSaved;
+
+  /// No description provided for @speakRateTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the pay per day with the minus and plus buttons. Choose whether workers may ask their own rate, and for how long. Then press Send changes.'**
+  String get speakRateTimer;
+
+  /// No description provided for @askRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a different rate'**
+  String get askRate;
+
+  /// No description provided for @askRateSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get askRateSub;
+
+  /// No description provided for @askRateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What pay do you want per day?'**
+  String get askRateTitle;
+
+  /// No description provided for @askRateTitleSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get askRateTitleSub;
+
+  /// No description provided for @bidSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'You asked {rate}. The farmer will see it in the app.'**
+  String bidSaved(String rate);
+
+  /// No description provided for @bidWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'You asked {rate} · waiting for the farmer'**
+  String bidWaiting(String rate);
+
+  /// No description provided for @bidRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmer did not accept {rate}. You can still come for {pay}.'**
+  String bidRefused(String rate, String pay);
+
+  /// No description provided for @bidsOpenTill.
+  ///
+  /// In en, this message translates to:
+  /// **'Bids open till {time}'**
+  String bidsOpenTill(String time);
+
+  /// No description provided for @payRaised.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay raised {old} → {now}'**
+  String payRaised(String old, String now);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -47,6 +47,9 @@ abstract class Repository {
   Future<String> acceptJob(String jobId, {int count = 1});
   Future<void> declineJob(String jobId);
 
+  /// Ask a different rate (bid) on a job whose bids are open.
+  Future<void> placeBid(String jobId, int amount);
+
   /// The worker's accepted job, or null. With [focusJobId] set, that job.
   Future<MyWork?> myWork();
 
@@ -75,6 +78,14 @@ abstract class Repository {
   Future<List<Responder>> responses(String jobId);
   Future<void> acceptBid(String jobId, String workerId);
   Future<void> rejectBid(String jobId, String workerId);
+
+  /// Screen 7: a new daily rate. Raised: workers see the job first.
+  /// Lowered: accepted workers are asked again.
+  Future<void> changeJobRate(String jobId, int rate);
+
+  /// Screen 7: allow bids until the time [limit] ('1h', '3h', '6h',
+  /// 'next_morning'), or stop them. Returns when bids close (India time).
+  Future<DateTime?> setBidding(String jobId, {required bool allow, String? limit});
   Future<List<AttendanceRow>> attendance(String jobId);
   Future<void> markManual(String jobId, String workerId, bool present);
   Future<void> confirmAttendance(String jobId);
@@ -317,6 +328,12 @@ class DemoRepository implements Repository {
   @override
   Future<void> declineJob(String jobId) async {}
 
+  /// The last demo bid: job id -> asked rate.
+  final demoBids = <String, int>{};
+
+  @override
+  Future<void> placeBid(String jobId, int amount) async => demoBids[jobId] = amount;
+
   @override
   Future<String> startCodeSecretFor(String jobId) async => _demoSecret;
 
@@ -363,6 +380,7 @@ class DemoRepository implements Repository {
         rate: 400,
         village: '[गाव]',
         startCodeSecret: _demoSecret,
+        biddingAllowed: true,
         bidClosesAt: indiaNow().add(const Duration(hours: 1, minutes: 45)),
         pinLat: demoPinLat,
         pinLng: demoPinLng,
@@ -395,6 +413,25 @@ class DemoRepository implements Repository {
   @override
   Future<void> rejectBid(String jobId, String workerId) async =>
       _responders.removeWhere((r) => r.workerId == workerId);
+
+  @override
+  Future<void> changeJobRate(String jobId, int rate) async => (await myCurrentJob())!.rate = rate;
+
+  @override
+  Future<DateTime?> setBidding(String jobId, {required bool allow, String? limit}) async {
+    final job = (await myCurrentJob())!;
+    job.biddingAllowed = allow;
+    job.bidClosesAt = !allow
+        ? null
+        : switch (limit) {
+            '1h' => indiaNow().add(const Duration(hours: 1)),
+            '3h' => indiaNow().add(const Duration(hours: 3)),
+            '6h' => indiaNow().add(const Duration(hours: 6)),
+            _ => DateTime(indiaToday().year, indiaToday().month, indiaToday().day + 1, 7),
+          };
+    if (!allow) _responders.removeWhere((r) => r.status == ResponseStatus.bid);
+    return job.bidClosesAt;
+  }
 
   @override
   Future<List<AttendanceRow>> attendance(String jobId) async {

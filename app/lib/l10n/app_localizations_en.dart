@@ -1828,4 +1828,128 @@ class LEn extends L {
   @override
   String get speakHomeEmployer =>
       'Press the orange button to ask for workers. Below it, see the work you gave. For a complaint, press the microphone button. To call for help, press the black button.';
+
+  @override
+  String get rateTimerTitle => 'Price and time limit';
+
+  @override
+  String get rateTimerTitleSub => '';
+
+  @override
+  String get rateStepPay => '1. Pay per day';
+
+  @override
+  String get rateStepPaySub => '';
+
+  @override
+  String rateWas(String rate) {
+    return 'Was $rate';
+  }
+
+  @override
+  String get rateLowerWarn =>
+      'If you lower the pay, workers who already accepted will be asked again.';
+
+  @override
+  String get rateLowerWarnSub => '';
+
+  @override
+  String get rateRaiseNote =>
+      'Raising the pay puts your work first in workers\' lists.';
+
+  @override
+  String get rateRaiseNoteSub => '';
+
+  @override
+  String get rateStepBids => '2. Let workers ask their own rate?';
+
+  @override
+  String get rateStepBidsSub => '';
+
+  @override
+  String get yesWord => 'Yes';
+
+  @override
+  String get yesWordSub => '';
+
+  @override
+  String get noWord => 'No';
+
+  @override
+  String get noWordSub => '';
+
+  @override
+  String get allowBidsNote =>
+      'If you choose Yes, workers can ask their own rate. You can accept or refuse each one.';
+
+  @override
+  String get rateStepLimit => '3. How long to keep bids open?';
+
+  @override
+  String get rateStepLimitSub => '';
+
+  @override
+  String limitHours(String n) {
+    return '$n hours';
+  }
+
+  @override
+  String get limitOneHour => '1 hour';
+
+  @override
+  String get limitMorning => 'Until tomorrow morning';
+
+  @override
+  String get limitNote =>
+      'When the time ends, bids still waiting are closed. Workers can still accept your pay.';
+
+  @override
+  String get sendChanges => 'Send changes';
+
+  @override
+  String get sendChangesSub => '';
+
+  @override
+  String get changesSaved => 'Saved. Workers will see it in the app.';
+
+  @override
+  String get speakRateTimer =>
+      'Change the pay per day with the minus and plus buttons. Choose whether workers may ask their own rate, and for how long. Then press Send changes.';
+
+  @override
+  String get askRate => 'Ask a different rate';
+
+  @override
+  String get askRateSub => '';
+
+  @override
+  String get askRateTitle => 'What pay do you want per day?';
+
+  @override
+  String get askRateTitleSub => '';
+
+  @override
+  String bidSaved(String rate) {
+    return 'You asked $rate. The farmer will see it in the app.';
+  }
+
+  @override
+  String bidWaiting(String rate) {
+    return 'You asked $rate · waiting for the farmer';
+  }
+
+  @override
+  String bidRefused(String rate, String pay) {
+    return 'The farmer did not accept $rate. You can still come for $pay.';
+  }
+
+  @override
+  String bidsOpenTill(String time) {
+    return 'Bids open till $time';
+  }
+
+  @override
+  String payRaised(String old, String now) {
+    return 'Pay raised $old → $now';
+  }
 }

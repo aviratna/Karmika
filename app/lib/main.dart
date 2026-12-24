@@ -24,6 +24,7 @@ import 'screens/s03_work_type.dart';
 import 'screens/s04_job_alert.dart';
 import 'screens/s05_post_need.dart';
 import 'screens/s06_responses.dart';
+import 'screens/s07_rate_timer.dart';
 import 'screens/s09_cancel.dart';
 import 'screens/s10_no_show.dart';
 import 'screens/s18_review.dart';
@@ -76,6 +77,7 @@ class _KaamMitraAppState extends State<KaamMitraApp> {
       GoRoute(path: '/my-work', builder: (_, _) => const MyWorkScreen()),
       GoRoute(path: '/my-posts', builder: (_, _) => const MyPostsScreen()),
       GoRoute(path: '/responses', builder: (_, _) => const ResponsesScreen()),
+      GoRoute(path: '/rate', builder: (_, _) => const RateTimerScreen()),
       GoRoute(
           path: '/cancel',
           builder: (_, s) => CancelScreen(

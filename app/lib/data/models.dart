@@ -69,7 +69,22 @@ class JobOffer {
     this.workTitle,
     this.description,
     this.workersTaken = 0,
+    this.previousRate,
+    this.bidClosesAt,
+    this.myBid,
+    this.myBidRejected = false,
   });
+
+  /// The pay before the farmer raised it (shown as "Pay raised ₹400 → ₹450"
+  /// while the raise is recent). Null: not raised.
+  final int? previousRate;
+
+  /// Bids are open until then (India time). Null: no bids on this job.
+  final DateTime? bidClosesAt;
+
+  /// The rate this worker asked; [myBidRejected] once the farmer said no.
+  final int? myBid;
+  final bool myBidRejected;
 
   /// Workers who already said yes.
   final int workersTaken;
@@ -112,6 +127,10 @@ class JobOffer {
       workTitle: j['work_title'] as String?,
       description: j['description'] as String?,
       workersTaken: (j['workers_taken'] as num?)?.toInt() ?? 0,
+      previousRate: (j['previous_rate'] as num?)?.toInt(),
+      bidClosesAt: j['bid_closes_hours'] == null
+          ? null
+          : indiaNow().add(Duration(minutes: ((j['bid_closes_hours'] as num) * 60).round())),
     );
   }
 }
@@ -154,6 +173,7 @@ class PostedJob {
     required this.village,
     required this.startCodeSecret,
     this.bidClosesAt,
+    this.biddingAllowed = false,
     this.status = 'open',
     this.pinLat,
     this.pinLng,
@@ -170,10 +190,14 @@ class PostedJob {
   final DateTime date;
   final int startHour;
   final int startMinute;
-  final int rate;
+  int rate;
   final String village;
   final String startCodeSecret;
-  final DateTime? bidClosesAt;
+
+  /// Bids allowed, open until [bidClosesAt] (India time).
+  bool biddingAllowed;
+  DateTime? bidClosesAt;
+  bool get bidsOpen => biddingAllowed && bidClosesAt != null && bidClosesAt!.isAfter(indiaNow());
   final String status; // open filled started finished
   final double? pinLat;
   final double? pinLng;
