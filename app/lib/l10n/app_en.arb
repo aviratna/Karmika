@@ -1377,5 +1377,140 @@
   "mapVehiclesSoon": "Vehicles come on the map soon.",
   "homeMap": "Map",
   "homeMapSub": "",
-  "speakMap": "The map shows work and workers near your village. Choose Work or Workers at the top, then the kind of work and the distance. Tap a pin to see more."
+  "speakMap": "The map shows work and workers near your village. Choose Work or Workers at the top, then the kind of work and the distance. Tap a pin to see more.",
+  "driverTitle": "Driver",
+  "driverTitleSub": "",
+  "driverOnline": "Online",
+  "driverOffline": "Offline",
+  "driverOfflineNote": "You are offline. Go online to get bookings.",
+  "driverOfflineNoteSub": "",
+  "newBooking": "New booking",
+  "newBookingSub": "",
+  "bookingRoute": "{n} workers · {from} → farm",
+  "@bookingRoute": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingDetails": "{when} · {km} · {away} from you",
+  "@bookingDetails": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      },
+      "away": {
+        "type": "String"
+      }
+    }
+  },
+  "bookingDetailsShort": "{when} · {km}",
+  "@bookingDetailsShort": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "acceptRide": "Accept",
+  "rideNo": "No",
+  "rideAccepted": "Trip accepted. The farmer will see it in the app.",
+  "currentTrip": "Current trip",
+  "currentTripSub": "",
+  "stopsDone": "{done} / {all} stops",
+  "@stopsDone": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "stopWorkers": "{n} workers",
+  "@stopWorkers": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "stopDropAll": "Drop all",
+  "stopDropAllSub": "",
+  "tickNote": "Tick when workers get in. The farmer will see it in the app.",
+  "tickNoteSub": "",
+  "tripDone": "Trip done. ₹{fare} added to today's earnings.",
+  "@tripDone": {
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "noTrip": "No trip right now.",
+  "todayEarned": "Today's earnings",
+  "todayTrips": "Today's trips",
+  "showRoad": "Show the road (GPS)",
+  "showRoadSub": "",
+  "callBooker": "Call farmer",
+  "changeVehicle": "Change my vehicle",
+  "changeVehicleSub": "",
+  "vehicleTitle": "My vehicle",
+  "vehicleTitleSub": "",
+  "vehicleStepType": "Which vehicle?",
+  "vehicleStepTypeSub": "",
+  "vehicleAuto": "Auto",
+  "vehiclePickup": "Pickup",
+  "vehicleTrolley": "Trolley",
+  "vehicleSeatsUpTo": "up to {n} people",
+  "@vehicleSeatsUpTo": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "vehicleStepSeats": "How many people can sit?",
+  "vehicleStepSeatsSub": "",
+  "vehicleStepNumber": "Vehicle number",
+  "vehicleStepNumberSub": "",
+  "vehicleNumberHint": "MH 32 AB 1234",
+  "vehicleNumberWrong": "Check the number, like MH 32 AB 1234.",
+  "vehicleStepRate": "Your rate per km",
+  "vehicleStepRateSub": "",
+  "vehicleRateExample": "A 10 km trip: {fare} (at least {min})",
+  "@vehicleRateExample": {
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "vehicleSave": "Save vehicle",
+  "vehicleSaveSub": "",
+  "vehicleSaved": "Vehicle saved.",
+  "perKm": "{rate} / km",
+  "@perKm": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "speakDriver": "This is the driver screen. The switch at the top puts you online or offline. A new booking shows with Accept and No. During a trip, tick each stop when the workers get in. Show the road opens Google Maps.",
+  "speakVehicle": "Tell us about your vehicle: which vehicle, how many people can sit, its number, and your rate per kilometre. Then press Save vehicle."
 }

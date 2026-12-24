@@ -28,7 +28,7 @@ Nothing reaches `main` (or the real database) without the owner's OK.
 | 1 ✅ | **Pay and bids (server):** change pay, allow bids with a time limit, worker bids, farmer accepts or rejects, bids close on time, "pay raised" priority in the job list. New settings: `bid_step`, `bid_min_pct`/`bid_max_pct` (how far a bid may be from the posted rate). | nothing |
 | 2 ✅ | **Pay and bids (app):** screen 7 "Price and time limit" from the "Who is coming" screen; the "Bids" tab with ✓ / ✗ and the countdown on screen 6; "Ask a different rate" and the "Pay raised" tag for workers. Turns on the `feature_bidding` setting. | nothing |
 | 3 ✅ | **Map (screen 8):** tabs for work, workers and vehicles; filters by type and distance (2 / 5 / 10 km); a pin opens a card with View / Call / Book. Only approximate places are shown: workers at their village, never their home. | a Google Maps API key (steps in `docs/MAPS.md`) |
-| 4 | **Drivers (server + screen 13):** "I'm a driver" sign-up (vehicle type, seats, number, rate per km); online / offline switch; new booking card with Accept / No; trip stops to tick; today's earnings. | nothing |
+| 4 ✅ | **Drivers (server + screen 13):** "I'm a driver" sign-up (vehicle type, seats, number, rate per km); online / offline switch; new booking card with Accept / No; trip stops to tick; today's earnings. | nothing |
 | 5 | **Book a vehicle (screen 11):** choose auto (4), pickup (10) or trolley (15); pickup point → farm; nearby online drivers with fare and minutes away; book. The job's workers see the pickup time and place. | nothing |
 | 6 | **Track the vehicle (screen 12):** the driver's live position during the trip, minutes away, driver card with call, and "I'm at pickup". The driver ticking a stop counts as attendance for those workers (screen 22, "Vehicle"). | nothing |
 | 7 | **Home and wrap-up:** the Driver tab on home, "Book vehicle" for employers and contractors, turn on `feature_vehicles`, an Android test build, and a field-test list. | test on two phones |
@@ -72,3 +72,12 @@ of 4–6 can be built and tested without it.
   to a grid of about 500 m so the farm itself is not shown; workers appear only as a count per
   village, never names or numbers. The web version shows the same pins as a list (Google charges
   for maps on websites). The key comes from the GitHub secret `GOOGLE_MAPS_API_KEY`.
+- **Step 4 done** (drivers, screen 13, hidden until step 7 switches `feature_vehicles` on):
+  vehicle sign-up (auto / pickup / trolley, seats up to `vehicle_seats`, number, own rate per km
+  between `fare_per_km_min` and `fare_per_km_max`), online / offline, a booking card with
+  Accept / No, the trip's stops to tick (a mistaken tick can be undone; ticking the farm ends the
+  trip), today's earnings and trips, "Show the road (GPS)" opening Google Maps to the next stop,
+  and a call button. New tables `vehicles`, `driver_status`, `rides`, `ride_stops`.
+  Choices: a booking goes to one chosen driver (step 5 lets the farmer pick); going online does
+  not read the driver's location; the farmer's number is shown only after accepting; the tick note
+  says "the farmer will see it in the app" (no message is sent until phone alerts exist).

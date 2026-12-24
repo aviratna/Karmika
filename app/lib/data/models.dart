@@ -531,3 +531,96 @@ class MapVillage {
   final double lng;
   final double distanceKm;
 }
+
+/// A driver's vehicle (screen 13 sign-up).
+class Vehicle {
+  Vehicle({required this.type, required this.seats, required this.number, required this.ratePerKm});
+  final String type; // auto / pickup / trolley
+  final int seats;
+  final String number;
+  final int ratePerKm;
+}
+
+/// A booking made to this driver, waiting for Accept / No.
+class RideOffer {
+  RideOffer({
+    required this.rideId,
+    required this.workers,
+    required this.fare,
+    required this.distanceKm,
+    required this.pickupAt,
+    this.fromLabel = '',
+    this.fromVillageId,
+    this.fromMeKm,
+  });
+  final String rideId;
+  final int workers;
+  final int fare;
+  final double distanceKm;
+  final DateTime pickupAt;
+  final String fromLabel;
+  final String? fromVillageId;
+  final double? fromMeKm;
+}
+
+/// One stop of a trip. The last one is the farm (everyone gets down).
+class TripStop {
+  TripStop({
+    required this.seq,
+    required this.label,
+    required this.workers,
+    required this.isDrop,
+    required this.ticked,
+    required this.lat,
+    required this.lng,
+    this.villageId,
+    this.at,
+  });
+  final int seq;
+  final String label;
+  final String? villageId;
+  final int workers;
+  final bool isDrop;
+  bool ticked;
+  final double lat;
+  final double lng;
+  final DateTime? at;
+}
+
+/// The trip the driver is on (accepted or started).
+class Trip {
+  Trip({
+    required this.rideId,
+    required this.status,
+    required this.fare,
+    required this.pickupAt,
+    required this.stops,
+    this.bookerName = '',
+    this.bookerPhone = '',
+  });
+  final String rideId;
+  String status;
+  final int fare;
+  final DateTime pickupAt;
+  final String bookerName;
+  final String bookerPhone;
+  final List<TripStop> stops;
+}
+
+/// Everything on the driver's screen.
+class DriverHome {
+  DriverHome({
+    required this.online,
+    required this.vehicle,
+    required this.offers,
+    required this.trip,
+    required this.earnedToday,
+    required this.tripsToday,
+  });
+  final bool online;
+  final Vehicle? vehicle;
+  final List<RideOffer> offers;
+  final Trip? trip;
+  final int earnedToday;
+  final int tripsToday;
+}

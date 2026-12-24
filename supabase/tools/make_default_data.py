@@ -17,7 +17,7 @@ DEMO = ROOT / "app" / "assets" / "demo"
 # The newest default-data migration. Files already sent to Supabase must never
 # change, so after a deploy, point OUT at a new file name for the next change.
 # (Earlier default-data files are already deployed and frozen.)
-OUT = ROOT / "supabase" / "migrations" / "20261224000300_default_data_5.sql"
+OUT = ROOT / "supabase" / "migrations" / "20261224000500_default_data_6.sql"
 
 # key: (what it means, smallest allowed, largest allowed)
 INFO = {
@@ -63,6 +63,11 @@ INFO = {
     "feature_bidding": ("Allow bids (Phase 2)", None, None),
     "feature_map": ("Show the map (Phase 2)", None, None),
     "map_radius_km": ("Distance choices on the map (km)", None, None),
+    "vehicle_seats": ("Seats per vehicle type (auto, pickup, trolley)", None, None),
+    "fare_per_km_min": ("Lowest rate per km a driver may set (₹)", None, None),
+    "fare_per_km_max": ("Highest rate per km a driver may set (₹)", None, None),
+    "fare_per_km_start": ("Rate per km first shown at driver sign-up (₹)", None, None),
+    "fare_minimum": ("Minimum fare for any trip (₹)", None, None),
     "feature_qr_scan": ("QR check-in (later phase)", None, None),
     "start_code_max_new": ("Times the farmer may press New code in one window", 0, 9),
     "checkin_early_minutes": ("Check-in opens N minutes before the start time", 0, 360),

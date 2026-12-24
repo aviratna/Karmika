@@ -92,6 +92,15 @@ abstract class Repository {
   Future<({double lat, double lng})?> mapCenter();
   Future<List<MapJob>> mapJobs(int km, {String? workTypeId});
   Future<List<MapVillage>> mapWorkers(int km, {String? workTypeId});
+
+  // Driver (screen 13).
+  Future<DriverHome> driverHome();
+  Future<void> saveVehicle(Vehicle v);
+  Future<void> setDriverOnline(bool online);
+  Future<void> answerRide(String rideId, {required bool accept});
+
+  /// Tick (or untick) a stop. Returns the trip status: accepted, started or done.
+  Future<String> tickStop(String rideId, int seq, {bool ticked = true});
   Future<void> markManual(String jobId, String workerId, bool present);
   Future<void> confirmAttendance(String jobId);
   Future<void> finishWork(String jobId);
@@ -421,6 +430,78 @@ class DemoRepository implements Repository {
 
   @override
   Future<void> changeJobRate(String jobId, int rate) async => (await myCurrentJob())!.rate = rate;
+
+  // ---- driver ----
+  Vehicle? demoVehicle;
+  bool _driverOnline = false;
+  int _earned = 0;
+  int _trips = 0;
+  Trip? _trip;
+  late final List<RideOffer> _offers = [
+    RideOffer(
+      rideId: 'demo-ride-1',
+      workers: 6,
+      fare: 300,
+      distanceKm: 4,
+      pickupAt: DateTime(indiaToday().year, indiaToday().month, indiaToday().day + 1, 7, 30),
+      fromVillageId: 'v1',
+      fromLabel: 'Bus stop',
+      fromMeKm: 2,
+    ),
+  ];
+
+  @override
+  Future<DriverHome> driverHome() async => DriverHome(
+        online: _driverOnline,
+        vehicle: demoVehicle,
+        offers: List.of(_offers),
+        trip: _trip,
+        earnedToday: _earned,
+        tripsToday: _trips,
+      );
+
+  @override
+  Future<void> saveVehicle(Vehicle v) async => demoVehicle = v;
+
+  @override
+  Future<void> setDriverOnline(bool online) async => _driverOnline = online;
+
+  @override
+  Future<void> answerRide(String rideId, {required bool accept}) async {
+    final o = _offers.firstWhere((o) => o.rideId == rideId);
+    _offers.remove(o);
+    if (!accept) return;
+    final at = o.pickupAt;
+    _trip = Trip(
+      rideId: o.rideId,
+      status: 'accepted',
+      fare: o.fare,
+      pickupAt: at,
+      bookerName: 'Ramesh Patil',
+      bookerPhone: '+919800000001',
+      stops: [
+        TripStop(seq: 1, label: o.fromLabel, villageId: 'v1', workers: 4, isDrop: false, ticked: false,
+            lat: demoPinLat, lng: demoPinLng, at: at),
+        TripStop(seq: 2, label: 'Temple', villageId: 'v1', workers: 2, isDrop: false, ticked: false,
+            lat: demoPinLat + 0.004, lng: demoPinLng, at: at.add(const Duration(minutes: 8))),
+        TripStop(seq: 3, label: 'Farm', workers: 0, isDrop: true, ticked: false,
+            lat: demoPinLat + 0.02, lng: demoPinLng + 0.01, at: at.add(const Duration(minutes: 20))),
+      ],
+    );
+  }
+
+  @override
+  Future<String> tickStop(String rideId, int seq, {bool ticked = true}) async {
+    final trip = _trip!;
+    trip.stops.firstWhere((s) => s.seq == seq).ticked = ticked;
+    if (trip.stops.every((s) => s.ticked)) {
+      _earned += trip.fare;
+      _trips++;
+      _trip = null;
+      return 'done';
+    }
+    return trip.status = trip.stops.any((s) => s.ticked) ? 'started' : 'accepted';
+  }
 
   // ---- map ----
   @override

@@ -2027,4 +2027,188 @@ class LMr extends L {
   @override
   String get speakMap =>
       'नकाशावर तुमच्या गावाजवळची कामे आणि मजूर दिसतात. वर कामे किंवा मजूर निवडा, मग कामाचा प्रकार आणि अंतर. अधिक पाहण्यासाठी खुणेवर दाबा.';
+
+  @override
+  String get driverTitle => 'चालक';
+
+  @override
+  String get driverTitleSub => 'Driver · today\'s trips';
+
+  @override
+  String get driverOnline => 'ऑनलाइन';
+
+  @override
+  String get driverOffline => 'ऑफलाइन';
+
+  @override
+  String get driverOfflineNote =>
+      'तुम्ही ऑफलाइन आहात. बुकिंग मिळवण्यासाठी ऑनलाइन व्हा.';
+
+  @override
+  String get driverOfflineNoteSub =>
+      'You are offline. Go online to get bookings.';
+
+  @override
+  String get newBooking => 'नवीन बुकिंग';
+
+  @override
+  String get newBookingSub => 'New booking';
+
+  @override
+  String bookingRoute(String n, String from) {
+    return '$n मजूर · $from → शेत';
+  }
+
+  @override
+  String bookingDetails(String when, String km, String away) {
+    return '$when · $km · तुमच्यापासून $away';
+  }
+
+  @override
+  String bookingDetailsShort(String when, String km) {
+    return '$when · $km';
+  }
+
+  @override
+  String get acceptRide => 'स्वीकारा';
+
+  @override
+  String get rideNo => 'नको';
+
+  @override
+  String get rideAccepted => 'फेरी स्वीकारली. शेतकऱ्याला ॲपमध्ये दिसेल.';
+
+  @override
+  String get currentTrip => 'आताची फेरी';
+
+  @override
+  String get currentTripSub => 'Current trip';
+
+  @override
+  String stopsDone(String done, String all) {
+    return '$done / $all थांबे';
+  }
+
+  @override
+  String stopWorkers(String n) {
+    return '$n मजूर';
+  }
+
+  @override
+  String get stopDropAll => 'सर्वांना उतरवा';
+
+  @override
+  String get stopDropAllSub => 'Drop all';
+
+  @override
+  String get tickNote => 'मजूर बसल्यावर टिक करा. शेतकऱ्याला ॲपमध्ये दिसेल.';
+
+  @override
+  String get tickNoteSub => 'Tick when workers get in.';
+
+  @override
+  String tripDone(String fare) {
+    return 'फेरी पूर्ण. आजच्या कमाईत ₹$fare जोडले.';
+  }
+
+  @override
+  String get noTrip => 'आता कोणतीही फेरी नाही.';
+
+  @override
+  String get todayEarned => 'आजची कमाई';
+
+  @override
+  String get todayTrips => 'आजच्या फेऱ्या';
+
+  @override
+  String get showRoad => 'रस्ता दाखवा (GPS)';
+
+  @override
+  String get showRoadSub => 'Show the road';
+
+  @override
+  String get callBooker => 'शेतकऱ्याला कॉल';
+
+  @override
+  String get changeVehicle => 'माझी गाडी बदला';
+
+  @override
+  String get changeVehicleSub => 'Change my vehicle';
+
+  @override
+  String get vehicleTitle => 'माझी गाडी';
+
+  @override
+  String get vehicleTitleSub => 'My vehicle';
+
+  @override
+  String get vehicleStepType => 'कोणती गाडी?';
+
+  @override
+  String get vehicleStepTypeSub => 'Which vehicle?';
+
+  @override
+  String get vehicleAuto => 'ऑटो';
+
+  @override
+  String get vehiclePickup => 'पिकअप';
+
+  @override
+  String get vehicleTrolley => 'ट्रॉली';
+
+  @override
+  String vehicleSeatsUpTo(String n) {
+    return '$n लोकांपर्यंत';
+  }
+
+  @override
+  String get vehicleStepSeats => 'किती लोक बसतात?';
+
+  @override
+  String get vehicleStepSeatsSub => 'How many people can sit?';
+
+  @override
+  String get vehicleStepNumber => 'गाडी नंबर';
+
+  @override
+  String get vehicleStepNumberSub => 'Vehicle number';
+
+  @override
+  String get vehicleNumberHint => 'MH 32 AB 1234';
+
+  @override
+  String get vehicleNumberWrong => 'नंबर तपासा, जसे MH 32 AB 1234.';
+
+  @override
+  String get vehicleStepRate => 'तुमचा दर प्रति कि.मी.';
+
+  @override
+  String get vehicleStepRateSub => 'Your rate per km';
+
+  @override
+  String vehicleRateExample(String fare, String min) {
+    return '१० कि.मी. फेरी: $fare (किमान $min)';
+  }
+
+  @override
+  String get vehicleSave => 'गाडी जतन करा';
+
+  @override
+  String get vehicleSaveSub => 'Save vehicle';
+
+  @override
+  String get vehicleSaved => 'गाडी जतन झाली.';
+
+  @override
+  String perKm(String rate) {
+    return '$rate / कि.मी.';
+  }
+
+  @override
+  String get speakDriver =>
+      'ही चालकाची स्क्रीन आहे. वरच्या बटणाने ऑनलाइन किंवा ऑफलाइन व्हा. नवीन बुकिंग स्वीकारा किंवा नको म्हणा. फेरीत मजूर बसले की प्रत्येक थांब्यावर टिक करा. रस्ता दाखवा दाबल्यावर गूगल मॅप उघडतो.';
+
+  @override
+  String get speakVehicle =>
+      'तुमच्या गाडीची माहिती द्या: कोणती गाडी, किती लोक बसतात, गाडी नंबर आणि प्रति किलोमीटर दर. मग गाडी जतन करा दाबा.';
 }

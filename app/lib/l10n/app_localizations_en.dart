@@ -2021,4 +2021,188 @@ class LEn extends L {
   @override
   String get speakMap =>
       'The map shows work and workers near your village. Choose Work or Workers at the top, then the kind of work and the distance. Tap a pin to see more.';
+
+  @override
+  String get driverTitle => 'Driver';
+
+  @override
+  String get driverTitleSub => '';
+
+  @override
+  String get driverOnline => 'Online';
+
+  @override
+  String get driverOffline => 'Offline';
+
+  @override
+  String get driverOfflineNote => 'You are offline. Go online to get bookings.';
+
+  @override
+  String get driverOfflineNoteSub => '';
+
+  @override
+  String get newBooking => 'New booking';
+
+  @override
+  String get newBookingSub => '';
+
+  @override
+  String bookingRoute(String n, String from) {
+    return '$n workers · $from → farm';
+  }
+
+  @override
+  String bookingDetails(String when, String km, String away) {
+    return '$when · $km · $away from you';
+  }
+
+  @override
+  String bookingDetailsShort(String when, String km) {
+    return '$when · $km';
+  }
+
+  @override
+  String get acceptRide => 'Accept';
+
+  @override
+  String get rideNo => 'No';
+
+  @override
+  String get rideAccepted =>
+      'Trip accepted. The farmer will see it in the app.';
+
+  @override
+  String get currentTrip => 'Current trip';
+
+  @override
+  String get currentTripSub => '';
+
+  @override
+  String stopsDone(String done, String all) {
+    return '$done / $all stops';
+  }
+
+  @override
+  String stopWorkers(String n) {
+    return '$n workers';
+  }
+
+  @override
+  String get stopDropAll => 'Drop all';
+
+  @override
+  String get stopDropAllSub => '';
+
+  @override
+  String get tickNote =>
+      'Tick when workers get in. The farmer will see it in the app.';
+
+  @override
+  String get tickNoteSub => '';
+
+  @override
+  String tripDone(String fare) {
+    return 'Trip done. ₹$fare added to today\'s earnings.';
+  }
+
+  @override
+  String get noTrip => 'No trip right now.';
+
+  @override
+  String get todayEarned => 'Today\'s earnings';
+
+  @override
+  String get todayTrips => 'Today\'s trips';
+
+  @override
+  String get showRoad => 'Show the road (GPS)';
+
+  @override
+  String get showRoadSub => '';
+
+  @override
+  String get callBooker => 'Call farmer';
+
+  @override
+  String get changeVehicle => 'Change my vehicle';
+
+  @override
+  String get changeVehicleSub => '';
+
+  @override
+  String get vehicleTitle => 'My vehicle';
+
+  @override
+  String get vehicleTitleSub => '';
+
+  @override
+  String get vehicleStepType => 'Which vehicle?';
+
+  @override
+  String get vehicleStepTypeSub => '';
+
+  @override
+  String get vehicleAuto => 'Auto';
+
+  @override
+  String get vehiclePickup => 'Pickup';
+
+  @override
+  String get vehicleTrolley => 'Trolley';
+
+  @override
+  String vehicleSeatsUpTo(String n) {
+    return 'up to $n people';
+  }
+
+  @override
+  String get vehicleStepSeats => 'How many people can sit?';
+
+  @override
+  String get vehicleStepSeatsSub => '';
+
+  @override
+  String get vehicleStepNumber => 'Vehicle number';
+
+  @override
+  String get vehicleStepNumberSub => '';
+
+  @override
+  String get vehicleNumberHint => 'MH 32 AB 1234';
+
+  @override
+  String get vehicleNumberWrong => 'Check the number, like MH 32 AB 1234.';
+
+  @override
+  String get vehicleStepRate => 'Your rate per km';
+
+  @override
+  String get vehicleStepRateSub => '';
+
+  @override
+  String vehicleRateExample(String fare, String min) {
+    return 'A 10 km trip: $fare (at least $min)';
+  }
+
+  @override
+  String get vehicleSave => 'Save vehicle';
+
+  @override
+  String get vehicleSaveSub => '';
+
+  @override
+  String get vehicleSaved => 'Vehicle saved.';
+
+  @override
+  String perKm(String rate) {
+    return '$rate / km';
+  }
+
+  @override
+  String get speakDriver =>
+      'This is the driver screen. The switch at the top puts you online or offline. A new booking shows with Accept and No. During a trip, tick each stop when the workers get in. Show the road opens Google Maps.';
+
+  @override
+  String get speakVehicle =>
+      'Tell us about your vehicle: which vehicle, how many people can sit, its number, and your rate per kilometre. Then press Save vehicle.';
 }
