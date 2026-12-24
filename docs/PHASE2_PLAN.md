@@ -31,7 +31,7 @@ Nothing reaches `main` (or the real database) without the owner's OK.
 | 4 ✅ | **Drivers (server + screen 13):** "I'm a driver" sign-up (vehicle type, seats, number, rate per km); online / offline switch; new booking card with Accept / No; trip stops to tick; today's earnings. | nothing |
 | 5 ✅ | **Book a vehicle (screen 11):** choose auto (4), pickup (10) or trolley (15); pickup point → farm; nearby online drivers with fare and minutes away; book. The job's workers see the pickup time and place. | nothing |
 | 6 ✅ | **Track the vehicle (screen 12):** the driver's live position during the trip, minutes away, driver card with call, and "I'm at pickup". The driver ticking a stop counts as attendance for those workers (screen 22, "Vehicle"). | nothing |
-| 7 | **Home and wrap-up:** the Driver tab on home, "Book vehicle" for employers and contractors, turn on `feature_vehicles`, an Android test build, and a field-test list. | test on two phones |
+| 7 ✅ | **Home and wrap-up:** the Driver tab on home, "Book vehicle" for employers and contractors, turn on `feature_vehicles`, an Android test build, and a field-test list. | test on two phones |
 
 Steps 1–2 make bidding usable on their own, so they can go to `main` first if the
 owner wants. Steps 3–7 need the Google Maps key for the map parts. The server parts
@@ -107,3 +107,11 @@ of 4–6 can be built and tested without it.
   cancelled; positions older than `ride_position_fresh_min` are not shown. Workers' locations are
   never sent ("I'm at pickup" is a button). The web version shows the chip and cards without a map.
   Also fixed: a plain card no longer merges the buttons inside it into one screen-reader item.
+- **Step 7 done**: vehicles switched on (`feature_vehicles`, settings and migration). Home has a fourth
+  **Driver** tab (big purple "Driver screen" and Map) while vehicles are on; a saved Driver tab
+  falls back to Worker if vehicles are switched off. Employers get **Book vehicle** on home. The
+  map's Vehicles tab shows online vehicles as a count per village and type (never a live position
+  or a name), filtered by auto / pickup / trolley, with "Book". Field-test list:
+  `docs/FIELD_TEST_PHASE2.md`.
+  Choice: "Book vehicle" is for employers only (a booking belongs to the farmer's job; a contractor
+  or worker booking for themselves needs its own rules and can come later).

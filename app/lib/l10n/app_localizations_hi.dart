@@ -2404,4 +2404,30 @@ class LHi extends L {
   @override
   String get speakTrack =>
       'इस स्क्रीन पर आपकी गाड़ी कहाँ है और पिकअप पर कितने मिनट में आएगी वह दिखता है. समय पर पिकअप पर पहुँचें. पहुँचने पर मैं पिकअप पर हूँ दबाएँ, ताकि चालक को पता चले.';
+
+  @override
+  String mapVehiclesIn(String n, String km) {
+    return '$km कि.मी. में $n गाड़ियाँ ऑनलाइन';
+  }
+
+  @override
+  String mapVehiclesHere(String n, String type, String place) {
+    return '$n $type ऑनलाइन · $place';
+  }
+
+  @override
+  String get mapBook => 'बुक करें';
+
+  @override
+  String get roleDriver => 'चालक';
+
+  @override
+  String get driverHuge => 'चालक स्क्रीन';
+
+  @override
+  String get driverHugeSub => 'Bookings, trips, earnings';
+
+  @override
+  String get speakHomeDriver =>
+      'आप गाड़ी चलाते हैं. ऑनलाइन होने, बुकिंग देखने, पड़ाव टिक करने और आज की कमाई देखने के लिए बैंगनी बटन दबाएँ.';
 }

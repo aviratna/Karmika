@@ -2402,4 +2402,30 @@ class LMr extends L {
   @override
   String get speakTrack =>
       'या स्क्रीनवर तुमची गाडी कुठे आहे आणि पिकअपला किती मिनिटांत येईल ते दिसते. वेळेवर पिकअपला पोहोचा. पोहोचल्यावर मी पिकअपला आहे दाबा, म्हणजे चालकाला कळेल.';
+
+  @override
+  String mapVehiclesIn(String n, String km) {
+    return '$km कि.मी. मध्ये $n गाड्या ऑनलाइन';
+  }
+
+  @override
+  String mapVehiclesHere(String n, String type, String place) {
+    return '$n $type ऑनलाइन · $place';
+  }
+
+  @override
+  String get mapBook => 'बुक करा';
+
+  @override
+  String get roleDriver => 'चालक';
+
+  @override
+  String get driverHuge => 'चालक स्क्रीन';
+
+  @override
+  String get driverHugeSub => 'Bookings, trips, earnings';
+
+  @override
+  String get speakHomeDriver =>
+      'तुम्ही गाडी चालवता. ऑनलाइन होण्यासाठी, बुकिंग पाहण्यासाठी, थांबे टिक करण्यासाठी आणि आजची कमाई पाहण्यासाठी जांभळे बटण दाबा.';
 }

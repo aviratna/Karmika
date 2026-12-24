@@ -2397,4 +2397,30 @@ class LEn extends L {
   @override
   String get speakTrack =>
       'This screen shows where your vehicle is and in how many minutes it will reach the pickup. Be at the pickup point on time. When you reach it, press I\'m at pickup so the driver knows you are waiting.';
+
+  @override
+  String mapVehiclesIn(String n, String km) {
+    return '$n vehicles online within $km km';
+  }
+
+  @override
+  String mapVehiclesHere(String n, String type, String place) {
+    return '$n $type online · $place';
+  }
+
+  @override
+  String get mapBook => 'Book';
+
+  @override
+  String get roleDriver => 'Driver';
+
+  @override
+  String get driverHuge => 'Driver screen';
+
+  @override
+  String get driverHugeSub => '';
+
+  @override
+  String get speakHomeDriver =>
+      'You drive a vehicle. Press the purple button to go online, see bookings, tick your stops and see today\'s earnings.';
 }

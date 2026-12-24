@@ -1697,5 +1697,35 @@
       }
     }
   },
-  "speakTrack": "This screen shows where your vehicle is and in how many minutes it will reach the pickup. Be at the pickup point on time. When you reach it, press I'm at pickup so the driver knows you are waiting."
+  "speakTrack": "This screen shows where your vehicle is and in how many minutes it will reach the pickup. Be at the pickup point on time. When you reach it, press I'm at pickup so the driver knows you are waiting.",
+  "mapVehiclesIn": "{n} vehicles online within {km} km",
+  "@mapVehiclesIn": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "mapVehiclesHere": "{n} {type} online · {place}",
+  "@mapVehiclesHere": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "mapBook": "Book",
+  "roleDriver": "Driver",
+  "driverHuge": "Driver screen",
+  "driverHugeSub": "",
+  "speakHomeDriver": "You drive a vehicle. Press the purple button to go online, see bookings, tick your stops and see today's earnings."
 }

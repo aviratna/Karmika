@@ -678,6 +678,23 @@ class SupabaseRepository implements Repository {
 
   // ---- map ----
   @override
+  Future<List<MapVehicles>> mapVehicles(int km, {String? type}) async {
+    final rows = await _rows('map_vehicles', {'p_km': km, 'p_type': type});
+    await _lookUpVillages(rows.map((r) => r['village_id'] as String?));
+    return [
+      for (final r in rows)
+        MapVehicles(
+          villageId: r['village_id'] as String,
+          type: r['vehicle_type'] as String,
+          vehicles: (r['vehicles'] as num).toInt(),
+          lat: _num(r['lat']),
+          lng: _num(r['lng']),
+          distanceKm: _num(r['distance_m']) / 1000,
+        ),
+    ];
+  }
+
+  @override
   Future<({double lat, double lng})?> mapCenter() async {
     final rows = await _rows('map_center');
     if (rows.isEmpty) return null;

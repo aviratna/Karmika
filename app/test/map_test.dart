@@ -62,9 +62,16 @@ void main() {
     expect(find.text('Need workers'), findsWidgets);
   });
 
-  testWidgets('no vehicles tab while vehicles are off', (tester) async {
-    await _app(tester);
+  testWidgets('online vehicles show as counts, with Book', (tester) async {
+    await _app(tester, role: 'employer');
     await _tap(tester, 'Map');
-    expect(find.text('Vehicles'), findsNothing);
+    await _tap(tester, 'Vehicles');
+    expect(find.text('3 vehicles online within 5 km'), findsOneWidget);
+    await _tap(tester, 'Auto');
+    expect(find.text('1 vehicles online within 5 km'), findsOneWidget);
+    await tester.tap(find.textContaining('1 Auto online').first);
+    await tester.pumpAndSettle();
+    await _tap(tester, 'Book');
+    expect(find.text('Book a vehicle'), findsOneWidget);
   });
 }

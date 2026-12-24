@@ -735,3 +735,21 @@ class RideTrack {
   final int seats;
   bool iAmWaiting;
 }
+
+/// Online vehicles of one type in one village on the map: a count only.
+class MapVehicles {
+  MapVehicles({
+    required this.villageId,
+    required this.type,
+    required this.vehicles,
+    required this.lat,
+    required this.lng,
+    required this.distanceKm,
+  });
+  final String villageId;
+  final String type;
+  final int vehicles;
+  final double lat;
+  final double lng;
+  final double distanceKm;
+}

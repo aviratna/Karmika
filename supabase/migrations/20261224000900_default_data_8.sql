@@ -32,7 +32,7 @@ insert into public.settings (key, value, description, min_value, max_value) valu
   ('post_need_work_types', '3'::jsonb, 'Work types shown on the post screen', 1, 12),
   ('helpline_phone', '"+910000000000"'::jsonb, 'Help-centre phone number', null, null),
   ('emergency_phone', '"112"'::jsonb, 'Emergency number on the help screen', null, null),
-  ('feature_vehicles', 'false'::jsonb, 'Show vehicle screens (Phase 2)', null, null),
+  ('feature_vehicles', 'true'::jsonb, 'Show vehicle screens (Phase 2)', null, null),
   ('feature_permanent', 'false'::jsonb, 'Show permanent jobs (Phase 3)', null, null),
   ('feature_bidding', 'true'::jsonb, 'Allow bids (Phase 2)', null, null),
   ('feature_map', 'true'::jsonb, 'Show the map (Phase 2)', null, null),

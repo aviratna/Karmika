@@ -34,7 +34,7 @@
   "post_need_work_types": 3,
   "helpline_phone": "+910000000000",
   "emergency_phone": "112",
-  "feature_vehicles": false,
+  "feature_vehicles": true,
   "feature_permanent": false,
   "feature_bidding": true,
   "feature_map": true,

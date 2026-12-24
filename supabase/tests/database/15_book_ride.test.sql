@@ -27,6 +27,8 @@ select public.save_vehicle('pickup', 10, 'MH32AB1234', 15);
 select public.set_driver_online(true);
 reset role;
 
+-- Vehicles are switched on since step 7; check the switch still works.
+update public.settings set value = 'false' where key = 'feature_vehicles';
 select pg_temp.act_as('00000000-0000-0000-0000-000000000f01');
 insert into t (job) select public.post_job('cotton', 6, now() + interval '1 day', 400,
                                             '00000000-0000-0000-0000-00000000f0a0');

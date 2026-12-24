@@ -92,6 +92,7 @@ abstract class Repository {
   Future<({double lat, double lng})?> mapCenter();
   Future<List<MapJob>> mapJobs(int km, {String? workTypeId});
   Future<List<MapVillage>> mapWorkers(int km, {String? workTypeId});
+  Future<List<MapVehicles>> mapVehicles(int km, {String? type});
 
   // Driver (screen 13).
   Future<DriverHome> driverHome();
@@ -596,6 +597,14 @@ class DemoRepository implements Repository {
   }
 
   // ---- map ----
+  @override
+  Future<List<MapVehicles>> mapVehicles(int km, {String? type}) async => [
+        if (type == null || type == 'pickup')
+          MapVehicles(villageId: 'v1', type: 'pickup', vehicles: 2, lat: demoPinLat, lng: demoPinLng, distanceKm: 0),
+        if (km >= 5 && (type == null || type == 'auto'))
+          MapVehicles(villageId: 'v2', type: 'auto', vehicles: 1, lat: demoPinLat + 0.03, lng: demoPinLng, distanceKm: 3.3),
+      ];
+
   @override
   Future<({double lat, double lng})?> mapCenter() async => (lat: demoPinLat, lng: demoPinLng);
 

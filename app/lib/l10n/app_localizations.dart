@@ -4273,6 +4273,48 @@ abstract class L {
   /// In en, this message translates to:
   /// **'This screen shows where your vehicle is and in how many minutes it will reach the pickup. Be at the pickup point on time. When you reach it, press I\'m at pickup so the driver knows you are waiting.'**
   String get speakTrack;
+
+  /// No description provided for @mapVehiclesIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} vehicles online within {km} km'**
+  String mapVehiclesIn(String n, String km);
+
+  /// No description provided for @mapVehiclesHere.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} {type} online · {place}'**
+  String mapVehiclesHere(String n, String type, String place);
+
+  /// No description provided for @mapBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get mapBook;
+
+  /// No description provided for @roleDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver'**
+  String get roleDriver;
+
+  /// No description provided for @driverHuge.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver screen'**
+  String get driverHuge;
+
+  /// No description provided for @driverHugeSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get driverHugeSub;
+
+  /// No description provided for @speakHomeDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'You drive a vehicle. Press the purple button to go online, see bookings, tick your stops and see today\'s earnings.'**
+  String get speakHomeDriver;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

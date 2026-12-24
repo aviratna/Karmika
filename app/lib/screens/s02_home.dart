@@ -122,11 +122,13 @@ class _HomeScreenState extends State<HomeScreen> {
           ],
         ];
     final st = context.watch<AppState>();
-    final role = st.homeRole;
+    // The Driver tab only while vehicles are on (else back to Worker).
+    final role = st.homeRole == HomeRole.driver && !vehiclesOn ? HomeRole.worker : st.homeRole;
     final speak = '${t.speakHomeTabs} ${switch (role) {
       HomeRole.worker => t.speakHomeWorker,
       HomeRole.employer => t.speakHomeEmployer,
       HomeRole.contractor => t.speakHomeContractor,
+      HomeRole.driver => t.speakHomeDriver,
     }}';
     void findWork() => _open(st.workTypesAsked ? '/alert' : '/work-types?first=1');
     return KmScreen(
@@ -146,7 +148,7 @@ class _HomeScreenState extends State<HomeScreen> {
       children: [
         // Worker, employer or contractor: home shows only that side.
         SegTabs(
-          labels: [t.roleWorker, t.roleEmployer, t.roleContractor],
+          labels: [t.roleWorker, t.roleEmployer, t.roleContractor, if (vehiclesOn) t.roleDriver],
           index: role.index,
           height: 56,
           onChanged: (i) => st.setHomeRole(HomeRole.values[i]),
@@ -173,6 +175,22 @@ class _HomeScreenState extends State<HomeScreen> {
                     border: KmColors.orange, onTap: () => _open('/my-posts')),
                 ...mapButton(KmColors.orange),
               ]),
+              // Screen 11: a vehicle for the workers of the current job.
+              if (vehiclesOn)
+                Row(children: [
+                  small(t.bookVehicle, t.bookVehicleSub, KmIcon.pickup,
+                      bg: KmColors.purple, fg: Colors.white, subColor: KmColors.purpleLight,
+                      onTap: () => _open('/book-ride')),
+                ]),
+            ],
+          HomeRole.driver => [
+              huge(t.driverHuge, t.driverHugeSub, KmIcon.steering, KmColors.purple, KmColors.purpleLight,
+                  () => _open('/driver')),
+              Row(children: [
+                small(t.homeMap, t.homeMapSub, KmIcon.pin,
+                    bg: KmColors.card, fg: KmColors.purpleDark, subColor: KmColors.textSecondary,
+                    border: KmColors.purple, onTap: () => _open('/map')),
+              ]),
             ],
           HomeRole.contractor => [
               huge(t.groupWork, t.groupWorkSub, KmIcon.users, KmColors.green, KmColors.greenLight, findWork),
@@ -184,16 +202,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ]),
             ],
         },
-        if (vehiclesOn) Row(children: [
-          small(t.bookVehicle, t.bookVehicleSub, KmIcon.pickup,
-              bg: KmColors.purple, fg: Colors.white, subColor: KmColors.purpleLight,
-              onTap: () => showComingSoon(context)), // screens come in Phase 2
-          const SizedBox(width: 12),
-          small(t.imDriver, t.imDriverSub, KmIcon.steering,
-              bg: KmColors.card, fg: KmColors.purpleDark,
-              subColor: KmColors.textSecondary, border: KmColors.purple,
-              onTap: () => showComingSoon(context)), // screens come in Phase 2
-        ]),
         Column(children: [
           Row(children: [
             // Opens Help, where the big Speak button records the complaint.
