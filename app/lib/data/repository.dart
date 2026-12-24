@@ -87,6 +87,11 @@ abstract class Repository {
   /// 'next_morning'), or stop them. Returns when bids close (India time).
   Future<DateTime?> setBidding(String jobId, {required bool allow, String? limit});
   Future<List<AttendanceRow>> attendance(String jobId);
+
+  // Map (screen 8): centred on my village, never on live GPS.
+  Future<({double lat, double lng})?> mapCenter();
+  Future<List<MapJob>> mapJobs(int km, {String? workTypeId});
+  Future<List<MapVillage>> mapWorkers(int km, {String? workTypeId});
   Future<void> markManual(String jobId, String workerId, bool present);
   Future<void> confirmAttendance(String jobId);
   Future<void> finishWork(String jobId);
@@ -416,6 +421,36 @@ class DemoRepository implements Repository {
 
   @override
   Future<void> changeJobRate(String jobId, int rate) async => (await myCurrentJob())!.rate = rate;
+
+  // ---- map ----
+  @override
+  Future<({double lat, double lng})?> mapCenter() async => (lat: demoPinLat, lng: demoPinLng);
+
+  @override
+  Future<List<MapJob>> mapJobs(int km, {String? workTypeId}) async {
+    final offers = await loadJobOffers();
+    return [
+      for (final (i, j) in offers.indexed)
+        if ((workTypeId == null || j.workTypeId == workTypeId) && j.distanceKm <= km)
+          MapJob(
+            jobId: j.id,
+            workTypeId: j.workTypeId,
+            workTitle: j.workTitle,
+            rate: j.rate,
+            startsAt: DateTime(j.date.year, j.date.month, j.date.day, j.startHour, j.startMinute),
+            placesLeft: j.placesLeft,
+            lat: demoPinLat + 0.01 * (i + 1),
+            lng: demoPinLng - 0.008 * (i + 1),
+            distanceKm: j.distanceKm,
+          ),
+    ];
+  }
+
+  @override
+  Future<List<MapVillage>> mapWorkers(int km, {String? workTypeId}) async => [
+        MapVillage(villageId: 'v1', workers: 6, lat: demoPinLat, lng: demoPinLng, distanceKm: 0),
+        if (km >= 5) MapVillage(villageId: 'v2', workers: 3, lat: demoPinLat + 0.03, lng: demoPinLng, distanceKm: 3.3),
+      ];
 
   @override
   Future<DateTime?> setBidding(String jobId, {required bool allow, String? limit}) async {

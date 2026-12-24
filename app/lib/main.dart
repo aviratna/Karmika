@@ -25,6 +25,7 @@ import 'screens/s04_job_alert.dart';
 import 'screens/s05_post_need.dart';
 import 'screens/s06_responses.dart';
 import 'screens/s07_rate_timer.dart';
+import 'screens/s08_map.dart';
 import 'screens/s09_cancel.dart';
 import 'screens/s10_no_show.dart';
 import 'screens/s18_review.dart';
@@ -72,7 +73,8 @@ class _KaamMitraAppState extends State<KaamMitraApp> {
       GoRoute(
           path: '/work-types',
           builder: (_, s) => WorkTypeScreen(first: s.uri.queryParameters['first'] == '1')),
-      GoRoute(path: '/alert', builder: (_, _) => const JobAlertScreen()),
+      GoRoute(path: '/map', builder: (_, _) => const MapScreen()),
+      GoRoute(path: '/alert', builder: (_, s) => JobAlertScreen(jobId: s.uri.queryParameters['job'])),
       GoRoute(path: '/post', builder: (_, _) => const PostNeedScreen()),
       GoRoute(path: '/my-work', builder: (_, _) => const MyWorkScreen()),
       GoRoute(path: '/my-posts', builder: (_, _) => const MyPostsScreen()),

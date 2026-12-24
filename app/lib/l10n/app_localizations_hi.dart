@@ -1958,4 +1958,74 @@ class LHi extends L {
   String payRaised(String old, String now) {
     return 'रेट बढ़ाया $old → $now';
   }
+
+  @override
+  String get mapTitle => 'आसपास का नक्शा';
+
+  @override
+  String get mapTitleSub => 'Nearby work and workers';
+
+  @override
+  String get mapTabWork => 'काम';
+
+  @override
+  String get mapTabWorkers => 'मज़दूर';
+
+  @override
+  String get mapTabVehicles => 'गाड़ियाँ';
+
+  @override
+  String get mapAll => 'सभी';
+
+  @override
+  String get mapDistance => 'दूरी';
+
+  @override
+  String mapKm(String n) {
+    return '$n कि.मी.';
+  }
+
+  @override
+  String mapJobsIn(String n, String km) {
+    return '$km कि.मी. में $n काम';
+  }
+
+  @override
+  String mapWorkersIn(String n, String km) {
+    return '$km कि.मी. में $n मज़दूर';
+  }
+
+  @override
+  String get mapYourVillage => 'आपका गाँव';
+
+  @override
+  String get mapView => 'देखें';
+
+  @override
+  String get mapCallWorkers => 'बुलाएँ';
+
+  @override
+  String mapWorkersHere(String n, String place) {
+    return '$n मज़दूर · $place';
+  }
+
+  @override
+  String get mapNothing => 'यहाँ कुछ नहीं. दूरी बढ़ाकर देखें.';
+
+  @override
+  String get mapNoVillage =>
+      'नक्शा देखने के लिए प्रोफ़ाइल में अपना गाँव डालें.';
+
+  @override
+  String get mapVehiclesSoon => 'गाड़ियाँ जल्द ही नक्शे पर दिखेंगी.';
+
+  @override
+  String get homeMap => 'नक्शा';
+
+  @override
+  String get homeMapSub => 'Map';
+
+  @override
+  String get speakMap =>
+      'नक्शे पर आपके गाँव के पास के काम और मज़दूर दिखते हैं. ऊपर काम या मज़दूर चुनें, फिर काम का प्रकार और दूरी. ज़्यादा देखने के लिए निशान पर दबाएँ.';
 }

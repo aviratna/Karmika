@@ -1952,4 +1952,73 @@ class LEn extends L {
   String payRaised(String old, String now) {
     return 'Pay raised $old → $now';
   }
+
+  @override
+  String get mapTitle => 'Map nearby';
+
+  @override
+  String get mapTitleSub => '';
+
+  @override
+  String get mapTabWork => 'Work';
+
+  @override
+  String get mapTabWorkers => 'Workers';
+
+  @override
+  String get mapTabVehicles => 'Vehicles';
+
+  @override
+  String get mapAll => 'All';
+
+  @override
+  String get mapDistance => 'Distance';
+
+  @override
+  String mapKm(String n) {
+    return '$n km';
+  }
+
+  @override
+  String mapJobsIn(String n, String km) {
+    return '$n jobs within $km km';
+  }
+
+  @override
+  String mapWorkersIn(String n, String km) {
+    return '$n workers within $km km';
+  }
+
+  @override
+  String get mapYourVillage => 'Your village';
+
+  @override
+  String get mapView => 'View';
+
+  @override
+  String get mapCallWorkers => 'Ask for workers';
+
+  @override
+  String mapWorkersHere(String n, String place) {
+    return '$n workers · $place';
+  }
+
+  @override
+  String get mapNothing => 'Nothing here. Try a bigger distance.';
+
+  @override
+  String get mapNoVillage => 'Add your village in the profile to see the map.';
+
+  @override
+  String get mapVehiclesSoon => 'Vehicles come on the map soon.';
+
+  @override
+  String get homeMap => 'Map';
+
+  @override
+  String get homeMapSub => '';
+
+  @override
+  String get speakMap =>
+      'The map shows work and workers near your village. Choose Work or Workers at the top, then the kind of work and the distance. Tap a pin to see more.';
 }

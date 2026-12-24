@@ -20,6 +20,9 @@ android {
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
+        // Google Maps key from the GitHub secret GOOGLE_MAPS_API_KEY (docs/MAPS.md),
+        // never written in this public repository. Empty: the map area stays blank.
+        manifestPlaceholders["mapsApiKey"] = System.getenv("GOOGLE_MAPS_API_KEY") ?: ""
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)

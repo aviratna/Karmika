@@ -3517,6 +3517,126 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Pay raised {old} → {now}'**
   String payRaised(String old, String now);
+
+  /// No description provided for @mapTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Map nearby'**
+  String get mapTitle;
+
+  /// No description provided for @mapTitleSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get mapTitleSub;
+
+  /// No description provided for @mapTabWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get mapTabWork;
+
+  /// No description provided for @mapTabWorkers.
+  ///
+  /// In en, this message translates to:
+  /// **'Workers'**
+  String get mapTabWorkers;
+
+  /// No description provided for @mapTabVehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicles'**
+  String get mapTabVehicles;
+
+  /// No description provided for @mapAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get mapAll;
+
+  /// No description provided for @mapDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get mapDistance;
+
+  /// No description provided for @mapKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} km'**
+  String mapKm(String n);
+
+  /// No description provided for @mapJobsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} jobs within {km} km'**
+  String mapJobsIn(String n, String km);
+
+  /// No description provided for @mapWorkersIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} workers within {km} km'**
+  String mapWorkersIn(String n, String km);
+
+  /// No description provided for @mapYourVillage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your village'**
+  String get mapYourVillage;
+
+  /// No description provided for @mapView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get mapView;
+
+  /// No description provided for @mapCallWorkers.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for workers'**
+  String get mapCallWorkers;
+
+  /// No description provided for @mapWorkersHere.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} workers · {place}'**
+  String mapWorkersHere(String n, String place);
+
+  /// No description provided for @mapNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here. Try a bigger distance.'**
+  String get mapNothing;
+
+  /// No description provided for @mapNoVillage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your village in the profile to see the map.'**
+  String get mapNoVillage;
+
+  /// No description provided for @mapVehiclesSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicles come on the map soon.'**
+  String get mapVehiclesSoon;
+
+  /// No description provided for @homeMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get homeMap;
+
+  /// No description provided for @homeMapSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get homeMapSub;
+
+  /// No description provided for @speakMap.
+  ///
+  /// In en, this message translates to:
+  /// **'The map shows work and workers near your village. Choose Work or Workers at the top, then the kind of work and the distance. Tap a pin to see more.'**
+  String get speakMap;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

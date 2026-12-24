@@ -17,7 +17,7 @@ DEMO = ROOT / "app" / "assets" / "demo"
 # The newest default-data migration. Files already sent to Supabase must never
 # change, so after a deploy, point OUT at a new file name for the next change.
 # (Earlier default-data files are already deployed and frozen.)
-OUT = ROOT / "supabase" / "migrations" / "20261224000100_default_data_4.sql"
+OUT = ROOT / "supabase" / "migrations" / "20261224000300_default_data_5.sql"
 
 # key: (what it means, smallest allowed, largest allowed)
 INFO = {
@@ -61,7 +61,8 @@ INFO = {
     "feature_vehicles": ("Show vehicle screens (Phase 2)", None, None),
     "feature_permanent": ("Show permanent jobs (Phase 3)", None, None),
     "feature_bidding": ("Allow bids (Phase 2)", None, None),
-    "feature_map": ("Show maps (later phase)", None, None),
+    "feature_map": ("Show the map (Phase 2)", None, None),
+    "map_radius_km": ("Distance choices on the map (km)", None, None),
     "feature_qr_scan": ("QR check-in (later phase)", None, None),
     "start_code_max_new": ("Times the farmer may press New code in one window", 0, 9),
     "checkin_early_minutes": ("Check-in opens N minutes before the start time", 0, 360),

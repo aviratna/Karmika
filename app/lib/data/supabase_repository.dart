@@ -504,6 +504,47 @@ class SupabaseRepository implements Repository {
   Future<void> rejectBid(String jobId, String workerId) =>
       _rpc('reject_bid', {'p_job': jobId, 'p_worker': workerId});
 
+  // ---- map ----
+  @override
+  Future<({double lat, double lng})?> mapCenter() async {
+    final rows = await _rows('map_center');
+    if (rows.isEmpty) return null;
+    return (lat: _num(rows.first['lat']), lng: _num(rows.first['lng']));
+  }
+
+  @override
+  Future<List<MapJob>> mapJobs(int km, {String? workTypeId}) async {
+    final rows = await _rows('map_jobs', {'p_km': km, 'p_work_type': workTypeId});
+    return rows
+        .map((r) => MapJob(
+              jobId: r['job_id'] as String,
+              workTypeId: r['work_type_id'] as String,
+              workTitle: r['work_title'] as String?,
+              rate: (r['rate'] as num).toInt(),
+              startsAt: _time(r['starts_at'])!,
+              placesLeft: (r['places_left'] as num).toInt(),
+              lat: _num(r['lat']),
+              lng: _num(r['lng']),
+              distanceKm: _num(r['distance_m']) / 1000,
+            ))
+        .toList();
+  }
+
+  @override
+  Future<List<MapVillage>> mapWorkers(int km, {String? workTypeId}) async {
+    final rows = await _rows('map_workers', {'p_km': km, 'p_work_type': workTypeId});
+    await _lookUpVillages(rows.map((r) => r['village_id'] as String?));
+    return rows
+        .map((r) => MapVillage(
+              villageId: r['village_id'] as String,
+              workers: (r['workers'] as num).toInt(),
+              lat: _num(r['lat']),
+              lng: _num(r['lng']),
+              distanceKm: _num(r['distance_m']) / 1000,
+            ))
+        .toList();
+  }
+
   @override
   Future<void> changeJobRate(String jobId, int rate) =>
       _rpc('change_job_rate', {'p_job': jobId, 'p_rate': rate});

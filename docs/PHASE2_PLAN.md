@@ -27,7 +27,7 @@ Nothing reaches `main` (or the real database) without the owner's OK.
 |---|------|------|
 | 1 ✅ | **Pay and bids (server):** change pay, allow bids with a time limit, worker bids, farmer accepts or rejects, bids close on time, "pay raised" priority in the job list. New settings: `bid_step`, `bid_min_pct`/`bid_max_pct` (how far a bid may be from the posted rate). | nothing |
 | 2 ✅ | **Pay and bids (app):** screen 7 "Price and time limit" from the "Who is coming" screen; the "Bids" tab with ✓ / ✗ and the countdown on screen 6; "Ask a different rate" and the "Pay raised" tag for workers. Turns on the `feature_bidding` setting. | nothing |
-| 3 | **Map (screen 8):** tabs for work, workers and vehicles; filters by type and distance (2 / 5 / 10 km); a pin opens a card with View / Call / Book. Only approximate places are shown: workers at their village, never their home. | a Google Maps API key (steps in `docs/MAPS.md`) |
+| 3 ✅ | **Map (screen 8):** tabs for work, workers and vehicles; filters by type and distance (2 / 5 / 10 km); a pin opens a card with View / Call / Book. Only approximate places are shown: workers at their village, never their home. | a Google Maps API key (steps in `docs/MAPS.md`) |
 | 4 | **Drivers (server + screen 13):** "I'm a driver" sign-up (vehicle type, seats, number, rate per km); online / offline switch; new booking card with Accept / No; trip stops to tick; today's earnings. | nothing |
 | 5 | **Book a vehicle (screen 11):** choose auto (4), pickup (10) or trolley (15); pickup point → farm; nearby online drivers with fare and minutes away; book. The job's workers see the pickup time and place. | nothing |
 | 6 | **Track the vehicle (screen 12):** the driver's live position during the trip, minutes away, driver card with call, and "I'm at pickup". The driver ticking a stop counts as attendance for those workers (screen 22, "Vehicle"). | nothing |
@@ -64,3 +64,11 @@ of 4–6 can be built and tested without it.
   the bidding migration (admins can switch it off).
   Choices: contractors do not bid (they accept for their group); the "time ends" note does not
   promise a message, because phone alerts come with Phase 1 step 8.
+- **Step 3 done** (map, screen 8): a Map button on home (worker and employer) opens a Google map
+  around your village with a circle for the distance (2, 5 or 10 km: setting `map_radius_km`).
+  Tabs Work / Workers (Vehicles once vehicles are on), a row of work types, and a card for the
+  tapped pin: "View" opens that job; "Ask for workers" opens posting.
+  Privacy choices: the map starts at your village or home pin, never live GPS; job pins are moved
+  to a grid of about 500 m so the farm itself is not shown; workers appear only as a count per
+  village, never names or numbers. The web version shows the same pins as a list (Google charges
+  for maps on websites). The key comes from the GitHub secret `GOOGLE_MAPS_API_KEY`.
