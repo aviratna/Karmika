@@ -85,5 +85,8 @@
   "ride_search_km": 10,
   "ride_speed_kmh": 25,
   "road_factor_pct": 130,
-  "ride_pickup_before_min": 30
+  "ride_pickup_before_min": 30,
+  "ride_track_before_min": 60,
+  "ride_position_every_s": 20,
+  "ride_position_fresh_min": 5
 }

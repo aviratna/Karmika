@@ -1626,5 +1626,76 @@
       }
     }
   },
-  "speakBook": "Book a vehicle for your workers. First choose auto, pickup or trolley. Then check the village where workers wait. Then choose a driver; each shows the fare and how many minutes away. Press Book."
+  "speakBook": "Book a vehicle for your workers. First choose auto, pickup or trolley. Then check the village where workers wait. Then choose a driver; each shows the fare and how many minutes away. Press Book.",
+  "trackTitle": "Vehicle on the way",
+  "trackTitleSub": "",
+  "trackMinutes": "In {n} min",
+  "@trackMinutes": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "trackMinutesSub": "Arrives in {n} min · {km}",
+  "@trackMinutesSub": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "trackNotYet": "The driver has not set off yet",
+  "trackToFarm": "On the way to the farm · {n} min",
+  "@trackToFarm": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "trackYouHere": "You are here",
+  "trackPickupHere": "Pickup",
+  "trackFarm": "Farm",
+  "trackSeats": "{n} of {all} seats taken",
+  "@trackSeats": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "all": {
+        "type": "String"
+      }
+    }
+  },
+  "trackPickupNote": "Pickup {time} · {place}",
+  "@trackPickupNote": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "trackPickupNoteSub": "",
+  "atPickup": "I'm at pickup",
+  "atPickupSub": "",
+  "atPickupSaved": "Saved. The driver will see you are waiting.",
+  "atPickupDone": "The driver can see you are waiting.",
+  "trackNone": "No vehicle is on the way for this work.",
+  "trackVehicle": "Track vehicle",
+  "stopWaiting": "{n} waiting",
+  "@stopWaiting": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "speakTrack": "This screen shows where your vehicle is and in how many minutes it will reach the pickup. Be at the pickup point on time. When you reach it, press I'm at pickup so the driver knows you are waiting."
 }

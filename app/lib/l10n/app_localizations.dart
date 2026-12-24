@@ -4153,6 +4153,126 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Book a vehicle for your workers. First choose auto, pickup or trolley. Then check the village where workers wait. Then choose a driver; each shows the fare and how many minutes away. Press Book.'**
   String get speakBook;
+
+  /// No description provided for @trackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle on the way'**
+  String get trackTitle;
+
+  /// No description provided for @trackTitleSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get trackTitleSub;
+
+  /// No description provided for @trackMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'In {n} min'**
+  String trackMinutes(String n);
+
+  /// No description provided for @trackMinutesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrives in {n} min · {km}'**
+  String trackMinutesSub(String n, String km);
+
+  /// No description provided for @trackNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'The driver has not set off yet'**
+  String get trackNotYet;
+
+  /// No description provided for @trackToFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way to the farm · {n} min'**
+  String trackToFarm(String n);
+
+  /// No description provided for @trackYouHere.
+  ///
+  /// In en, this message translates to:
+  /// **'You are here'**
+  String get trackYouHere;
+
+  /// No description provided for @trackPickupHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup'**
+  String get trackPickupHere;
+
+  /// No description provided for @trackFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm'**
+  String get trackFarm;
+
+  /// No description provided for @trackSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {all} seats taken'**
+  String trackSeats(String n, String all);
+
+  /// No description provided for @trackPickupNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup {time} · {place}'**
+  String trackPickupNote(String time, String place);
+
+  /// No description provided for @trackPickupNoteSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get trackPickupNoteSub;
+
+  /// No description provided for @atPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m at pickup'**
+  String get atPickup;
+
+  /// No description provided for @atPickupSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get atPickupSub;
+
+  /// No description provided for @atPickupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. The driver will see you are waiting.'**
+  String get atPickupSaved;
+
+  /// No description provided for @atPickupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The driver can see you are waiting.'**
+  String get atPickupDone;
+
+  /// No description provided for @trackNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No vehicle is on the way for this work.'**
+  String get trackNone;
+
+  /// No description provided for @trackVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track vehicle'**
+  String get trackVehicle;
+
+  /// No description provided for @stopWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} waiting'**
+  String stopWaiting(String n);
+
+  /// No description provided for @speakTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'This screen shows where your vehicle is and in how many minutes it will reach the pickup. Be at the pickup point on time. When you reach it, press I\'m at pickup so the driver knows you are waiting.'**
+  String get speakTrack;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

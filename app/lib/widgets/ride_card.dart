@@ -120,6 +120,17 @@ class _FarmerRideCardState extends State<FarmerRideCard> {
         const SizedBox(height: 6),
         Text(t.ridePickupAt(clock(t, r.pickupAt), place), style: km(16, weight: w6, color: KmColors.text)),
         const SizedBox(height: 10),
+        if (r.confirmed) ...[
+          BigButton(
+            label: t.trackVehicle,
+            icon: KmIcon.pin,
+            height: 56,
+            fontSize: 18,
+            color: KmColors.purple,
+            onTap: () => context.push('/ride-track?job=${widget.jobId}&farmer=1'),
+          ),
+          const SizedBox(height: 10),
+        ],
         Row(children: [
           if ((r.driverPhone ?? '').isNotEmpty) ...[
             Expanded(
@@ -203,9 +214,15 @@ class _WorkerRideStripState extends State<WorkerRideStrip> {
     final r = _ride;
     if (r == null || !r.confirmed) return const SizedBox.shrink();
     final place = r.pickupLabel.isNotEmpty ? r.pickupLabel : st.villageName(r.pickupVillageId);
-    return Container(
+    // Tap: screen 12, where the vehicle is.
+    return KmBox(
+      minHeight: 60,
+      radius: 16,
+      color: KmColors.purple,
+      button: true,
+      semanticLabel: '${t.rideForWorkers(clock(t, r.pickupAt), place)}. ${t.trackVehicle}',
+      onTap: () => context.push('/ride-track?job=${widget.jobId}'),
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(color: KmColors.purple, borderRadius: BorderRadius.circular(16)),
       child: Row(children: [
         const Ico(KmIcon.pickup, size: 26, color: Colors.white),
         const SizedBox(width: 10),
@@ -217,6 +234,7 @@ class _WorkerRideStripState extends State<WorkerRideStrip> {
             subStyle: km(14, color: KmColors.purpleLight),
           ),
         ),
+        const Ico(KmIcon.chevronRight, size: 24, color: Colors.white),
       ]),
     );
   }

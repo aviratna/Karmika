@@ -274,10 +274,14 @@ class KmBox extends StatelessWidget {
       color: color,
       shape: shape,
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(padding: padding, child: child),
-      ),
+      // No InkWell on a plain card: it would merge the card's buttons into
+      // one screen-reader item (e.g. "Call driver" inside the driver card).
+      child: onTap == null
+          ? Padding(padding: padding, child: child)
+          : InkWell(
+              onTap: onTap,
+              child: Padding(padding: padding, child: child),
+            ),
     );
     if (height != null) box = SizedBox(height: height, child: box);
     if (minHeight != null) box = ConstrainedBox(constraints: BoxConstraints(minHeight: minHeight!), child: box);

@@ -2329,4 +2329,77 @@ class LMr extends L {
   @override
   String get speakBook =>
       'तुमच्या मजुरांसाठी गाडी बुक करा. आधी ऑटो, पिकअप किंवा ट्रॉली निवडा. मग मजूर थांबतील ते गाव तपासा. मग चालक निवडा; प्रत्येकाचे भाडे आणि किती मिनिटे दूर ते दिसते. बुक करा दाबा.';
+
+  @override
+  String get trackTitle => 'गाडी येत आहे';
+
+  @override
+  String get trackTitleSub => 'Your ride to work · live GPS';
+
+  @override
+  String trackMinutes(String n) {
+    return '$n मिनिटांत';
+  }
+
+  @override
+  String trackMinutesSub(String n, String km) {
+    return 'Arrives in $n min · $km';
+  }
+
+  @override
+  String get trackNotYet => 'चालक अजून निघाला नाही';
+
+  @override
+  String trackToFarm(String n) {
+    return 'शेताकडे जात आहे · $n मिनिटे';
+  }
+
+  @override
+  String get trackYouHere => 'तुम्ही इथे';
+
+  @override
+  String get trackPickupHere => 'पिकअप';
+
+  @override
+  String get trackFarm => 'शेत';
+
+  @override
+  String trackSeats(String n, String all) {
+    return '$all पैकी $n जागा भरल्या';
+  }
+
+  @override
+  String trackPickupNote(String time, String place) {
+    return 'पिकअप $time · $place';
+  }
+
+  @override
+  String get trackPickupNoteSub => 'Be at the pickup point on time';
+
+  @override
+  String get atPickup => 'मी पिकअपला आहे';
+
+  @override
+  String get atPickupSub => 'I\'m at pickup';
+
+  @override
+  String get atPickupSaved => 'जतन झाले. चालकाला तुम्ही थांबल्याचे दिसेल.';
+
+  @override
+  String get atPickupDone => 'चालकाला तुम्ही थांबल्याचे दिसते.';
+
+  @override
+  String get trackNone => 'या कामासाठी कोणतीही गाडी येत नाही.';
+
+  @override
+  String get trackVehicle => 'गाडी कुठे आहे';
+
+  @override
+  String stopWaiting(String n) {
+    return '$n थांबले';
+  }
+
+  @override
+  String get speakTrack =>
+      'या स्क्रीनवर तुमची गाडी कुठे आहे आणि पिकअपला किती मिनिटांत येईल ते दिसते. वेळेवर पिकअपला पोहोचा. पोहोचल्यावर मी पिकअपला आहे दाबा, म्हणजे चालकाला कळेल.';
 }

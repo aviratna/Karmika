@@ -559,6 +559,7 @@ class SupabaseRepository implements Repository {
                     lat: _num(s['lat']),
                     lng: _num(s['lng']),
                     at: _time(s['stop_at']),
+                    waiting: (s['waiting'] as num? ?? 0).toInt(),
                   ),
               ],
             ),
@@ -634,6 +635,46 @@ class SupabaseRepository implements Repository {
       vehicleNumber: r['vehicle_number'] as String,
     );
   }
+
+  // ---- track the vehicle ----
+  @override
+  Future<RideTrack?> rideTrack(String jobId) async {
+    final d = await _rpc('ride_track', {'p_job': jobId});
+    if (d == null) return null;
+    final m = (d as Map).cast<String, dynamic>();
+    await _lookUpVillages([m['pickup_village'] as String?]);
+    return RideTrack(
+      rideId: m['ride_id'] as String,
+      status: m['status'] as String,
+      pickupAt: _time(m['pickup_at'])!,
+      pickupLabel: m['pickup_label'] as String? ?? '',
+      pickupVillageId: m['pickup_village'] as String?,
+      pickedUp: m['picked_up'] == true,
+      pickupLat: _num(m['pickup_lat']),
+      pickupLng: _num(m['pickup_lng']),
+      farmLat: _num(m['farm_lat']),
+      farmLng: _num(m['farm_lng']),
+      vehicleLat: m['vehicle_lat'] == null ? null : _num(m['vehicle_lat']),
+      vehicleLng: m['vehicle_lng'] == null ? null : _num(m['vehicle_lng']),
+      distanceKm: m['distance_m'] == null ? null : _num(m['distance_m']) / 1000,
+      minutes: (m['minutes'] as num?)?.toInt(),
+      driverName: m['driver_name'] as String? ?? '',
+      driverRating: m['driver_rating'] == null ? null : _num(m['driver_rating']),
+      driverPhone: m['driver_phone'] as String? ?? '',
+      vehicleType: m['vehicle_type'] as String,
+      vehicleNumber: m['vehicle_number'] as String,
+      vehicleSeats: (m['vehicle_seats'] as num).toInt(),
+      seats: (m['seats'] as num).toInt(),
+      iAmWaiting: m['i_am_waiting'] == true,
+    );
+  }
+
+  @override
+  Future<void> atPickup(String rideId) => _rpc('at_pickup', {'p_ride': rideId});
+
+  @override
+  Future<bool> ridePosition(String rideId, double lat, double lng, int accuracyM) async =>
+      await _rpc('ride_position', {'p_ride': rideId, 'p_lat': lat, 'p_lng': lng, 'p_accuracy_m': accuracyM}) == true;
 
   // ---- map ----
   @override

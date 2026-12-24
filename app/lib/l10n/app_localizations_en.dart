@@ -2324,4 +2324,77 @@ class LEn extends L {
   @override
   String get speakBook =>
       'Book a vehicle for your workers. First choose auto, pickup or trolley. Then check the village where workers wait. Then choose a driver; each shows the fare and how many minutes away. Press Book.';
+
+  @override
+  String get trackTitle => 'Vehicle on the way';
+
+  @override
+  String get trackTitleSub => '';
+
+  @override
+  String trackMinutes(String n) {
+    return 'In $n min';
+  }
+
+  @override
+  String trackMinutesSub(String n, String km) {
+    return 'Arrives in $n min · $km';
+  }
+
+  @override
+  String get trackNotYet => 'The driver has not set off yet';
+
+  @override
+  String trackToFarm(String n) {
+    return 'On the way to the farm · $n min';
+  }
+
+  @override
+  String get trackYouHere => 'You are here';
+
+  @override
+  String get trackPickupHere => 'Pickup';
+
+  @override
+  String get trackFarm => 'Farm';
+
+  @override
+  String trackSeats(String n, String all) {
+    return '$n of $all seats taken';
+  }
+
+  @override
+  String trackPickupNote(String time, String place) {
+    return 'Pickup $time · $place';
+  }
+
+  @override
+  String get trackPickupNoteSub => '';
+
+  @override
+  String get atPickup => 'I\'m at pickup';
+
+  @override
+  String get atPickupSub => '';
+
+  @override
+  String get atPickupSaved => 'Saved. The driver will see you are waiting.';
+
+  @override
+  String get atPickupDone => 'The driver can see you are waiting.';
+
+  @override
+  String get trackNone => 'No vehicle is on the way for this work.';
+
+  @override
+  String get trackVehicle => 'Track vehicle';
+
+  @override
+  String stopWaiting(String n) {
+    return '$n waiting';
+  }
+
+  @override
+  String get speakTrack =>
+      'This screen shows where your vehicle is and in how many minutes it will reach the pickup. Be at the pickup point on time. When you reach it, press I\'m at pickup so the driver knows you are waiting.';
 }

@@ -575,8 +575,12 @@ class TripStop {
     required this.lng,
     this.villageId,
     this.at,
+    this.waiting = 0,
   });
   final int seq;
+
+  /// Workers who said "I'm at pickup" (pickup stops only).
+  final int waiting;
   final String label;
   final String? villageId;
   final int workers;
@@ -678,4 +682,56 @@ class JobRide {
 
   bool get waiting => status == 'requested';
   bool get confirmed => status == 'accepted' || status == 'started';
+}
+
+/// Screen 12: where the vehicle is, the pickup, the farm and the driver.
+class RideTrack {
+  RideTrack({
+    required this.rideId,
+    required this.status,
+    required this.pickupAt,
+    required this.pickupLat,
+    required this.pickupLng,
+    required this.farmLat,
+    required this.farmLng,
+    required this.driverName,
+    required this.vehicleType,
+    required this.vehicleNumber,
+    required this.vehicleSeats,
+    required this.seats,
+    this.pickupLabel = '',
+    this.pickupVillageId,
+    this.pickedUp = false,
+    this.vehicleLat,
+    this.vehicleLng,
+    this.distanceKm,
+    this.minutes,
+    this.driverRating,
+    this.driverPhone = '',
+    this.iAmWaiting = false,
+  });
+  final String rideId;
+  final String status;
+  final DateTime pickupAt;
+  final String pickupLabel;
+  final String? pickupVillageId;
+  final bool pickedUp;
+  final double pickupLat;
+  final double pickupLng;
+  final double farmLat;
+  final double farmLng;
+
+  /// Null until the driver's phone shares a fresh position.
+  final double? vehicleLat;
+  final double? vehicleLng;
+  final double? distanceKm;
+  final int? minutes;
+  final String driverName;
+  final double? driverRating;
+  final String driverPhone;
+  final String vehicleType;
+  final String vehicleNumber;
+  final int vehicleSeats;
+  final int seats;
+  bool iAmWaiting;
 }

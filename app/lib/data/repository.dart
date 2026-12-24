@@ -109,6 +109,13 @@ abstract class Repository {
 
   /// The latest vehicle booking for a job, or null.
   Future<JobRide?> jobRide(String jobId);
+
+  // Track the vehicle (screen 12).
+  Future<RideTrack?> rideTrack(String jobId);
+  Future<void> atPickup(String rideId);
+
+  /// The driver's phone during a trip. False: not sharing (yet or any more).
+  Future<bool> ridePosition(String rideId, double lat, double lng, int accuracyM);
   Future<void> markManual(String jobId, String workerId, bool present);
   Future<void> confirmAttendance(String jobId);
   Future<void> finishWork(String jobId);
@@ -546,6 +553,47 @@ class DemoRepository implements Repository {
 
   @override
   Future<JobRide?> jobRide(String jobId) async => demoRides[jobId];
+
+  final _waiting = <String>{};
+  int demoPositionsSent = 0;
+
+  @override
+  Future<RideTrack?> rideTrack(String jobId) async {
+    final r = demoRides[jobId];
+    if (r == null || !r.confirmed) return null;
+    return RideTrack(
+      rideId: r.rideId,
+      status: r.status,
+      pickupAt: r.pickupAt,
+      pickupLabel: r.pickupLabel,
+      pickupVillageId: r.pickupVillageId,
+      pickupLat: demoPinLat,
+      pickupLng: demoPinLng,
+      farmLat: demoPinLat + 0.02,
+      farmLng: demoPinLng + 0.01,
+      vehicleLat: demoPinLat - 0.012,
+      vehicleLng: demoPinLng - 0.012,
+      distanceKm: 2.1,
+      minutes: 7,
+      driverName: r.driverName,
+      driverRating: r.driverRating,
+      driverPhone: '+919800000003',
+      vehicleType: r.vehicleType,
+      vehicleNumber: r.vehicleNumber,
+      vehicleSeats: 10,
+      seats: r.seats,
+      iAmWaiting: _waiting.contains(r.rideId),
+    );
+  }
+
+  @override
+  Future<void> atPickup(String rideId) async => _waiting.add(rideId);
+
+  @override
+  Future<bool> ridePosition(String rideId, double lat, double lng, int accuracyM) async {
+    demoPositionsSent++;
+    return true;
+  }
 
   // ---- map ----
   @override

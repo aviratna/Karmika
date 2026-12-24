@@ -30,7 +30,7 @@ Nothing reaches `main` (or the real database) without the owner's OK.
 | 3 ✅ | **Map (screen 8):** tabs for work, workers and vehicles; filters by type and distance (2 / 5 / 10 km); a pin opens a card with View / Call / Book. Only approximate places are shown: workers at their village, never their home. | a Google Maps API key (steps in `docs/MAPS.md`) |
 | 4 ✅ | **Drivers (server + screen 13):** "I'm a driver" sign-up (vehicle type, seats, number, rate per km); online / offline switch; new booking card with Accept / No; trip stops to tick; today's earnings. | nothing |
 | 5 ✅ | **Book a vehicle (screen 11):** choose auto (4), pickup (10) or trolley (15); pickup point → farm; nearby online drivers with fare and minutes away; book. The job's workers see the pickup time and place. | nothing |
-| 6 | **Track the vehicle (screen 12):** the driver's live position during the trip, minutes away, driver card with call, and "I'm at pickup". The driver ticking a stop counts as attendance for those workers (screen 22, "Vehicle"). | nothing |
+| 6 ✅ | **Track the vehicle (screen 12):** the driver's live position during the trip, minutes away, driver card with call, and "I'm at pickup". The driver ticking a stop counts as attendance for those workers (screen 22, "Vehicle"). | nothing |
 | 7 | **Home and wrap-up:** the Driver tab on home, "Book vehicle" for employers and contractors, turn on `feature_vehicles`, an Android test build, and a field-test list. | test on two phones |
 
 Steps 1–2 make bidding usable on their own, so they can go to `main` first if the
@@ -94,3 +94,16 @@ of 4–6 can be built and tested without it.
   Choices: one booking at a time per job; booking is for the farmer's current job only (a worker
   booking for themselves can come later); the fare is worked out on the server; workers do not see
   the fare; the driver's number is shown to the farmer only after accepting.
+- **Step 6 done** (track the vehicle, screen 12, hidden until step 7): the worker's purple pickup
+  strip (and "Track vehicle" on the farmer's card) opens screen 12: a map with the vehicle, the pickup
+  and the farm, a black chip "In 7 min" (to the farm once picked up), the driver card with rating,
+  vehicle, "6 of 10 seats taken" and a call button, the pickup time and place, and "I'm at pickup".
+  The driver's screen counts "2 waiting" at the pickup. When the driver ticks the pickup, workers
+  who said "I'm at pickup" get attendance "Vehicle" (screen 22); undoing the tick removes it unless
+  the farmer already confirmed attendance.
+  Privacy choices: the driver's phone sends its position every `ride_position_every_s` seconds only
+  while the driver's screen is open during an accepted trip, from `ride_track_before_min` before
+  pickup; only the latest position is kept, and it is deleted when the trip ends, is declined or
+  cancelled; positions older than `ride_position_fresh_min` are not shown. Workers' locations are
+  never sent ("I'm at pickup" is a button). The web version shows the chip and cards without a map.
+  Also fixed: a plain card no longer merges the buttons inside it into one screen-reader item.
