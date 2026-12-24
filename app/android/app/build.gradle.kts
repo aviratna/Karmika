@@ -39,11 +39,26 @@ android {
         versionName = flutter.versionName
     }
 
+    // One fixed key for every build, so a new version installs as an update.
+    // The GitHub build writes it from the secrets ANDROID_KEYSTORE_BASE64 and
+    // ANDROID_KEYSTORE_PASSWORD; it is never in this public repository.
+    // Without them (a computer of your own), the debug key is used.
+    val keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+    val fixedKey = keystorePath != null && file(keystorePath).exists()
+    signingConfigs {
+        if (fixedKey) {
+            create("fixed") {
+                storeFile = file(keystorePath!!)
+                storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias = "kaammitra"
+                keyPassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (fixedKey) "fixed" else "debug")
         }
     }
 }
