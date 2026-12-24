@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -28,16 +30,51 @@ class _DriverScreenState extends State<DriverScreen> {
   bool _editVehicle = false;
   bool _busy = false;
 
+  /// Sends the position during a trip, only while this screen is open.
+  Timer? _share;
+  String? _sharingRide;
+
   @override
   void initState() {
     super.initState();
     _load();
   }
 
+  @override
+  void dispose() {
+    _share?.cancel();
+    super.dispose();
+  }
+
   Future<void> _load() async {
     final home = await guard(context, () => context.read<AppState>().repo.driverHome());
     if (!mounted || home == null) return;
     setState(() => _home = home);
+    _shareFor(home.trip);
+  }
+
+  /// Starts or stops sharing the position for [trip] (screen 12 for workers).
+  void _shareFor(Trip? trip) {
+    final ride = trip?.rideId;
+    if (ride == _sharingRide) return;
+    _share?.cancel();
+    _share = null;
+    _sharingRide = ride;
+    if (ride == null) return;
+    final st = context.read<AppState>();
+    final every = Duration(seconds: st.settings.integer('ride_position_every_s'));
+    Future<void> send() async {
+      final p = await st.locator.read();
+      if (p == null || _sharingRide != ride) return;
+      try {
+        await st.repo.ridePosition(ride, p.lat, p.lng, p.accuracyM);
+      } catch (_) {
+        // weak network: the next one goes in a few seconds
+      }
+    }
+
+    send();
+    _share = Timer.periodic(every, (_) => send());
   }
 
   /// Runs a change, then reloads the screen.
@@ -300,7 +337,7 @@ class _DriverScreenState extends State<DriverScreen> {
     final name = s.label.isNotEmpty ? s.label : st.villageName(s.villageId);
     final sub = s.isDrop
         ? '${t.stopDropAll}${t.stopDropAllSub.isEmpty ? '' : ' · ${t.stopDropAllSub}'}'
-        : t.stopWorkers(t.digits(s.workers));
+        : [t.stopWorkers(t.digits(s.workers)), if (s.waiting > 0) t.stopWaiting(t.digits(s.waiting))].join(' · ');
     return Semantics(
       checked: s.ticked,
       button: true,

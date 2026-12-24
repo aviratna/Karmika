@@ -17,7 +17,7 @@ DEMO = ROOT / "app" / "assets" / "demo"
 # The newest default-data migration. Files already sent to Supabase must never
 # change, so after a deploy, point OUT at a new file name for the next change.
 # (Earlier default-data files are already deployed and frozen.)
-OUT = ROOT / "supabase" / "migrations" / "20261224000500_default_data_6.sql"
+OUT = ROOT / "supabase" / "migrations" / "20261224000900_default_data_8.sql"
 
 # key: (what it means, smallest allowed, largest allowed)
 INFO = {
@@ -68,6 +68,13 @@ INFO = {
     "fare_per_km_max": ("Highest rate per km a driver may set (₹)", None, None),
     "fare_per_km_start": ("Rate per km first shown at driver sign-up (₹)", None, None),
     "fare_minimum": ("Minimum fare for any trip (₹)", None, None),
+    "ride_search_km": ("Drivers shown when booking: within this many km of the pickup", None, None),
+    "ride_speed_kmh": ("Average speed for 'minutes away' (km per hour)", None, None),
+    "road_factor_pct": ("Road distance as % of straight-line distance, for fares", None, None),
+    "ride_pickup_before_min": ("Pickup this many minutes before work starts", None, None),
+    "ride_track_before_min": ("Driver's position is shared from this many minutes before pickup", None, None),
+    "ride_position_every_s": ("How often the driver's phone sends its position during a trip (seconds)", None, None),
+    "ride_position_fresh_min": ("A position older than this is not shown (minutes)", None, None),
     "feature_qr_scan": ("QR check-in (later phase)", None, None),
     "start_code_max_new": ("Times the farmer may press New code in one window", 0, 9),
     "checkin_early_minutes": ("Check-in opens N minutes before the start time", 0, 360),

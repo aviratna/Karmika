@@ -3961,6 +3961,360 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Tell us about your vehicle: which vehicle, how many people can sit, its number, and your rate per kilometre. Then press Save vehicle.'**
   String get speakVehicle;
+
+  /// No description provided for @bookTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a vehicle'**
+  String get bookTitle;
+
+  /// No description provided for @bookTitleSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get bookTitleSub;
+
+  /// No description provided for @bookStepVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Which vehicle?'**
+  String get bookStepVehicle;
+
+  /// No description provided for @bookStepVehicleSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get bookStepVehicleSub;
+
+  /// No description provided for @seatsN.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} seats'**
+  String seatsN(String n);
+
+  /// No description provided for @bookStepRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'2. From — to'**
+  String get bookStepRoute;
+
+  /// No description provided for @bookStepRouteSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get bookStepRouteSub;
+
+  /// No description provided for @bookPickupNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup · workers wait here'**
+  String get bookPickupNote;
+
+  /// No description provided for @bookChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get bookChange;
+
+  /// No description provided for @bookFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'My farm'**
+  String get bookFarm;
+
+  /// No description provided for @bookFarmKm.
+  ///
+  /// In en, this message translates to:
+  /// **'My farm · {km}'**
+  String bookFarmKm(String km);
+
+  /// No description provided for @bookFarmNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop · everyone gets down here'**
+  String get bookFarmNote;
+
+  /// No description provided for @bookStepDrivers.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Nearby drivers'**
+  String get bookStepDrivers;
+
+  /// No description provided for @bookStepDriversSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get bookStepDriversSub;
+
+  /// No description provided for @driverMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'★ {rating} · {min} min away'**
+  String driverMinutes(String rating, String min);
+
+  /// No description provided for @driverMinutesNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New · {min} min away'**
+  String driverMinutesNew(String min);
+
+  /// No description provided for @noDrivers.
+  ///
+  /// In en, this message translates to:
+  /// **'No driver with this vehicle is online nearby. Try another vehicle, or try again later.'**
+  String get noDrivers;
+
+  /// No description provided for @bookPickupPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the village where workers wait'**
+  String get bookPickupPick;
+
+  /// No description provided for @bookButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Book · {fare}'**
+  String bookButton(String fare);
+
+  /// No description provided for @bookDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked. The driver will see it in the app.'**
+  String get bookDone;
+
+  /// No description provided for @bookNoJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Post your work first, then book a vehicle for those workers.'**
+  String get bookNoJob;
+
+  /// No description provided for @bookVehicleBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Book vehicle'**
+  String get bookVehicleBtn;
+
+  /// No description provided for @bookVehicleBtnSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get bookVehicleBtnSub;
+
+  /// No description provided for @rideWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name} to accept'**
+  String rideWaiting(String name);
+
+  /// No description provided for @rideConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is coming · {vehicle}'**
+  String rideConfirmed(String name, String vehicle);
+
+  /// No description provided for @ridePickupAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup {time} · {place}'**
+  String ridePickupAt(String time, String place);
+
+  /// No description provided for @rideDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} said no. Book another driver.'**
+  String rideDeclined(String name);
+
+  /// No description provided for @rideCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel vehicle'**
+  String get rideCancel;
+
+  /// No description provided for @rideCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle cancelled.'**
+  String get rideCancelled;
+
+  /// No description provided for @callDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Call driver'**
+  String get callDriver;
+
+  /// No description provided for @rideForWorkers.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle: pickup {time} · {place}'**
+  String rideForWorkers(String time, String place);
+
+  /// No description provided for @speakBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book a vehicle for your workers. First choose auto, pickup or trolley. Then check the village where workers wait. Then choose a driver; each shows the fare and how many minutes away. Press Book.'**
+  String get speakBook;
+
+  /// No description provided for @trackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle on the way'**
+  String get trackTitle;
+
+  /// No description provided for @trackTitleSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get trackTitleSub;
+
+  /// No description provided for @trackMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'In {n} min'**
+  String trackMinutes(String n);
+
+  /// No description provided for @trackMinutesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrives in {n} min · {km}'**
+  String trackMinutesSub(String n, String km);
+
+  /// No description provided for @trackNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'The driver has not set off yet'**
+  String get trackNotYet;
+
+  /// No description provided for @trackToFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way to the farm · {n} min'**
+  String trackToFarm(String n);
+
+  /// No description provided for @trackYouHere.
+  ///
+  /// In en, this message translates to:
+  /// **'You are here'**
+  String get trackYouHere;
+
+  /// No description provided for @trackPickupHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup'**
+  String get trackPickupHere;
+
+  /// No description provided for @trackFarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Farm'**
+  String get trackFarm;
+
+  /// No description provided for @trackSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {all} seats taken'**
+  String trackSeats(String n, String all);
+
+  /// No description provided for @trackPickupNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup {time} · {place}'**
+  String trackPickupNote(String time, String place);
+
+  /// No description provided for @trackPickupNoteSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get trackPickupNoteSub;
+
+  /// No description provided for @atPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m at pickup'**
+  String get atPickup;
+
+  /// No description provided for @atPickupSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get atPickupSub;
+
+  /// No description provided for @atPickupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. The driver will see you are waiting.'**
+  String get atPickupSaved;
+
+  /// No description provided for @atPickupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The driver can see you are waiting.'**
+  String get atPickupDone;
+
+  /// No description provided for @trackNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No vehicle is on the way for this work.'**
+  String get trackNone;
+
+  /// No description provided for @trackVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track vehicle'**
+  String get trackVehicle;
+
+  /// No description provided for @stopWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} waiting'**
+  String stopWaiting(String n);
+
+  /// No description provided for @speakTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'This screen shows where your vehicle is and in how many minutes it will reach the pickup. Be at the pickup point on time. When you reach it, press I\'m at pickup so the driver knows you are waiting.'**
+  String get speakTrack;
+
+  /// No description provided for @mapVehiclesIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} vehicles online within {km} km'**
+  String mapVehiclesIn(String n, String km);
+
+  /// No description provided for @mapVehiclesHere.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} {type} online · {place}'**
+  String mapVehiclesHere(String n, String type, String place);
+
+  /// No description provided for @mapBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get mapBook;
+
+  /// No description provided for @roleDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver'**
+  String get roleDriver;
+
+  /// No description provided for @driverHuge.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver screen'**
+  String get driverHuge;
+
+  /// No description provided for @driverHugeSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get driverHugeSub;
+
+  /// No description provided for @speakHomeDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'You drive a vehicle. Press the purple button to go online, see bookings, tick your stops and see today\'s earnings.'**
+  String get speakHomeDriver;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

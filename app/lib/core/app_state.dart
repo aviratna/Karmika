@@ -11,7 +11,8 @@ import 'voice.dart';
 
 /// App-wide state: chosen language, rule settings and the list of work types.
 /// The home screen's tabs.
-enum HomeRole { worker, employer, contractor }
+/// Home tabs. [driver] shows only while vehicles are switched on.
+enum HomeRole { worker, employer, contractor, driver }
 
 class AppState extends ChangeNotifier {
   AppState(this.repo, {Locator? locator, Voice? voice})

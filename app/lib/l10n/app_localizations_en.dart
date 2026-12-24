@@ -2205,4 +2205,222 @@ class LEn extends L {
   @override
   String get speakVehicle =>
       'Tell us about your vehicle: which vehicle, how many people can sit, its number, and your rate per kilometre. Then press Save vehicle.';
+
+  @override
+  String get bookTitle => 'Book a vehicle';
+
+  @override
+  String get bookTitleSub => '';
+
+  @override
+  String get bookStepVehicle => '1. Which vehicle?';
+
+  @override
+  String get bookStepVehicleSub => '';
+
+  @override
+  String seatsN(String n) {
+    return '$n seats';
+  }
+
+  @override
+  String get bookStepRoute => '2. From — to';
+
+  @override
+  String get bookStepRouteSub => '';
+
+  @override
+  String get bookPickupNote => 'Pickup · workers wait here';
+
+  @override
+  String get bookChange => 'Change';
+
+  @override
+  String get bookFarm => 'My farm';
+
+  @override
+  String bookFarmKm(String km) {
+    return 'My farm · $km';
+  }
+
+  @override
+  String get bookFarmNote => 'Drop · everyone gets down here';
+
+  @override
+  String get bookStepDrivers => '3. Nearby drivers';
+
+  @override
+  String get bookStepDriversSub => '';
+
+  @override
+  String driverMinutes(String rating, String min) {
+    return '★ $rating · $min min away';
+  }
+
+  @override
+  String driverMinutesNew(String min) {
+    return 'New · $min min away';
+  }
+
+  @override
+  String get noDrivers =>
+      'No driver with this vehicle is online nearby. Try another vehicle, or try again later.';
+
+  @override
+  String get bookPickupPick => 'Choose the village where workers wait';
+
+  @override
+  String bookButton(String fare) {
+    return 'Book · $fare';
+  }
+
+  @override
+  String get bookDone => 'Booked. The driver will see it in the app.';
+
+  @override
+  String get bookNoJob =>
+      'Post your work first, then book a vehicle for those workers.';
+
+  @override
+  String get bookVehicleBtn => 'Book vehicle';
+
+  @override
+  String get bookVehicleBtnSub => '';
+
+  @override
+  String rideWaiting(String name) {
+    return 'Waiting for $name to accept';
+  }
+
+  @override
+  String rideConfirmed(String name, String vehicle) {
+    return '$name is coming · $vehicle';
+  }
+
+  @override
+  String ridePickupAt(String time, String place) {
+    return 'Pickup $time · $place';
+  }
+
+  @override
+  String rideDeclined(String name) {
+    return '$name said no. Book another driver.';
+  }
+
+  @override
+  String get rideCancel => 'Cancel vehicle';
+
+  @override
+  String get rideCancelled => 'Vehicle cancelled.';
+
+  @override
+  String get callDriver => 'Call driver';
+
+  @override
+  String rideForWorkers(String time, String place) {
+    return 'Vehicle: pickup $time · $place';
+  }
+
+  @override
+  String get speakBook =>
+      'Book a vehicle for your workers. First choose auto, pickup or trolley. Then check the village where workers wait. Then choose a driver; each shows the fare and how many minutes away. Press Book.';
+
+  @override
+  String get trackTitle => 'Vehicle on the way';
+
+  @override
+  String get trackTitleSub => '';
+
+  @override
+  String trackMinutes(String n) {
+    return 'In $n min';
+  }
+
+  @override
+  String trackMinutesSub(String n, String km) {
+    return 'Arrives in $n min · $km';
+  }
+
+  @override
+  String get trackNotYet => 'The driver has not set off yet';
+
+  @override
+  String trackToFarm(String n) {
+    return 'On the way to the farm · $n min';
+  }
+
+  @override
+  String get trackYouHere => 'You are here';
+
+  @override
+  String get trackPickupHere => 'Pickup';
+
+  @override
+  String get trackFarm => 'Farm';
+
+  @override
+  String trackSeats(String n, String all) {
+    return '$n of $all seats taken';
+  }
+
+  @override
+  String trackPickupNote(String time, String place) {
+    return 'Pickup $time · $place';
+  }
+
+  @override
+  String get trackPickupNoteSub => '';
+
+  @override
+  String get atPickup => 'I\'m at pickup';
+
+  @override
+  String get atPickupSub => '';
+
+  @override
+  String get atPickupSaved => 'Saved. The driver will see you are waiting.';
+
+  @override
+  String get atPickupDone => 'The driver can see you are waiting.';
+
+  @override
+  String get trackNone => 'No vehicle is on the way for this work.';
+
+  @override
+  String get trackVehicle => 'Track vehicle';
+
+  @override
+  String stopWaiting(String n) {
+    return '$n waiting';
+  }
+
+  @override
+  String get speakTrack =>
+      'This screen shows where your vehicle is and in how many minutes it will reach the pickup. Be at the pickup point on time. When you reach it, press I\'m at pickup so the driver knows you are waiting.';
+
+  @override
+  String mapVehiclesIn(String n, String km) {
+    return '$n vehicles online within $km km';
+  }
+
+  @override
+  String mapVehiclesHere(String n, String type, String place) {
+    return '$n $type online · $place';
+  }
+
+  @override
+  String get mapBook => 'Book';
+
+  @override
+  String get roleDriver => 'Driver';
+
+  @override
+  String get driverHuge => 'Driver screen';
+
+  @override
+  String get driverHugeSub => '';
+
+  @override
+  String get speakHomeDriver =>
+      'You drive a vehicle. Press the purple button to go online, see bookings, tick your stops and see today\'s earnings.';
 }

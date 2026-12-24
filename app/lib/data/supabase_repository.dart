@@ -559,6 +559,7 @@ class SupabaseRepository implements Repository {
                     lat: _num(s['lat']),
                     lng: _num(s['lng']),
                     at: _time(s['stop_at']),
+                    waiting: (s['waiting'] as num? ?? 0).toInt(),
                   ),
               ],
             ),
@@ -582,7 +583,117 @@ class SupabaseRepository implements Repository {
   Future<String> tickStop(String rideId, int seq, {bool ticked = true}) async =>
       await _rpc('tick_stop', {'p_ride': rideId, 'p_seq': seq, 'p_ticked': ticked}) as String;
 
+  // ---- book a vehicle ----
+  @override
+  Future<List<RideDriver>> rideDrivers(String jobId, String type, String pickupVillageId) async {
+    final rows = await _rows('ride_drivers', {'p_job': jobId, 'p_type': type, 'p_pickup_village': pickupVillageId});
+    return [
+      for (final r in rows)
+        RideDriver(
+          driverId: r['driver_id'] as String,
+          name: r['name'] as String? ?? '',
+          rating: r['rating'] == null ? null : _num(r['rating']),
+          seats: (r['seats'] as num).toInt(),
+          distanceKm: _num(r['distance_m']) / 1000,
+          minutesAway: (r['minutes_away'] as num).toInt(),
+          tripKm: _num(r['trip_m']) / 1000,
+          fare: (r['fare'] as num).toInt(),
+        ),
+    ];
+  }
+
+  @override
+  Future<void> bookRide(String jobId, RideDriver driver, String type, String pickupVillageId) =>
+      _rpc('book_ride', {
+        'p_job': jobId,
+        'p_driver': driver.driverId,
+        'p_type': type,
+        'p_pickup_village': pickupVillageId,
+      });
+
+  @override
+  Future<void> cancelRide(String rideId) => _rpc('cancel_ride', {'p_ride': rideId});
+
+  @override
+  Future<JobRide?> jobRide(String jobId) async {
+    final rows = await _rows('job_ride', {'p_job': jobId});
+    if (rows.isEmpty) return null;
+    final r = rows.first;
+    await _lookUpVillages([r['pickup_village'] as String?]);
+    return JobRide(
+      rideId: r['ride_id'] as String,
+      status: r['status'] as String,
+      pickupAt: _time(r['pickup_at'])!,
+      pickupVillageId: r['pickup_village'] as String?,
+      pickupLabel: r['pickup_label'] as String? ?? '',
+      seats: (r['seats'] as num).toInt(),
+      fare: (r['fare'] as num?)?.toInt(),
+      driverName: r['driver_name'] as String? ?? '',
+      driverRating: r['driver_rating'] == null ? null : _num(r['driver_rating']),
+      driverPhone: r['driver_phone'] as String?,
+      vehicleType: r['vehicle_type'] as String,
+      vehicleNumber: r['vehicle_number'] as String,
+    );
+  }
+
+  // ---- track the vehicle ----
+  @override
+  Future<RideTrack?> rideTrack(String jobId) async {
+    final d = await _rpc('ride_track', {'p_job': jobId});
+    if (d == null) return null;
+    final m = (d as Map).cast<String, dynamic>();
+    await _lookUpVillages([m['pickup_village'] as String?]);
+    return RideTrack(
+      rideId: m['ride_id'] as String,
+      status: m['status'] as String,
+      pickupAt: _time(m['pickup_at'])!,
+      pickupLabel: m['pickup_label'] as String? ?? '',
+      pickupVillageId: m['pickup_village'] as String?,
+      pickedUp: m['picked_up'] == true,
+      pickupLat: _num(m['pickup_lat']),
+      pickupLng: _num(m['pickup_lng']),
+      farmLat: _num(m['farm_lat']),
+      farmLng: _num(m['farm_lng']),
+      vehicleLat: m['vehicle_lat'] == null ? null : _num(m['vehicle_lat']),
+      vehicleLng: m['vehicle_lng'] == null ? null : _num(m['vehicle_lng']),
+      distanceKm: m['distance_m'] == null ? null : _num(m['distance_m']) / 1000,
+      minutes: (m['minutes'] as num?)?.toInt(),
+      driverName: m['driver_name'] as String? ?? '',
+      driverRating: m['driver_rating'] == null ? null : _num(m['driver_rating']),
+      driverPhone: m['driver_phone'] as String? ?? '',
+      vehicleType: m['vehicle_type'] as String,
+      vehicleNumber: m['vehicle_number'] as String,
+      vehicleSeats: (m['vehicle_seats'] as num).toInt(),
+      seats: (m['seats'] as num).toInt(),
+      iAmWaiting: m['i_am_waiting'] == true,
+    );
+  }
+
+  @override
+  Future<void> atPickup(String rideId) => _rpc('at_pickup', {'p_ride': rideId});
+
+  @override
+  Future<bool> ridePosition(String rideId, double lat, double lng, int accuracyM) async =>
+      await _rpc('ride_position', {'p_ride': rideId, 'p_lat': lat, 'p_lng': lng, 'p_accuracy_m': accuracyM}) == true;
+
   // ---- map ----
+  @override
+  Future<List<MapVehicles>> mapVehicles(int km, {String? type}) async {
+    final rows = await _rows('map_vehicles', {'p_km': km, 'p_type': type});
+    await _lookUpVillages(rows.map((r) => r['village_id'] as String?));
+    return [
+      for (final r in rows)
+        MapVehicles(
+          villageId: r['village_id'] as String,
+          type: r['vehicle_type'] as String,
+          vehicles: (r['vehicles'] as num).toInt(),
+          lat: _num(r['lat']),
+          lng: _num(r['lng']),
+          distanceKm: _num(r['distance_m']) / 1000,
+        ),
+    ];
+  }
+
   @override
   Future<({double lat, double lng})?> mapCenter() async {
     final rows = await _rows('map_center');

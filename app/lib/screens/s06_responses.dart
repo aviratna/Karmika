@@ -12,6 +12,7 @@ import '../widgets/common.dart';
 import '../widgets/problems.dart';
 import '../widgets/parts.dart';
 import '../core/india_time.dart';
+import '../widgets/ride_card.dart';
 
 /// Screen 6 · Who accepted. Bids, the bid countdown, "change price" and the
 /// map button are Phase 2: they show only when their settings switch is on.
@@ -108,6 +109,8 @@ class _ResponsesScreenState extends State<ResponsesScreen> {
             if (bidding && job.bidsOpen) _BidTimer(closes: job.bidClosesAt!),
           ]),
         ),
+        // Vehicle for the workers (screen 11), while vehicles are on.
+        if (job.status == 'open' || job.status == 'filled') FarmerRideCard(jobId: job.id),
         if (bidding)
           SegTabs(
             labels: [t.tabAccepted(t.digits(accepted.length)), t.tabBids(t.digits(bids.length))],

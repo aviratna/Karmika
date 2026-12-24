@@ -2212,4 +2212,222 @@ class LHi extends L {
   @override
   String get speakVehicle =>
       'अपनी गाड़ी की जानकारी दें: कौन सी गाड़ी, कितने लोग बैठते हैं, गाड़ी नंबर और प्रति किलोमीटर रेट. फिर गाड़ी सेव करें दबाएँ.';
+
+  @override
+  String get bookTitle => 'गाड़ी बुक करें';
+
+  @override
+  String get bookTitleSub => 'Book a vehicle for workers';
+
+  @override
+  String get bookStepVehicle => '१. कौन सी गाड़ी?';
+
+  @override
+  String get bookStepVehicleSub => 'Which vehicle?';
+
+  @override
+  String seatsN(String n) {
+    return '$n सीट';
+  }
+
+  @override
+  String get bookStepRoute => '२. कहाँ से — कहाँ?';
+
+  @override
+  String get bookStepRouteSub => 'From — to';
+
+  @override
+  String get bookPickupNote => 'पिकअप · मज़दूर यहाँ रुकते हैं';
+
+  @override
+  String get bookChange => 'बदलें';
+
+  @override
+  String get bookFarm => 'मेरा खेत';
+
+  @override
+  String bookFarmKm(String km) {
+    return 'मेरा खेत · $km';
+  }
+
+  @override
+  String get bookFarmNote => 'ड्रॉप · सब यहाँ उतरते हैं';
+
+  @override
+  String get bookStepDrivers => '३. पास के चालक';
+
+  @override
+  String get bookStepDriversSub => 'Nearby drivers';
+
+  @override
+  String driverMinutes(String rating, String min) {
+    return '★ $rating · $min मिनट दूर';
+  }
+
+  @override
+  String driverMinutesNew(String min) {
+    return 'नया · $min मिनट दूर';
+  }
+
+  @override
+  String get noDrivers =>
+      'पास में इस गाड़ी का कोई चालक ऑनलाइन नहीं. दूसरी गाड़ी चुनें या थोड़ी देर बाद देखें.';
+
+  @override
+  String get bookPickupPick => 'मज़दूर किस गाँव में रुकेंगे वह चुनें';
+
+  @override
+  String bookButton(String fare) {
+    return 'बुक करें · $fare';
+  }
+
+  @override
+  String get bookDone => 'बुक हुआ. चालक को ऐप में दिखेगा.';
+
+  @override
+  String get bookNoJob =>
+      'पहले काम डालें, फिर उन मज़दूरों के लिए गाड़ी बुक करें.';
+
+  @override
+  String get bookVehicleBtn => 'गाड़ी बुक करें';
+
+  @override
+  String get bookVehicleBtnSub => 'Book vehicle';
+
+  @override
+  String rideWaiting(String name) {
+    return '$name के स्वीकार करने का इंतज़ार';
+  }
+
+  @override
+  String rideConfirmed(String name, String vehicle) {
+    return '$name आ रहे हैं · $vehicle';
+  }
+
+  @override
+  String ridePickupAt(String time, String place) {
+    return 'पिकअप $time · $place';
+  }
+
+  @override
+  String rideDeclined(String name) {
+    return '$name ने मना किया. दूसरा चालक बुक करें.';
+  }
+
+  @override
+  String get rideCancel => 'गाड़ी रद्द करें';
+
+  @override
+  String get rideCancelled => 'गाड़ी रद्द हुई.';
+
+  @override
+  String get callDriver => 'चालक को कॉल';
+
+  @override
+  String rideForWorkers(String time, String place) {
+    return 'गाड़ी: पिकअप $time · $place';
+  }
+
+  @override
+  String get speakBook =>
+      'अपने मज़दूरों के लिए गाड़ी बुक करें. पहले ऑटो, पिकअप या ट्रॉली चुनें. फिर मज़दूर जहाँ रुकेंगे वह गाँव देखें. फिर चालक चुनें; हर एक का किराया और कितने मिनट दूर है दिखता है. बुक करें दबाएँ.';
+
+  @override
+  String get trackTitle => 'गाड़ी आ रही है';
+
+  @override
+  String get trackTitleSub => 'Your ride to work · live GPS';
+
+  @override
+  String trackMinutes(String n) {
+    return '$n मिनट में';
+  }
+
+  @override
+  String trackMinutesSub(String n, String km) {
+    return 'Arrives in $n min · $km';
+  }
+
+  @override
+  String get trackNotYet => 'चालक अभी निकला नहीं';
+
+  @override
+  String trackToFarm(String n) {
+    return 'खेत की ओर जा रहे हैं · $n मिनट';
+  }
+
+  @override
+  String get trackYouHere => 'आप यहाँ';
+
+  @override
+  String get trackPickupHere => 'पिकअप';
+
+  @override
+  String get trackFarm => 'खेत';
+
+  @override
+  String trackSeats(String n, String all) {
+    return '$all में से $n सीटें भरीं';
+  }
+
+  @override
+  String trackPickupNote(String time, String place) {
+    return 'पिकअप $time · $place';
+  }
+
+  @override
+  String get trackPickupNoteSub => 'Be at the pickup point on time';
+
+  @override
+  String get atPickup => 'मैं पिकअप पर हूँ';
+
+  @override
+  String get atPickupSub => 'I\'m at pickup';
+
+  @override
+  String get atPickupSaved => 'सेव हुआ. चालक को दिखेगा कि आप रुके हैं.';
+
+  @override
+  String get atPickupDone => 'चालक को दिखता है कि आप रुके हैं.';
+
+  @override
+  String get trackNone => 'इस काम के लिए कोई गाड़ी नहीं आ रही.';
+
+  @override
+  String get trackVehicle => 'गाड़ी कहाँ है';
+
+  @override
+  String stopWaiting(String n) {
+    return '$n रुके हैं';
+  }
+
+  @override
+  String get speakTrack =>
+      'इस स्क्रीन पर आपकी गाड़ी कहाँ है और पिकअप पर कितने मिनट में आएगी वह दिखता है. समय पर पिकअप पर पहुँचें. पहुँचने पर मैं पिकअप पर हूँ दबाएँ, ताकि चालक को पता चले.';
+
+  @override
+  String mapVehiclesIn(String n, String km) {
+    return '$km कि.मी. में $n गाड़ियाँ ऑनलाइन';
+  }
+
+  @override
+  String mapVehiclesHere(String n, String type, String place) {
+    return '$n $type ऑनलाइन · $place';
+  }
+
+  @override
+  String get mapBook => 'बुक करें';
+
+  @override
+  String get roleDriver => 'चालक';
+
+  @override
+  String get driverHuge => 'चालक स्क्रीन';
+
+  @override
+  String get driverHugeSub => 'Bookings, trips, earnings';
+
+  @override
+  String get speakHomeDriver =>
+      'आप गाड़ी चलाते हैं. ऑनलाइन होने, बुकिंग देखने, पड़ाव टिक करने और आज की कमाई देखने के लिए बैंगनी बटन दबाएँ.';
 }

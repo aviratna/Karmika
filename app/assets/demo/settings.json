@@ -34,7 +34,7 @@
   "post_need_work_types": 3,
   "helpline_phone": "+910000000000",
   "emergency_phone": "112",
-  "feature_vehicles": false,
+  "feature_vehicles": true,
   "feature_permanent": false,
   "feature_bidding": true,
   "feature_map": true,
@@ -81,5 +81,12 @@
   "fare_per_km_min": 8,
   "fare_per_km_max": 40,
   "fare_per_km_start": 15,
-  "fare_minimum": 100
+  "fare_minimum": 100,
+  "ride_search_km": 10,
+  "ride_speed_kmh": 25,
+  "road_factor_pct": 130,
+  "ride_pickup_before_min": 30,
+  "ride_track_before_min": 60,
+  "ride_position_every_s": 20,
+  "ride_position_fresh_min": 5
 }

@@ -575,8 +575,12 @@ class TripStop {
     required this.lng,
     this.villageId,
     this.at,
+    this.waiting = 0,
   });
   final int seq;
+
+  /// Workers who said "I'm at pickup" (pickup stops only).
+  final int waiting;
   final String label;
   final String? villageId;
   final int workers;
@@ -623,4 +627,129 @@ class DriverHome {
   final Trip? trip;
   final int earnedToday;
   final int tripsToday;
+}
+
+/// An online driver who can be booked (screen 11). Fare is at their own rate.
+class RideDriver {
+  RideDriver({
+    required this.driverId,
+    required this.name,
+    required this.seats,
+    required this.distanceKm,
+    required this.minutesAway,
+    required this.tripKm,
+    required this.fare,
+    this.rating,
+  });
+  final String driverId;
+  final String name;
+  final double? rating;
+  final int seats;
+  final double distanceKm;
+  final int minutesAway;
+  final double tripKm;
+  final int fare;
+}
+
+/// The vehicle booked for a job, as the farmer, driver or a worker sees it.
+class JobRide {
+  JobRide({
+    required this.rideId,
+    required this.status,
+    required this.pickupAt,
+    required this.seats,
+    required this.driverName,
+    required this.vehicleType,
+    required this.vehicleNumber,
+    this.pickupVillageId,
+    this.pickupLabel = '',
+    this.fare,
+    this.driverRating,
+    this.driverPhone,
+  });
+  final String rideId;
+  final String status; // requested accepted started done declined cancelled
+  final DateTime pickupAt;
+  final String? pickupVillageId;
+  final String pickupLabel;
+  final int seats;
+  final int? fare;
+  final String driverName;
+  final double? driverRating;
+  final String? driverPhone;
+  final String vehicleType;
+  final String vehicleNumber;
+
+  bool get waiting => status == 'requested';
+  bool get confirmed => status == 'accepted' || status == 'started';
+}
+
+/// Screen 12: where the vehicle is, the pickup, the farm and the driver.
+class RideTrack {
+  RideTrack({
+    required this.rideId,
+    required this.status,
+    required this.pickupAt,
+    required this.pickupLat,
+    required this.pickupLng,
+    required this.farmLat,
+    required this.farmLng,
+    required this.driverName,
+    required this.vehicleType,
+    required this.vehicleNumber,
+    required this.vehicleSeats,
+    required this.seats,
+    this.pickupLabel = '',
+    this.pickupVillageId,
+    this.pickedUp = false,
+    this.vehicleLat,
+    this.vehicleLng,
+    this.distanceKm,
+    this.minutes,
+    this.driverRating,
+    this.driverPhone = '',
+    this.iAmWaiting = false,
+  });
+  final String rideId;
+  final String status;
+  final DateTime pickupAt;
+  final String pickupLabel;
+  final String? pickupVillageId;
+  final bool pickedUp;
+  final double pickupLat;
+  final double pickupLng;
+  final double farmLat;
+  final double farmLng;
+
+  /// Null until the driver's phone shares a fresh position.
+  final double? vehicleLat;
+  final double? vehicleLng;
+  final double? distanceKm;
+  final int? minutes;
+  final String driverName;
+  final double? driverRating;
+  final String driverPhone;
+  final String vehicleType;
+  final String vehicleNumber;
+  final int vehicleSeats;
+  final int seats;
+  bool iAmWaiting;
+}
+
+/// Online vehicles of one type in one village on the map: a count only.
+class MapVehicles {
+  MapVehicles({
+    required this.villageId,
+    required this.type,
+    required this.vehicles,
+    required this.lat,
+    required this.lng,
+    required this.distanceKm,
+  });
+  final String villageId;
+  final String type;
+  final int vehicles;
+  final double lat;
+  final double lng;
+  final double distanceKm;
 }

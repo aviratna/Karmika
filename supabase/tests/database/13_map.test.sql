@@ -1,6 +1,6 @@
 -- Phase 2: the map. Jobs near my village (snapped), workers as counts.
 begin;
-select plan(9);
+select plan(12);
 
 insert into auth.users (id, phone) values
   ('00000000-0000-0000-0000-000000000df0', '919800001300'),
@@ -43,6 +43,22 @@ select is((select workers from public.map_workers(5) where village_id = 'v1'), 2
 select ok(not exists (select 1 from information_schema.columns
                        where table_name = 'map_workers' and column_name in ('name', 'phone')),
   'no names or phone numbers on the map');
+reset role;
+
+-- Vehicles: a count per village and type, only for online drivers.
+select pg_temp.act_as('00000000-0000-0000-0000-000000000da2');
+select public.save_vehicle('auto', 4, 'MH32AB1234', 15);
+select public.set_driver_online(true);
+reset role;
+select pg_temp.act_as('00000000-0000-0000-0000-000000000df0');
+select is((select vehicles from public.map_vehicles(5) where vehicle_type = 'auto'), 1, 'online vehicles show as a count');
+select is((select count(*)::int from public.map_vehicles(5, 'trolley')), 0, 'the vehicle-type filter works');
+reset role;
+select pg_temp.act_as('00000000-0000-0000-0000-000000000da2');
+select public.set_driver_online(false);
+reset role;
+select pg_temp.act_as('00000000-0000-0000-0000-000000000df0');
+select is((select count(*)::int from public.map_vehicles(5)), 0, 'offline vehicles are not shown');
 reset role;
 
 select * from finish();

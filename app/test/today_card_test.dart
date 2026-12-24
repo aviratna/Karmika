@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kaam_mitra/core/app_state.dart';
 import 'package:kaam_mitra/data/models.dart';
 import 'package:kaam_mitra/data/repository.dart';
+import 'package:kaam_mitra/data/settings.dart';
 import 'package:kaam_mitra/main.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -49,7 +50,7 @@ PostedJob _job() {
       startHour: 8, startMinute: 0, rate: 400, village: '', startCodeSecret: '', status: 'open');
 }
 
-Future<void> _home(WidgetTester tester, _Repo repo) async {
+Future<void> _home(WidgetTester tester, _Repo repo, {bool vehicles = false}) async {
   SharedPreferences.setMockInitialValues({'flutter.language': 'en'});
   final state = AppState(repo);
   await tester.runAsync(() async {
@@ -57,6 +58,7 @@ Future<void> _home(WidgetTester tester, _Repo repo) async {
     await repo.saveProfile(UserProfile(phone: '+919800000000', name: 'Test', villageId: 'v1'));
     await state.load();
   });
+  if (vehicles) state.settings = Settings({...state.settings.values, 'feature_vehicles': true});
   await tester.pumpWidget(ChangeNotifierProvider.value(value: state, child: KaamMitraApp(state: state)));
   await tester.pumpAndSettle();
 }
@@ -93,5 +95,26 @@ void main() {
   testWidgets('no job: no card', (tester) async {
     await _home(tester, _Repo());
     expect(find.textContaining('Your next work'), findsNothing);
+  });
+
+  testWidgets('worker sees the pickup time once the driver accepted', (tester) async {
+    final repo = _Repo(work: _work());
+    final at = DateTime.now().add(const Duration(hours: 1));
+    repo.demoRides['j1'] = JobRide(
+        rideId: 'r', status: 'accepted', pickupAt: at, pickupVillageId: 'v1', pickupLabel: 'Bus stand',
+        seats: 6, driverName: 'Suresh', vehicleType: 'pickup', vehicleNumber: 'MH32AB1234');
+    await _home(tester, repo, vehicles: true);
+    expect(find.textContaining('Vehicle: pickup'), findsOneWidget);
+    expect(find.textContaining('Bus stand'), findsOneWidget);
+    expect(find.textContaining('MH32AB1234'), findsOneWidget);
+  });
+
+  testWidgets('no pickup strip while the driver has not accepted', (tester) async {
+    final repo = _Repo(work: _work());
+    repo.demoRides['j1'] = JobRide(
+        rideId: 'r', status: 'requested', pickupAt: DateTime.now(), seats: 6, driverName: 'Suresh',
+        vehicleType: 'pickup', vehicleNumber: 'MH32AB1234');
+    await _home(tester, repo, vehicles: true);
+    expect(find.textContaining('Vehicle: pickup'), findsNothing);
   });
 }

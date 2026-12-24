@@ -39,6 +39,8 @@ class _MapScreenState extends State<MapScreen> {
   ({double lat, double lng})? _center;
   List<MapJob> _jobs = const [];
   List<MapVillage> _villages = const [];
+  List<MapVehicles> _vehicles = const [];
+  String? _vtype; // vehicle filter: null = all
   Object? _picked; // a MapJob or a MapVillage
   GoogleMapController? _map;
 
@@ -64,10 +66,11 @@ class _MapScreenState extends State<MapScreen> {
     });
     final got = await guard(context, () async {
       final center = _center ?? await st.repo.mapCenter();
-      if (center == null) return (center, const <MapJob>[], const <MapVillage>[]);
+      if (center == null) return (center, const <MapJob>[], const <MapVillage>[], const <MapVehicles>[]);
       final jobs = _tab == 0 ? await st.repo.mapJobs(_km!, workTypeId: _type) : const <MapJob>[];
       final villages = _tab == 1 ? await st.repo.mapWorkers(_km!, workTypeId: _type) : const <MapVillage>[];
-      return (center, jobs, villages);
+      final vehicles = _tab == 2 ? await st.repo.mapVehicles(_km!, type: _vtype) : const <MapVehicles>[];
+      return (center, jobs, villages, vehicles);
     });
     if (!mounted) return;
     setState(() {
@@ -77,6 +80,7 @@ class _MapScreenState extends State<MapScreen> {
       _noVillage = got.$1 == null;
       _jobs = got.$2;
       _villages = got.$3;
+      _vehicles = got.$4;
     });
     _fitCamera();
   }
@@ -121,10 +125,16 @@ class _MapScreenState extends State<MapScreen> {
           ),
         );
 
-    final count = _tab == 0 ? _jobs.length : _villages.fold<int>(0, (n, v) => n + v.workers);
-    final summary = _tab == 0
-        ? t.mapJobsIn(t.digits(count), t.digits(radius))
-        : t.mapWorkersIn(t.digits(count), t.digits(radius));
+    final count = switch (_tab) {
+      0 => _jobs.length,
+      1 => _villages.fold<int>(0, (n, v) => n + v.workers),
+      _ => _vehicles.fold<int>(0, (n, v) => n + v.vehicles),
+    };
+    final summary = switch (_tab) {
+      0 => t.mapJobsIn(t.digits(count), t.digits(radius)),
+      1 => t.mapWorkersIn(t.digits(count), t.digits(radius)),
+      _ => t.mapVehiclesIn(t.digits(count), t.digits(radius)),
+    };
 
     return KmScreen(
       header: KmHeader(title: t.mapTitle, sub: t.mapTitleSub, speak: t.speakMap),
@@ -136,24 +146,35 @@ class _MapScreenState extends State<MapScreen> {
           height: 52,
           onChanged: (i) {
             setState(() => _tab = i);
-            if (i < 2) _load();
+            _load();
           },
         ),
-        if (_tab == 2)
-          EmptyState(title: t.mapVehiclesSoon, sub: '', icon: KmIcon.pickup)
-        else ...[
+        ...[
           SizedBox(
             height: 48,
             child: ListView(scrollDirection: Axis.horizontal, children: [
-              chip(t.mapAll, _type == null, () {
-                setState(() => _type = null);
-                _load();
-              }, minWidth: 72),
-              for (final w in types)
-                chip(w.shortName(st.lang), _type == w.id, () {
-                  setState(() => _type = w.id);
+              // Vehicles: filter by vehicle type; work and workers: by work.
+              if (_tab == 2) ...[
+                chip(t.mapAll, _vtype == null, () {
+                  setState(() => _vtype = null);
                   _load();
-                }),
+                }, minWidth: 72),
+                for (final (id, name) in [('auto', t.vehicleAuto), ('pickup', t.vehiclePickup), ('trolley', t.vehicleTrolley)])
+                  chip(name, _vtype == id, () {
+                    setState(() => _vtype = id);
+                    _load();
+                  }),
+              ] else ...[
+                chip(t.mapAll, _type == null, () {
+                  setState(() => _type = null);
+                  _load();
+                }, minWidth: 72),
+                for (final w in types)
+                  chip(w.shortName(st.lang), _type == w.id, () {
+                    setState(() => _type = w.id);
+                    _load();
+                  }),
+              ],
             ]),
           ),
           Row(children: [
@@ -240,6 +261,14 @@ class _MapScreenState extends State<MapScreen> {
                   icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueGreen),
                   onTap: () => setState(() => _picked = v),
                 ),
+              for (final v in _vehicles)
+                Marker(
+                  markerId: MarkerId('vehicles-${v.villageId}-${v.type}'),
+                  // Types in one village side by side, not on top of each other.
+                  position: LatLng(v.lat, v.lng + switch (v.type) { 'auto' => -0.002, 'trolley' => 0.002, _ => 0.0 }),
+                  icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueViolet),
+                  onTap: () => setState(() => _picked = v),
+                ),
             },
           ),
           if (_loading) const Center(child: CircularProgressIndicator(color: KmColors.orange)),
@@ -254,7 +283,7 @@ class _MapScreenState extends State<MapScreen> {
     }
     final rows = <Widget>[
       Text(summary, style: km(17, weight: w8)),
-      if (_jobs.isEmpty && _villages.isEmpty)
+      if (_jobs.isEmpty && _villages.isEmpty && _vehicles.isEmpty)
         Text(t.mapNothing, style: km(16, color: KmColors.textSecondary)),
       for (final j in _jobs)
         _ListRow(
@@ -270,6 +299,15 @@ class _MapScreenState extends State<MapScreen> {
           color: KmColors.green,
           icon: KmIcon.users,
           main: t.mapWorkersHere(t.digits(v.workers), st.villageName(v.villageId)),
+          sub: t.kmShort(t.km(v.distanceKm)),
+          picked: identical(_picked, v),
+          onTap: () => setState(() => _picked = v),
+        ),
+      for (final v in _vehicles)
+        _ListRow(
+          color: KmColors.purple,
+          icon: _vehicleIcon(v.type),
+          main: t.mapVehiclesHere(t.digits(v.vehicles), _vehicleName(t, v.type), st.villageName(v.villageId)),
           sub: t.kmShort(t.km(v.distanceKm)),
           picked: identical(_picked, v),
           onTap: () => setState(() => _picked = v),
@@ -300,6 +338,13 @@ class _MapScreenState extends State<MapScreen> {
             context.push('/post');
           },
           KmColors.green,
+        ),
+      MapVehicles v => (
+          t.mapVehiclesHere(t.digits(v.vehicles), _vehicleName(t, v.type), st.villageName(v.villageId)),
+          t.kmShort(t.km(v.distanceKm)),
+          t.mapBook,
+          () => context.push('/book-ride'),
+          KmColors.purple,
         ),
       _ => ('', '', '', () {}, KmColors.green),
     };
@@ -378,3 +423,15 @@ class _ListRow extends StatelessWidget {
         ]),
       );
 }
+
+String _vehicleName(L t, String type) => switch (type) {
+      'auto' => t.vehicleAuto,
+      'trolley' => t.vehicleTrolley,
+      _ => t.vehiclePickup,
+    };
+
+KmIcon _vehicleIcon(String type) => switch (type) {
+      'auto' => KmIcon.auto,
+      'trolley' => KmIcon.trolley,
+      _ => KmIcon.pickup,
+    };
