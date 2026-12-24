@@ -3637,6 +3637,330 @@ abstract class L {
   /// In en, this message translates to:
   /// **'The map shows work and workers near your village. Choose Work or Workers at the top, then the kind of work and the distance. Tap a pin to see more.'**
   String get speakMap;
+
+  /// No description provided for @driverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver'**
+  String get driverTitle;
+
+  /// No description provided for @driverTitleSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get driverTitleSub;
+
+  /// No description provided for @driverOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get driverOnline;
+
+  /// No description provided for @driverOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get driverOffline;
+
+  /// No description provided for @driverOfflineNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. Go online to get bookings.'**
+  String get driverOfflineNote;
+
+  /// No description provided for @driverOfflineNoteSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get driverOfflineNoteSub;
+
+  /// No description provided for @newBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'New booking'**
+  String get newBooking;
+
+  /// No description provided for @newBookingSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get newBookingSub;
+
+  /// No description provided for @bookingRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} workers · {from} → farm'**
+  String bookingRoute(String n, String from);
+
+  /// No description provided for @bookingDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'{when} · {km} · {away} from you'**
+  String bookingDetails(String when, String km, String away);
+
+  /// No description provided for @bookingDetailsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{when} · {km}'**
+  String bookingDetailsShort(String when, String km);
+
+  /// No description provided for @acceptRide.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get acceptRide;
+
+  /// No description provided for @rideNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get rideNo;
+
+  /// No description provided for @rideAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip accepted. The farmer will see it in the app.'**
+  String get rideAccepted;
+
+  /// No description provided for @currentTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Current trip'**
+  String get currentTrip;
+
+  /// No description provided for @currentTripSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get currentTripSub;
+
+  /// No description provided for @stopsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {all} stops'**
+  String stopsDone(String done, String all);
+
+  /// No description provided for @stopWorkers.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} workers'**
+  String stopWorkers(String n);
+
+  /// No description provided for @stopDropAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop all'**
+  String get stopDropAll;
+
+  /// No description provided for @stopDropAllSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get stopDropAllSub;
+
+  /// No description provided for @tickNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick when workers get in. The farmer will see it in the app.'**
+  String get tickNote;
+
+  /// No description provided for @tickNoteSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get tickNoteSub;
+
+  /// No description provided for @tripDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip done. ₹{fare} added to today\'s earnings.'**
+  String tripDone(String fare);
+
+  /// No description provided for @noTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'No trip right now.'**
+  String get noTrip;
+
+  /// No description provided for @todayEarned.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s earnings'**
+  String get todayEarned;
+
+  /// No description provided for @todayTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s trips'**
+  String get todayTrips;
+
+  /// No description provided for @showRoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the road (GPS)'**
+  String get showRoad;
+
+  /// No description provided for @showRoadSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get showRoadSub;
+
+  /// No description provided for @callBooker.
+  ///
+  /// In en, this message translates to:
+  /// **'Call farmer'**
+  String get callBooker;
+
+  /// No description provided for @changeVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change my vehicle'**
+  String get changeVehicle;
+
+  /// No description provided for @changeVehicleSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get changeVehicleSub;
+
+  /// No description provided for @vehicleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My vehicle'**
+  String get vehicleTitle;
+
+  /// No description provided for @vehicleTitleSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get vehicleTitleSub;
+
+  /// No description provided for @vehicleStepType.
+  ///
+  /// In en, this message translates to:
+  /// **'Which vehicle?'**
+  String get vehicleStepType;
+
+  /// No description provided for @vehicleStepTypeSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get vehicleStepTypeSub;
+
+  /// No description provided for @vehicleAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get vehicleAuto;
+
+  /// No description provided for @vehiclePickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup'**
+  String get vehiclePickup;
+
+  /// No description provided for @vehicleTrolley.
+  ///
+  /// In en, this message translates to:
+  /// **'Trolley'**
+  String get vehicleTrolley;
+
+  /// No description provided for @vehicleSeatsUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'up to {n} people'**
+  String vehicleSeatsUpTo(String n);
+
+  /// No description provided for @vehicleStepSeats.
+  ///
+  /// In en, this message translates to:
+  /// **'How many people can sit?'**
+  String get vehicleStepSeats;
+
+  /// No description provided for @vehicleStepSeatsSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get vehicleStepSeatsSub;
+
+  /// No description provided for @vehicleStepNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle number'**
+  String get vehicleStepNumber;
+
+  /// No description provided for @vehicleStepNumberSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get vehicleStepNumberSub;
+
+  /// No description provided for @vehicleNumberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'MH 32 AB 1234'**
+  String get vehicleNumberHint;
+
+  /// No description provided for @vehicleNumberWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the number, like MH 32 AB 1234.'**
+  String get vehicleNumberWrong;
+
+  /// No description provided for @vehicleStepRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rate per km'**
+  String get vehicleStepRate;
+
+  /// No description provided for @vehicleStepRateSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get vehicleStepRateSub;
+
+  /// No description provided for @vehicleRateExample.
+  ///
+  /// In en, this message translates to:
+  /// **'A 10 km trip: {fare} (at least {min})'**
+  String vehicleRateExample(String fare, String min);
+
+  /// No description provided for @vehicleSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save vehicle'**
+  String get vehicleSave;
+
+  /// No description provided for @vehicleSaveSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get vehicleSaveSub;
+
+  /// No description provided for @vehicleSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle saved.'**
+  String get vehicleSaved;
+
+  /// No description provided for @perKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} / km'**
+  String perKm(String rate);
+
+  /// No description provided for @speakDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the driver screen. The switch at the top puts you online or offline. A new booking shows with Accept and No. During a trip, tick each stop when the workers get in. Show the road opens Google Maps.'**
+  String get speakDriver;
+
+  /// No description provided for @speakVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us about your vehicle: which vehicle, how many people can sit, its number, and your rate per kilometre. Then press Save vehicle.'**
+  String get speakVehicle;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

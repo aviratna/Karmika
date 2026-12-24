@@ -72,5 +72,14 @@
     2,
     5,
     10
-  ]
+  ],
+  "vehicle_seats": {
+    "auto": 4,
+    "pickup": 10,
+    "trolley": 15
+  },
+  "fare_per_km_min": 8,
+  "fare_per_km_max": 40,
+  "fare_per_km_start": 15,
+  "fare_minimum": 100
 }

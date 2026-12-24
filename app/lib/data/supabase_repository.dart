@@ -504,6 +504,84 @@ class SupabaseRepository implements Repository {
   Future<void> rejectBid(String jobId, String workerId) =>
       _rpc('reject_bid', {'p_job': jobId, 'p_worker': workerId});
 
+  // ---- driver ----
+  @override
+  Future<DriverHome> driverHome() async {
+    final d = (await _rpc('driver_home') as Map).cast<String, dynamic>();
+    final v = d['vehicle'] as Map?;
+    final trip = d['trip'] as Map?;
+    final offers = (d['offers'] as List? ?? const []).cast<Map>();
+    final stops = (trip?['stops'] as List? ?? const []).cast<Map>();
+    await _lookUpVillages([
+      ...offers.map((o) => o['from_village'] as String?),
+      ...stops.map((s) => s['village_id'] as String?),
+    ]);
+    return DriverHome(
+      online: d['online'] == true,
+      vehicle: v == null
+          ? null
+          : Vehicle(
+              type: v['type'] as String,
+              seats: (v['seats'] as num).toInt(),
+              number: v['number'] as String,
+              ratePerKm: (v['rate_per_km'] as num).toInt()),
+      offers: [
+        for (final o in offers)
+          RideOffer(
+            rideId: o['ride_id'] as String,
+            workers: (o['workers'] as num).toInt(),
+            fare: (o['fare'] as num).toInt(),
+            distanceKm: _num(o['distance_m']) / 1000,
+            pickupAt: _time(o['pickup_at'])!,
+            fromLabel: o['from_label'] as String? ?? '',
+            fromVillageId: o['from_village'] as String?,
+            fromMeKm: o['from_me_m'] == null ? null : _num(o['from_me_m']) / 1000,
+          ),
+      ],
+      trip: trip == null
+          ? null
+          : Trip(
+              rideId: trip['ride_id'] as String,
+              status: trip['status'] as String,
+              fare: (trip['fare'] as num).toInt(),
+              pickupAt: _time(trip['pickup_at'])!,
+              bookerName: trip['booker_name'] as String? ?? '',
+              bookerPhone: trip['booker_phone'] as String? ?? '',
+              stops: [
+                for (final s in stops)
+                  TripStop(
+                    seq: (s['seq'] as num).toInt(),
+                    label: s['label'] as String? ?? '',
+                    villageId: s['village_id'] as String?,
+                    workers: (s['workers'] as num).toInt(),
+                    isDrop: s['is_drop'] == true,
+                    ticked: s['ticked'] == true,
+                    lat: _num(s['lat']),
+                    lng: _num(s['lng']),
+                    at: _time(s['stop_at']),
+                  ),
+              ],
+            ),
+      earnedToday: (d['earned_today'] as num? ?? 0).toInt(),
+      tripsToday: (d['trips_today'] as num? ?? 0).toInt(),
+    );
+  }
+
+  @override
+  Future<void> saveVehicle(Vehicle v) => _rpc('save_vehicle',
+      {'p_type': v.type, 'p_seats': v.seats, 'p_number': v.number, 'p_rate': v.ratePerKm});
+
+  @override
+  Future<void> setDriverOnline(bool online) => _rpc('set_driver_online', {'p_online': online});
+
+  @override
+  Future<void> answerRide(String rideId, {required bool accept}) =>
+      _rpc('answer_ride', {'p_ride': rideId, 'p_accept': accept});
+
+  @override
+  Future<String> tickStop(String rideId, int seq, {bool ticked = true}) async =>
+      await _rpc('tick_stop', {'p_ride': rideId, 'p_seq': seq, 'p_ticked': ticked}) as String;
+
   // ---- map ----
   @override
   Future<({double lat, double lng})?> mapCenter() async {
