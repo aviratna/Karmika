@@ -241,6 +241,13 @@ class SupabaseRepository implements Repository {
   }
 
   @override
+  @override
+  Future<void> savePushToken(String token) => _rpc('save_push_token', {'p_token': token, 'p_platform': 'android'});
+
+  @override
+  Future<void> forgetPushToken(String token) => _rpc('forget_push_token', {'p_token': token});
+
+  @override
   Future<void> logout() async {
     try {
       await _run(() => _db.auth.signOut());

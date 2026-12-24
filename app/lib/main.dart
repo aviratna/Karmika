@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -7,6 +9,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/app_state.dart';
 import 'core/config.dart';
 import 'core/location.dart';
+import 'core/push.dart';
 import 'core/voice.dart';
 import 'core/speech.dart';
 import 'core/theme.dart';
@@ -48,7 +51,8 @@ Future<void> main() async {
         locator: DeviceLocator(),
         // Sarvam AI through our server; the limit on recording length is a setting.
         voice: SarvamVoice(Supabase.instance.client,
-            maxSeconds: () => state.settings.integer('speech_max_seconds')));
+            maxSeconds: () => state.settings.integer('speech_max_seconds')),
+        push: FirebasePush.configured ? FirebasePush() : null);
   } else {
     state = AppState(DemoRepository(), voice: DeviceVoice());
   }
@@ -117,10 +121,60 @@ class _KaamMitraAppState extends State<KaamMitraApp> {
     ],
   );
 
+  // Phone alerts: a tap opens its screen; one that arrives while the app
+  // is open shows at the top with "Open".
+  final _messenger = GlobalKey<ScaffoldMessengerState>();
+  final _subs = <StreamSubscription<Object>>[];
+
+  @override
+  void initState() {
+    super.initState();
+    final push = widget.state.push;
+    _subs.add(push.opened.listen(_open));
+    _subs.add(push.foreground.listen(_show));
+    push.initialRoute().then((r) {
+      if (r != null) WidgetsBinding.instance.addPostFrameCallback((_) => _open(r));
+    }).catchError((_) {});
+  }
+
+  @override
+  void dispose() {
+    for (final s in _subs) {
+      s.cancel();
+    }
+    super.dispose();
+  }
+
+  void _open(String route) {
+    if (widget.state.profile == null) return; // logged out: never someone else's screen
+    _router.push(route);
+  }
+
+  void _show(PushMessage m) {
+    final m8r = _messenger.currentState;
+    final ctx = _messenger.currentContext;
+    if (m8r == null || ctx == null || widget.state.profile == null) return;
+    final t = L.of(ctx);
+    m8r.showSnackBar(SnackBar(
+      behavior: SnackBarBehavior.floating,
+      duration: const Duration(seconds: 8),
+      margin: EdgeInsets.only(bottom: MediaQuery.of(ctx).size.height - 200, left: 12, right: 12),
+      content: Semantics(
+        liveRegion: true,
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(m.title, style: km(18, weight: w8, color: Colors.white)),
+          if (m.body.isNotEmpty) Text(m.body, style: km(15, color: Colors.white)),
+        ]),
+      ),
+      action: SnackBarAction(label: t.pushView, textColor: KmColors.orangeNote, onPressed: () => _open(m.route)),
+    ));
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = context.watch<AppState>();
     return MaterialApp.router(
+      scaffoldMessengerKey: _messenger,
       title: 'Kaam Mitra',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(),

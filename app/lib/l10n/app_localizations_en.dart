@@ -2423,4 +2423,138 @@ class LEn extends L {
   @override
   String get speakHomeDriver =>
       'You drive a vehicle. Press the purple button to go online, see bookings, tick your stops and see today\'s earnings.';
+
+  @override
+  String pushNewJobTitle(String work) {
+    return 'New work: $work';
+  }
+
+  @override
+  String pushNewJobBody(String rate, String place, String km, String when) {
+    return '$rate a day · $place · $km km · $when';
+  }
+
+  @override
+  String pushPayRaisedTitle(String work) {
+    return 'Pay raised: $work';
+  }
+
+  @override
+  String pushPayRaisedBody(String old, String rate, String place, String when) {
+    return '$old → $rate a day · $place · $when';
+  }
+
+  @override
+  String get pushJobCancelledTitle => 'Work cancelled';
+
+  @override
+  String pushJobCancelledBody(String work, String when) {
+    return 'The farmer cancelled $work on $when. Find other work in the app.';
+  }
+
+  @override
+  String get pushBidAcceptedTitle => 'Your rate was accepted';
+
+  @override
+  String pushBidAcceptedBody(String work, String amount, String when) {
+    return '$work at $amount · $when. You are coming.';
+  }
+
+  @override
+  String get pushBidRefusedTitle => 'Rate not accepted';
+
+  @override
+  String pushBidRefusedBody(String work) {
+    return '$work: you can still come at the farmer\'s rate.';
+  }
+
+  @override
+  String pushWorkerComingTitle(String name) {
+    return '$name is coming';
+  }
+
+  @override
+  String pushWorkerComingBody(
+    String work,
+    String when,
+    String taken,
+    String needed,
+  ) {
+    return '$work · $when · $taken of $needed coming';
+  }
+
+  @override
+  String pushNewBidTitle(String amount) {
+    return 'New rate asked: $amount';
+  }
+
+  @override
+  String pushNewBidBody(String name, String work, String when) {
+    return '$name for $work · $when. Open to accept or refuse.';
+  }
+
+  @override
+  String pushWorkerCancelledTitle(String name) {
+    return '$name is not coming';
+  }
+
+  @override
+  String pushWorkerCancelledBody(String work, String when) {
+    return '$work · $when. Other workers can take the place.';
+  }
+
+  @override
+  String get pushReconfirmTitle => 'Still coming?';
+
+  @override
+  String pushReconfirmBody(String work, String when) {
+    return 'The farmer changed $work · $when. Open and say if you are still coming.';
+  }
+
+  @override
+  String pushRideBookedTitle(String fare) {
+    return 'New booking · $fare';
+  }
+
+  @override
+  String pushRideBookedBody(String workers, String place, String when) {
+    return '$workers workers · pickup $place · $when';
+  }
+
+  @override
+  String get pushRideAcceptedTitle => 'Vehicle confirmed';
+
+  @override
+  String pushRideAcceptedBody(String name, String place, String when) {
+    return '$name will pick up at $place · $when';
+  }
+
+  @override
+  String pushRidePickupTitle(String work) {
+    return 'Vehicle for $work';
+  }
+
+  @override
+  String pushRidePickupBody(String place, String when) {
+    return 'Be at $place · $when';
+  }
+
+  @override
+  String get pushRideDeclinedTitle => 'Driver said no';
+
+  @override
+  String pushRideDeclinedBody(String name) {
+    return '$name cannot come. Book another driver.';
+  }
+
+  @override
+  String get pushRideCancelledTitle => 'Booking cancelled';
+
+  @override
+  String pushRideCancelledBody(String place, String when) {
+    return 'The pickup at $place · $when is cancelled.';
+  }
+
+  @override
+  String get pushView => 'Open';
 }

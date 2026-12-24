@@ -1,12 +1,14 @@
 # Sends the server functions in supabase/functions to the real Supabase
-# project (today: speech-to-text, for speak-to-type with Sarvam AI).
+# project: speech-to-text (speak-to-type with Sarvam AI) and send-push
+# (phone alerts with Firebase).
 # Runs ONLY when someone presses "Run workflow" on GitHub
 # (Actions tab → "Functions deploy").
 #
 # Needs: the repository variable SUPABASE_URL (already set for the app) and
 # the repository secret SUPABASE_ACCESS_TOKEN (a Supabase access token, see
-# docs/ADMIN.md). The Sarvam key is NOT here: it is saved in Supabase itself
-# (Edge Functions → Secrets → SARVAM_API_KEY).
+# docs/ADMIN.md). The Sarvam and Firebase keys are NOT here: they are saved
+# in Supabase itself (Edge Functions → Secrets → SARVAM_API_KEY and
+# FIREBASE_SERVICE_ACCOUNT).
 name: Functions deploy
 
 on:
@@ -44,3 +46,10 @@ jobs:
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
         run: supabase functions deploy speech-to-text --remote="$PROJECT_REF" --use-api --no-verify-jwt --yes
+
+      # The database wakes send-push with no login; it only sends alerts
+      # that are already due, so its own token check is switched off.
+      - name: Send send-push
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: supabase functions deploy send-push --remote="$PROJECT_REF" --use-api --no-verify-jwt --yes

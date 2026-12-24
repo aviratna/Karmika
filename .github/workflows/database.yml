@@ -7,11 +7,30 @@ on:
     paths:
       - "supabase/**"
       - "app/assets/demo/**"
+      - "app/lib/l10n/**"
       - "scripts/db_test.sh"
       - ".github/workflows/database.yml"
   workflow_dispatch:
 
 jobs:
+  # The send-push function: its texts match the app, and it is written right.
+  functions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Alert texts match the app's translation files
+        run: |
+          python3 supabase/tools/make_push_texts.py
+          git diff --exit-code supabase/functions/send-push/texts.json
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Check and test the functions
+        run: |
+          deno check supabase/functions/send-push/index.ts supabase/functions/speech-to-text/index.ts
+          deno test supabase/functions/send-push
+
   # Plain PostgreSQL with a small stand-in for Supabase's login system.
   postgres:
     runs-on: ubuntu-24.04
