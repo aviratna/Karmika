@@ -81,5 +81,9 @@
   "fare_per_km_min": 8,
   "fare_per_km_max": 40,
   "fare_per_km_start": 15,
-  "fare_minimum": 100
+  "fare_minimum": 100,
+  "ride_search_km": 10,
+  "ride_speed_kmh": 25,
+  "road_factor_pct": 130,
+  "ride_pickup_before_min": 30
 }

@@ -26,6 +26,7 @@ import 'screens/s05_post_need.dart';
 import 'screens/s06_responses.dart';
 import 'screens/s07_rate_timer.dart';
 import 'screens/s08_map.dart';
+import 'screens/s11_book_ride.dart';
 import 'screens/s13_driver.dart';
 import 'screens/s09_cancel.dart';
 import 'screens/s10_no_show.dart';
@@ -74,6 +75,7 @@ class _KaamMitraAppState extends State<KaamMitraApp> {
       GoRoute(
           path: '/work-types',
           builder: (_, s) => WorkTypeScreen(first: s.uri.queryParameters['first'] == '1')),
+      GoRoute(path: '/book-ride', builder: (_, _) => const BookRideScreen()),
       GoRoute(path: '/driver', builder: (_, _) => const DriverScreen()),
       GoRoute(path: '/map', builder: (_, _) => const MapScreen()),
       GoRoute(path: '/alert', builder: (_, s) => JobAlertScreen(jobId: s.uri.queryParameters['job'])),

@@ -11,6 +11,7 @@ import '../data/models.dart';
 import '../l10n/app_localizations.dart';
 import 'common.dart';
 import 'parts.dart';
+import 'ride_card.dart';
 
 /// What the home screen's "next work" card shows: the worker's job or the
 /// farmer's job, whichever starts sooner.
@@ -158,6 +159,10 @@ class TodayCard extends StatelessWidget {
               Text(status, style: km(16, weight: w8, color: work != null ? KmColors.greenText : KmColors.orangeText)),
             ]),
           ),
+          if (work != null) ...[
+            const SizedBox(height: 8),
+            WorkerRideStrip(jobId: work.jobId),
+          ],
           const SizedBox(height: 8),
           // The call button is a square phone icon beside the main button:
           // two labelled buttons in a row squeeze Marathi on a 360-wide phone,

@@ -12,6 +12,7 @@ import '../l10n/app_localizations.dart';
 import '../widgets/common.dart';
 import '../widgets/parts.dart';
 import '../widgets/problems.dart';
+import '../widgets/ride_card.dart';
 
 /// Screen 4 · Work near you: every job near the worker, one big card at a
 /// time with Next. The worker accepts with one tap.
@@ -270,6 +271,7 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
         ],
         if (_accepted) ...[
           SuccessBanner(title: t.acceptedTitle, sub: t.acceptedSub),
+          WorkerRideStrip(jobId: job.id),
           KmBox(
             height: 56,
             radius: 18,

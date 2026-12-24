@@ -101,6 +101,14 @@ abstract class Repository {
 
   /// Tick (or untick) a stop. Returns the trip status: accepted, started or done.
   Future<String> tickStop(String rideId, int seq, {bool ticked = true});
+
+  // Book a vehicle (screen 11).
+  Future<List<RideDriver>> rideDrivers(String jobId, String type, String pickupVillageId);
+  Future<void> bookRide(String jobId, RideDriver driver, String type, String pickupVillageId);
+  Future<void> cancelRide(String rideId);
+
+  /// The latest vehicle booking for a job, or null.
+  Future<JobRide?> jobRide(String jobId);
   Future<void> markManual(String jobId, String workerId, bool present);
   Future<void> confirmAttendance(String jobId);
   Future<void> finishWork(String jobId);
@@ -502,6 +510,42 @@ class DemoRepository implements Repository {
     }
     return trip.status = trip.stops.any((s) => s.ticked) ? 'started' : 'accepted';
   }
+
+  // ---- book a vehicle ----
+  final demoRides = <String, JobRide>{};
+
+  @override
+  Future<List<RideDriver>> rideDrivers(String jobId, String type, String pickupVillageId) async => [
+        RideDriver(driverId: 'demo-driver-1', name: 'Suresh', rating: 4.8, seats: 10,
+            distanceKm: 2, minutesAway: 6, tripKm: 4, fare: type == 'auto' ? 150 : 300),
+        RideDriver(driverId: 'demo-driver-2', name: 'Ganesh', rating: 4.5, seats: 10,
+            distanceKm: 4.5, minutesAway: 12, tripKm: 4, fare: type == 'auto' ? 180 : 350),
+      ];
+
+  @override
+  Future<void> bookRide(String jobId, RideDriver driver, String type, String pickupVillageId) async {
+    final job = (await myCurrentJob())!;
+    final starts = DateTime(job.date.year, job.date.month, job.date.day, job.startHour, job.startMinute);
+    demoRides[jobId] = JobRide(
+      rideId: 'demo-ride-$jobId',
+      status: 'requested',
+      pickupAt: starts.subtract(const Duration(minutes: 30)),
+      pickupVillageId: pickupVillageId,
+      seats: job.workersNeeded,
+      fare: driver.fare,
+      driverName: driver.name,
+      driverRating: driver.rating,
+      vehicleType: type,
+      vehicleNumber: 'MH32AB1234',
+    );
+  }
+
+  @override
+  Future<void> cancelRide(String rideId) async =>
+      demoRides.removeWhere((_, r) => r.rideId == rideId);
+
+  @override
+  Future<JobRide?> jobRide(String jobId) async => demoRides[jobId];
 
   // ---- map ----
   @override

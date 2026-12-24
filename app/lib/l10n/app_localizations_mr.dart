@@ -2211,4 +2211,122 @@ class LMr extends L {
   @override
   String get speakVehicle =>
       'तुमच्या गाडीची माहिती द्या: कोणती गाडी, किती लोक बसतात, गाडी नंबर आणि प्रति किलोमीटर दर. मग गाडी जतन करा दाबा.';
+
+  @override
+  String get bookTitle => 'गाडी बुक करा';
+
+  @override
+  String get bookTitleSub => 'Book a vehicle for workers';
+
+  @override
+  String get bookStepVehicle => '१. कोणती गाडी?';
+
+  @override
+  String get bookStepVehicleSub => 'Which vehicle?';
+
+  @override
+  String seatsN(String n) {
+    return '$n जागा';
+  }
+
+  @override
+  String get bookStepRoute => '२. कोठून — कोठे?';
+
+  @override
+  String get bookStepRouteSub => 'From — to';
+
+  @override
+  String get bookPickupNote => 'पिकअप · मजूर इथे थांबतात';
+
+  @override
+  String get bookChange => 'बदला';
+
+  @override
+  String get bookFarm => 'माझे शेत';
+
+  @override
+  String bookFarmKm(String km) {
+    return 'माझे शेत · $km';
+  }
+
+  @override
+  String get bookFarmNote => 'ड्रॉप · सर्व इथे उतरतात';
+
+  @override
+  String get bookStepDrivers => '३. जवळचे चालक';
+
+  @override
+  String get bookStepDriversSub => 'Nearby drivers';
+
+  @override
+  String driverMinutes(String rating, String min) {
+    return '★ $rating · $min मिनिटे दूर';
+  }
+
+  @override
+  String driverMinutesNew(String min) {
+    return 'नवीन · $min मिनिटे दूर';
+  }
+
+  @override
+  String get noDrivers =>
+      'जवळ या गाडीचा कोणी चालक ऑनलाइन नाही. दुसरी गाडी निवडा किंवा थोड्या वेळाने पहा.';
+
+  @override
+  String get bookPickupPick => 'मजूर कोणत्या गावात थांबतील ते निवडा';
+
+  @override
+  String bookButton(String fare) {
+    return 'बुक करा · $fare';
+  }
+
+  @override
+  String get bookDone => 'बुक झाले. चालकाला ॲपमध्ये दिसेल.';
+
+  @override
+  String get bookNoJob => 'आधी काम टाका, मग त्या मजुरांसाठी गाडी बुक करा.';
+
+  @override
+  String get bookVehicleBtn => 'गाडी बुक करा';
+
+  @override
+  String get bookVehicleBtnSub => 'Book vehicle';
+
+  @override
+  String rideWaiting(String name) {
+    return '$name स्वीकारण्याची वाट';
+  }
+
+  @override
+  String rideConfirmed(String name, String vehicle) {
+    return '$name येत आहे · $vehicle';
+  }
+
+  @override
+  String ridePickupAt(String time, String place) {
+    return 'पिकअप $time · $place';
+  }
+
+  @override
+  String rideDeclined(String name) {
+    return '$name यांनी नकार दिला. दुसरा चालक बुक करा.';
+  }
+
+  @override
+  String get rideCancel => 'गाडी रद्द करा';
+
+  @override
+  String get rideCancelled => 'गाडी रद्द झाली.';
+
+  @override
+  String get callDriver => 'चालकाला कॉल';
+
+  @override
+  String rideForWorkers(String time, String place) {
+    return 'गाडी: पिकअप $time · $place';
+  }
+
+  @override
+  String get speakBook =>
+      'तुमच्या मजुरांसाठी गाडी बुक करा. आधी ऑटो, पिकअप किंवा ट्रॉली निवडा. मग मजूर थांबतील ते गाव तपासा. मग चालक निवडा; प्रत्येकाचे भाडे आणि किती मिनिटे दूर ते दिसते. बुक करा दाबा.';
 }

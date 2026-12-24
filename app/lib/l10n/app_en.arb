@@ -1512,5 +1512,119 @@
     }
   },
   "speakDriver": "This is the driver screen. The switch at the top puts you online or offline. A new booking shows with Accept and No. During a trip, tick each stop when the workers get in. Show the road opens Google Maps.",
-  "speakVehicle": "Tell us about your vehicle: which vehicle, how many people can sit, its number, and your rate per kilometre. Then press Save vehicle."
+  "speakVehicle": "Tell us about your vehicle: which vehicle, how many people can sit, its number, and your rate per kilometre. Then press Save vehicle.",
+  "bookTitle": "Book a vehicle",
+  "bookTitleSub": "",
+  "bookStepVehicle": "1. Which vehicle?",
+  "bookStepVehicleSub": "",
+  "seatsN": "{n} seats",
+  "@seatsN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "bookStepRoute": "2. From — to",
+  "bookStepRouteSub": "",
+  "bookPickupNote": "Pickup · workers wait here",
+  "bookChange": "Change",
+  "bookFarm": "My farm",
+  "bookFarmKm": "My farm · {km}",
+  "@bookFarmKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "bookFarmNote": "Drop · everyone gets down here",
+  "bookStepDrivers": "3. Nearby drivers",
+  "bookStepDriversSub": "",
+  "driverMinutes": "★ {rating} · {min} min away",
+  "@driverMinutes": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "driverMinutesNew": "New · {min} min away",
+  "@driverMinutesNew": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "noDrivers": "No driver with this vehicle is online nearby. Try another vehicle, or try again later.",
+  "bookPickupPick": "Choose the village where workers wait",
+  "bookButton": "Book · {fare}",
+  "@bookButton": {
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "bookDone": "Booked. The driver will see it in the app.",
+  "bookNoJob": "Post your work first, then book a vehicle for those workers.",
+  "bookVehicleBtn": "Book vehicle",
+  "bookVehicleBtnSub": "",
+  "rideWaiting": "Waiting for {name} to accept",
+  "@rideWaiting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rideConfirmed": "{name} is coming · {vehicle}",
+  "@rideConfirmed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "ridePickupAt": "Pickup {time} · {place}",
+  "@ridePickupAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "rideDeclined": "{name} said no. Book another driver.",
+  "@rideDeclined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rideCancel": "Cancel vehicle",
+  "rideCancelled": "Vehicle cancelled.",
+  "callDriver": "Call driver",
+  "rideForWorkers": "Vehicle: pickup {time} · {place}",
+  "@rideForWorkers": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "speakBook": "Book a vehicle for your workers. First choose auto, pickup or trolley. Then check the village where workers wait. Then choose a driver; each shows the fare and how many minutes away. Press Book."
 }

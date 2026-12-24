@@ -624,3 +624,58 @@ class DriverHome {
   final int earnedToday;
   final int tripsToday;
 }
+
+/// An online driver who can be booked (screen 11). Fare is at their own rate.
+class RideDriver {
+  RideDriver({
+    required this.driverId,
+    required this.name,
+    required this.seats,
+    required this.distanceKm,
+    required this.minutesAway,
+    required this.tripKm,
+    required this.fare,
+    this.rating,
+  });
+  final String driverId;
+  final String name;
+  final double? rating;
+  final int seats;
+  final double distanceKm;
+  final int minutesAway;
+  final double tripKm;
+  final int fare;
+}
+
+/// The vehicle booked for a job, as the farmer, driver or a worker sees it.
+class JobRide {
+  JobRide({
+    required this.rideId,
+    required this.status,
+    required this.pickupAt,
+    required this.seats,
+    required this.driverName,
+    required this.vehicleType,
+    required this.vehicleNumber,
+    this.pickupVillageId,
+    this.pickupLabel = '',
+    this.fare,
+    this.driverRating,
+    this.driverPhone,
+  });
+  final String rideId;
+  final String status; // requested accepted started done declined cancelled
+  final DateTime pickupAt;
+  final String? pickupVillageId;
+  final String pickupLabel;
+  final int seats;
+  final int? fare;
+  final String driverName;
+  final double? driverRating;
+  final String? driverPhone;
+  final String vehicleType;
+  final String vehicleNumber;
+
+  bool get waiting => status == 'requested';
+  bool get confirmed => status == 'accepted' || status == 'started';
+}

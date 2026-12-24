@@ -582,6 +582,59 @@ class SupabaseRepository implements Repository {
   Future<String> tickStop(String rideId, int seq, {bool ticked = true}) async =>
       await _rpc('tick_stop', {'p_ride': rideId, 'p_seq': seq, 'p_ticked': ticked}) as String;
 
+  // ---- book a vehicle ----
+  @override
+  Future<List<RideDriver>> rideDrivers(String jobId, String type, String pickupVillageId) async {
+    final rows = await _rows('ride_drivers', {'p_job': jobId, 'p_type': type, 'p_pickup_village': pickupVillageId});
+    return [
+      for (final r in rows)
+        RideDriver(
+          driverId: r['driver_id'] as String,
+          name: r['name'] as String? ?? '',
+          rating: r['rating'] == null ? null : _num(r['rating']),
+          seats: (r['seats'] as num).toInt(),
+          distanceKm: _num(r['distance_m']) / 1000,
+          minutesAway: (r['minutes_away'] as num).toInt(),
+          tripKm: _num(r['trip_m']) / 1000,
+          fare: (r['fare'] as num).toInt(),
+        ),
+    ];
+  }
+
+  @override
+  Future<void> bookRide(String jobId, RideDriver driver, String type, String pickupVillageId) =>
+      _rpc('book_ride', {
+        'p_job': jobId,
+        'p_driver': driver.driverId,
+        'p_type': type,
+        'p_pickup_village': pickupVillageId,
+      });
+
+  @override
+  Future<void> cancelRide(String rideId) => _rpc('cancel_ride', {'p_ride': rideId});
+
+  @override
+  Future<JobRide?> jobRide(String jobId) async {
+    final rows = await _rows('job_ride', {'p_job': jobId});
+    if (rows.isEmpty) return null;
+    final r = rows.first;
+    await _lookUpVillages([r['pickup_village'] as String?]);
+    return JobRide(
+      rideId: r['ride_id'] as String,
+      status: r['status'] as String,
+      pickupAt: _time(r['pickup_at'])!,
+      pickupVillageId: r['pickup_village'] as String?,
+      pickupLabel: r['pickup_label'] as String? ?? '',
+      seats: (r['seats'] as num).toInt(),
+      fare: (r['fare'] as num?)?.toInt(),
+      driverName: r['driver_name'] as String? ?? '',
+      driverRating: r['driver_rating'] == null ? null : _num(r['driver_rating']),
+      driverPhone: r['driver_phone'] as String?,
+      vehicleType: r['vehicle_type'] as String,
+      vehicleNumber: r['vehicle_number'] as String,
+    );
+  }
+
   // ---- map ----
   @override
   Future<({double lat, double lng})?> mapCenter() async {
