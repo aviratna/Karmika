@@ -62,5 +62,10 @@
     "08:00",
     "09:00",
     "14:00"
-  ]
+  ],
+  "bid_step": 25,
+  "bid_min_pct": 70,
+  "bid_max_pct": 200,
+  "bid_next_morning_hour": 7,
+  "pay_raised_top_hours": 24
 }

@@ -25,7 +25,7 @@ Nothing reaches `main` (or the real database) without the owner's OK.
 
 | # | Step | What it needs from the owner |
 |---|------|------|
-| 1 | **Pay and bids (server):** change pay, allow bids with a time limit, worker bids, farmer accepts or rejects, bids close on time, "pay raised" priority in the job list. New settings: `bid_step`, `bid_min_pct`/`bid_max_pct` (how far a bid may be from the posted rate). | nothing |
+| 1 ✅ | **Pay and bids (server):** change pay, allow bids with a time limit, worker bids, farmer accepts or rejects, bids close on time, "pay raised" priority in the job list. New settings: `bid_step`, `bid_min_pct`/`bid_max_pct` (how far a bid may be from the posted rate). | nothing |
 | 2 | **Pay and bids (app):** screen 7 "Price and time limit" from the "Who is coming" screen; the "Bids" tab with ✓ / ✗ and the countdown on screen 6; "Ask a different rate" and the "Pay raised" tag for workers. Turns on the `feature_bidding` setting. | nothing |
 | 3 | **Map (screen 8):** tabs for work, workers and vehicles; filters by type and distance (2 / 5 / 10 km); a pin opens a card with View / Call / Book. Only approximate places are shown: workers at their village, never their home. | a Google Maps API key (steps in `docs/MAPS.md`) |
 | 4 | **Drivers (server + screen 13):** "I'm a driver" sign-up (vehicle type, seats, number, rate per km); online / offline switch; new booking card with Accept / No; trip stops to tick; today's earnings. | nothing |
@@ -44,3 +44,15 @@ of 4–6 can be built and tested without it.
 - What happens when a driver cancels a booked trip: the next driver is asked
   automatically, and the farmer is told. Driver strikes follow the same rules as workers.
 - Commission or booking fees: none in Phase 2 (guide, open question).
+
+## Progress
+
+- **Step 1 done** (server): migrations `20261224000100_default_data_4` (new settings `bid_step`,
+  `bid_min_pct` 70, `bid_max_pct` 200, `bid_next_morning_hour` 7, `pay_raised_top_hours` 24)
+  and `20261224000200_bidding` (functions `set_job_bidding`, `place_bid`, `accept_bid`,
+  `reject_bid`, `close_expired_bids` every 5 minutes; `jobs_near_me` puts raised pay first and
+  shows the old rate, and the worker's own bid; `farmer_current_job` gives the bid time limit).
+  Bids still need `feature_bidding` on, which happens with step 2.
+  Choices: bids are for one person (not a contractor's group); a farmer can accept a bid only
+  while bids are open; raising the pay never lowers an accepted bid; "next morning" is at
+  least an hour away, and a time limit never goes past the work's start.

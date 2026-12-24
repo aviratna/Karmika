@@ -16,8 +16,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 DEMO = ROOT / "app" / "assets" / "demo"
 # The newest default-data migration. Files already sent to Supabase must never
 # change, so after a deploy, point OUT at a new file name for the next change.
-# (20261221000300_default_data.sql and 20261222000200_default_data_2.sql are frozen.)
-OUT = ROOT / "supabase" / "migrations" / "20261223000200_default_data_3.sql"
+# (Earlier default-data files are already deployed and frozen.)
+OUT = ROOT / "supabase" / "migrations" / "20261224000100_default_data_4.sql"
 
 # key: (what it means, smallest allowed, largest allowed)
 INFO = {
@@ -44,6 +44,11 @@ INFO = {
     "workers_max": ("Most workers per post", 1, 500),
     "workers_default": ("Starting number of workers on the post screen", 1, 500),
     "bid_limits": ("Bid time choices", None, None),
+    "bid_step": ("A worker's asked rate goes up or down in steps of N rupees", 5, 500),
+    "bid_min_pct": ("A bid may be no lower than N% of the posted rate", 10, 100),
+    "bid_max_pct": ("A bid may be no higher than N% of the posted rate", 100, 500),
+    "bid_next_morning_hour": ("Bid limit 'until next morning' ends at this hour (India time)", 4, 12),
+    "pay_raised_top_hours": ("A job whose pay was raised shows first in workers' lists for N hours", 1, 168),
     "rate_lowered_reask": ("Ask accepted workers again if the rate is lowered", None, None),
     "complaint_callback_hours": ("Support calls back within N hours", 1, 168),
     "permanent_requires_verification": ("Permanent jobs only for verified workers", None, None),
@@ -55,7 +60,7 @@ INFO = {
     "emergency_phone": ("Emergency number on the help screen", None, None),
     "feature_vehicles": ("Show vehicle screens (Phase 2)", None, None),
     "feature_permanent": ("Show permanent jobs (Phase 3)", None, None),
-    "feature_bidding": ("Allow bids (later phase)", None, None),
+    "feature_bidding": ("Allow bids (Phase 2)", None, None),
     "feature_map": ("Show maps (later phase)", None, None),
     "feature_qr_scan": ("QR check-in (later phase)", None, None),
     "start_code_max_new": ("Times the farmer may press New code in one window", 0, 9),

@@ -35,6 +35,7 @@ select set_eq(
   array['is_admin', 'is_job_employer', 'is_job_worker', 'has_responded', 'share_job',
         'setting', 'setting_int', 'setting_bool', 'setting_text', 'contact_phone',
         'job_start_code_secret', 'post_job', 'change_job_rate', 'accept_job', 'decline_job',
+        'set_job_bidding', 'place_bid', 'accept_bid', 'reject_bid',
         'reconfirm_job', 'cancel_my_place', 'cancel_job', 'start_work', 'check_in',
         'mark_attendance', 'confirm_attendance', 'finish_work', 'answer_receipt', 'rate',
         'jobs_near_me', 'my_farm_place', 'farmer_current_job', 'job_workers',
