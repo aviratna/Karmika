@@ -491,3 +491,43 @@ class MyJobItem {
 
   bool get active => status == 'open' || status == 'filled' || status == 'started';
 }
+
+/// An open job on the map (screen 8). The pin is near the farm, not on it.
+class MapJob {
+  MapJob({
+    required this.jobId,
+    required this.workTypeId,
+    required this.rate,
+    required this.startsAt,
+    required this.placesLeft,
+    required this.lat,
+    required this.lng,
+    required this.distanceKm,
+    this.workTitle,
+  });
+  final String jobId;
+  final String workTypeId;
+  final String? workTitle;
+  final int rate;
+  final DateTime startsAt;
+  final int placesLeft;
+  final double lat;
+  final double lng;
+  final double distanceKm;
+}
+
+/// Workers in one village on the map: a count only, never names.
+class MapVillage {
+  MapVillage({
+    required this.villageId,
+    required this.workers,
+    required this.lat,
+    required this.lng,
+    required this.distanceKm,
+  });
+  final String villageId;
+  final int workers;
+  final double lat;
+  final double lng;
+  final double distanceKm;
+}

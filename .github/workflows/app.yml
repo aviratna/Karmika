@@ -9,6 +9,9 @@ on:
 jobs:
   android:
     runs-on: ubuntu-latest
+    env:
+      # Google Maps key for the Android map (docs/MAPS.md); empty is fine.
+      GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
     permissions:
       contents: write # to publish the download on the website (main only)
     defaults:

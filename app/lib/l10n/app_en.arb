@@ -1320,5 +1320,62 @@
         "type": "String"
       }
     }
-  }
+  },
+  "mapTitle": "Map nearby",
+  "mapTitleSub": "",
+  "mapTabWork": "Work",
+  "mapTabWorkers": "Workers",
+  "mapTabVehicles": "Vehicles",
+  "mapAll": "All",
+  "mapDistance": "Distance",
+  "mapKm": "{n} km",
+  "@mapKm": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "mapJobsIn": "{n} jobs within {km} km",
+  "@mapJobsIn": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "mapWorkersIn": "{n} workers within {km} km",
+  "@mapWorkersIn": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "mapYourVillage": "Your village",
+  "mapView": "View",
+  "mapCallWorkers": "Ask for workers",
+  "mapWorkersHere": "{n} workers · {place}",
+  "@mapWorkersHere": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "mapNothing": "Nothing here. Try a bigger distance.",
+  "mapNoVillage": "Add your village in the profile to see the map.",
+  "mapVehiclesSoon": "Vehicles come on the map soon.",
+  "homeMap": "Map",
+  "homeMapSub": "",
+  "speakMap": "The map shows work and workers near your village. Choose Work or Workers at the top, then the kind of work and the distance. Tap a pin to see more."
 }

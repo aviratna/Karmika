@@ -16,7 +16,10 @@ import '../widgets/problems.dart';
 /// Screen 4 · Work near you: every job near the worker, one big card at a
 /// time with Next. The worker accepts with one tap.
 class JobAlertScreen extends StatefulWidget {
-  const JobAlertScreen({super.key});
+  const JobAlertScreen({super.key, this.jobId});
+
+  /// Start on this job (opened from a map pin).
+  final String? jobId;
 
   @override
   State<JobAlertScreen> createState() => _JobAlertScreenState();
@@ -47,7 +50,9 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
     setState(() {
       _loaded = true;
       _jobs = jobs ?? const [];
-      _i = 0;
+      // Opened from a map pin: start on that job.
+      _i = widget.jobId == null ? 0 : _jobs.indexWhere((j) => j.id == widget.jobId);
+      if (_i < 0) _i = 0;
     });
   }
 

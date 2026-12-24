@@ -14,12 +14,22 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // Android's lint check crashes while scanning the Google Maps plugin
+    // (NoSuchMethodError in JavaDocParser). The Dart code is checked by
+    // flutter analyze and the tests instead.
+    lint {
+        checkReleaseBuilds = false
+    }
+
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.kaammitra.app"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
+        // Google Maps key from the GitHub secret GOOGLE_MAPS_API_KEY (docs/MAPS.md),
+        // never written in this public repository. Empty: the map area stays blank.
+        manifestPlaceholders["mapsApiKey"] = System.getenv("GOOGLE_MAPS_API_KEY") ?: ""
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)

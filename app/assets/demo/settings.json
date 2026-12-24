@@ -37,7 +37,7 @@
   "feature_vehicles": false,
   "feature_permanent": false,
   "feature_bidding": true,
-  "feature_map": false,
+  "feature_map": true,
   "start_code_grace_windows": 1,
   "otp_length": 6,
   "otp_resend_seconds": 30,
@@ -67,5 +67,10 @@
   "bid_min_pct": 70,
   "bid_max_pct": 200,
   "bid_next_morning_hour": 7,
-  "pay_raised_top_hours": 24
+  "pay_raised_top_hours": 24,
+  "map_radius_km": [
+    2,
+    5,
+    10
+  ]
 }

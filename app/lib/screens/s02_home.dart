@@ -111,6 +111,16 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     final vehiclesOn = s.flag('feature_vehicles');
+    final mapOn = s.flag('feature_map');
+    // Screen 8: next to "My work" / "My posts", while the map is switched on.
+    List<Widget> mapButton(Color fg) => [
+          if (mapOn) ...[
+            const SizedBox(width: 12),
+            small(t.homeMap, t.homeMapSub, KmIcon.pin,
+                bg: KmColors.card, fg: fg, subColor: KmColors.textSecondary,
+                border: fg, onTap: () => _open('/map')),
+          ],
+        ];
     final st = context.watch<AppState>();
     final role = st.homeRole;
     final speak = '${t.speakHomeTabs} ${switch (role) {
@@ -149,6 +159,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 small(t.homeMyWork, t.homeMyWorkSub, KmIcon.briefcase,
                     bg: KmColors.card, fg: KmColors.green, subColor: KmColors.textSecondary,
                     border: KmColors.green, onTap: () => _open('/my-work')),
+                ...mapButton(KmColors.green),
               ]),
             ],
           HomeRole.employer => [
@@ -160,6 +171,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 small(t.homeMyPosts, t.homeMyPostsSub, KmIcon.users,
                     bg: KmColors.card, fg: KmColors.orange, subColor: KmColors.textSecondary,
                     border: KmColors.orange, onTap: () => _open('/my-posts')),
+                ...mapButton(KmColors.orange),
               ]),
             ],
           HomeRole.contractor => [
@@ -168,6 +180,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 small(t.groupMyWork, t.groupMyWorkSub, KmIcon.briefcase,
                     bg: KmColors.card, fg: KmColors.green, subColor: KmColors.textSecondary,
                     border: KmColors.green, onTap: () => _open('/my-work')),
+                ...mapButton(KmColors.green),
               ]),
             ],
         },
