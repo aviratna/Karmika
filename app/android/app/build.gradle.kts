@@ -14,6 +14,13 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+    // Android's lint check crashes while scanning the Google Maps plugin
+    // (NoSuchMethodError in JavaDocParser). The Dart code is checked by
+    // flutter analyze and the tests instead.
+    lint {
+        checkReleaseBuilds = false
+    }
+
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.kaammitra.app"
