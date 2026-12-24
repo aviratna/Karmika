@@ -1230,5 +1230,95 @@
   },
   "speakHomeTabs": "At the top, choose: Worker, Employer or Contractor.",
   "speakHomeWorker": "Press the green button to find work. Below it, see the work you took. For a complaint, press the microphone button. To call for help, press the black button.",
-  "speakHomeEmployer": "Press the orange button to ask for workers. Below it, see the work you gave. For a complaint, press the microphone button. To call for help, press the black button."
+  "speakHomeEmployer": "Press the orange button to ask for workers. Below it, see the work you gave. For a complaint, press the microphone button. To call for help, press the black button.",
+  "rateTimerTitle": "Price and time limit",
+  "rateTimerTitleSub": "",
+  "rateStepPay": "1. Pay per day",
+  "rateStepPaySub": "",
+  "rateWas": "Was {rate}",
+  "@rateWas": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "rateLowerWarn": "If you lower the pay, workers who already accepted will be asked again.",
+  "rateLowerWarnSub": "",
+  "rateRaiseNote": "Raising the pay puts your work first in workers' lists.",
+  "rateRaiseNoteSub": "",
+  "rateStepBids": "2. Let workers ask their own rate?",
+  "rateStepBidsSub": "",
+  "yesWord": "Yes",
+  "yesWordSub": "",
+  "noWord": "No",
+  "noWordSub": "",
+  "allowBidsNote": "If you choose Yes, workers can ask their own rate. You can accept or refuse each one.",
+  "rateStepLimit": "3. How long to keep bids open?",
+  "rateStepLimitSub": "",
+  "limitHours": "{n} hours",
+  "@limitHours": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "limitOneHour": "1 hour",
+  "limitMorning": "Until tomorrow morning",
+  "limitNote": "When the time ends, bids still waiting are closed. Workers can still accept your pay.",
+  "sendChanges": "Send changes",
+  "sendChangesSub": "",
+  "changesSaved": "Saved. Workers will see it in the app.",
+  "speakRateTimer": "Change the pay per day with the minus and plus buttons. Choose whether workers may ask their own rate, and for how long. Then press Send changes.",
+  "askRate": "Ask a different rate",
+  "askRateSub": "",
+  "askRateTitle": "What pay do you want per day?",
+  "askRateTitleSub": "",
+  "bidSaved": "You asked {rate}. The farmer will see it in the app.",
+  "@bidSaved": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "bidWaiting": "You asked {rate} · waiting for the farmer",
+  "@bidWaiting": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "bidRefused": "The farmer did not accept {rate}. You can still come for {pay}.",
+  "@bidRefused": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "pay": {
+        "type": "String"
+      }
+    }
+  },
+  "bidsOpenTill": "Bids open till {time}",
+  "@bidsOpenTill": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "payRaised": "Pay raised {old} → {now}",
+  "@payRaised": {
+    "placeholders": {
+      "old": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      }
+    }
+  }
 }

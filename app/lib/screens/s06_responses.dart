@@ -105,7 +105,7 @@ class _ResponsesScreenState extends State<ResponsesScreen> {
                 _Dots(done: taken, total: job.workersNeeded),
               ]),
             ),
-            if (bidding && job.bidClosesAt != null) _BidTimer(closes: job.bidClosesAt!),
+            if (bidding && job.bidsOpen) _BidTimer(closes: job.bidClosesAt!),
           ]),
         ),
         if (bidding)
@@ -150,15 +150,19 @@ class _ResponsesScreenState extends State<ResponsesScreen> {
           onTap: () => context.push('/start-code'),
         ),
         Row(children: [
-          if (bidding) ...[
+          // Screen 7: change the pay (always), allow bids (when switched on).
+          if (job.status == 'open' || job.status == 'filled') ...[
             Expanded(
               child: BigButton(
                 label: t.changeRate,
                 sub: t.changeRateSub,
-                height: 64,
+                height: 76,
                 fontSize: 20,
                 color: KmColors.orange,
-                onTap: () => showComingSoon(context),
+                onTap: () async {
+                  await context.push('/rate');
+                  if (mounted) _load();
+                },
               ),
             ),
             const SizedBox(width: 12),
@@ -167,7 +171,7 @@ class _ResponsesScreenState extends State<ResponsesScreen> {
             child: BigButton(
               label: t.cancelWork,
               sub: t.cancelWorkSub,
-              height: 64,
+              height: 76,
               fontSize: 20,
               color: KmColors.card,
               textColor: KmColors.red,
@@ -214,14 +218,17 @@ class _Dots extends StatelessWidget {
   Widget build(BuildContext context) {
     final n = total.clamp(1, 10);
     return Row(children: [
+      // Dots shrink on narrow phones (next to the bid countdown).
       for (var i = 0; i < n; i++)
-        Container(
-          width: 22,
-          height: 10,
-          margin: const EdgeInsets.only(right: 6),
-          decoration: BoxDecoration(
-            color: i < (done * n / total).round() ? KmColors.green : KmColors.border,
-            borderRadius: BorderRadius.circular(5),
+        Flexible(
+          child: Container(
+            constraints: const BoxConstraints(maxWidth: 22),
+            height: 10,
+            margin: const EdgeInsets.only(right: 6),
+            decoration: BoxDecoration(
+              color: i < (done * n / total).round() ? KmColors.green : KmColors.border,
+              borderRadius: BorderRadius.circular(5),
+            ),
           ),
         ),
     ]);

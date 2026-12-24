@@ -318,3 +318,8 @@ grant execute on function public.accept_bid(uuid, uuid) to authenticated;
 grant execute on function public.reject_bid(uuid, uuid) to authenticated;
 grant execute on function public.jobs_near_me() to authenticated;
 grant execute on function public.farmer_current_job(uuid) to authenticated;
+
+-- Bids are ready: switch them on (Phase 2 step 2). Admins can switch them
+-- off again in the settings.
+update public.settings set value = 'true'::jsonb, description = 'Allow bids (Phase 2)'
+ where key = 'feature_bidding';

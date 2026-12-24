@@ -26,7 +26,7 @@ Nothing reaches `main` (or the real database) without the owner's OK.
 | # | Step | What it needs from the owner |
 |---|------|------|
 | 1 ✅ | **Pay and bids (server):** change pay, allow bids with a time limit, worker bids, farmer accepts or rejects, bids close on time, "pay raised" priority in the job list. New settings: `bid_step`, `bid_min_pct`/`bid_max_pct` (how far a bid may be from the posted rate). | nothing |
-| 2 | **Pay and bids (app):** screen 7 "Price and time limit" from the "Who is coming" screen; the "Bids" tab with ✓ / ✗ and the countdown on screen 6; "Ask a different rate" and the "Pay raised" tag for workers. Turns on the `feature_bidding` setting. | nothing |
+| 2 ✅ | **Pay and bids (app):** screen 7 "Price and time limit" from the "Who is coming" screen; the "Bids" tab with ✓ / ✗ and the countdown on screen 6; "Ask a different rate" and the "Pay raised" tag for workers. Turns on the `feature_bidding` setting. | nothing |
 | 3 | **Map (screen 8):** tabs for work, workers and vehicles; filters by type and distance (2 / 5 / 10 km); a pin opens a card with View / Call / Book. Only approximate places are shown: workers at their village, never their home. | a Google Maps API key (steps in `docs/MAPS.md`) |
 | 4 | **Drivers (server + screen 13):** "I'm a driver" sign-up (vehicle type, seats, number, rate per km); online / offline switch; new booking card with Accept / No; trip stops to tick; today's earnings. | nothing |
 | 5 | **Book a vehicle (screen 11):** choose auto (4), pickup (10) or trolley (15); pickup point → farm; nearby online drivers with fare and minutes away; book. The job's workers see the pickup time and place. | nothing |
@@ -56,3 +56,11 @@ of 4–6 can be built and tested without it.
   Choices: bids are for one person (not a contractor's group); a farmer can accept a bid only
   while bids are open; raising the pay never lowers an accepted bid; "next morning" is at
   least an hour away, and a time limit never goes past the work's start.
+- **Step 2 done** (app): screen 7 "Price and time limit" (opened from "Who is coming" with
+  "Change price / time", now always shown while the job is open); the bids tab, countdown,
+  ✓ / ✗ on screen 6 now work for real; workers see "Pay raised ₹400 → ₹450" and, while bids
+  are open, "Ask a different rate" (− / + in `bid_step`), then "You asked ₹450 · waiting for
+  the farmer", or the farmer's refusal with the posted pay. `feature_bidding` is switched on by
+  the bidding migration (admins can switch it off).
+  Choices: contractors do not bid (they accept for their group); the "time ends" note does not
+  promise a message, because phone alerts come with Phase 1 step 8.

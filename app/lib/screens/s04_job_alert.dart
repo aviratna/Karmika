@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../core/app_state.dart';
 import '../core/format.dart';
 import '../core/icons.dart';
+import '../core/india_time.dart';
 import '../core/theme.dart';
 import '../data/models.dart';
 import '../l10n/app_localizations.dart';
@@ -71,6 +72,36 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
     setState(() => _acceptedPhone[job.id] = (work != null && work.jobId == job.id) ? work.farmerPhone : '');
   }
 
+  /// Rates this worker asked in this visit (job id -> rate).
+  final _asked = <String, int>{};
+
+  /// "Ask a different rate": − / + in bid_step, within bid_min_pct and
+  /// bid_max_pct of the posted rate.
+  Future<void> _askRate(AppState state, JobOffer job) async {
+    final t = L.of(context);
+    final s = state.settings;
+    final step = s.integer('bid_step');
+    final lo = (job.rate * s.integer('bid_min_pct') / 100).ceil();
+    final hi = (job.rate * s.integer('bid_max_pct') / 100).floor();
+    final amount = await askCount(context,
+        title: t.askRateTitle,
+        sub: t.askRateTitleSub,
+        min: lo,
+        max: hi,
+        start: (_asked[job.id] ?? job.myBid ?? job.rate + step).clamp(lo, hi),
+        step: step,
+        show: t.money);
+    if (amount == null || !mounted) return;
+    final ok = await guard(context, () async {
+      await state.repo.placeBid(job.id, amount);
+      return true;
+    });
+    if (ok != true || !mounted) return;
+    setState(() => _asked[job.id] = amount);
+    ScaffoldMessenger.of(context).showSnackBar(
+        topSnack(context, content: Text(t.bidSaved(t.money(amount)), style: km(18, color: Colors.white))));
+  }
+
   void _next() => setState(() => _i = (_i + 1) % _jobs.length);
 
   /// "No": the job leaves the list; the next one shows.
@@ -118,6 +149,8 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
           Expanded(child: text),
         ]);
     final rowStyle = km(20, weight: w6, height: 1.25);
+    final bidsOpen = job.bidClosesAt != null && job.bidClosesAt!.isAfter(indiaNow());
+    final myBid = _asked[job.id] ?? job.myBid;
 
     return KmScreen(
       header: KmHeader(title: t.jobAlertTitle, sub: t.jobAlertSub, speak: speak),
@@ -160,7 +193,12 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
               child: Wrap(
                 crossAxisAlignment: WrapCrossAlignment.end,
                 spacing: 8,
+                runSpacing: 6,
                 children: [
+                  // Pay raised: shown first in the list, with the old rate.
+                  if (job.previousRate != null)
+                    TagChip(t.payRaised(t.money(job.previousRate!), t.money(job.rate)),
+                        fg: Colors.white, bg: KmColors.orange),
                   Text(t.money(job.rate),
                       style: km(44, weight: w8, color: KmColors.orangeText, height: 1)),
                   Padding(
@@ -192,6 +230,39 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
             ),
           ]),
         ),
+        // Bids open: the worker may ask their own rate (one person, not a
+        // contractor's group).
+        if (!_accepted && bidsOpen && state.homeRole != HomeRole.contractor) ...[
+          if (myBid != null && !(job.myBidRejected && !_asked.containsKey(job.id)))
+            NoteBox(
+                icon: KmIcon.clock,
+                main: t.bidWaiting(t.money(myBid)),
+                sub: t.bidsOpenTill(t.when(job.bidClosesAt!, job.bidClosesAt!.hour, job.bidClosesAt!.minute)),
+                bg: KmColors.orangeNote,
+                fg: KmColors.orangeText)
+          else if (job.myBidRejected && myBid != null)
+            NoteBox(
+                icon: KmIcon.info,
+                main: t.bidRefused(t.money(myBid), t.money(job.rate)),
+                bg: KmColors.orangeNote,
+                fg: KmColors.orangeText),
+          KmBox(
+            minHeight: 60,
+            radius: 18,
+            borderColor: KmColors.orange,
+            borderWidth: 3,
+            button: true,
+            semanticLabel: t.askRate,
+            onTap: () => _askRate(state, job),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            child: Center(
+              child: TwoLine(t.askRate, t.askRateSub,
+                  align: CrossAxisAlignment.center,
+                  style: km(21, weight: w8, color: KmColors.orangeText),
+                  subStyle: km(14, color: KmColors.textSecondary)),
+            ),
+          ),
+        ],
         if (_accepted) ...[
           SuccessBanner(title: t.acceptedTitle, sub: t.acceptedSub),
           KmBox(

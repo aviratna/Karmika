@@ -275,6 +275,12 @@ class SupabaseRepository implements Repository {
         workTitle: r['work_title'] as String?,
         description: r['description'] as String?,
         workersTaken: (r['workers_taken'] as num?)?.toInt() ?? 0,
+        previousRate: (r['previous_rate'] as num?)?.toInt(),
+        bidClosesAt: _time(r['bid_closes_at']),
+        myBid: r['my_bid_status'] == 'bid' || r['my_bid_status'] == 'rejected'
+            ? (r['my_bid'] as num?)?.toInt()
+            : null,
+        myBidRejected: r['my_bid_status'] == 'rejected',
       );
     }).toList();
   }
@@ -440,6 +446,8 @@ class SupabaseRepository implements Repository {
       radiusM: (r['radius_m'] as num).toInt(),
       workTitle: r['work_title'] as String?,
       description: r['description'] as String?,
+      biddingAllowed: r['bidding_allowed'] == true,
+      bidClosesAt: _time(r['bid_closes_at']),
     );
   }
 
@@ -489,12 +497,24 @@ class SupabaseRepository implements Repository {
       .toList();
 
   @override
-  Future<void> acceptBid(String jobId, String workerId) async =>
-      throw KmError(KmProblem.other, 'bidding is not switched on');
+  Future<void> acceptBid(String jobId, String workerId) =>
+      _rpc('accept_bid', {'p_job': jobId, 'p_worker': workerId});
 
   @override
-  Future<void> rejectBid(String jobId, String workerId) async =>
-      throw KmError(KmProblem.other, 'bidding is not switched on');
+  Future<void> rejectBid(String jobId, String workerId) =>
+      _rpc('reject_bid', {'p_job': jobId, 'p_worker': workerId});
+
+  @override
+  Future<void> changeJobRate(String jobId, int rate) =>
+      _rpc('change_job_rate', {'p_job': jobId, 'p_rate': rate});
+
+  @override
+  Future<DateTime?> setBidding(String jobId, {required bool allow, String? limit}) async =>
+      _time(await _rpc('set_job_bidding', {'p_job': jobId, 'p_allow': allow, 'p_limit': limit}));
+
+  @override
+  Future<void> placeBid(String jobId, int amount) =>
+      _rpc('place_bid', {'p_job': jobId, 'p_amount': amount});
 
   @override
   Future<List<AttendanceRow>> attendance(String jobId) async => (await _workers(jobId))

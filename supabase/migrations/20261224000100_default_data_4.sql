@@ -34,7 +34,7 @@ insert into public.settings (key, value, description, min_value, max_value) valu
   ('emergency_phone', '"112"'::jsonb, 'Emergency number on the help screen', null, null),
   ('feature_vehicles', 'false'::jsonb, 'Show vehicle screens (Phase 2)', null, null),
   ('feature_permanent', 'false'::jsonb, 'Show permanent jobs (Phase 3)', null, null),
-  ('feature_bidding', 'false'::jsonb, 'Allow bids (Phase 2)', null, null),
+  ('feature_bidding', 'true'::jsonb, 'Allow bids (Phase 2)', null, null),
   ('feature_map', 'false'::jsonb, 'Show maps (later phase)', null, null),
   ('start_code_grace_windows', '1'::jsonb, 'Also accept the previous N codes (slow typing)', 0, 3),
   ('otp_length', '6'::jsonb, 'Digits in the SMS login code', 4, 8),

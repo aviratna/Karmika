@@ -11,7 +11,8 @@
     "farmer_name": "[नाव]",
     "farmer_rating": 4.5,
     "farmer_phone": "+910000000000",
-    "workers_taken": 2
+    "workers_taken": 2,
+    "bid_closes_hours": 3
   },
   {
     "id": "demo-job-2",
@@ -25,6 +26,7 @@
     "distance_km": 5,
     "farmer_name": "[नाव]",
     "farmer_rating": 4.0,
-    "farmer_phone": "+910000000000"
+    "farmer_phone": "+910000000000",
+    "previous_rate": 400
   }
 ]

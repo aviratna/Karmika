@@ -36,7 +36,7 @@
   "emergency_phone": "112",
   "feature_vehicles": false,
   "feature_permanent": false,
-  "feature_bidding": false,
+  "feature_bidding": true,
   "feature_map": false,
   "start_code_grace_windows": 1,
   "otp_length": 6,

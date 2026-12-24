@@ -1,6 +1,6 @@
 -- Phase 2: pay changes, bids with a time limit, "pay raised" priority.
 begin;
-select plan(23);
+select plan(24);
 
 insert into auth.users (id, phone) values
   ('00000000-0000-0000-0000-000000000cf0', '919800001200'),
@@ -31,7 +31,9 @@ insert into t values ('early', public.post_job('spray', 2, now() + interval '2 h
   '00000000-0000-0000-0000-000000000ce0'));
 reset role;
 
--- Bidding is a feature switch.
+-- Bidding is a feature switch (on since Phase 2).
+select is((select value from public.settings where key = 'feature_bidding'), 'true'::jsonb, 'bidding is switched on');
+update public.settings set value = 'false' where key = 'feature_bidding';
 select pg_temp.act_as('00000000-0000-0000-0000-000000000cf0');
 select throws_ok(format('select public.set_job_bidding(%L, true, %L)', (select v from t where k = 'job'), '3h'),
   'KM010', null, 'bids cannot be allowed while feature_bidding is off');

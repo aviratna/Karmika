@@ -1833,4 +1833,129 @@ class LHi extends L {
   @override
   String get speakHomeEmployer =>
       'मज़दूर चाहिए तो नारंगी बटन दबाएँ. उसके नीचे आपके दिए हुए काम दिखते हैं. शिकायत के लिए माइक वाला बटन दबाएँ. मदद के लिए काला बटन दबाएँ.';
+
+  @override
+  String get rateTimerTitle => 'रेट और समय';
+
+  @override
+  String get rateTimerTitleSub => 'Price, bidding and time limit';
+
+  @override
+  String get rateStepPay => '१. रोज़ का रेट';
+
+  @override
+  String get rateStepPaySub => 'Pay per day';
+
+  @override
+  String rateWas(String rate) {
+    return 'पहले $rate था';
+  }
+
+  @override
+  String get rateLowerWarn =>
+      'रेट कम करने पर, पहले हाँ कह चुके मज़दूरों से फिर पूछा जाएगा.';
+
+  @override
+  String get rateLowerWarnSub =>
+      'Workers who already accepted will be asked again.';
+
+  @override
+  String get rateRaiseNote =>
+      'रेट बढ़ाने पर आपका काम मज़दूरों को सबसे पहले दिखेगा.';
+
+  @override
+  String get rateRaiseNoteSub => 'Raising the pay puts your work first.';
+
+  @override
+  String get rateStepBids => '२. मज़दूरों को बोली लगाने दें?';
+
+  @override
+  String get rateStepBidsSub => 'Allow bids?';
+
+  @override
+  String get yesWord => 'हाँ';
+
+  @override
+  String get yesWordSub => 'Yes';
+
+  @override
+  String get noWord => 'नहीं';
+
+  @override
+  String get noWordSub => 'No';
+
+  @override
+  String get allowBidsNote =>
+      'हाँ चुनने पर मज़दूर अपना रेट बता सकते हैं. आप मान या मना कर सकते हैं.';
+
+  @override
+  String get rateStepLimit => '३. कितनी देर खुला रखें?';
+
+  @override
+  String get rateStepLimitSub => 'Time limit';
+
+  @override
+  String limitHours(String n) {
+    return '$n घंटे';
+  }
+
+  @override
+  String get limitOneHour => '१ घंटा';
+
+  @override
+  String get limitMorning => 'कल सुबह तक';
+
+  @override
+  String get limitNote =>
+      'समय ख़त्म होने पर बाकी बोलियाँ बंद होंगी. मज़दूर आपके रेट पर आ सकते हैं.';
+
+  @override
+  String get sendChanges => 'बदलाव भेजें';
+
+  @override
+  String get sendChangesSub => 'Send changes';
+
+  @override
+  String get changesSaved => 'बदलाव सेव हुए. मज़दूरों को ऐप में दिखेगा.';
+
+  @override
+  String get speakRateTimer =>
+      'माइनस और प्लस बटन से रोज़ का रेट बदलें. मज़दूर अपना रेट बता सकें या नहीं, और कितनी देर, चुनें. फिर बदलाव भेजें दबाएँ.';
+
+  @override
+  String get askRate => 'अलग रेट बताएँ';
+
+  @override
+  String get askRateSub => 'Ask a different rate';
+
+  @override
+  String get askRateTitle => 'आपको रोज़ कितना रेट चाहिए?';
+
+  @override
+  String get askRateTitleSub => 'What pay do you want per day?';
+
+  @override
+  String bidSaved(String rate) {
+    return 'आपने $rate बताया. मालिक को ऐप में दिखेगा.';
+  }
+
+  @override
+  String bidWaiting(String rate) {
+    return 'आपने $rate बताया · मालिक का जवाब बाकी';
+  }
+
+  @override
+  String bidRefused(String rate, String pay) {
+    return 'मालिक ने $rate नहीं माना. आप $pay पर आ सकते हैं.';
+  }
+
+  @override
+  String bidsOpenTill(String time) {
+    return 'बोली $time तक';
+  }
+
+  @override
+  String payRaised(String old, String now) {
+    return 'रेट बढ़ाया $old → $now';
+  }
 }
