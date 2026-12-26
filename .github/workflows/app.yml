@@ -44,7 +44,7 @@ jobs:
       - run: TZ=America/New_York flutter test test/india_time_test.dart test/today_card_test.dart
       # 1) Sample-data app: works without any account, for trying the screens.
       # One small APK per phone type; old/cheap phones use armeabi-v7a.
-      - run: flutter build apk --release --split-per-abi
+      - run: flutter build apk --release --split-per-abi --build-number=$(( ${{ github.run_number }} * 10 ))
       - uses: actions/upload-artifact@v4
         with:
           name: kaam-mitra-android-test-app
@@ -62,6 +62,7 @@ jobs:
       - if: vars.SUPABASE_URL != '' && vars.SUPABASE_PUBLISHABLE_KEY != ''
         run: >
           flutter build apk --release --split-per-abi
+          --build-number=$(( ${{ github.run_number }} * 10 ))
           --dart-define=SUPABASE_URL=${{ vars.SUPABASE_URL }}
           --dart-define=SUPABASE_PUBLISHABLE_KEY=${{ vars.SUPABASE_PUBLISHABLE_KEY }}
           --dart-define=FIREBASE_API_KEY=${{ vars.FIREBASE_API_KEY }}
@@ -76,6 +77,10 @@ jobs:
             app/build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
             app/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
           retention-days: 30
+      # Version numbers (Android installs only a higher number over a lower
+      # one): every build gets a higher number than the last (run number x 10).
+      # The 32/64-bit files add 1000/2000 to it; the one-file-for-everyone
+      # app adds 100000, so it can always be installed over either of them.
       # 3) On main: publish the real app as the website's download
       # (a "test-latest" release, replaced on every build). Anyone can
       # download it without a GitHub login.
@@ -88,6 +93,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           flutter build apk --release --target-platform android-arm,android-arm64 \
+            --build-number=$(( 100000 + ${{ github.run_number }} * 10 )) \
             --dart-define=SUPABASE_URL=${{ vars.SUPABASE_URL }} \
             --dart-define=SUPABASE_PUBLISHABLE_KEY=${{ vars.SUPABASE_PUBLISHABLE_KEY }} \
             --dart-define=FIREBASE_API_KEY=${{ vars.FIREBASE_API_KEY }} \
