@@ -18,7 +18,7 @@ Marathi text to be checked by a native speaker.
 | 5 | Server rules (start code, 200 m, fake GPS, strikes, auto-accept, rating reveal) | done |
 | 6 | Connect screens to real data | done (needs the owner's Supabase steps in `docs/DATABASE.md` to run for real) |
 | 7 | Offline check-in with later sync | done: check-in, start, attendance and finish work without internet |
-| 8 | Push notifications, SMS fallback, SMS receipts | |
+| 8 | Push notifications, SMS fallback, SMS receipts | phone alerts done (`docs/ALERTS.md`); SMS waits for DLT registration |
 | 9 | Admin website | stats page done (`docs/ADMIN.md`); complaints, disputes, users and settings screens to come |
 | 10 | Privacy: consent screens, delete account | |
 | 11 | Android test build and field-test checklist | |
@@ -162,3 +162,19 @@ Choices made:
 - The group's names are not collected. The contractor answers for the group.
 - On the worker's own screens (today card, "My work"), a contractor's job looks the same as
   a worker's, apart from the check-in question. The farmer's screens show the group size.
+
+## Step 8: phone alerts (push notifications)
+
+- Database events put alerts in an outbox (`notifications`): new work nearby, pay raised, someone
+  coming, new bid, bid accepted or refused, cancelled, "still coming?", and vehicle bookings. The
+  `send-push` function sends them with Firebase in each person's language.
+- Settings: `push_quiet_from_hour` 21 and `push_quiet_to_hour` 6 (no job alerts at night; they wait
+  until the morning, unless the work was filled), `push_new_job_max` 300, `push_function_url`.
+- The app asks for permission after login, opens the right screen when an alert is tapped (only the
+  app's own screens), shows an alert that arrives while the app is open at the top with "Open", and
+  forgets the phone at log-out (shared phones).
+- Choices: a worker with no work types chosen gets every job nearby; the farmer is not told about
+  their own actions (e.g. accepting a bid); alerts that fail are tried again up to 5 times; the web
+  version has no alerts (the Android app does).
+- Owner's steps: `docs/ALERTS.md` (Firebase project, four GitHub variables, one Supabase secret,
+  Functions deploy, one SQL line).

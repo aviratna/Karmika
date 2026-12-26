@@ -4315,6 +4315,185 @@ abstract class L {
   /// In en, this message translates to:
   /// **'You drive a vehicle. Press the purple button to go online, see bookings, tick your stops and see today\'s earnings.'**
   String get speakHomeDriver;
+
+  /// No description provided for @pushNewJobTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New work: {work}'**
+  String pushNewJobTitle(String work);
+
+  /// No description provided for @pushNewJobBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} a day · {place} · {km} km · {when}'**
+  String pushNewJobBody(String rate, String place, String km, String when);
+
+  /// No description provided for @pushPayRaisedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay raised: {work}'**
+  String pushPayRaisedTitle(String work);
+
+  /// No description provided for @pushPayRaisedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{old} → {rate} a day · {place} · {when}'**
+  String pushPayRaisedBody(String old, String rate, String place, String when);
+
+  /// No description provided for @pushJobCancelledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Work cancelled'**
+  String get pushJobCancelledTitle;
+
+  /// No description provided for @pushJobCancelledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmer cancelled {work} on {when}. Find other work in the app.'**
+  String pushJobCancelledBody(String work, String when);
+
+  /// No description provided for @pushBidAcceptedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rate was accepted'**
+  String get pushBidAcceptedTitle;
+
+  /// No description provided for @pushBidAcceptedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{work} at {amount} · {when}. You are coming.'**
+  String pushBidAcceptedBody(String work, String amount, String when);
+
+  /// No description provided for @pushBidRefusedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate not accepted'**
+  String get pushBidRefusedTitle;
+
+  /// No description provided for @pushBidRefusedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{work}: you can still come at the farmer\'s rate.'**
+  String pushBidRefusedBody(String work);
+
+  /// No description provided for @pushWorkerComingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is coming'**
+  String pushWorkerComingTitle(String name);
+
+  /// No description provided for @pushWorkerComingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{work} · {when} · {taken} of {needed} coming'**
+  String pushWorkerComingBody(
+    String work,
+    String when,
+    String taken,
+    String needed,
+  );
+
+  /// No description provided for @pushNewBidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New rate asked: {amount}'**
+  String pushNewBidTitle(String amount);
+
+  /// No description provided for @pushNewBidBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} for {work} · {when}. Open to accept or refuse.'**
+  String pushNewBidBody(String name, String work, String when);
+
+  /// No description provided for @pushWorkerCancelledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is not coming'**
+  String pushWorkerCancelledTitle(String name);
+
+  /// No description provided for @pushWorkerCancelledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{work} · {when}. Other workers can take the place.'**
+  String pushWorkerCancelledBody(String work, String when);
+
+  /// No description provided for @pushReconfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Still coming?'**
+  String get pushReconfirmTitle;
+
+  /// No description provided for @pushReconfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmer changed {work} · {when}. Open and say if you are still coming.'**
+  String pushReconfirmBody(String work, String when);
+
+  /// No description provided for @pushRideBookedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New booking · {fare}'**
+  String pushRideBookedTitle(String fare);
+
+  /// No description provided for @pushRideBookedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{workers} workers · pickup {place} · {when}'**
+  String pushRideBookedBody(String workers, String place, String when);
+
+  /// No description provided for @pushRideAcceptedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle confirmed'**
+  String get pushRideAcceptedTitle;
+
+  /// No description provided for @pushRideAcceptedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will pick up at {place} · {when}'**
+  String pushRideAcceptedBody(String name, String place, String when);
+
+  /// No description provided for @pushRidePickupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle for {work}'**
+  String pushRidePickupTitle(String work);
+
+  /// No description provided for @pushRidePickupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Be at {place} · {when}'**
+  String pushRidePickupBody(String place, String when);
+
+  /// No description provided for @pushRideDeclinedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver said no'**
+  String get pushRideDeclinedTitle;
+
+  /// No description provided for @pushRideDeclinedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cannot come. Book another driver.'**
+  String pushRideDeclinedBody(String name);
+
+  /// No description provided for @pushRideCancelledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking cancelled'**
+  String get pushRideCancelledTitle;
+
+  /// No description provided for @pushRideCancelledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The pickup at {place} · {when} is cancelled.'**
+  String pushRideCancelledBody(String place, String when);
+
+  /// No description provided for @pushView.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get pushView;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

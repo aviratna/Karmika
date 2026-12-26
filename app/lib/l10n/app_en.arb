@@ -1727,5 +1727,247 @@
   "roleDriver": "Driver",
   "driverHuge": "Driver screen",
   "driverHugeSub": "",
-  "speakHomeDriver": "You drive a vehicle. Press the purple button to go online, see bookings, tick your stops and see today's earnings."
+  "speakHomeDriver": "You drive a vehicle. Press the purple button to go online, see bookings, tick your stops and see today's earnings.",
+  "pushNewJobTitle": "New work: {work}",
+  "@pushNewJobTitle": {
+    "placeholders": {
+      "work": {
+        "type": "String"
+      }
+    }
+  },
+  "pushNewJobBody": "{rate} a day · {place} · {km} km · {when}",
+  "@pushNewJobBody": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "pushPayRaisedTitle": "Pay raised: {work}",
+  "@pushPayRaisedTitle": {
+    "placeholders": {
+      "work": {
+        "type": "String"
+      }
+    }
+  },
+  "pushPayRaisedBody": "{old} → {rate} a day · {place} · {when}",
+  "@pushPayRaisedBody": {
+    "placeholders": {
+      "old": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "pushJobCancelledTitle": "Work cancelled",
+  "pushJobCancelledBody": "The farmer cancelled {work} on {when}. Find other work in the app.",
+  "@pushJobCancelledBody": {
+    "placeholders": {
+      "work": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "pushBidAcceptedTitle": "Your rate was accepted",
+  "pushBidAcceptedBody": "{work} at {amount} · {when}. You are coming.",
+  "@pushBidAcceptedBody": {
+    "placeholders": {
+      "work": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "pushBidRefusedTitle": "Rate not accepted",
+  "pushBidRefusedBody": "{work}: you can still come at the farmer's rate.",
+  "@pushBidRefusedBody": {
+    "placeholders": {
+      "work": {
+        "type": "String"
+      }
+    }
+  },
+  "pushWorkerComingTitle": "{name} is coming",
+  "@pushWorkerComingTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pushWorkerComingBody": "{work} · {when} · {taken} of {needed} coming",
+  "@pushWorkerComingBody": {
+    "placeholders": {
+      "work": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      },
+      "taken": {
+        "type": "String"
+      },
+      "needed": {
+        "type": "String"
+      }
+    }
+  },
+  "pushNewBidTitle": "New rate asked: {amount}",
+  "@pushNewBidTitle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "pushNewBidBody": "{name} for {work} · {when}. Open to accept or refuse.",
+  "@pushNewBidBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "work": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "pushWorkerCancelledTitle": "{name} is not coming",
+  "@pushWorkerCancelledTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pushWorkerCancelledBody": "{work} · {when}. Other workers can take the place.",
+  "@pushWorkerCancelledBody": {
+    "placeholders": {
+      "work": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "pushReconfirmTitle": "Still coming?",
+  "pushReconfirmBody": "The farmer changed {work} · {when}. Open and say if you are still coming.",
+  "@pushReconfirmBody": {
+    "placeholders": {
+      "work": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "pushRideBookedTitle": "New booking · {fare}",
+  "@pushRideBookedTitle": {
+    "placeholders": {
+      "fare": {
+        "type": "String"
+      }
+    }
+  },
+  "pushRideBookedBody": "{workers} workers · pickup {place} · {when}",
+  "@pushRideBookedBody": {
+    "placeholders": {
+      "workers": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "pushRideAcceptedTitle": "Vehicle confirmed",
+  "pushRideAcceptedBody": "{name} will pick up at {place} · {when}",
+  "@pushRideAcceptedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "pushRidePickupTitle": "Vehicle for {work}",
+  "@pushRidePickupTitle": {
+    "placeholders": {
+      "work": {
+        "type": "String"
+      }
+    }
+  },
+  "pushRidePickupBody": "Be at {place} · {when}",
+  "@pushRidePickupBody": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "pushRideDeclinedTitle": "Driver said no",
+  "pushRideDeclinedBody": "{name} cannot come. Book another driver.",
+  "@pushRideDeclinedBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pushRideCancelledTitle": "Booking cancelled",
+  "pushRideCancelledBody": "The pickup at {place} · {when} is cancelled.",
+  "@pushRideCancelledBody": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "pushView": "Open"
 }

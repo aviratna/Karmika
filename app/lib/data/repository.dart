@@ -37,6 +37,10 @@ abstract class Repository {
   Future<void> deleteAccount();
   Future<void> logout();
 
+  /// Phone alerts: this phone's token belongs to whoever is logged in.
+  Future<void> savePushToken(String token);
+  Future<void> forgetPushToken(String token);
+
   // Worker side
   Future<List<JobOffer>> loadJobOffers();
   Future<Set<String>> loadAlertWorkTypes();
@@ -294,6 +298,13 @@ class DemoRepository implements Repository {
 
   @override
   Future<void> logout() async => _profile = null;
+
+  /// Tokens "registered" with the sample data (tests read this).
+  final pushTokens = <String>{};
+  @override
+  Future<void> savePushToken(String token) async => pushTokens.add(token);
+  @override
+  Future<void> forgetPushToken(String token) async => pushTokens.remove(token);
 
   // ---- worker ----
   @override

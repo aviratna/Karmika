@@ -7,6 +7,7 @@ import '../data/models.dart';
 import '../data/repository.dart';
 import '../data/settings.dart';
 import 'location.dart';
+import 'push.dart';
 import 'voice.dart';
 
 /// App-wide state: chosen language, rule settings and the list of work types.
@@ -15,9 +16,13 @@ import 'voice.dart';
 enum HomeRole { worker, employer, contractor, driver }
 
 class AppState extends ChangeNotifier {
-  AppState(this.repo, {Locator? locator, Voice? voice})
+  AppState(this.repo, {Locator? locator, Voice? voice, Push? push})
       : locator = locator ?? DemoLocator(),
-        voice = voice ?? FakeVoice() {
+        voice = voice ?? FakeVoice(),
+        push = push ?? NoPush() {
+    _tokenSub = this.push.tokenChanges.listen((t) {
+      if (profile != null) unawaited(_savePushToken(t));
+    });
     repo.onVillagesSeen = (found) {
       rememberVillages(found);
       notifyListeners();
@@ -55,11 +60,34 @@ class AppState extends ChangeNotifier {
   void dispose() {
     _sendTimer?.cancel();
     _lifecycle?.dispose();
+    _tokenSub?.cancel();
     super.dispose();
   }
 
   /// "Speak to type" for text boxes.
   final Voice voice;
+
+  /// Phone alerts (step 8). [NoPush] on the web and in tests.
+  final Push push;
+  StreamSubscription<String>? _tokenSub;
+  String? _pushToken;
+
+  /// Registers this phone for alerts for the logged-in person. Never
+  /// blocks or fails a screen: without signal it is tried at next start.
+  Future<void> registerPush() async {
+    if (profile == null) return;
+    try {
+      final t = await push.token().timeout(const Duration(seconds: 20));
+      if (t != null) await _savePushToken(t);
+    } catch (_) {}
+  }
+
+  Future<void> _savePushToken(String t) async {
+    try {
+      await repo.savePushToken(t);
+      _pushToken = t;
+    } catch (_) {}
+  }
 
   final Repository repo;
 
@@ -153,7 +181,10 @@ class AppState extends ChangeNotifier {
     rememberVillages(await repo.loadVillages());
     try {
       profile = await repo.myProfile();
-      if (profile != null) await _loadAlertTypes();
+      if (profile != null) {
+        await _loadAlertTypes();
+        unawaited(registerPush());
+      }
     } catch (_) {
       // No internet at start-up: the saved login still works; screens retry.
     }
@@ -184,14 +215,17 @@ class AppState extends ChangeNotifier {
     if (ok) {
       profile = await repo.myProfile();
       await _loadAlertTypes();
+      unawaited(registerPush());
     }
     notifyListeners();
     return ok;
   }
 
   Future<void> saveProfile(UserProfile p) async {
+    final first = profile == null;
     await repo.saveProfile(p);
     profile = p;
+    if (first) unawaited(registerPush());
     notifyListeners();
   }
 
@@ -201,6 +235,7 @@ class AppState extends ChangeNotifier {
   /// clean. Only the language stays.
   Future<void> logout() async {
     try {
+      await _forgetPush();
       await repo.logout();
     } finally {
       await _forgetPerson();
@@ -209,8 +244,21 @@ class AppState extends ChangeNotifier {
 
   /// Deletes the account on the server and everything kept on this phone.
   Future<void> deleteAccount() async {
+    await _forgetPush();
     await repo.deleteAccount();
     await _forgetPerson();
+  }
+
+  /// A shared phone: the next person must not get this person's alerts.
+  Future<void> _forgetPush() async {
+    final t = _pushToken;
+    _pushToken = null;
+    try {
+      if (t != null) await repo.forgetPushToken(t).timeout(const Duration(seconds: 5));
+    } catch (_) {}
+    try {
+      await push.deleteToken().timeout(const Duration(seconds: 5));
+    } catch (_) {}
   }
 
   Future<void> _forgetPerson() async {

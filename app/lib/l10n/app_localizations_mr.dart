@@ -2428,4 +2428,138 @@ class LMr extends L {
   @override
   String get speakHomeDriver =>
       'तुम्ही गाडी चालवता. ऑनलाइन होण्यासाठी, बुकिंग पाहण्यासाठी, थांबे टिक करण्यासाठी आणि आजची कमाई पाहण्यासाठी जांभळे बटण दाबा.';
+
+  @override
+  String pushNewJobTitle(String work) {
+    return 'नवीन काम: $work';
+  }
+
+  @override
+  String pushNewJobBody(String rate, String place, String km, String when) {
+    return 'रोज $rate · $place · $km कि.मी. · $when';
+  }
+
+  @override
+  String pushPayRaisedTitle(String work) {
+    return 'दर वाढवला: $work';
+  }
+
+  @override
+  String pushPayRaisedBody(String old, String rate, String place, String when) {
+    return '$old → रोज $rate · $place · $when';
+  }
+
+  @override
+  String get pushJobCancelledTitle => 'काम रद्द झाले';
+
+  @override
+  String pushJobCancelledBody(String work, String when) {
+    return 'शेतकऱ्याने $when चे $work रद्द केले. ॲपमध्ये दुसरे काम शोधा.';
+  }
+
+  @override
+  String get pushBidAcceptedTitle => 'तुमचा दर मान्य झाला';
+
+  @override
+  String pushBidAcceptedBody(String work, String amount, String when) {
+    return '$work $amount ला · $when. तुम्ही येत आहात.';
+  }
+
+  @override
+  String get pushBidRefusedTitle => 'दर मान्य झाला नाही';
+
+  @override
+  String pushBidRefusedBody(String work) {
+    return '$work: तुम्ही शेतकऱ्याच्या दराने येऊ शकता.';
+  }
+
+  @override
+  String pushWorkerComingTitle(String name) {
+    return '$name येत आहे';
+  }
+
+  @override
+  String pushWorkerComingBody(
+    String work,
+    String when,
+    String taken,
+    String needed,
+  ) {
+    return '$work · $when · $needed पैकी $taken येत आहेत';
+  }
+
+  @override
+  String pushNewBidTitle(String amount) {
+    return 'नवीन दर मागितला: $amount';
+  }
+
+  @override
+  String pushNewBidBody(String name, String work, String when) {
+    return '$name · $work · $when. मान्य किंवा नाकारण्यासाठी उघडा.';
+  }
+
+  @override
+  String pushWorkerCancelledTitle(String name) {
+    return '$name येणार नाही';
+  }
+
+  @override
+  String pushWorkerCancelledBody(String work, String when) {
+    return '$work · $when. ही जागा दुसरे कामगार घेऊ शकतात.';
+  }
+
+  @override
+  String get pushReconfirmTitle => 'अजून येत आहात का?';
+
+  @override
+  String pushReconfirmBody(String work, String when) {
+    return 'शेतकऱ्याने $work · $when बदलले. उघडा आणि येत आहात का ते सांगा.';
+  }
+
+  @override
+  String pushRideBookedTitle(String fare) {
+    return 'नवीन बुकिंग · $fare';
+  }
+
+  @override
+  String pushRideBookedBody(String workers, String place, String when) {
+    return '$workers कामगार · पिकअप $place · $when';
+  }
+
+  @override
+  String get pushRideAcceptedTitle => 'गाडी नक्की झाली';
+
+  @override
+  String pushRideAcceptedBody(String name, String place, String when) {
+    return '$name $place येथून घेईल · $when';
+  }
+
+  @override
+  String pushRidePickupTitle(String work) {
+    return '$work साठी गाडी';
+  }
+
+  @override
+  String pushRidePickupBody(String place, String when) {
+    return '$place येथे थांबा · $when';
+  }
+
+  @override
+  String get pushRideDeclinedTitle => 'चालकाने नाही म्हटले';
+
+  @override
+  String pushRideDeclinedBody(String name) {
+    return '$name येऊ शकत नाही. दुसरा चालक बुक करा.';
+  }
+
+  @override
+  String get pushRideCancelledTitle => 'बुकिंग रद्द झाले';
+
+  @override
+  String pushRideCancelledBody(String place, String when) {
+    return '$place · $when चा पिकअप रद्द झाला.';
+  }
+
+  @override
+  String get pushView => 'उघडा';
 }
