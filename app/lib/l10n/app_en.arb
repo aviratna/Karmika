@@ -1985,5 +1985,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "noNewWork": "No new work",
+  "noNewWorkSub": "",
+  "onlyYourTypes": "Showing only your work types",
+  "seeAllWork": "See all work",
+  "onlyYourTypesNote": "Other work is open near you."
 }

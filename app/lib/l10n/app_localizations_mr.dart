@@ -2583,4 +2583,19 @@ class LMr extends L {
   String droppedLine(String when, String reason) {
     return '$when · $reason';
   }
+
+  @override
+  String get noNewWork => 'नवीन काम नाही';
+
+  @override
+  String get noNewWorkSub => 'No new work';
+
+  @override
+  String get onlyYourTypes => 'फक्त तुमच्या कामाचे प्रकार दाखवत आहे';
+
+  @override
+  String get seeAllWork => 'सर्व काम पहा';
+
+  @override
+  String get onlyYourTypesNote => 'जवळ दुसरे काम उपलब्ध आहे.';
 }

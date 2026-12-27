@@ -261,8 +261,8 @@ class SupabaseRepository implements Repository {
   // ---- worker ----
 
   @override
-  Future<List<JobOffer>> loadJobOffers() async {
-    final rows = await _rows('jobs_near_me');
+  Future<List<JobOffer>> loadJobOffers({bool allTypes = false}) async {
+    final rows = await _rows('jobs_near_me', {'p_all_types': allTypes});
     await _lookUpVillages(rows.map((r) => r['village_id'] as String?));
     return rows.map((r) {
       final starts = _time(r['starts_at'])!;

@@ -43,6 +43,13 @@ class _FreeCancel extends DemoRepository {
   }
 }
 
+/// Open work exists, but none of the worker's work types.
+class _OnlyOtherTypes extends DemoRepository {
+  @override
+  Future<List<JobOffer>> loadJobOffers({bool allTypes = false}) async =>
+      allTypes ? super.loadJobOffers() : <JobOffer>[];
+}
+
 void main() {
   testWidgets('1. an old job never started reads "Missed / over" in Work I gave', (tester) async {
     final repo = DemoRepository();
@@ -92,5 +99,16 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Which work?'), findsNothing, reason: 'not the work-type screen');
     expect(find.text('I will come'), findsWidgets);
+  });
+
+  testWidgets('5. nothing of my work types: "No new work" and "See all work"', (tester) async {
+    await _app(tester, repo: _OnlyOtherTypes());
+    await _go(tester, '/alert');
+    expect(find.text('No new work'), findsOneWidget);
+    expect(find.text('New work!'), findsNothing);
+    expect(find.text('Showing only your work types'), findsOneWidget);
+    await tester.tap(find.text('See all work'));
+    await tester.pumpAndSettle();
+    expect(find.text('I will come'), findsWidgets, reason: 'other work types now show');
   });
 }

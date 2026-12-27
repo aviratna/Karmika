@@ -4530,6 +4530,36 @@ abstract class L {
   /// In en, this message translates to:
   /// **'{when} · {reason}'**
   String droppedLine(String when, String reason);
+
+  /// No description provided for @noNewWork.
+  ///
+  /// In en, this message translates to:
+  /// **'No new work'**
+  String get noNewWork;
+
+  /// No description provided for @noNewWorkSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get noNewWorkSub;
+
+  /// No description provided for @onlyYourTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing only your work types'**
+  String get onlyYourTypes;
+
+  /// No description provided for @seeAllWork.
+  ///
+  /// In en, this message translates to:
+  /// **'See all work'**
+  String get seeAllWork;
+
+  /// No description provided for @onlyYourTypesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Other work is open near you.'**
+  String get onlyYourTypesNote;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -2577,4 +2577,19 @@ class LEn extends L {
   String droppedLine(String when, String reason) {
     return '$when · $reason';
   }
+
+  @override
+  String get noNewWork => 'No new work';
+
+  @override
+  String get noNewWorkSub => '';
+
+  @override
+  String get onlyYourTypes => 'Showing only your work types';
+
+  @override
+  String get seeAllWork => 'See all work';
+
+  @override
+  String get onlyYourTypesNote => 'Other work is open near you.';
 }

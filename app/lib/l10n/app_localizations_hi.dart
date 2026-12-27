@@ -2585,4 +2585,19 @@ class LHi extends L {
   String droppedLine(String when, String reason) {
     return '$when · $reason';
   }
+
+  @override
+  String get noNewWork => 'नया काम नहीं';
+
+  @override
+  String get noNewWorkSub => 'No new work';
+
+  @override
+  String get onlyYourTypes => 'सिर्फ आपके काम के प्रकार दिखा रहे हैं';
+
+  @override
+  String get seeAllWork => 'सारा काम देखें';
+
+  @override
+  String get onlyYourTypesNote => 'पास में दूसरा काम खुला है.';
 }

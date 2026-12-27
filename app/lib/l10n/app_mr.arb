@@ -735,5 +735,10 @@
   "stCancelledByYou": "तुम्ही रद्द केले",
   "droppedOut": "सोडून गेले",
   "droppedOutSub": "Dropped out",
-  "droppedLine": "{when} · {reason}"
+  "droppedLine": "{when} · {reason}",
+  "noNewWork": "नवीन काम नाही",
+  "noNewWorkSub": "No new work",
+  "onlyYourTypes": "फक्त तुमच्या कामाचे प्रकार दाखवत आहे",
+  "seeAllWork": "सर्व काम पहा",
+  "onlyYourTypesNote": "जवळ दुसरे काम उपलब्ध आहे."
 }

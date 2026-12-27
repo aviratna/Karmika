@@ -42,7 +42,8 @@ abstract class Repository {
   Future<void> forgetPushToken(String token);
 
   // Worker side
-  Future<List<JobOffer>> loadJobOffers();
+  /// Work near the worker, of their work types ([allTypes]: of every type).
+  Future<List<JobOffer>> loadJobOffers({bool allTypes = false});
   Future<Set<String>> loadAlertWorkTypes();
   Future<void> saveAlertWorkTypes(Set<String> workTypeIds);
 
@@ -316,7 +317,7 @@ class DemoRepository implements Repository {
 
   // ---- worker ----
   @override
-  Future<List<JobOffer>> loadJobOffers() async {
+  Future<List<JobOffer>> loadJobOffers({bool allTypes = false}) async {
     return (await _json('jobs') as List)
         .map((e) => JobOffer.fromDemoJson(e as Map<String, dynamic>, _today))
         .toList();
@@ -351,7 +352,7 @@ class DemoRepository implements Repository {
 
   @override
   Future<MyWork?> myWork() async {
-    final j = (await loadJobOffers()).first;
+    final j = (await loadJobOffers(allTypes: true)).first;
     return MyWork(
       jobId: j.id,
       workTypeId: j.workTypeId,
