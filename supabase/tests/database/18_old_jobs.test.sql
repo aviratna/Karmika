@@ -1,10 +1,11 @@
 -- Old jobs never started are missed: not current, "expired" in lists.
 begin;
-select plan(16);
+select plan(21);
 
 insert into auth.users (id, phone) values
   ('00000000-0000-0000-0000-000000000c81', '919800001801'),  -- farmer
-  ('00000000-0000-0000-0000-000000000c82', '919800001802');  -- worker
+  ('00000000-0000-0000-0000-000000000c82', '919800001802'),  -- worker
+  ('00000000-0000-0000-0000-000000000c83', '919800001803');  -- someone else
 update public.villages set location = extensions.st_geogfromtext('POINT(78.130 20.390)') where id = 'v1';
 update public.profiles set village_id = 'v1', name = 'O' || right(id::text, 1)
  where id::text like '00000000-0000-0000-0000-000000000c8%';
@@ -85,6 +86,29 @@ update public.job_responses set responded_at = now() - interval '25 hours'
 select pg_temp.act_as('00000000-0000-0000-0000-000000000c82');
 select is((select count(*)::int from public.worker_my_jobs() where job_id = (select job from t where k = 'next')), 0,
           'and is gone after a day');
+reset role;
+
+-- Fix 7: the farmer changes the start time; workers are asked again.
+select pg_temp.act_as('00000000-0000-0000-0000-000000000c81');
+insert into t select 'time', public.post_job('cotton', 2, now() + interval '3 days', 400, '00000000-0000-0000-0000-00000000c8a0');
+reset role;
+select pg_temp.act_as('00000000-0000-0000-0000-000000000c82');
+select public.accept_job((select job from t where k = 'time'));
+reset role;
+select pg_temp.act_as('00000000-0000-0000-0000-000000000c81');
+select lives_ok(format('select public.change_job_time(%L, %L)', (select job from t where k = 'time'), now() + interval '3 days 2 hours'),
+                'the farmer changes the start time');
+select throws_ok(format('select public.change_job_time(%L, %L)', (select job from t where k = 'time'), now() - interval '1 hour'),
+                 'KM010', null, 'not to a time already passed');
+reset role;
+select pg_temp.act_as('00000000-0000-0000-0000-000000000c82');
+select is((select needs_reconfirm::text || ' ' || reconfirm_reason from public.worker_current_job((select job from t where k = 'time'))),
+          'true time', 'the worker is asked "still coming?" because the time changed');
+select lives_ok(format('select public.reconfirm_job(%L)', (select job from t where k = 'time')), 'the worker says yes');
+reset role;
+select pg_temp.act_as('00000000-0000-0000-0000-000000000c83');
+select throws_ok(format('select public.change_job_time(%L, %L)', (select job from t where k = 'time'), now() + interval '4 days'),
+                 'KM009', null, 'only the farmer can change it');
 reset role;
 
 -- Fix 6: a village switched off reads as nothing (the app then asks again).

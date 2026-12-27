@@ -142,4 +142,21 @@ void main() {
     expect(find.textContaining('no longer in the list'), findsOneWidget);
     expect(find.text('Save'), findsOneWidget);
   });
+
+  testWidgets('7. Change price / time: Rs 50 steps and a new start time', (tester) async {
+    final (repo, state) = await _app(tester, role: 'employer');
+    await _go(tester, '/rate');
+    await tester.tap(find.bySemanticsLabel('+₹50'));
+    await tester.pumpAndSettle();
+    expect(find.text('₹450'), findsOneWidget, reason: 'the same step as the post screen');
+    await tester.scrollUntilVisible(find.textContaining('9'), 100);
+    await tester.tap(find.textContaining('9').first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('asked if they are still coming'), findsOneWidget);
+    await tester.tap(find.text('Send changes'));
+    await tester.pumpAndSettle();
+    final job = (await repo.myCurrentJob())!;
+    expect(job.startHour, 9);
+    expect(job.rate, 450);
+  });
 }

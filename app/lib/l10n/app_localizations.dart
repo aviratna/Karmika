@@ -4584,6 +4584,36 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Your village is no longer in the list. Please choose your village again.'**
   String get villageGoneNote;
+
+  /// No description provided for @rateStepTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Start time'**
+  String get rateStepTime;
+
+  /// No description provided for @rateStepTimeSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get rateStepTimeSub;
+
+  /// No description provided for @timeChangeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Workers already coming will be asked if they are still coming.'**
+  String get timeChangeNote;
+
+  /// No description provided for @timeChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmer changed the time to {when}.'**
+  String timeChanged(String when);
+
+  /// No description provided for @timeChangedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you still coming? You can cancel without a strike.'**
+  String get timeChangedNote;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

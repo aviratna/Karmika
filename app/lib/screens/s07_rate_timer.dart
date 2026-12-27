@@ -4,6 +4,8 @@ import 'package:provider/provider.dart';
 
 import '../core/app_state.dart';
 import '../core/format.dart';
+import '../core/india_time.dart';
+import 's05_post_need.dart' show startTimes, timesStillOpen, timeLabel;
 import '../core/icons.dart';
 import '../core/theme.dart';
 import '../data/models.dart';
@@ -28,6 +30,10 @@ class _RateTimerScreenState extends State<RateTimerScreen> {
   String? _limit;
   bool _sending = false;
 
+  /// Start time "HH:MM" (India time), as chosen on this screen.
+  late String _time;
+  String _hm(PostedJob j) => '${j.startHour.toString().padLeft(2, '0')}:${j.startMinute.toString().padLeft(2, '0')}';
+
   @override
   void initState() {
     super.initState();
@@ -44,6 +50,7 @@ class _RateTimerScreenState extends State<RateTimerScreen> {
       _job = job;
       _rate = job.rate;
       _allow = job.bidsOpen;
+      _time = _hm(job);
     });
   }
 
@@ -51,7 +58,7 @@ class _RateTimerScreenState extends State<RateTimerScreen> {
   /// or bids switched off.
   bool get _changed {
     final job = _job!;
-    if (_rate != job.rate) return true;
+    if (_rate != job.rate || _time != _hm(job)) return true;
     if (_allow && _limit != null) return true;
     return !_allow && job.bidsOpen;
   }
@@ -61,6 +68,7 @@ class _RateTimerScreenState extends State<RateTimerScreen> {
     final repo = context.read<AppState>().repo;
     setState(() => _sending = true);
     final ok = await guard(context, () async {
+      if (_time != _hm(job)) await repo.changeJobTime(job.id, job.date, _time);
       if (_rate != job.rate) await repo.changeJobRate(job.id, _rate);
       if (_allow && _limit != null) {
         await repo.setBidding(job.id, allow: true, limit: _limit);
@@ -93,7 +101,13 @@ class _RateTimerScreenState extends State<RateTimerScreen> {
         body: Center(child: CircularProgressIndicator(color: KmColors.orange)),
       );
     }
-    final step = s.integer('change_rate_step');
+    // The same price step as the post screen.
+    final step = s.integer('post_rate_step');
+    final times = {...startTimes(s.list('post_start_times'), s.text('default_start_time')), _hm(job)}.toList()
+      ..sort();
+    // Today: only times not passed yet (and the current one).
+    final isToday = job.date == indiaToday();
+    final shown = isToday ? times.where((x) => x == _hm(job) || timesStillOpen([x], indiaNow()).isNotEmpty).toList() : times;
     final minRate = s.integer('post_rate_min');
     final limits = (s.values['bid_limits'] as List).cast<String>();
 
@@ -202,6 +216,34 @@ class _RateTimerScreenState extends State<RateTimerScreen> {
             icon: KmIcon.checkCircle,
             main: t.rateRaiseNote,
             sub: t.rateRaiseNoteSub,
+          ),
+        StepLabel(t.rateStepTime, t.rateStepTimeSub),
+        for (var i = 0; i < shown.length; i += 2)
+          Row(
+            children: [
+              for (final tm in shown.skip(i).take(2)) ...[
+                if (tm != shown[i]) const SizedBox(width: 12),
+                Expanded(
+                  child: OptionTile(
+                    main: timeLabel(t, tm),
+                    selected: _time == tm,
+                    color: KmColors.orange,
+                    height: 60,
+                    fontSize: 19,
+                    onTap: () => setState(() => _time = tm),
+                  ),
+                ),
+              ],
+              if (shown.skip(i).length == 1) ...[const SizedBox(width: 12), const Expanded(child: SizedBox())],
+            ],
+          ),
+        if (_time != _hm(job))
+          NoteBox(
+            icon: KmIcon.info,
+            main: t.timeChangeNote,
+            sub: '',
+            bg: KmColors.orangeNote,
+            fg: KmColors.orangeText,
           ),
         if (s.flag('feature_bidding')) ...[
           StepLabel(t.rateStepBids, t.rateStepBidsSub),

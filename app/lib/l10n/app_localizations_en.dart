@@ -2605,4 +2605,23 @@ class LEn extends L {
   @override
   String get villageGoneNote =>
       'Your village is no longer in the list. Please choose your village again.';
+
+  @override
+  String get rateStepTime => 'Start time';
+
+  @override
+  String get rateStepTimeSub => '';
+
+  @override
+  String get timeChangeNote =>
+      'Workers already coming will be asked if they are still coming.';
+
+  @override
+  String timeChanged(String when) {
+    return 'The farmer changed the time to $when.';
+  }
+
+  @override
+  String get timeChangedNote =>
+      'Are you still coming? You can cancel without a strike.';
 }

@@ -2611,4 +2611,23 @@ class LMr extends L {
   @override
   String get villageGoneNote =>
       'तुमचे गाव आता यादीत नाही. कृपया तुमचे गाव पुन्हा निवडा.';
+
+  @override
+  String get rateStepTime => 'सुरू होण्याची वेळ';
+
+  @override
+  String get rateStepTimeSub => 'Start time';
+
+  @override
+  String get timeChangeNote =>
+      'आधीच येणाऱ्या कामगारांना अजून येत आहात का ते विचारले जाईल.';
+
+  @override
+  String timeChanged(String when) {
+    return 'शेतकऱ्याने वेळ बदलून $when केली.';
+  }
+
+  @override
+  String get timeChangedNote =>
+      'तुम्ही अजून येत आहात का? तुम्ही स्ट्राइकशिवाय रद्द करू शकता.';
 }

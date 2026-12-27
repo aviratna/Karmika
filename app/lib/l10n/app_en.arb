@@ -1994,5 +1994,17 @@
   "editProfileTitle": "Name and village",
   "editProfileTitleSub": "",
   "editProfileRow": "Change name or village",
-  "villageGoneNote": "Your village is no longer in the list. Please choose your village again."
+  "villageGoneNote": "Your village is no longer in the list. Please choose your village again.",
+  "rateStepTime": "Start time",
+  "rateStepTimeSub": "",
+  "timeChangeNote": "Workers already coming will be asked if they are still coming.",
+  "timeChanged": "The farmer changed the time to {when}.",
+  "@timeChanged": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "timeChangedNote": "Are you still coming? You can cancel without a strike."
 }

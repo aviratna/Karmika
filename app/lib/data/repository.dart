@@ -89,6 +89,9 @@ abstract class Repository {
   /// Lowered: accepted workers are asked again.
   Future<void> changeJobRate(String jobId, int rate);
 
+  /// New start time ("HH:MM" India time) on the job's day [date].
+  Future<void> changeJobTime(String jobId, DateTime date, String time);
+
   /// Screen 7: allow bids until the time [limit] ('1h', '3h', '6h',
   /// 'next_morning'), or stop them. Returns when bids close (India time).
   Future<DateTime?> setBidding(String jobId, {required bool allow, String? limit});
@@ -471,6 +474,14 @@ class DemoRepository implements Repository {
 
   @override
   Future<void> changeJobRate(String jobId, int rate) async => (await myCurrentJob())!.rate = rate;
+
+  @override
+  Future<void> changeJobTime(String jobId, DateTime date, String time) async {
+    final j = (await myCurrentJob())!;
+    final hm = time.split(':');
+    j.startHour = int.parse(hm[0]);
+    j.startMinute = int.parse(hm[1]);
+  }
 
   // ---- driver ----
   Vehicle? demoVehicle;

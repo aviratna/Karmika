@@ -350,6 +350,7 @@ class SupabaseRepository implements Repository {
       radiusM: (r['radius_m'] as num).toInt(),
       checkedInAt: _time(r['checked_in_at']),
       needsReconfirm: r['needs_reconfirm'] == true,
+      reconfirmReason: r['reconfirm_reason'] as String?,
       receiptId: r['receipt_id'] as String?,
       receiptAnswer: _answer(r['receipt_answer']),
       ratedFarmer: r['rated_farmer'] == true,
@@ -759,6 +760,13 @@ class SupabaseRepository implements Repository {
               distanceKm: _num(r['distance_m']) / 1000,
             ))
         .toList();
+  }
+
+  @override
+  Future<void> changeJobTime(String jobId, DateTime date, String time) {
+    final hm = time.split(':');
+    final starts = fromIndia(date.year, date.month, date.day, int.parse(hm[0]), int.parse(hm[1]));
+    return _rpc('change_job_time', {'p_job': jobId, 'p_starts': starts.toUtc().toIso8601String()});
   }
 
   @override

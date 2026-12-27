@@ -2613,4 +2613,23 @@ class LHi extends L {
   @override
   String get villageGoneNote =>
       'आपका गाँव अब सूची में नहीं है. कृपया अपना गाँव फिर से चुनें.';
+
+  @override
+  String get rateStepTime => 'शुरू होने का समय';
+
+  @override
+  String get rateStepTimeSub => 'Start time';
+
+  @override
+  String get timeChangeNote =>
+      'पहले से आ रहे मज़दूरों से पूछा जाएगा कि वे अभी भी आ रहे हैं या नहीं.';
+
+  @override
+  String timeChanged(String when) {
+    return 'किसान ने समय बदलकर $when कर दिया.';
+  }
+
+  @override
+  String get timeChangedNote =>
+      'क्या आप अभी भी आ रहे हैं? आप बिना स्ट्राइक रद्द कर सकते हैं.';
 }

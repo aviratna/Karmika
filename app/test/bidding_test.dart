@@ -45,23 +45,23 @@ void main() {
     expect(find.text('Price and time limit'), findsOneWidget);
     expect(find.text('₹400'), findsOneWidget);
 
-    await tester.tap(find.bySemanticsLabel('+₹25'));
+    await tester.tap(find.bySemanticsLabel('+₹50'));
     await tester.pumpAndSettle();
-    expect(find.text('₹425'), findsOneWidget);
+    expect(find.text('₹450'), findsOneWidget);
     expect(find.text('Was ₹400'), findsOneWidget);
     expect(find.textContaining('first in workers'), findsOneWidget);
 
     await _tap(tester, '3 hours');
     await _tap(tester, 'Send changes');
     final job = (await repo.myCurrentJob())!;
-    expect(job.rate, 425);
+    expect(job.rate, 450);
     expect(job.bidClosesAt!.difference(indiaNow()).inMinutes, closeTo(180, 2));
   });
 
   testWidgets('lowering the pay warns that workers will be asked again', (tester) async {
     await _app(tester, role: 'employer');
     await _go(tester, '/rate');
-    await tester.tap(find.bySemanticsLabel('-₹25'));
+    await tester.tap(find.bySemanticsLabel('-₹50'));
     await tester.pumpAndSettle();
     expect(find.textContaining('will be asked again'), findsOneWidget);
   });

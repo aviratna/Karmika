@@ -188,8 +188,8 @@ class PostedJob {
   final String? description;
   final int workersNeeded;
   final DateTime date;
-  final int startHour;
-  final int startMinute;
+  int startHour; // can change: "Change price / time"
+  int startMinute;
   int rate;
   final String village;
   final String startCodeSecret;
@@ -396,6 +396,7 @@ class MyWork {
     required this.radiusM,
     this.checkedInAt,
     this.needsReconfirm = false,
+    this.reconfirmReason,
     this.receiptId,
     this.receiptAnswer,
     this.ratedFarmer = false,
@@ -423,6 +424,9 @@ class MyWork {
   final int radiusM;
   final DateTime? checkedInAt;
   final bool needsReconfirm;
+
+  /// Why: 'rate' (pay lowered) or 'time' (start time changed).
+  final String? reconfirmReason;
   final String? receiptId;
   final ReceiptAnswer? receiptAnswer;
   final bool ratedFarmer;

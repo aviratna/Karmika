@@ -744,5 +744,10 @@
   "editProfileTitle": "नाव आणि गाव",
   "editProfileTitleSub": "Name and village",
   "editProfileRow": "नाव किंवा गाव बदला",
-  "villageGoneNote": "तुमचे गाव आता यादीत नाही. कृपया तुमचे गाव पुन्हा निवडा."
+  "villageGoneNote": "तुमचे गाव आता यादीत नाही. कृपया तुमचे गाव पुन्हा निवडा.",
+  "rateStepTime": "सुरू होण्याची वेळ",
+  "rateStepTimeSub": "Start time",
+  "timeChangeNote": "आधीच येणाऱ्या कामगारांना अजून येत आहात का ते विचारले जाईल.",
+  "timeChanged": "शेतकऱ्याने वेळ बदलून {when} केली.",
+  "timeChangedNote": "तुम्ही अजून येत आहात का? तुम्ही स्ट्राइकशिवाय रद्द करू शकता."
 }
