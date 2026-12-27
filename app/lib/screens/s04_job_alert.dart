@@ -178,7 +178,7 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
     final workName = state.workName(job.workTypeId, job.workTitle);
     final when = t.when(job.date, job.startHour, job.startMinute);
     final speak = t.speakJobAlert(workName, t.digits(job.workersNeeded),
-        job.rate.toString(), when, village, t.km(job.distanceKm));
+        job.rate.toString(), when, village, t.km(job.distanceKm), job.workersNeeded);
 
     Widget row(KmIcon icon, Widget text) => Row(children: [
           Ico(icon, size: 26, color: KmColors.green),
@@ -212,7 +212,7 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
               Expanded(
                 child: TwoLine(
                   workName,
-                  t.jobWorkSub(job.workTitle ?? wt?.name('en') ?? '', job.workersNeeded.toString()),
+                  t.jobWorkSub(job.workTitle ?? wt?.name('en') ?? '', job.workersNeeded.toString(), job.workersNeeded),
                   style: km(28, weight: w8, height: 1.1),
                   subStyle: km(15, color: KmColors.textSecondary),
                 ),
@@ -247,7 +247,7 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
               ),
             ),
             const SizedBox(height: 14),
-            row(KmIcon.users, Text(t.placesLeft(t.digits(job.placesLeft)), style: rowStyle)),
+            row(KmIcon.users, Text(t.placesLeft(t.digits(job.placesLeft), job.placesLeft), style: rowStyle)),
             const SizedBox(height: 10),
             row(KmIcon.calendar, Text(when, style: rowStyle)),
             const SizedBox(height: 10),

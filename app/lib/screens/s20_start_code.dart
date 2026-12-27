@@ -243,7 +243,7 @@ class _StartCodeScreenState extends State<StartCodeScreen> {
             Text('$_present/${job.workersNeeded}', style: km(30, weight: w8, color: Colors.white)),
             const SizedBox(width: 14),
             Expanded(
-              child: TwoLine(t.seeAttendance, t.seeAttendanceSub('$_present'),
+              child: TwoLine(t.seeAttendance, t.seeAttendanceSub('$_present', _present),
                   style: km(20, weight: w8, color: Colors.white, height: 1.1),
                   subStyle: km(13, color: Colors.white)),
             ),

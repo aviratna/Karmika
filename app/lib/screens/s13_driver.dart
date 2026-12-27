@@ -274,7 +274,7 @@ class _DriverScreenState extends State<DriverScreen> {
         const SizedBox(height: 10),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(
-            child: Text(t.bookingRoute(t.digits(o.workers), from), style: km(21, weight: w8, height: 1.2)),
+            child: Text(t.bookingRoute(t.digits(o.workers), from, o.workers), style: km(21, weight: w8, height: 1.2)),
           ),
           const SizedBox(width: 8),
           Text(t.money(o.fare), style: km(28, weight: w8, color: KmColors.orangeText, height: 1.1)),
@@ -337,7 +337,7 @@ class _DriverScreenState extends State<DriverScreen> {
     final name = s.label.isNotEmpty ? s.label : st.villageName(s.villageId);
     final sub = s.isDrop
         ? '${t.stopDropAll}${t.stopDropAllSub.isEmpty ? '' : ' · ${t.stopDropAllSub}'}'
-        : [t.stopWorkers(t.digits(s.workers)), if (s.waiting > 0) t.stopWaiting(t.digits(s.waiting))].join(' · ');
+        : [t.stopWorkers(t.digits(s.workers), s.workers), if (s.waiting > 0) t.stopWaiting(t.digits(s.waiting))].join(' · ');
     return Semantics(
       checked: s.ticked,
       button: true,
@@ -487,7 +487,7 @@ class _VehicleFormState extends State<VehicleForm> {
             Ico(icon, size: 40, color: KmColors.purpleDark),
             const SizedBox(height: 6),
             Text(name, style: km(19, weight: w8)),
-            Text(t.vehicleSeatsUpTo(t.digits(_maxSeats(st, type))),
+            Text(t.vehicleSeatsUpTo(t.digits(_maxSeats(st, type)), _maxSeats(st, type)),
                 textAlign: TextAlign.center, style: km(13, color: KmColors.textSecondary)),
           ]),
         ),

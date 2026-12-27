@@ -8,7 +8,7 @@ import 'package:kaam_mitra/data/repository.dart';
 import 'package:kaam_mitra/data/settings.dart';
 import 'package:kaam_mitra/widgets/parts.dart';
 import 'package:kaam_mitra/main.dart';
-import 'package:material_ui/material_ui.dart' show Size, Scaffold, TextField;
+import 'package:material_ui/material_ui.dart' show Size, Scaffold, TextField, Semantics;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -195,5 +195,59 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.byType(NoteBox), findsOneWidget, reason: 'the time message shows at once');
     expect(find.text('Try again'), findsOneWidget);
+  });
+
+  testWidgets('10a. logout puts the home tab back to the first one', (tester) async {
+    final (_, state) = await _app(tester, role: 'employer');
+    expect(state.homeRole, HomeRole.employer);
+    await state.logout();
+    expect(state.homeRole, HomeRole.worker);
+  });
+
+  testWidgets('10b. Help has one microphone and a tick on the job link', (tester) async {
+    await _app(tester);
+    await _go(tester, '/help');
+    expect(find.bySemanticsLabel('Speak to type'), findsNothing, reason: 'no second mic beside the box');
+    expect(find.byWidgetPredicate((w) => w is OptionTile && w.tick), findsOneWidget,
+        reason: 'the worker has a current job, so it can be linked');
+  });
+
+  testWidgets('10c. work tiles and home tabs say which is selected', (tester) async {
+    await _app(tester, role: 'employer');
+    final h = tester.ensureSemantics();
+    final tabs = find.byWidgetPredicate((w) => w is Semantics && w.properties.selected == true);
+    expect(tabs, findsWidgets, reason: 'the chosen home tab');
+    await _go(tester, '/post');
+    expect(find.byWidgetPredicate((w) => w is Semantics && w.properties.selected == true), findsWidgets,
+        reason: 'the chosen work tile');
+    h.dispose();
+  });
+
+  testWidgets('10d. "Fewer" at its least is a disabled button', (tester) async {
+    await _app(tester, role: 'employer');
+    await _go(tester, '/post');
+    final fewer = find.byWidgetPredicate((w) =>
+        w is Semantics && w.properties.label == 'Fewer' && w.properties.button == true);
+    expect(fewer, findsOneWidget);
+    for (var i = 0; i < 30; i++) {
+      final e = tester.widget<Semantics>(fewer);
+      if (e.properties.enabled == false) break;
+      await tester.tap(fewer);
+      await tester.pump();
+    }
+    expect(tester.widget<Semantics>(fewer).properties.enabled, false);
+  });
+
+  testWidgets('10e. the whole home card opens its screen', (tester) async {
+    await _app(tester);
+    await tester.pumpAndSettle();
+    final label = find.textContaining('Your next work');
+    expect(label, findsOneWidget);
+    await tester.ensureVisible(label);
+    await tester.pumpAndSettle();
+    await tester.tap(label);
+    await tester.pumpAndSettle();
+    expect(find.text('Enter the code the farmer tells you'), findsOneWidget,
+        reason: "the sample person's next work is a worker's: the card opens Check in");
   });
 }

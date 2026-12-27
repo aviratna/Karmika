@@ -132,7 +132,7 @@ class _MapScreenState extends State<MapScreen> {
     };
     final summary = switch (_tab) {
       0 => t.mapJobsIn(t.digits(count), t.digits(radius)),
-      1 => t.mapWorkersIn(t.digits(count), t.digits(radius)),
+      1 => t.mapWorkersIn(t.digits(count), t.digits(radius), count),
       _ => t.mapVehiclesIn(t.digits(count), t.digits(radius)),
     };
 
@@ -298,7 +298,7 @@ class _MapScreenState extends State<MapScreen> {
         _ListRow(
           color: KmColors.green,
           icon: KmIcon.users,
-          main: t.mapWorkersHere(t.digits(v.workers), st.villageName(v.villageId)),
+          main: t.mapWorkersHere(t.digits(v.workers), st.villageName(v.villageId), v.workers),
           sub: t.kmShort(t.km(v.distanceKm)),
           picked: identical(_picked, v),
           onTap: () => setState(() => _picked = v),
@@ -330,7 +330,7 @@ class _MapScreenState extends State<MapScreen> {
           KmColors.orange,
         ),
       MapVillage v => (
-          t.mapWorkersHere(t.digits(v.workers), st.villageName(v.villageId)),
+          t.mapWorkersHere(t.digits(v.workers), st.villageName(v.villageId), v.workers),
           t.kmShort(t.km(v.distanceKm)),
           t.mapCallWorkers,
           () {

@@ -141,8 +141,14 @@ class LMr extends L {
   String get jobAlertSub => 'New work near you';
 
   @override
-  String jobWorkSub(String workEn, String count) {
-    return '$workEn · $count workers needed';
+  String jobWorkSub(String workEn, String count, int c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      c,
+      locale: localeName,
+      other: '$count workers needed',
+      one: '$count worker needed',
+    );
+    return '$workEn · $_temp0';
   }
 
   @override
@@ -222,6 +228,7 @@ class LMr extends L {
     String when,
     String place,
     String km,
+    int c,
   ) {
     return 'नवीन काम. $work. $count मजूर पाहिजेत. रोज $rate रुपये. $when. $place, $km किलोमीटर. येणार असाल तर मी येईन दाबा.';
   }
@@ -854,8 +861,14 @@ class LMr extends L {
   String get seeAttendance => 'हजेरी पहा';
 
   @override
-  String seeAttendanceSub(String n) {
-    return '$n workers checked in · see list';
+  String seeAttendanceSub(String n, int c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      c,
+      locale: localeName,
+      other: '$n workers checked in',
+      one: '$n worker checked in',
+    );
+    return '$_temp0 · see list';
   }
 
   @override
@@ -1704,7 +1717,7 @@ class LMr extends L {
   }
 
   @override
-  String placesLeft(String count) {
+  String placesLeft(String count, int c) {
     return '$count जागा शिल्लक';
   }
 
@@ -1992,7 +2005,7 @@ class LMr extends L {
   }
 
   @override
-  String mapWorkersIn(String n, String km) {
+  String mapWorkersIn(String n, String km, int c) {
     return '$km कि.मी. मध्ये $n मजूर';
   }
 
@@ -2006,7 +2019,7 @@ class LMr extends L {
   String get mapCallWorkers => 'बोलवा';
 
   @override
-  String mapWorkersHere(String n, String place) {
+  String mapWorkersHere(String n, String place, int c) {
     return '$n मजूर · $place';
   }
 
@@ -2056,7 +2069,7 @@ class LMr extends L {
   String get newBookingSub => 'New booking';
 
   @override
-  String bookingRoute(String n, String from) {
+  String bookingRoute(String n, String from, int c) {
     return '$n मजूर · $from → शेत';
   }
 
@@ -2091,7 +2104,7 @@ class LMr extends L {
   }
 
   @override
-  String stopWorkers(String n) {
+  String stopWorkers(String n, int c) {
     return '$n मजूर';
   }
 
@@ -2158,7 +2171,7 @@ class LMr extends L {
   String get vehicleTrolley => 'ट्रॉली';
 
   @override
-  String vehicleSeatsUpTo(String n) {
+  String vehicleSeatsUpTo(String n, int c) {
     return '$n लोकांपर्यंत';
   }
 

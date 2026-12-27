@@ -141,8 +141,14 @@ class LEn extends L {
   String get jobAlertSub => 'New work near you';
 
   @override
-  String jobWorkSub(String workEn, String count) {
-    return '$count workers needed';
+  String jobWorkSub(String workEn, String count, int c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      c,
+      locale: localeName,
+      other: '$count workers needed',
+      one: '$count worker needed',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -222,8 +228,15 @@ class LEn extends L {
     String when,
     String place,
     String km,
+    int c,
   ) {
-    return 'New work. $work. $count workers needed. $rate rupees per day. $when. $place, $km kilometres away. To accept, press I will come.';
+    String _temp0 = intl.Intl.pluralLogic(
+      c,
+      locale: localeName,
+      other: '$count workers needed',
+      one: '$count worker needed',
+    );
+    return 'New work. $work. $_temp0. $rate rupees per day. $when. $place, $km kilometres away. To accept, press I will come.';
   }
 
   @override
@@ -853,8 +866,14 @@ class LEn extends L {
   String get seeAttendance => 'See attendance';
 
   @override
-  String seeAttendanceSub(String n) {
-    return '$n workers checked in · see list';
+  String seeAttendanceSub(String n, int c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      c,
+      locale: localeName,
+      other: '$n workers checked in',
+      one: '$n worker checked in',
+    );
+    return '$_temp0 · see list';
   }
 
   @override
@@ -1698,8 +1717,14 @@ class LEn extends L {
   }
 
   @override
-  String placesLeft(String count) {
-    return '$count places left';
+  String placesLeft(String count, int c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      c,
+      locale: localeName,
+      other: '$count places left',
+      one: '$count place left',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1985,8 +2010,14 @@ class LEn extends L {
   }
 
   @override
-  String mapWorkersIn(String n, String km) {
-    return '$n workers within $km km';
+  String mapWorkersIn(String n, String km, int c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      c,
+      locale: localeName,
+      other: '$n workers within',
+      one: '$n worker within',
+    );
+    return '$_temp0 $km km';
   }
 
   @override
@@ -1999,8 +2030,14 @@ class LEn extends L {
   String get mapCallWorkers => 'Ask for workers';
 
   @override
-  String mapWorkersHere(String n, String place) {
-    return '$n workers · $place';
+  String mapWorkersHere(String n, String place, int c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      c,
+      locale: localeName,
+      other: '$n workers ·',
+      one: '$n worker ·',
+    );
+    return '$_temp0 $place';
   }
 
   @override
@@ -2047,8 +2084,14 @@ class LEn extends L {
   String get newBookingSub => '';
 
   @override
-  String bookingRoute(String n, String from) {
-    return '$n workers · $from → farm';
+  String bookingRoute(String n, String from, int c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      c,
+      locale: localeName,
+      other: '$n workers ·',
+      one: '$n worker ·',
+    );
+    return '$_temp0 $from → farm';
   }
 
   @override
@@ -2083,8 +2126,14 @@ class LEn extends L {
   }
 
   @override
-  String stopWorkers(String n) {
-    return '$n workers';
+  String stopWorkers(String n, int c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      c,
+      locale: localeName,
+      other: '$n workers',
+      one: '$n worker',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -2151,8 +2200,14 @@ class LEn extends L {
   String get vehicleTrolley => 'Trolley';
 
   @override
-  String vehicleSeatsUpTo(String n) {
-    return 'up to $n people';
+  String vehicleSeatsUpTo(String n, int c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      c,
+      locale: localeName,
+      other: '$n people',
+      one: '$n person',
+    );
+    return 'up to $_temp0';
   }
 
   @override

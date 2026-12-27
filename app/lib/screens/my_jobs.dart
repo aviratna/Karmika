@@ -218,10 +218,11 @@ class _JobCard extends StatelessWidget {
     final t = L.of(context);
     final st = context.watch<AppState>();
     final (status, color) = job.cancelledByMe ? (t.stCancelledByYou, KmColors.red) : switch (job.status) {
-      'open' => (farmer ? t.stOpen : t.stComing, KmColors.orangeText),
-      'filled' => (farmer ? t.stFilled : t.stComing, KmColors.greenText),
-      'started' => (!farmer && job.checkedIn ? t.stCheckedIn : t.stStarted, KmColors.greenText),
-      'finished' => (t.stFinished, KmColors.textSecondary),
+      // One colour per status: a label always has the same colour.
+      'open' when farmer => (t.stOpen, KmColors.orangeText),
+      'open' || 'filled' => (farmer ? t.stFilled : t.stComing, KmColors.greenText),
+      'started' => (!farmer && job.checkedIn ? t.stCheckedIn : t.stStarted, KmColors.green),
+      'finished' => (t.stFinished, KmColors.text),
       'expired' => (t.stMissed, KmColors.textSecondary),
       _ => (t.stCancelled, KmColors.red),
     };

@@ -53,11 +53,15 @@ class OptionTile extends StatelessWidget {
     this.color = KmColors.black,
     this.height = 74,
     this.fontSize = 20,
+    this.tick = false,
   });
   final String main;
   final String sub;
   final bool selected;
   final VoidCallback onTap;
+
+  /// A ✓ / empty box in front, for a yes/no choice.
+  final bool tick;
   final Color color;
   final double height;
   final double fontSize;
@@ -78,10 +82,17 @@ class OptionTile extends StatelessWidget {
         child: Center(
           child: FittedBox(
             fit: BoxFit.scaleDown,
-            child: TwoLine(main, sub,
-                align: CrossAxisAlignment.center,
-                style: km(fontSize, weight: w8, height: 1.15, color: selected ? Colors.white : KmColors.text),
-                subStyle: km(13, weight: w6, color: selected ? Colors.white70 : KmColors.textSecondary)),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              if (tick) ...[
+                Ico(selected ? KmIcon.checkCircle : KmIcon.circle,
+                    size: 28, color: selected ? Colors.white : KmColors.textSecondary),
+                const SizedBox(width: 10),
+              ],
+              TwoLine(main, sub,
+                  align: tick ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+                  style: km(fontSize, weight: w8, height: 1.15, color: selected ? Colors.white : KmColors.text),
+                  subStyle: km(13, weight: w6, color: selected ? Colors.white70 : KmColors.textSecondary)),
+            ]),
           ),
         ),
       ),

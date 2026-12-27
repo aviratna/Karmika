@@ -351,8 +351,8 @@ abstract class L {
   /// No description provided for @jobWorkSub.
   ///
   /// In en, this message translates to:
-  /// **'{count} workers needed'**
-  String jobWorkSub(String workEn, String count);
+  /// **'{c, plural, =1{{count} worker needed} other{{count} workers needed}}'**
+  String jobWorkSub(String workEn, String count, int c);
 
   /// No description provided for @perDay.
   ///
@@ -471,7 +471,7 @@ abstract class L {
   /// No description provided for @speakJobAlert.
   ///
   /// In en, this message translates to:
-  /// **'New work. {work}. {count} workers needed. {rate} rupees per day. {when}. {place}, {km} kilometres away. To accept, press I will come.'**
+  /// **'New work. {work}. {c, plural, =1{{count} worker needed} other{{count} workers needed}}. {rate} rupees per day. {when}. {place}, {km} kilometres away. To accept, press I will come.'**
   String speakJobAlert(
     String work,
     String count,
@@ -479,6 +479,7 @@ abstract class L {
     String when,
     String place,
     String km,
+    int c,
   );
 
   /// No description provided for @postNeedTitle.
@@ -1552,8 +1553,8 @@ abstract class L {
   /// No description provided for @seeAttendanceSub.
   ///
   /// In en, this message translates to:
-  /// **'{n} workers checked in · see list'**
-  String seeAttendanceSub(String n);
+  /// **'{c, plural, =1{{n} worker checked in} other{{n} workers checked in}} · see list'**
+  String seeAttendanceSub(String n, int c);
 
   /// No description provided for @speakStartCode.
   ///
@@ -3077,8 +3078,8 @@ abstract class L {
   /// No description provided for @placesLeft.
   ///
   /// In en, this message translates to:
-  /// **'{count} places left'**
-  String placesLeft(String count);
+  /// **'{c, plural, =1{{count} place left} other{{count} places left}}'**
+  String placesLeft(String count, int c);
 
   /// No description provided for @nextJob.
   ///
@@ -3575,8 +3576,8 @@ abstract class L {
   /// No description provided for @mapWorkersIn.
   ///
   /// In en, this message translates to:
-  /// **'{n} workers within {km} km'**
-  String mapWorkersIn(String n, String km);
+  /// **'{c, plural, =1{{n} worker within} other{{n} workers within}} {km} km'**
+  String mapWorkersIn(String n, String km, int c);
 
   /// No description provided for @mapYourVillage.
   ///
@@ -3599,8 +3600,8 @@ abstract class L {
   /// No description provided for @mapWorkersHere.
   ///
   /// In en, this message translates to:
-  /// **'{n} workers · {place}'**
-  String mapWorkersHere(String n, String place);
+  /// **'{c, plural, =1{{n} worker ·} other{{n} workers ·}} {place}'**
+  String mapWorkersHere(String n, String place, int c);
 
   /// No description provided for @mapNothing.
   ///
@@ -3689,8 +3690,8 @@ abstract class L {
   /// No description provided for @bookingRoute.
   ///
   /// In en, this message translates to:
-  /// **'{n} workers · {from} → farm'**
-  String bookingRoute(String n, String from);
+  /// **'{c, plural, =1{{n} worker ·} other{{n} workers ·}} {from} → farm'**
+  String bookingRoute(String n, String from, int c);
 
   /// No description provided for @bookingDetails.
   ///
@@ -3743,8 +3744,8 @@ abstract class L {
   /// No description provided for @stopWorkers.
   ///
   /// In en, this message translates to:
-  /// **'{n} workers'**
-  String stopWorkers(String n);
+  /// **'{c, plural, =1{{n} worker} other{{n} workers}}'**
+  String stopWorkers(String n, int c);
 
   /// No description provided for @stopDropAll.
   ///
@@ -3869,8 +3870,8 @@ abstract class L {
   /// No description provided for @vehicleSeatsUpTo.
   ///
   /// In en, this message translates to:
-  /// **'up to {n} people'**
-  String vehicleSeatsUpTo(String n);
+  /// **'up to {c, plural, =1{{n} person} other{{n} people}}'**
+  String vehicleSeatsUpTo(String n, int c);
 
   /// No description provided for @vehicleStepSeats.
   ///
