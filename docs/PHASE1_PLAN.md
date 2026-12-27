@@ -178,3 +178,63 @@ Choices made:
   version has no alerts (the Android app does).
 - Owner's steps: `docs/ALERTS.md` (Firebase project, four GitHub variables, one Supabase secret,
   Functions deploy, one SQL line).
+
+## Second review fixes (December 2026)
+
+1. **Old jobs.** A job not started `job_stale_hours` (new setting, 6)
+   after its start time no longer shows as current work on home, for the
+   worker or the farmer; upcoming jobs come first. In My work / Work I
+   gave it shows as "Missed / over". A job running every 15 minutes
+   marks such open jobs `expired`. Who is coming says "Nearby workers
+   see your work" only while the job is open and still ahead.
+2. **Refresh.** My work, Who is coming and Check in reload when you come
+   back from Cancel, Check in or Start work. A job the worker cancelled
+   stays in My work for a day as "Cancelled by you".
+3. **Drop-outs.** Who is coming lists workers who cancelled (name, when,
+   reason) under "Dropped out"; the seat count already went down. The
+   worker's message now says where the farmer sees it.
+4. **See new work near you** opens the job list.
+5. **Empty job list** is titled "No new work". If there is open work of
+   other types nearby: "Showing only your work types" and a "See all
+   work" button.
+6. **Village.** If the saved village is switched off or removed, the app
+   opens on "Name and village" and asks for it again. Profile has
+   "Change name or village".
+7. **Change price / time** has the start-time row and the Rs 50 price
+   step. Changing the time asks workers already coming "Still coming?"
+   (they can cancel without a strike until they answer).
+8. **Post once.** After Send the app goes to Who is coming for the new
+   job.
+9. **Start work** says "too early" at once, before waiting for GPS.
+10. **Small fixes:** "1 worker / 1 place / 1 person"; one colour per
+    status; top messages below the header with a ✕; logout resets the
+    home tab (it already did); bigger start-time text; one microphone on
+    Help and a ✓ on the job link; selected tiles and tabs (already) and
+    the header read as one heading; "Fewer" read as a disabled button;
+    the whole home card can be tapped.
+11. **Web addresses** follow each screen, so Back and refresh keep the
+    place (after language, login and sign-up).
+
+### Choices where the instructions were not exact
+
+- 1: only *open* jobs are marked `expired` in the database. A *filled*
+  job that never started is shown as "Missed / over" in the lists but
+  keeps its status, so its workers' records stay as they were. A missed
+  job can still be opened from the lists.
+- 2: "for a day" is counted from the cancel time.
+- 3: drop-out reasons use the same words as the worker's cancel screen.
+- 5: the app asks the server a second time (all types) only when the
+  first list is empty.
+- 6: a village the server can no longer read counts as gone. "Change
+  name or village" reuses the sign-up form without asking consent again.
+- 7: the new time stays on the same day. Workers are told in the app
+  and by the existing "still coming?" alert, not by SMS.
+  `change_rate_step` (Rs 25) is no longer used by the app. Workers' own
+  bids keep their Rs 25 step (`bid_step`).
+- 8: we went to Who is coming instead of clearing the form. Back then
+  goes home.
+- 10: Marathi and Hindi words for worker/place don't change for one,
+  so only the English lines needed plurals. The message ✕ closes it
+  (one tap). `feature_vehicles` is on, as switched on with Phase 2.
+- 11: the addresses keep the `#/` form, because GitHub Pages can't
+  refresh plain paths.
