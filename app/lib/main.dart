@@ -44,6 +44,9 @@ import 'screens/s23_receipt.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // On the web the address follows each screen opened (also with push), so
+  // Back and refresh keep the place.
+  GoRouter.optionURLReflectsImperativeAPIs = true;
   late final AppState state;
   if (AppConfig.useSupabase) {
     await Supabase.initialize(url: AppConfig.supabaseUrl, publishableKey: AppConfig.supabaseKey);
@@ -72,6 +75,9 @@ class _KaamMitraAppState extends State<KaamMitraApp> {
   late final GoRouter _router = GoRouter(
     initialLocation: widget.state.startRoute,
     observers: [_StopSpeechObserver()],
+    // A refreshed or typed address opens that screen, but only once the
+    // person has a language, is logged in and signed up.
+    redirect: (_, s) => startRedirect(widget.state.startRoute, s.uri.path),
     routes: [
       GoRoute(path: '/', redirect: (_, _) => '/home'),
       GoRoute(path: '/preview', builder: (_, _) => const PreviewIndexScreen()),
@@ -204,4 +210,15 @@ class _StopSpeechObserver extends NavigatorObserver {
   void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) => Speech.instance.stop();
   @override
   void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) => Speech.instance.stop();
+}
+
+/// Where an address must go instead: the open start step (language, login,
+/// sign-up) until it is done; null to open the address as it is.
+String? startRedirect(String start, String path) {
+  if (path == '/preview') return null;
+  final startPath = Uri.parse(start).path;
+  if (startPath == '/home') return null;
+  const steps = {'/language', '/login', '/otp', '/signup'};
+  if (steps.contains(path)) return null;
+  return start;
 }
