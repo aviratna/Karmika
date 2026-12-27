@@ -170,12 +170,15 @@ class DemoRepository implements Repository {
   @override
   String? focusJobId;
 
+  bool _workerCancelled = false;
+
   @override
   Future<List<MyJobItem>> myAcceptedJobs() async {
     final w = await myWork();
     if (w == null) return [];
     return [
       MyJobItem(
+          cancelledByMe: _workerCancelled,
           jobId: w.jobId,
           workTypeId: w.workTypeId,
           workTitle: w.workTitle,
@@ -704,6 +707,7 @@ class DemoRepository implements Repository {
     final s = await loadSettings();
     final job = (await myCurrentJob())!;
     final hoursLeft = job.startsAt.difference(indiaNow()).inMinutes / 60;
+    if (side == Side.worker) _workerCancelled = true;
     return CancelResult(
         strikeGiven: side == Side.worker && hoursLeft < s.integer('free_cancel_hours'));
   }

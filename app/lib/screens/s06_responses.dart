@@ -152,7 +152,10 @@ class _ResponsesScreenState extends State<ResponsesScreen> {
           icon: KmIcon.play,
           height: 64,
           fontSize: 26,
-          onTap: () => context.push('/start-code'),
+          onTap: () async {
+            await context.push('/start-code');
+            if (mounted) _load();
+          },
         ),
         Row(children: [
           // Screen 7: change the pay (always), allow bids (when switched on).
@@ -181,7 +184,10 @@ class _ResponsesScreenState extends State<ResponsesScreen> {
               color: KmColors.card,
               textColor: KmColors.red,
               borderColor: KmColors.red,
-              onTap: () => context.push('/cancel?side=farmer'),
+              onTap: () async {
+                await context.push('/cancel?side=farmer');
+                if (mounted) _load();
+              },
             ),
           ),
         ]),

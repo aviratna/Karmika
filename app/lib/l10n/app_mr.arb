@@ -731,5 +731,6 @@
   "pushRideCancelledBody": "{place} · {when} चा पिकअप रद्द झाला.",
   "pushView": "उघडा",
   "stMissed": "चुकले / संपले",
-  "noOneAccepted": "हे काम कोणी स्वीकारले नाही."
+  "noOneAccepted": "हे काम कोणी स्वीकारले नाही.",
+  "stCancelledByYou": "तुम्ही रद्द केले"
 }

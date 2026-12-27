@@ -2570,4 +2570,7 @@ class LHi extends L {
 
   @override
   String get noOneAccepted => 'यह काम किसी ने स्वीकार नहीं किया.';
+
+  @override
+  String get stCancelledByYou => 'आपने रद्द किया';
 }

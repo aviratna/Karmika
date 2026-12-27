@@ -466,12 +466,16 @@ class MyJobItem {
     this.checkedIn = false,
     this.receiptAnswer,
     this.groupSize = 1,
+    this.cancelledByMe = false,
   });
   final String jobId;
   final String workTypeId;
   final String? workTitle;
   final DateTime startsAt;
   final int rate;
+
+  /// The worker cancelled their place (kept in My work for a day).
+  final bool cancelledByMe;
 
   /// open filled started finished cancelled expired ("expired": never
   /// started, long after its start time; shown as "Missed / over")
@@ -490,7 +494,7 @@ class MyJobItem {
   /// More than 1: a group the contractor brings.
   final int groupSize;
 
-  bool get active => status == 'open' || status == 'filled' || status == 'started';
+  bool get active => !cancelledByMe && (status == 'open' || status == 'filled' || status == 'started');
 }
 
 /// An open job on the map (screen 8). The pin is near the farm, not on it.

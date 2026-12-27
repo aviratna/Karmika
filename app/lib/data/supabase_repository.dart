@@ -807,6 +807,7 @@ class SupabaseRepository implements Repository {
               checkedIn: r['checked_in'] == true || _store.pendingFor('check_in', r['job_id'] as String) != null,
               receiptAnswer: _answer(r['receipt_answer']),
               groupSize: (r['group_size'] as num?)?.toInt() ?? 1,
+              cancelledByMe: r['cancelled_by_me'] == true,
             ))
         .toList();
   }

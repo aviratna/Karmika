@@ -61,7 +61,7 @@ class _MyWorkScreenState extends State<MyWorkScreen> {
           NoteBox(icon: KmIcon.briefcase, main: t.noAccepted, sub: t.noAcceptedSub,
               bg: KmColors.neutral, fg: KmColors.text)
         else
-          for (final j in jobs) _JobCard(job: j, farmer: false, onTap: () => _open(j)),
+          for (final j in jobs) _JobCard(job: j, farmer: false, onTap: j.cancelledByMe ? null : () => _open(j)),
       ],
     );
   }
@@ -72,14 +72,16 @@ class _MyWorkScreenState extends State<MyWorkScreen> {
     if (j.status == 'finished') {
       await context.push('/receipt');
     } else if (j.active) {
-      await showModalBottomSheet<void>(
+      final route = await showModalBottomSheet<String>(
         context: context,
         backgroundColor: KmColors.page,
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
         builder: (_) => _WorkerJobSheet(job: j),
       );
+      // Back from cancel or check-in: show what changed.
+      if (route != null && mounted) await context.push(route);
     }
-    _load();
+    if (mounted) _load();
   }
 }
 
@@ -91,11 +93,7 @@ class _WorkerJobSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = L.of(context);
     final st = context.watch<AppState>();
-    final go = GoRouter.of(context);
-    void open(String route) {
-      Navigator.of(context).pop();
-      go.push(route);
-    }
+    void open(String route) => Navigator.of(context).pop(route);
 
     return SafeArea(
       child: Padding(
@@ -216,7 +214,7 @@ class _JobCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = L.of(context);
     final st = context.watch<AppState>();
-    final (status, color) = switch (job.status) {
+    final (status, color) = job.cancelledByMe ? (t.stCancelledByYou, KmColors.red) : switch (job.status) {
       'open' => (farmer ? t.stOpen : t.stComing, KmColors.orangeText),
       'filled' => (farmer ? t.stFilled : t.stComing, KmColors.greenText),
       'started' => (!farmer && job.checkedIn ? t.stCheckedIn : t.stStarted, KmColors.greenText),

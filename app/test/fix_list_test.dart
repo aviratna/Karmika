@@ -5,6 +5,8 @@ import 'package:kaam_mitra/core/app_state.dart';
 import 'package:kaam_mitra/core/india_time.dart';
 import 'package:kaam_mitra/data/models.dart';
 import 'package:kaam_mitra/data/repository.dart';
+import 'package:kaam_mitra/data/settings.dart';
+import 'package:kaam_mitra/widgets/parts.dart';
 import 'package:kaam_mitra/main.dart';
 import 'package:material_ui/material_ui.dart' show Size, Scaffold;
 import 'package:provider/provider.dart';
@@ -32,6 +34,15 @@ Future<void> _go(WidgetTester tester, String route) async {
   await tester.pumpAndSettle();
 }
 
+/// Sample data where cancelling is always free (no strike screen).
+class _FreeCancel extends DemoRepository {
+  @override
+  Future<Settings> loadSettings() async {
+    final s = await super.loadSettings();
+    return Settings({...s.values, 'free_cancel_hours': 0});
+  }
+}
+
 void main() {
   testWidgets('1. an old job never started reads "Missed / over" in Work I gave', (tester) async {
     final repo = DemoRepository();
@@ -45,5 +56,22 @@ void main() {
     await _app(tester, role: 'employer', repo: repo);
     await _go(tester, '/my-posts');
     expect(find.text('Missed / over'), findsOneWidget);
+  });
+
+  testWidgets('2. after cancelling, My work reloads and shows "Cancelled by you"', (tester) async {
+    await _app(tester, repo: _FreeCancel());
+    await _go(tester, '/my-work');
+    expect(find.text('Cancelled by you'), findsNothing);
+    await tester.tap(find.text('You are going').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cancel work'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(OptionTile).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Go back'));
+    await tester.pumpAndSettle();
+    expect(find.text('Cancelled by you'), findsOneWidget, reason: 'the list reloaded after Cancel');
   });
 }

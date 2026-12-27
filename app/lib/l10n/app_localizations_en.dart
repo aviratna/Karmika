@@ -2563,4 +2563,7 @@ class LEn extends L {
 
   @override
   String get noOneAccepted => 'No one accepted this work.';
+
+  @override
+  String get stCancelledByYou => 'Cancelled by you';
 }

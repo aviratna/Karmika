@@ -2568,4 +2568,7 @@ class LMr extends L {
 
   @override
   String get noOneAccepted => 'हे काम कोणी स्वीकारले नाही.';
+
+  @override
+  String get stCancelledByYou => 'तुम्ही रद्द केले';
 }

@@ -1971,5 +1971,6 @@
   },
   "pushView": "Open",
   "stMissed": "Missed / over",
-  "noOneAccepted": "No one accepted this work."
+  "noOneAccepted": "No one accepted this work.",
+  "stCancelledByYou": "Cancelled by you"
 }

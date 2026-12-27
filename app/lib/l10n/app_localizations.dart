@@ -4506,6 +4506,12 @@ abstract class L {
   /// In en, this message translates to:
   /// **'No one accepted this work.'**
   String get noOneAccepted;
+
+  /// No description provided for @stCancelledByYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled by you'**
+  String get stCancelledByYou;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

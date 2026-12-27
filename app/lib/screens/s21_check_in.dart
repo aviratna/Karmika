@@ -139,7 +139,10 @@ class _CheckInScreenState extends State<CheckInScreen> {
               color: KmColors.card,
               textColor: KmColors.red,
               borderColor: KmColors.red,
-              onTap: () => context.push('/cancel?side=worker')),
+              onTap: () async {
+                await context.push('/cancel?side=worker');
+                if (mounted) _load();
+              }),
         ],
       );
     }

@@ -1,6 +1,6 @@
 -- Old jobs never started are missed: not current, "expired" in lists.
 begin;
-select plan(10);
+select plan(12);
 
 insert into auth.users (id, phone) values
   ('00000000-0000-0000-0000-000000000c81', '919800001801'),  -- farmer
@@ -63,6 +63,19 @@ update public.jobs set starts_at = now() - interval '7 hours' where id = (select
 select is(public.expire_old_jobs(), 1, 'the clean-up expires one old open job');
 select is((select status::text from public.jobs where id = (select job from t where k = 'old')), 'expired', 'it is now expired');
 select is((select status::text from public.jobs where id = (select job from t where k = 'next')), 'open', 'the coming job is untouched');
+
+-- Fix 2: a job the worker cancelled stays in My work for a day.
+select pg_temp.act_as('00000000-0000-0000-0000-000000000c82');
+select public.cancel_my_place((select job from t where k = 'next'), 'other_work');
+select is((select cancelled_by_me from public.worker_my_jobs() where job_id = (select job from t where k = 'next')), true,
+          'a cancelled job shows as cancelled by you');
+reset role;
+update public.job_responses set responded_at = now() - interval '25 hours'
+ where job_id = (select job from t where k = 'next');
+select pg_temp.act_as('00000000-0000-0000-0000-000000000c82');
+select is((select count(*)::int from public.worker_my_jobs() where job_id = (select job from t where k = 'next')), 0,
+          'and is gone after a day');
+reset role;
 
 select * from finish();
 rollback;
