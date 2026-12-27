@@ -159,4 +159,15 @@ void main() {
     expect(job.startHour, 9);
     expect(job.rate, 450);
   });
+
+  testWidgets('8. after Send the farmer is on Who is coming, not the form', (tester) async {
+    await _app(tester, role: 'employer');
+    await _go(tester, '/post');
+    await tester.ensureVisible(find.text('Send'));
+    await tester.tap(find.text('Send'));
+    await tester.pump(const Duration(seconds: 11));
+    await tester.pumpAndSettle();
+    expect(find.text('Send'), findsNothing, reason: 'the form is gone, so it cannot be sent twice');
+    expect(find.text('Who is coming?'), findsWidgets);
+  });
 }

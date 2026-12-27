@@ -275,6 +275,9 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
       _sending = false;
       _sent = id != null;
     });
+    // Sent: on to "Who is coming" for the new job, in place of this form,
+    // so the same job can't be sent twice (Back goes home).
+    if (id != null) context.pushReplacement('/responses');
   }
 }
 
