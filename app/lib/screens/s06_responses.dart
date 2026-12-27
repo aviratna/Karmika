@@ -118,7 +118,9 @@ class _ResponsesScreenState extends State<ResponsesScreen> {
             onChanged: (i) => setState(() => _tab = i),
           ),
         if (!showBids && accepted.isEmpty)
-          Text(t.noOneYet, textAlign: TextAlign.center, style: km(17, color: KmColors.textSecondary)),
+          // "Nearby workers see your work" only while they really can.
+          Text(job.status == 'open' && job.startsAt.isAfter(indiaNow()) ? t.noOneYet : t.noOneAccepted,
+              textAlign: TextAlign.center, style: km(17, color: KmColors.textSecondary)),
         if (!showBids)
           for (final r in accepted) _PersonRow(r: r),
         if (showBids && bids.isEmpty)

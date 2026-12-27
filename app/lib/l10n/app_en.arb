@@ -1969,5 +1969,7 @@
       }
     }
   },
-  "pushView": "Open"
+  "pushView": "Open",
+  "stMissed": "Missed / over",
+  "noOneAccepted": "No one accepted this work."
 }

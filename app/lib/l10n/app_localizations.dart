@@ -4494,6 +4494,18 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Open'**
   String get pushView;
+
+  /// No description provided for @stMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed / over'**
+  String get stMissed;
+
+  /// No description provided for @noOneAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'No one accepted this work.'**
+  String get noOneAccepted;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

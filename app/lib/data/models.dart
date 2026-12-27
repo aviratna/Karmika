@@ -473,7 +473,8 @@ class MyJobItem {
   final DateTime startsAt;
   final int rate;
 
-  /// open filled started finished cancelled
+  /// open filled started finished cancelled expired ("expired": never
+  /// started, long after its start time; shown as "Missed / over")
   final String status;
   final String? villageId;
 

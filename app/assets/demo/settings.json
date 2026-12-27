@@ -92,5 +92,6 @@
   "push_quiet_from_hour": 21,
   "push_quiet_to_hour": 6,
   "push_new_job_max": 300,
-  "push_function_url": ""
+  "push_function_url": "",
+  "job_stale_hours": 6
 }

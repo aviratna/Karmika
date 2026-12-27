@@ -221,6 +221,7 @@ class _JobCard extends StatelessWidget {
       'filled' => (farmer ? t.stFilled : t.stComing, KmColors.greenText),
       'started' => (!farmer && job.checkedIn ? t.stCheckedIn : t.stStarted, KmColors.greenText),
       'finished' => (t.stFinished, KmColors.textSecondary),
+      'expired' => (t.stMissed, KmColors.textSecondary),
       _ => (t.stCancelled, KmColors.red),
     };
     final w = st.workType(job.workTypeId);

@@ -2564,4 +2564,10 @@ class LHi extends L {
 
   @override
   String get pushView => 'खोलें';
+
+  @override
+  String get stMissed => 'छूट गया / खत्म';
+
+  @override
+  String get noOneAccepted => 'यह काम किसी ने स्वीकार नहीं किया.';
 }

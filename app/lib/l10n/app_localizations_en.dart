@@ -2557,4 +2557,10 @@ class LEn extends L {
 
   @override
   String get pushView => 'Open';
+
+  @override
+  String get stMissed => 'Missed / over';
+
+  @override
+  String get noOneAccepted => 'No one accepted this work.';
 }

@@ -729,5 +729,7 @@
   "pushRideDeclinedBody": "{name} येऊ शकत नाही. दुसरा चालक बुक करा.",
   "pushRideCancelledTitle": "बुकिंग रद्द झाले",
   "pushRideCancelledBody": "{place} · {when} चा पिकअप रद्द झाला.",
-  "pushView": "उघडा"
+  "pushView": "उघडा",
+  "stMissed": "चुकले / संपले",
+  "noOneAccepted": "हे काम कोणी स्वीकारले नाही."
 }

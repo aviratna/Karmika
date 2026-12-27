@@ -2562,4 +2562,10 @@ class LMr extends L {
 
   @override
   String get pushView => 'उघडा';
+
+  @override
+  String get stMissed => 'चुकले / संपले';
+
+  @override
+  String get noOneAccepted => 'हे काम कोणी स्वीकारले नाही.';
 }

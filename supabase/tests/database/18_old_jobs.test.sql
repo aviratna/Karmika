@@ -1,0 +1,68 @@
+-- Old jobs never started are missed: not current, "expired" in lists.
+begin;
+select plan(10);
+
+insert into auth.users (id, phone) values
+  ('00000000-0000-0000-0000-000000000c81', '919800001801'),  -- farmer
+  ('00000000-0000-0000-0000-000000000c82', '919800001802');  -- worker
+update public.villages set location = extensions.st_geogfromtext('POINT(78.130 20.390)') where id = 'v1';
+update public.profiles set village_id = 'v1', name = 'O' || right(id::text, 1)
+ where id::text like '00000000-0000-0000-0000-000000000c8%';
+insert into public.places (id, owner_id, village_id, location) values
+  ('00000000-0000-0000-0000-00000000c8a0', '00000000-0000-0000-0000-000000000c81', 'v1',
+   extensions.st_geogfromtext('POINT(78.140 20.390)'));
+
+create function pg_temp.act_as(who text) returns void language plpgsql as $$
+begin
+  perform set_config('request.jwt.claim.sub', who, true);
+  set local role authenticated;
+end $$;
+create temp table t (k text, job uuid);
+grant all on t to authenticated;
+
+-- Two jobs the worker accepted: one tomorrow, one in two days.
+select pg_temp.act_as('00000000-0000-0000-0000-000000000c81');
+insert into t select 'old', public.post_job('cotton', 2, now() + interval '1 day', 400, '00000000-0000-0000-0000-00000000c8a0');
+insert into t select 'next', public.post_job('cotton', 2, now() + interval '2 days', 400, '00000000-0000-0000-0000-00000000c8a0');
+reset role;
+select pg_temp.act_as('00000000-0000-0000-0000-000000000c82');
+select public.accept_job((select job from t where k = 'old'));
+select public.accept_job((select job from t where k = 'next'));
+reset role;
+
+-- The first one's start time is now 7 hours ago, and it never started.
+update public.jobs set starts_at = now() - interval '7 hours' where id = (select job from t where k = 'old');
+
+select pg_temp.act_as('00000000-0000-0000-0000-000000000c82');
+select is((select job_id from public.worker_current_job()), (select job from t where k = 'next'),
+          'the worker''s home shows the next job, not the missed one');
+select is((select status::text from public.worker_my_jobs() where job_id = (select job from t where k = 'old')), 'expired',
+          'My work shows the missed job as over');
+select is((select job_id from public.worker_my_jobs() limit 1), (select job from t where k = 'next'),
+          'upcoming work comes first in My work');
+reset role;
+
+select pg_temp.act_as('00000000-0000-0000-0000-000000000c81');
+select is((select job_id from public.farmer_current_job()), (select job from t where k = 'next'),
+          'the farmer''s home shows the next job');
+select is((select status::text from public.farmer_my_jobs() where job_id = (select job from t where k = 'old')), 'expired',
+          'Work I gave shows the missed job as over');
+select is((select job_id from public.farmer_current_job((select job from t where k = 'old'))),
+          (select job from t where k = 'old'), 'the missed job can still be opened by its id');
+reset role;
+
+-- 5 hours late is not yet missed (the setting is 6).
+update public.jobs set starts_at = now() - interval '5 hours' where id = (select job from t where k = 'old');
+select pg_temp.act_as('00000000-0000-0000-0000-000000000c81');
+select is((select job_id from public.farmer_current_job()), (select job from t where k = 'old'),
+          'a job only a few hours late is still current');
+reset role;
+
+-- The scheduled clean-up marks old open jobs expired.
+update public.jobs set starts_at = now() - interval '7 hours' where id = (select job from t where k = 'old');
+select is(public.expire_old_jobs(), 1, 'the clean-up expires one old open job');
+select is((select status::text from public.jobs where id = (select job from t where k = 'old')), 'expired', 'it is now expired');
+select is((select status::text from public.jobs where id = (select job from t where k = 'next')), 'open', 'the coming job is untouched');
+
+select * from finish();
+rollback;

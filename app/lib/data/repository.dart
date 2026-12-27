@@ -187,10 +187,13 @@ class DemoRepository implements Repository {
     ];
   }
 
+  /// More jobs for the lists (tests add old ones here).
+  final extraPostedJobs = <MyJobItem>[];
+
   @override
   Future<List<MyJobItem>> myPostedJobs() async {
     final j = await myCurrentJob();
-    if (j == null) return [];
+    if (j == null) return [...extraPostedJobs];
     return [
       MyJobItem(
           jobId: j.id,
@@ -201,6 +204,7 @@ class DemoRepository implements Repository {
           status: j.status,
           workersNeeded: j.workersNeeded,
           accepted: _responders.where((r) => r.status == ResponseStatus.accepted).length),
+      ...extraPostedJobs,
     ];
   }
 
