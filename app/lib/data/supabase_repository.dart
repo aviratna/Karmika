@@ -504,6 +504,18 @@ class SupabaseRepository implements Repository {
       .toList();
 
   @override
+  Future<List<Dropout>> dropouts(String jobId) async => [
+        for (final r in await _rows('job_dropouts', {'p_job': jobId}))
+          Dropout(
+            workerId: r['worker_id'] as String,
+            name: r['name'] as String? ?? '',
+            at: _time(r['cancelled_at'])!,
+            reason: r['reason'] as String? ?? '',
+            groupSize: (r['group_size'] as num?)?.toInt() ?? 1,
+          ),
+      ];
+
+  @override
   Future<void> acceptBid(String jobId, String workerId) =>
       _rpc('accept_bid', {'p_job': jobId, 'p_worker': workerId});
 

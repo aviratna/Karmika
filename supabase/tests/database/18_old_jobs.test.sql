@@ -1,6 +1,6 @@
 -- Old jobs never started are missed: not current, "expired" in lists.
 begin;
-select plan(12);
+select plan(15);
 
 insert into auth.users (id, phone) values
   ('00000000-0000-0000-0000-000000000c81', '919800001801'),  -- farmer
@@ -67,6 +67,16 @@ select is((select status::text from public.jobs where id = (select job from t wh
 -- Fix 2: a job the worker cancelled stays in My work for a day.
 select pg_temp.act_as('00000000-0000-0000-0000-000000000c82');
 select public.cancel_my_place((select job from t where k = 'next'), 'other_work');
+reset role;
+select pg_temp.act_as('00000000-0000-0000-0000-000000000c81');
+select is((select reason from public.job_dropouts((select job from t where k = 'next'))), 'other_work',
+          'the farmer sees who dropped out, with the reason');
+select is((select count(*)::int from public.job_workers((select job from t where k = 'next'))), 0,
+          'and they are no longer counted as coming');
+reset role;
+select pg_temp.act_as('00000000-0000-0000-0000-000000000c82');
+select throws_ok(format('select * from public.job_dropouts(%L)', (select job from t where k = 'next')), 'KM009', null,
+                 'only the farmer sees the drop-outs');
 select is((select cancelled_by_me from public.worker_my_jobs() where job_id = (select job from t where k = 'next')), true,
           'a cancelled job shows as cancelled by you');
 reset role;

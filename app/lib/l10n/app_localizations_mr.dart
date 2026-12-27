@@ -490,7 +490,8 @@ class LMr extends L {
   String get cancelBtn => 'रद्द करा';
 
   @override
-  String get cancelledToldFarmer => 'रद्द झाले. शेतकऱ्याला ॲपमध्ये दिसेल.';
+  String get cancelledToldFarmer =>
+      'रद्द झाले. शेतकऱ्याला \'कोण येत आहे\' मध्ये दिसेल.';
 
   @override
   String get cancelledToldWorkers => 'रद्द झाले. मजुरांना ॲपमध्ये दिसेल.';
@@ -2571,4 +2572,15 @@ class LMr extends L {
 
   @override
   String get stCancelledByYou => 'तुम्ही रद्द केले';
+
+  @override
+  String get droppedOut => 'सोडून गेले';
+
+  @override
+  String get droppedOutSub => 'Dropped out';
+
+  @override
+  String droppedLine(String when, String reason) {
+    return '$when · $reason';
+  }
 }

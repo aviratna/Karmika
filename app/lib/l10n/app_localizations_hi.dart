@@ -490,7 +490,8 @@ class LHi extends L {
   String get cancelBtn => 'रद्द करें';
 
   @override
-  String get cancelledToldFarmer => 'रद्द हुआ. किसान को ऐप में दिखेगा.';
+  String get cancelledToldFarmer =>
+      'रद्द हुआ. किसान को \'कौन आ रहा है\' में दिखेगा.';
 
   @override
   String get cancelledToldWorkers => 'रद्द हुआ. मज़दूरों को ऐप में दिखेगा.';
@@ -2573,4 +2574,15 @@ class LHi extends L {
 
   @override
   String get stCancelledByYou => 'आपने रद्द किया';
+
+  @override
+  String get droppedOut => 'छोड़ गए';
+
+  @override
+  String get droppedOutSub => 'Dropped out';
+
+  @override
+  String droppedLine(String when, String reason) {
+    return '$when · $reason';
+  }
 }

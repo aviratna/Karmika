@@ -74,4 +74,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Cancelled by you'), findsOneWidget, reason: 'the list reloaded after Cancel');
   });
+
+  testWidgets('3. Who is coming lists who dropped out, with when and why', (tester) async {
+    final repo = DemoRepository();
+    repo.demoDropouts.add(Dropout(workerId: 'w9', name: 'Ramesh', at: indiaNow(), reason: 'other_work'));
+    await _app(tester, role: 'employer', repo: repo);
+    await _go(tester, '/responses');
+    await tester.scrollUntilVisible(find.text('Dropped out'), 200);
+    expect(find.text('Ramesh'), findsOneWidget);
+    expect(find.textContaining('Got other work'), findsOneWidget);
+  });
 }

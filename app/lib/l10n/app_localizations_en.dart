@@ -490,7 +490,7 @@ class LEn extends L {
 
   @override
   String get cancelledToldFarmer =>
-      'Cancelled. The farmer will see it in the app.';
+      'Cancelled. The farmer sees it on Who is coming.';
 
   @override
   String get cancelledToldWorkers =>
@@ -2566,4 +2566,15 @@ class LEn extends L {
 
   @override
   String get stCancelledByYou => 'Cancelled by you';
+
+  @override
+  String get droppedOut => 'Dropped out';
+
+  @override
+  String get droppedOutSub => '';
+
+  @override
+  String droppedLine(String when, String reason) {
+    return '$when · $reason';
+  }
 }

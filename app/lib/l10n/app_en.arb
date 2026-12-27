@@ -343,7 +343,7 @@
   "ruleFarmer": "If you cancel, the workers who accepted will see it in the app.",
   "ruleFarmerSub": "",
   "cancelBtn": "Cancel",
-  "cancelledToldFarmer": "Cancelled. The farmer will see it in the app.",
+  "cancelledToldFarmer": "Cancelled. The farmer sees it on Who is coming.",
   "cancelledToldWorkers": "Cancelled. The workers will see it in the app.",
   "cancelledSub": "",
   "strikeAdded": "{n} strike added",
@@ -1972,5 +1972,18 @@
   "pushView": "Open",
   "stMissed": "Missed / over",
   "noOneAccepted": "No one accepted this work.",
-  "stCancelledByYou": "Cancelled by you"
+  "stCancelledByYou": "Cancelled by you",
+  "droppedOut": "Dropped out",
+  "droppedOutSub": "",
+  "droppedLine": "{when} · {reason}",
+  "@droppedLine": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  }
 }

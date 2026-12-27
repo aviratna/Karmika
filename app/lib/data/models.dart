@@ -758,3 +758,13 @@ class MapVehicles {
   final double lng;
   final double distanceKm;
 }
+
+/// A worker who cancelled their place (Who is coming, "Dropped out").
+class Dropout {
+  Dropout({required this.workerId, required this.name, required this.at, required this.reason, this.groupSize = 1});
+  final String workerId;
+  final String name;
+  final DateTime at; // India time
+  final String reason; // home ill other_work no_transport
+  final int groupSize;
+}

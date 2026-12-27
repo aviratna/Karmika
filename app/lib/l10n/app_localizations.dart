@@ -946,7 +946,7 @@ abstract class L {
   /// No description provided for @cancelledToldFarmer.
   ///
   /// In en, this message translates to:
-  /// **'Cancelled. The farmer will see it in the app.'**
+  /// **'Cancelled. The farmer sees it on Who is coming.'**
   String get cancelledToldFarmer;
 
   /// No description provided for @cancelledToldWorkers.
@@ -4512,6 +4512,24 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Cancelled by you'**
   String get stCancelledByYou;
+
+  /// No description provided for @droppedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Dropped out'**
+  String get droppedOut;
+
+  /// No description provided for @droppedOutSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get droppedOutSub;
+
+  /// No description provided for @droppedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{when} · {reason}'**
+  String droppedLine(String when, String reason);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

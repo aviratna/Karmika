@@ -80,6 +80,7 @@ abstract class Repository {
   /// Starts work at the farm; the GPS reading becomes the farm pin.
   Future<String> startWork(String jobId, {GpsReading? reading});
   Future<List<Responder>> responses(String jobId);
+  Future<List<Dropout>> dropouts(String jobId);
   Future<void> acceptBid(String jobId, String workerId);
   Future<void> rejectBid(String jobId, String workerId);
 
@@ -433,6 +434,11 @@ class DemoRepository implements Repository {
         pinLat: demoPinLat,
         pinLng: demoPinLng,
       );
+
+  /// Workers who dropped out (tests add them here).
+  final demoDropouts = <Dropout>[];
+  @override
+  Future<List<Dropout>> dropouts(String jobId) async => [...demoDropouts];
 
   @override
   Future<List<Responder>> responses(String jobId) async {

@@ -140,7 +140,7 @@
   "ruleFarmer": "रद्द केल्यास, स्वीकारलेल्या मजुरांना ते ॲपमध्ये दिसेल.",
   "ruleFarmerSub": "If you cancel, the workers who accepted will see it in the app.",
   "cancelBtn": "रद्द करा",
-  "cancelledToldFarmer": "रद्द झाले. शेतकऱ्याला ॲपमध्ये दिसेल.",
+  "cancelledToldFarmer": "रद्द झाले. शेतकऱ्याला 'कोण येत आहे' मध्ये दिसेल.",
   "cancelledToldWorkers": "रद्द झाले. मजुरांना ॲपमध्ये दिसेल.",
   "cancelledSub": "Cancelled. The other side will see it in the app.",
   "strikeAdded": "{n} चूक नोंदली",
@@ -732,5 +732,8 @@
   "pushView": "उघडा",
   "stMissed": "चुकले / संपले",
   "noOneAccepted": "हे काम कोणी स्वीकारले नाही.",
-  "stCancelledByYou": "तुम्ही रद्द केले"
+  "stCancelledByYou": "तुम्ही रद्द केले",
+  "droppedOut": "सोडून गेले",
+  "droppedOutSub": "Dropped out",
+  "droppedLine": "{when} · {reason}"
 }
