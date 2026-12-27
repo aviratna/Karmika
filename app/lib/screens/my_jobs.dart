@@ -48,7 +48,10 @@ class _MyWorkScreenState extends State<MyWorkScreen> {
           icon: KmIcon.bell,
           height: 68,
           fontSize: 22,
-          onTap: () => context.push('/work-types'),
+          onTap: () async {
+            await context.push('/alert');
+            if (mounted) _load(); // accepted work shows in the list below
+          },
         ),
         if (t.seeNewWorkSub.isNotEmpty)
           Text(t.seeNewWorkSub, textAlign: TextAlign.center, style: km(14, color: KmColors.textSecondary)),

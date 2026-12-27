@@ -84,4 +84,13 @@ void main() {
     expect(find.text('Ramesh'), findsOneWidget);
     expect(find.textContaining('Got other work'), findsOneWidget);
   });
+
+  testWidgets('4. "See new work near you" opens the job list', (tester) async {
+    await _app(tester);
+    await _go(tester, '/my-work');
+    await tester.tap(find.text('See new work near you'));
+    await tester.pumpAndSettle();
+    expect(find.text('Which work?'), findsNothing, reason: 'not the work-type screen');
+    expect(find.text('I will come'), findsWidgets);
+  });
 }
