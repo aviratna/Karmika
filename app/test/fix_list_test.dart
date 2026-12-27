@@ -60,6 +60,24 @@ class _VillageGone extends DemoRepository {
   }
 }
 
+/// The farmer's job starts in 3 days; GPS is never answered.
+class _FarAhead extends DemoRepository {
+  @override
+  Future<PostedJob?> myCurrentJob() async {
+    final j = (await super.myCurrentJob())!;
+    return PostedJob(
+        id: j.id,
+        workTypeId: j.workTypeId,
+        workersNeeded: j.workersNeeded,
+        date: indiaToday().add(const Duration(days: 3)),
+        startHour: j.startHour,
+        startMinute: j.startMinute,
+        rate: j.rate,
+        village: j.village,
+        startCodeSecret: j.startCodeSecret);
+  }
+}
+
 void main() {
   testWidgets('1. an old job never started reads "Missed / over" in Work I gave', (tester) async {
     final repo = DemoRepository();
@@ -169,5 +187,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Send'), findsNothing, reason: 'the form is gone, so it cannot be sent twice');
     expect(find.text('Who is coming?'), findsWidgets);
+  });
+
+  testWidgets('9. Start work too early says so without waiting for GPS', (tester) async {
+    await _app(tester, role: 'employer', repo: _FarAhead());
+    await _go(tester, '/start-code');
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(NoteBox), findsOneWidget, reason: 'the time message shows at once');
+    expect(find.text('Try again'), findsOneWidget);
   });
 }
