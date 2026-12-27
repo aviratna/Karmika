@@ -42,7 +42,8 @@ abstract class Repository {
   Future<void> forgetPushToken(String token);
 
   // Worker side
-  Future<List<JobOffer>> loadJobOffers();
+  /// Work near the worker, of their work types ([allTypes]: of every type).
+  Future<List<JobOffer>> loadJobOffers({bool allTypes = false});
   Future<Set<String>> loadAlertWorkTypes();
   Future<void> saveAlertWorkTypes(Set<String> workTypeIds);
 
@@ -80,12 +81,16 @@ abstract class Repository {
   /// Starts work at the farm; the GPS reading becomes the farm pin.
   Future<String> startWork(String jobId, {GpsReading? reading});
   Future<List<Responder>> responses(String jobId);
+  Future<List<Dropout>> dropouts(String jobId);
   Future<void> acceptBid(String jobId, String workerId);
   Future<void> rejectBid(String jobId, String workerId);
 
   /// Screen 7: a new daily rate. Raised: workers see the job first.
   /// Lowered: accepted workers are asked again.
   Future<void> changeJobRate(String jobId, int rate);
+
+  /// New start time ("HH:MM" India time) on the job's day [date].
+  Future<void> changeJobTime(String jobId, DateTime date, String time);
 
   /// Screen 7: allow bids until the time [limit] ('1h', '3h', '6h',
   /// 'next_morning'), or stop them. Returns when bids close (India time).
@@ -170,12 +175,15 @@ class DemoRepository implements Repository {
   @override
   String? focusJobId;
 
+  bool _workerCancelled = false;
+
   @override
   Future<List<MyJobItem>> myAcceptedJobs() async {
     final w = await myWork();
     if (w == null) return [];
     return [
       MyJobItem(
+          cancelledByMe: _workerCancelled,
           jobId: w.jobId,
           workTypeId: w.workTypeId,
           workTitle: w.workTitle,
@@ -187,10 +195,13 @@ class DemoRepository implements Repository {
     ];
   }
 
+  /// More jobs for the lists (tests add old ones here).
+  final extraPostedJobs = <MyJobItem>[];
+
   @override
   Future<List<MyJobItem>> myPostedJobs() async {
     final j = await myCurrentJob();
-    if (j == null) return [];
+    if (j == null) return [...extraPostedJobs];
     return [
       MyJobItem(
           jobId: j.id,
@@ -201,6 +212,7 @@ class DemoRepository implements Repository {
           status: j.status,
           workersNeeded: j.workersNeeded,
           accepted: _responders.where((r) => r.status == ResponseStatus.accepted).length),
+      ...extraPostedJobs,
     ];
   }
 
@@ -308,7 +320,7 @@ class DemoRepository implements Repository {
 
   // ---- worker ----
   @override
-  Future<List<JobOffer>> loadJobOffers() async {
+  Future<List<JobOffer>> loadJobOffers({bool allTypes = false}) async {
     return (await _json('jobs') as List)
         .map((e) => JobOffer.fromDemoJson(e as Map<String, dynamic>, _today))
         .toList();
@@ -343,7 +355,7 @@ class DemoRepository implements Repository {
 
   @override
   Future<MyWork?> myWork() async {
-    final j = (await loadJobOffers()).first;
+    final j = (await loadJobOffers(allTypes: true)).first;
     return MyWork(
       jobId: j.id,
       workTypeId: j.workTypeId,
@@ -427,6 +439,11 @@ class DemoRepository implements Repository {
         pinLng: demoPinLng,
       );
 
+  /// Workers who dropped out (tests add them here).
+  final demoDropouts = <Dropout>[];
+  @override
+  Future<List<Dropout>> dropouts(String jobId) async => [...demoDropouts];
+
   @override
   Future<List<Responder>> responses(String jobId) async {
     if (_responders.isEmpty) {
@@ -457,6 +474,14 @@ class DemoRepository implements Repository {
 
   @override
   Future<void> changeJobRate(String jobId, int rate) async => (await myCurrentJob())!.rate = rate;
+
+  @override
+  Future<void> changeJobTime(String jobId, DateTime date, String time) async {
+    final j = (await myCurrentJob())!;
+    final hm = time.split(':');
+    j.startHour = int.parse(hm[0]);
+    j.startMinute = int.parse(hm[1]);
+  }
 
   // ---- driver ----
   Vehicle? demoVehicle;
@@ -700,6 +725,7 @@ class DemoRepository implements Repository {
     final s = await loadSettings();
     final job = (await myCurrentJob())!;
     final hoursLeft = job.startsAt.difference(indiaNow()).inMinutes / 60;
+    if (side == Side.worker) _workerCancelled = true;
     return CancelResult(
         strikeGiven: side == Side.worker && hoursLeft < s.integer('free_cancel_hours'));
   }

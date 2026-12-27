@@ -188,8 +188,8 @@ class PostedJob {
   final String? description;
   final int workersNeeded;
   final DateTime date;
-  final int startHour;
-  final int startMinute;
+  int startHour; // can change: "Change price / time"
+  int startMinute;
   int rate;
   final String village;
   final String startCodeSecret;
@@ -396,6 +396,7 @@ class MyWork {
     required this.radiusM,
     this.checkedInAt,
     this.needsReconfirm = false,
+    this.reconfirmReason,
     this.receiptId,
     this.receiptAnswer,
     this.ratedFarmer = false,
@@ -423,6 +424,9 @@ class MyWork {
   final int radiusM;
   final DateTime? checkedInAt;
   final bool needsReconfirm;
+
+  /// Why: 'rate' (pay lowered) or 'time' (start time changed).
+  final String? reconfirmReason;
   final String? receiptId;
   final ReceiptAnswer? receiptAnswer;
   final bool ratedFarmer;
@@ -436,10 +440,15 @@ class UserProfile {
     this.villageId,
     this.villageOther,
     this.eShramUan,
+    this.villageGone = false,
   });
   final String phone;
   String name;
   String? villageId;
+
+  /// The saved village is no longer in the list (switched off or removed):
+  /// the person is asked to choose it again.
+  bool villageGone;
 
   /// Typed by the person when their village is not in the list.
   String? villageOther;
@@ -466,6 +475,7 @@ class MyJobItem {
     this.checkedIn = false,
     this.receiptAnswer,
     this.groupSize = 1,
+    this.cancelledByMe = false,
   });
   final String jobId;
   final String workTypeId;
@@ -473,7 +483,11 @@ class MyJobItem {
   final DateTime startsAt;
   final int rate;
 
-  /// open filled started finished cancelled
+  /// The worker cancelled their place (kept in My work for a day).
+  final bool cancelledByMe;
+
+  /// open filled started finished cancelled expired ("expired": never
+  /// started, long after its start time; shown as "Missed / over")
   final String status;
   final String? villageId;
 
@@ -489,7 +503,7 @@ class MyJobItem {
   /// More than 1: a group the contractor brings.
   final int groupSize;
 
-  bool get active => status == 'open' || status == 'filled' || status == 'started';
+  bool get active => !cancelledByMe && (status == 'open' || status == 'filled' || status == 'started');
 }
 
 /// An open job on the map (screen 8). The pin is near the farm, not on it.
@@ -752,4 +766,14 @@ class MapVehicles {
   final double lat;
   final double lng;
   final double distanceKm;
+}
+
+/// A worker who cancelled their place (Who is coming, "Dropped out").
+class Dropout {
+  Dropout({required this.workerId, required this.name, required this.at, required this.reason, this.groupSize = 1});
+  final String workerId;
+  final String name;
+  final DateTime at; // India time
+  final String reason; // home ill other_work no_transport
+  final int groupSize;
 }

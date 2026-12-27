@@ -23,6 +23,7 @@ class VoiceTextField extends StatefulWidget {
     this.onChanged,
     this.autofocus = false,
     this.prefix,
+    this.showMic = true,
   });
 
   final TextEditingController controller;
@@ -34,6 +35,9 @@ class VoiceTextField extends StatefulWidget {
   final ValueChanged<String>? onChanged;
   final bool autofocus;
   final Widget? prefix;
+
+  /// false: no microphone of its own (a big Speak button above starts it).
+  final bool showMic;
 
   @override
   State<VoiceTextField> createState() => VoiceTextFieldState();
@@ -180,6 +184,7 @@ class VoiceTextFieldState extends State<VoiceTextField> {
           ),
         ),
       ),
+      if (widget.showMic) ...[
       const SizedBox(width: 8),
       Semantics(
         button: true,
@@ -201,6 +206,7 @@ class VoiceTextFieldState extends State<VoiceTextField> {
           ),
         ),
       ),
+      ],
     ]);
   }
 }

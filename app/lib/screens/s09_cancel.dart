@@ -85,12 +85,7 @@ class _CancelScreenState extends State<CancelScreen> {
     final jobLine = starts == null ? '' : '$work · ${t.when(starts, starts.hour, starts.minute)}';
     final rateLine = starts == null ? '' : t.rateLine(st.villageName(_place), t.money(_rate));
     final reasons = isWorker
-        ? [
-            ('home', t.rwHome, t.rwHomeSub),
-            ('ill', t.rwIll, t.rwIllSub),
-            ('other_work', t.rwOther, t.rwOtherSub),
-            ('no_transport', t.rwTransport, t.rwTransportSub),
-          ]
+        ? workerCancelReasons(t)
         : [
             ('plan_changed', t.rfPlan, t.rfPlanSub),
             ('rain', t.rfRain, t.rfRainSub),
@@ -165,3 +160,11 @@ class _CancelScreenState extends State<CancelScreen> {
     });
   }
 }
+
+/// The worker's reasons for cancelling (also shown to the farmer).
+List<(String, String, String)> workerCancelReasons(L t) => [
+      ('home', t.rwHome, t.rwHomeSub),
+      ('ill', t.rwIll, t.rwIllSub),
+      ('other_work', t.rwOther, t.rwOtherSub),
+      ('no_transport', t.rwTransport, t.rwTransportSub),
+    ];

@@ -13,6 +13,7 @@ import '../widgets/problems.dart';
 import '../widgets/parts.dart';
 import '../core/india_time.dart';
 import '../widgets/ride_card.dart';
+import 's09_cancel.dart' show workerCancelReasons;
 
 /// Screen 6 · Who accepted. Bids, the bid countdown, "change price" and the
 /// map button are Phase 2: they show only when their settings switch is on.
@@ -26,6 +27,7 @@ class ResponsesScreen extends StatefulWidget {
 class _ResponsesScreenState extends State<ResponsesScreen> {
   PostedJob? _job;
   List<Responder> _all = [];
+  List<Dropout> _dropouts = [];
   int _tab = 0;
   String? _toast;
 
@@ -41,7 +43,8 @@ class _ResponsesScreenState extends State<ResponsesScreen> {
     final repo = context.read<AppState>().repo;
     final got = await guard(context, () async {
       final job = await repo.myCurrentJob();
-      return (job, job == null ? <Responder>[] : await repo.responses(job.id));
+      if (job == null) return (job, <Responder>[], <Dropout>[]);
+      return (job, await repo.responses(job.id), await repo.dropouts(job.id));
     });
     if (!mounted) return;
     final t = L.of(context);
@@ -50,10 +53,11 @@ class _ResponsesScreenState extends State<ResponsesScreen> {
       setState(() => _job = null);
       return;
     }
-    final (job, all) = got;
+    final (job, all, dropouts) = got;
     setState(() {
       _job = job;
       _all = all;
+      _dropouts = dropouts;
       final acc = all.where((r) => r.status == ResponseStatus.accepted).toList();
       if (first && acc.isNotEmpty) _toast = t.newAccept(personName(t, acc.last.name));
     });
@@ -118,9 +122,16 @@ class _ResponsesScreenState extends State<ResponsesScreen> {
             onChanged: (i) => setState(() => _tab = i),
           ),
         if (!showBids && accepted.isEmpty)
-          Text(t.noOneYet, textAlign: TextAlign.center, style: km(17, color: KmColors.textSecondary)),
+          // "Nearby workers see your work" only while they really can.
+          Text(job.status == 'open' && job.startsAt.isAfter(indiaNow()) ? t.noOneYet : t.noOneAccepted,
+              textAlign: TextAlign.center, style: km(17, color: KmColors.textSecondary)),
         if (!showBids)
           for (final r in accepted) _PersonRow(r: r),
+        // Workers who cancelled: the farmer sees who, when and why.
+        if (!showBids && _dropouts.isNotEmpty) ...[
+          StepLabel(t.droppedOut, t.droppedOutSub),
+          for (final d in _dropouts) _DropoutRow(d: d),
+        ],
         if (showBids && bids.isEmpty)
           Text(t.noBids, textAlign: TextAlign.center, style: km(17, color: KmColors.textSecondary)),
         if (showBids)
@@ -150,7 +161,10 @@ class _ResponsesScreenState extends State<ResponsesScreen> {
           icon: KmIcon.play,
           height: 64,
           fontSize: 26,
-          onTap: () => context.push('/start-code'),
+          onTap: () async {
+            await context.push('/start-code');
+            if (mounted) _load();
+          },
         ),
         Row(children: [
           // Screen 7: change the pay (always), allow bids (when switched on).
@@ -179,7 +193,10 @@ class _ResponsesScreenState extends State<ResponsesScreen> {
               color: KmColors.card,
               textColor: KmColors.red,
               borderColor: KmColors.red,
-              onTap: () => context.push('/cancel?side=farmer'),
+              onTap: () async {
+                await context.push('/cancel?side=farmer');
+                if (mounted) _load();
+              },
             ),
           ),
         ]),
@@ -351,4 +368,37 @@ class _SquareIcon extends StatelessWidget {
           child: Center(child: Ico(icon, size: 26, color: outlined ? color : Colors.white)),
         ),
       );
+}
+
+class _DropoutRow extends StatelessWidget {
+  const _DropoutRow({required this.d});
+  final Dropout d;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = L.of(context);
+    String reason = '';
+    for (final (id, main, _) in workerCancelReasons(t)) {
+      if (id == d.reason) reason = main;
+    }
+    final line = t.droppedLine(t.when(d.at, d.at.hour, d.at.minute), reason).replaceAll(RegExp(r' · $'), '');
+    return Semantics(
+      container: true,
+      label: '${personName(t, d.name)}, ${t.droppedOut}, $line',
+      excludeSemantics: true,
+      child: KmCard(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        child: Row(children: [
+          const Ico(KmIcon.xCircle, size: 26, color: KmColors.red),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(personName(t, d.name), style: km(18, weight: w8)),
+              Text(line, style: km(15, color: KmColors.textSecondary)),
+            ]),
+          ),
+        ]),
+      ),
+    );
+  }
 }

@@ -138,6 +138,7 @@ class _HelpScreenState extends State<HelpScreen> {
           maxLength: 500,
           maxLines: 3,
           fontSize: 18,
+          showMic: false,
           onChanged: (_) => setState(() => _sent = false),
         ),
         if (_job != null)
@@ -147,6 +148,7 @@ class _HelpScreenState extends State<HelpScreen> {
             color: KmColors.green,
             height: 64,
             selected: _linkJob,
+            tick: true,
             onTap: () => setState(() => _linkJob = !_linkJob),
           ),
         StepLabel(t.myComplaints, t.myComplaintsSub),

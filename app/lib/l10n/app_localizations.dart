@@ -351,8 +351,8 @@ abstract class L {
   /// No description provided for @jobWorkSub.
   ///
   /// In en, this message translates to:
-  /// **'{count} workers needed'**
-  String jobWorkSub(String workEn, String count);
+  /// **'{c, plural, =1{{count} worker needed} other{{count} workers needed}}'**
+  String jobWorkSub(String workEn, String count, int c);
 
   /// No description provided for @perDay.
   ///
@@ -471,7 +471,7 @@ abstract class L {
   /// No description provided for @speakJobAlert.
   ///
   /// In en, this message translates to:
-  /// **'New work. {work}. {count} workers needed. {rate} rupees per day. {when}. {place}, {km} kilometres away. To accept, press I will come.'**
+  /// **'New work. {work}. {c, plural, =1{{count} worker needed} other{{count} workers needed}}. {rate} rupees per day. {when}. {place}, {km} kilometres away. To accept, press I will come.'**
   String speakJobAlert(
     String work,
     String count,
@@ -479,6 +479,7 @@ abstract class L {
     String when,
     String place,
     String km,
+    int c,
   );
 
   /// No description provided for @postNeedTitle.
@@ -946,7 +947,7 @@ abstract class L {
   /// No description provided for @cancelledToldFarmer.
   ///
   /// In en, this message translates to:
-  /// **'Cancelled. The farmer will see it in the app.'**
+  /// **'Cancelled. The farmer sees it on Who is coming.'**
   String get cancelledToldFarmer;
 
   /// No description provided for @cancelledToldWorkers.
@@ -1552,8 +1553,8 @@ abstract class L {
   /// No description provided for @seeAttendanceSub.
   ///
   /// In en, this message translates to:
-  /// **'{n} workers checked in · see list'**
-  String seeAttendanceSub(String n);
+  /// **'{c, plural, =1{{n} worker checked in} other{{n} workers checked in}} · see list'**
+  String seeAttendanceSub(String n, int c);
 
   /// No description provided for @speakStartCode.
   ///
@@ -3077,8 +3078,8 @@ abstract class L {
   /// No description provided for @placesLeft.
   ///
   /// In en, this message translates to:
-  /// **'{count} places left'**
-  String placesLeft(String count);
+  /// **'{c, plural, =1{{count} place left} other{{count} places left}}'**
+  String placesLeft(String count, int c);
 
   /// No description provided for @nextJob.
   ///
@@ -3575,8 +3576,8 @@ abstract class L {
   /// No description provided for @mapWorkersIn.
   ///
   /// In en, this message translates to:
-  /// **'{n} workers within {km} km'**
-  String mapWorkersIn(String n, String km);
+  /// **'{c, plural, =1{{n} worker within} other{{n} workers within}} {km} km'**
+  String mapWorkersIn(String n, String km, int c);
 
   /// No description provided for @mapYourVillage.
   ///
@@ -3599,8 +3600,8 @@ abstract class L {
   /// No description provided for @mapWorkersHere.
   ///
   /// In en, this message translates to:
-  /// **'{n} workers · {place}'**
-  String mapWorkersHere(String n, String place);
+  /// **'{c, plural, =1{{n} worker ·} other{{n} workers ·}} {place}'**
+  String mapWorkersHere(String n, String place, int c);
 
   /// No description provided for @mapNothing.
   ///
@@ -3689,8 +3690,8 @@ abstract class L {
   /// No description provided for @bookingRoute.
   ///
   /// In en, this message translates to:
-  /// **'{n} workers · {from} → farm'**
-  String bookingRoute(String n, String from);
+  /// **'{c, plural, =1{{n} worker ·} other{{n} workers ·}} {from} → farm'**
+  String bookingRoute(String n, String from, int c);
 
   /// No description provided for @bookingDetails.
   ///
@@ -3743,8 +3744,8 @@ abstract class L {
   /// No description provided for @stopWorkers.
   ///
   /// In en, this message translates to:
-  /// **'{n} workers'**
-  String stopWorkers(String n);
+  /// **'{c, plural, =1{{n} worker} other{{n} workers}}'**
+  String stopWorkers(String n, int c);
 
   /// No description provided for @stopDropAll.
   ///
@@ -3869,8 +3870,8 @@ abstract class L {
   /// No description provided for @vehicleSeatsUpTo.
   ///
   /// In en, this message translates to:
-  /// **'up to {n} people'**
-  String vehicleSeatsUpTo(String n);
+  /// **'up to {c, plural, =1{{n} person} other{{n} people}}'**
+  String vehicleSeatsUpTo(String n, int c);
 
   /// No description provided for @vehicleStepSeats.
   ///
@@ -4494,6 +4495,126 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Open'**
   String get pushView;
+
+  /// No description provided for @stMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed / over'**
+  String get stMissed;
+
+  /// No description provided for @noOneAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'No one accepted this work.'**
+  String get noOneAccepted;
+
+  /// No description provided for @stCancelledByYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled by you'**
+  String get stCancelledByYou;
+
+  /// No description provided for @droppedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Dropped out'**
+  String get droppedOut;
+
+  /// No description provided for @droppedOutSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get droppedOutSub;
+
+  /// No description provided for @droppedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{when} · {reason}'**
+  String droppedLine(String when, String reason);
+
+  /// No description provided for @noNewWork.
+  ///
+  /// In en, this message translates to:
+  /// **'No new work'**
+  String get noNewWork;
+
+  /// No description provided for @noNewWorkSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get noNewWorkSub;
+
+  /// No description provided for @onlyYourTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing only your work types'**
+  String get onlyYourTypes;
+
+  /// No description provided for @seeAllWork.
+  ///
+  /// In en, this message translates to:
+  /// **'See all work'**
+  String get seeAllWork;
+
+  /// No description provided for @onlyYourTypesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Other work is open near you.'**
+  String get onlyYourTypesNote;
+
+  /// No description provided for @editProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Name and village'**
+  String get editProfileTitle;
+
+  /// No description provided for @editProfileTitleSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get editProfileTitleSub;
+
+  /// No description provided for @editProfileRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Change name or village'**
+  String get editProfileRow;
+
+  /// No description provided for @villageGoneNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your village is no longer in the list. Please choose your village again.'**
+  String get villageGoneNote;
+
+  /// No description provided for @rateStepTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Start time'**
+  String get rateStepTime;
+
+  /// No description provided for @rateStepTimeSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get rateStepTimeSub;
+
+  /// No description provided for @timeChangeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Workers already coming will be asked if they are still coming.'**
+  String get timeChangeNote;
+
+  /// No description provided for @timeChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The farmer changed the time to {when}.'**
+  String timeChanged(String when);
+
+  /// No description provided for @timeChangedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you still coming? You can cancel without a strike.'**
+  String get timeChangedNote;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

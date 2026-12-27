@@ -52,7 +52,7 @@
   "speakWorkType": "Which work can you do? Tap all the pictures that fit, then press the green button.",
   "jobAlertTitle": "New work!",
   "jobAlertSub": "New work near you",
-  "jobWorkSub": "{count} workers needed",
+  "jobWorkSub": "{c, plural, =1{{count} worker needed} other{{count} workers needed}}",
   "@jobWorkSub": {
     "placeholders": {
       "workEn": {
@@ -60,6 +60,9 @@
       },
       "count": {
         "type": "String"
+      },
+      "c": {
+        "type": "int"
       }
     }
   },
@@ -130,7 +133,7 @@
   "acceptedTitle": "Saved. The farmer will see it in the app.",
   "acceptedSub": "",
   "checkInLink": "Check in when you reach the farm →",
-  "speakJobAlert": "New work. {work}. {count} workers needed. {rate} rupees per day. {when}. {place}, {km} kilometres away. To accept, press I will come.",
+  "speakJobAlert": "New work. {work}. {c, plural, =1{{count} worker needed} other{{count} workers needed}}. {rate} rupees per day. {when}. {place}, {km} kilometres away. To accept, press I will come.",
   "@speakJobAlert": {
     "placeholders": {
       "work": {
@@ -150,6 +153,9 @@
       },
       "km": {
         "type": "String"
+      },
+      "c": {
+        "type": "int"
       }
     }
   },
@@ -343,7 +349,7 @@
   "ruleFarmer": "If you cancel, the workers who accepted will see it in the app.",
   "ruleFarmerSub": "",
   "cancelBtn": "Cancel",
-  "cancelledToldFarmer": "Cancelled. The farmer will see it in the app.",
+  "cancelledToldFarmer": "Cancelled. The farmer sees it on Who is coming.",
   "cancelledToldWorkers": "Cancelled. The workers will see it in the app.",
   "cancelledSub": "",
   "strikeAdded": "{n} strike added",
@@ -673,11 +679,14 @@
   },
   "newCode": "New code",
   "seeAttendance": "See attendance",
-  "seeAttendanceSub": "{n} workers checked in · see list",
+  "seeAttendanceSub": "{c, plural, =1{{n} worker checked in} other{{n} workers checked in}} · see list",
   "@seeAttendanceSub": {
     "placeholders": {
       "n": {
         "type": "String"
+      },
+      "c": {
+        "type": "int"
       }
     }
   },
@@ -1148,11 +1157,14 @@
       }
     }
   },
-  "placesLeft": "{count} places left",
+  "placesLeft": "{c, plural, =1{{count} place left} other{{count} places left}}",
   "@placesLeft": {
     "placeholders": {
       "count": {
         "type": "String"
+      },
+      "c": {
+        "type": "int"
       }
     }
   },
@@ -1347,7 +1359,7 @@
       }
     }
   },
-  "mapWorkersIn": "{n} workers within {km} km",
+  "mapWorkersIn": "{c, plural, =1{{n} worker within} other{{n} workers within}} {km} km",
   "@mapWorkersIn": {
     "placeholders": {
       "n": {
@@ -1355,13 +1367,16 @@
       },
       "km": {
         "type": "String"
+      },
+      "c": {
+        "type": "int"
       }
     }
   },
   "mapYourVillage": "Your village",
   "mapView": "View",
   "mapCallWorkers": "Ask for workers",
-  "mapWorkersHere": "{n} workers · {place}",
+  "mapWorkersHere": "{c, plural, =1{{n} worker ·} other{{n} workers ·}} {place}",
   "@mapWorkersHere": {
     "placeholders": {
       "n": {
@@ -1369,6 +1384,9 @@
       },
       "place": {
         "type": "String"
+      },
+      "c": {
+        "type": "int"
       }
     }
   },
@@ -1386,7 +1404,7 @@
   "driverOfflineNoteSub": "",
   "newBooking": "New booking",
   "newBookingSub": "",
-  "bookingRoute": "{n} workers · {from} → farm",
+  "bookingRoute": "{c, plural, =1{{n} worker ·} other{{n} workers ·}} {from} → farm",
   "@bookingRoute": {
     "placeholders": {
       "n": {
@@ -1394,6 +1412,9 @@
       },
       "from": {
         "type": "String"
+      },
+      "c": {
+        "type": "int"
       }
     }
   },
@@ -1438,11 +1459,14 @@
       }
     }
   },
-  "stopWorkers": "{n} workers",
+  "stopWorkers": "{c, plural, =1{{n} worker} other{{n} workers}}",
   "@stopWorkers": {
     "placeholders": {
       "n": {
         "type": "String"
+      },
+      "c": {
+        "type": "int"
       }
     }
   },
@@ -1473,11 +1497,14 @@
   "vehicleAuto": "Auto",
   "vehiclePickup": "Pickup",
   "vehicleTrolley": "Trolley",
-  "vehicleSeatsUpTo": "up to {n} people",
+  "vehicleSeatsUpTo": "up to {c, plural, =1{{n} person} other{{n} people}}",
   "@vehicleSeatsUpTo": {
     "placeholders": {
       "n": {
         "type": "String"
+      },
+      "c": {
+        "type": "int"
       }
     }
   },
@@ -1969,5 +1996,42 @@
       }
     }
   },
-  "pushView": "Open"
+  "pushView": "Open",
+  "stMissed": "Missed / over",
+  "noOneAccepted": "No one accepted this work.",
+  "stCancelledByYou": "Cancelled by you",
+  "droppedOut": "Dropped out",
+  "droppedOutSub": "",
+  "droppedLine": "{when} · {reason}",
+  "@droppedLine": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "noNewWork": "No new work",
+  "noNewWorkSub": "",
+  "onlyYourTypes": "Showing only your work types",
+  "seeAllWork": "See all work",
+  "onlyYourTypesNote": "Other work is open near you.",
+  "editProfileTitle": "Name and village",
+  "editProfileTitleSub": "",
+  "editProfileRow": "Change name or village",
+  "villageGoneNote": "Your village is no longer in the list. Please choose your village again.",
+  "rateStepTime": "Start time",
+  "rateStepTimeSub": "",
+  "timeChangeNote": "Workers already coming will be asked if they are still coming.",
+  "timeChanged": "The farmer changed the time to {when}.",
+  "@timeChanged": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "timeChangedNote": "Are you still coming? You can cancel without a strike."
 }

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../core/app_state.dart';
+import '../core/india_time.dart';
 import '../core/location.dart';
 import '../core/format.dart';
 import '../core/icons.dart';
@@ -63,6 +64,12 @@ class _StartCodeScreenState extends State<StartCodeScreen> {
       if (job == null || job.status == 'finished') {
         if (mounted) setState(() => _loaded = true);
         return;
+      }
+      // Too early (the server's own rule, checkin_early_minutes): say so
+      // now instead of first waiting for a GPS reading.
+      final early = Duration(minutes: st.settings.integer('checkin_early_minutes'));
+      if (job.status != 'started' && indiaNow().isBefore(job.startsAt.subtract(early))) {
+        throw KmError(KmProblem.wrongTime);
       }
       // The farmer stands in the farm: this reading becomes the farm pin
       // that workers' check-ins are measured against.
@@ -236,7 +243,7 @@ class _StartCodeScreenState extends State<StartCodeScreen> {
             Text('$_present/${job.workersNeeded}', style: km(30, weight: w8, color: Colors.white)),
             const SizedBox(width: 14),
             Expanded(
-              child: TwoLine(t.seeAttendance, t.seeAttendanceSub('$_present'),
+              child: TwoLine(t.seeAttendance, t.seeAttendanceSub('$_present', _present),
                   style: km(20, weight: w8, color: Colors.white, height: 1.1),
                   subStyle: km(13, color: Colors.white)),
             ),

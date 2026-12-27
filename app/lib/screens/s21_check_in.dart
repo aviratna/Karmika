@@ -123,12 +123,20 @@ class _CheckInScreenState extends State<CheckInScreen> {
       return KmScreen(
         header: header,
         children: [
-          NoteBox(
-              icon: KmIcon.warning,
-              main: t.rateLowered(t.money(work.rate)),
-              sub: t.rateLoweredSub(t.money(work.rate)),
-              bg: KmColors.orangeNote,
-              fg: KmColors.orangeText),
+          if (work.reconfirmReason == 'time')
+            NoteBox(
+                icon: KmIcon.clock,
+                main: t.timeChanged(t.when(work.startsAt, work.startsAt.hour, work.startsAt.minute)),
+                sub: t.timeChangedNote,
+                bg: KmColors.orangeNote,
+                fg: KmColors.orangeText)
+          else
+            NoteBox(
+                icon: KmIcon.warning,
+                main: t.rateLowered(t.money(work.rate)),
+                sub: t.rateLoweredSub(t.money(work.rate)),
+                bg: KmColors.orangeNote,
+                fg: KmColors.orangeText),
         ],
         bottom: [
           BigButton(label: t.stillComing, icon: KmIcon.check, onTap: () => _reconfirm(work)),
@@ -139,7 +147,10 @@ class _CheckInScreenState extends State<CheckInScreen> {
               color: KmColors.card,
               textColor: KmColors.red,
               borderColor: KmColors.red,
-              onTap: () => context.push('/cancel?side=worker')),
+              onTap: () async {
+                await context.push('/cancel?side=worker');
+                if (mounted) _load();
+              }),
         ],
       );
     }

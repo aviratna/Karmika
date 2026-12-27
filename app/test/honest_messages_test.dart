@@ -23,6 +23,6 @@ void main() {
   test('the new wording is used', () {
     final en = jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync()) as Map<String, dynamic>;
     expect(en['acceptedTitle'], 'Saved. The farmer will see it in the app.');
-    expect(en['cancelledToldFarmer'], 'Cancelled. The farmer will see it in the app.');
+    expect(en['cancelledToldFarmer'], 'Cancelled. The farmer sees it on Who is coming.');
   });
 }

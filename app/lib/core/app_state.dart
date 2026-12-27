@@ -206,9 +206,11 @@ class AppState extends ChangeNotifier {
       ? '/language'
       : !loggedIn
           ? '/login'
-          : !signedUp
-              ? '/signup'
-              : '/home';
+          : (profile?.villageGone ?? false) && (profile?.name ?? '').isNotEmpty
+              ? '/signup?edit=1'
+              : !signedUp
+                  ? '/signup'
+                  : '/home';
 
   Future<bool> verifyOtp(String phone, String code) async {
     final ok = await repo.verifyOtp(phone, code);

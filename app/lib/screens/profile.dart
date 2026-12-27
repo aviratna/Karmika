@@ -14,8 +14,11 @@ import '../widgets/village_picker.dart';
 import '../widgets/parts.dart';
 
 /// Sign-up after the first login: name, village and plain-language consent.
+/// With [edit]: change name and village later (from the profile, or when
+/// the saved village is no longer in the list); no consent asked again.
 class SignupScreen extends StatefulWidget {
-  const SignupScreen({super.key});
+  const SignupScreen({super.key, this.edit = false});
+  final bool edit;
 
   @override
   State<SignupScreen> createState() => _SignupScreenState();
@@ -45,17 +48,22 @@ class _SignupScreenState extends State<SignupScreen> {
   Widget build(BuildContext context) {
     final t = L.of(context);
     final hasVillage = _village.id != null || (_village.typed ?? '').trim().isNotEmpty;
-    final ready = _name.text.trim().isNotEmpty && hasVillage && _consent;
+    final edit = widget.edit;
+    final ready = _name.text.trim().isNotEmpty && hasVillage && (_consent || edit);
+    final gone = context.watch<AppState>().profile?.villageGone ?? false;
 
     return KmScreen(
       gap: 12,
       header: KmHeader(
-        showBack: false,
-        title: t.signupTitle,
-        sub: t.signupSub,
-        speak: t.speakSignup,
+        showBack: edit && !gone,
+        title: edit ? t.editProfileTitle : t.signupTitle,
+        sub: edit ? t.editProfileTitleSub : t.signupSub,
+        speak: edit ? t.editProfileTitle : t.speakSignup,
       ),
       children: [
+        if (gone)
+          NoteBox(icon: KmIcon.warning, main: t.villageGoneNote, sub: '',
+              bg: KmColors.orangeNote, fg: KmColors.orangeText),
         StepLabel(t.yourName, t.yourNameSub),
         TextField(
           controller: _name,
@@ -82,6 +90,7 @@ class _SignupScreenState extends State<SignupScreen> {
         ),
         StepLabel(t.yourVillage, t.yourVillageSub),
         VillagePicker(value: _village, onChanged: (v) => setState(() => _village = v)),
+        if (!edit)
         Semantics(
           checked: _consent,
           child: KmBox(
@@ -128,8 +137,8 @@ class _SignupScreenState extends State<SignupScreen> {
       ],
       bottom: [
         BigButton(
-          label: t.continueBtn,
-          icon: KmIcon.chevronRight,
+          label: edit ? t.saveBtn : t.continueBtn,
+          icon: edit ? KmIcon.check : KmIcon.chevronRight,
           height: 72,
           fontSize: 26,
           onTap: ready ? _save : null,
@@ -152,11 +161,17 @@ class _SignupScreenState extends State<SignupScreen> {
         eShramUan: old.eShramUan);
     final ok = await guard(context, () async {
       await st.saveProfile(p);
+      if (widget.edit) return true;
       await st.repo.recordConsent('core', consentVersion);
       await st.repo.recordConsent('location', consentVersion);
       return true;
     });
-    if (ok == true && mounted) context.go('/home');
+    if (ok != true || !mounted) return;
+    if (widget.edit && context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/home');
+    }
   }
 }
 
@@ -257,6 +272,7 @@ class ProfileScreen extends StatelessWidget {
               ],
             ),
           ),
+        row(KmIcon.person, t.editProfileRow, '', () => context.push('/signup?edit=1')),
         StepLabel(t.languageLabel, ''),
         Row(
           children: [

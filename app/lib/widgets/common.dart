@@ -97,11 +97,17 @@ class KmHeader extends StatelessWidget {
           const SizedBox(width: 12),
         ],
         Expanded(
-          child: TwoLine(
-            title,
-            sub,
-            style: km(titleSize, weight: w8, height: 1.2),
-            subStyle: km(15, color: KmColors.textSecondary),
+          // Read first, as one heading: the title, then its small line.
+          child: Semantics(
+            header: true,
+            child: MergeSemantics(
+              child: TwoLine(
+                title,
+                sub,
+                style: km(titleSize, weight: w8, height: 1.2),
+                subStyle: km(15, color: KmColors.textSecondary),
+              ),
+            ),
           ),
         ),
         const SizedBox(width: 12),
@@ -456,9 +462,11 @@ SnackBar topSnack(BuildContext context,
     duration: duration,
     behavior: SnackBarBehavior.floating,
     dismissDirection: DismissDirection.up,
-    // Floating snack bars sit above their bottom margin: a margin of almost
-    // the whole screen puts it just below the status bar.
-    margin: EdgeInsets.fromLTRB(12, 0, 12, (h - top - 150).clamp(0, h)),
+    // A tap anywhere on it closes it, so it never stays over Back.
+    action: SnackBarAction(label: '✕', textColor: Colors.white, onPressed: () {}),
+    // Floating snack bars sit above their bottom margin: this margin puts
+    // it just below the screen header (about 150 high), not over Back.
+    margin: EdgeInsets.fromLTRB(12, 0, 12, (h - top - 240).clamp(0, h)),
   );
 }
 

@@ -133,6 +133,8 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
             radius: 18,
             color: bg,
             onTap: onTap,
+            // Still a button when it can't be pressed ("Fewer" at the least).
+            button: true,
             semanticLabel: label,
             child: Center(child: child),
           ),
@@ -193,7 +195,7 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
         _step(t.stepStartTime, t.stepStartTimeSub, Row(children: spaced([
           for (final tm in times)
             chip(timeLabel(t, tm), _time == tm, _day == 0 && !openToday.contains(tm) ? null : () => _set(() => _time = tm),
-                height: compact ? 52 : 60, font: 17),
+                height: compact ? 52 : 60, font: 20),
         ]))),
         _step(t.stepPay, t.stepPaySub, Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -275,6 +277,9 @@ class _PostNeedScreenState extends State<PostNeedScreen> {
       _sending = false;
       _sent = id != null;
     });
+    // Sent: on to "Who is coming" for the new job, in place of this form,
+    // so the same job can't be sent twice (Back goes home).
+    if (id != null) context.pushReplacement('/responses');
   }
 }
 

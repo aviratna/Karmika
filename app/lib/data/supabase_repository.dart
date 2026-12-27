@@ -203,6 +203,13 @@ class SupabaseRepository implements Repository {
           .maybeSingle());
       // Kept so the app opens without internet; the e-Shram number is not kept.
       await _store.write('profile', r == null ? null : {...r, 'e_shram_uan': null});
+      // Only villages in use can be read: a village switched off or removed
+      // reads as nothing.
+      final vid = r?['village_id'] as String?;
+      if (vid != null) {
+        final v = await _run(() => _db.from('villages').select('id').eq('id', vid).maybeSingle());
+        if (v == null) r = {...r!, 'village_id': null, 'village_gone': true};
+      }
     } on KmError catch (e) {
       final kept = _store.read('profile');
       if (!_offline(e) || kept == null) rethrow;
@@ -217,6 +224,7 @@ class SupabaseRepository implements Repository {
         villageId: r['village_id'] as String?,
         villageOther: r['village_other'] as String?,
         eShramUan: r['e_shram_uan'] as String?,
+        villageGone: r['village_gone'] == true,
       );
     }
   }
@@ -261,8 +269,8 @@ class SupabaseRepository implements Repository {
   // ---- worker ----
 
   @override
-  Future<List<JobOffer>> loadJobOffers() async {
-    final rows = await _rows('jobs_near_me');
+  Future<List<JobOffer>> loadJobOffers({bool allTypes = false}) async {
+    final rows = await _rows('jobs_near_me', {'p_all_types': allTypes});
     await _lookUpVillages(rows.map((r) => r['village_id'] as String?));
     return rows.map((r) {
       final starts = _time(r['starts_at'])!;
@@ -342,6 +350,7 @@ class SupabaseRepository implements Repository {
       radiusM: (r['radius_m'] as num).toInt(),
       checkedInAt: _time(r['checked_in_at']),
       needsReconfirm: r['needs_reconfirm'] == true,
+      reconfirmReason: r['reconfirm_reason'] as String?,
       receiptId: r['receipt_id'] as String?,
       receiptAnswer: _answer(r['receipt_answer']),
       ratedFarmer: r['rated_farmer'] == true,
@@ -502,6 +511,18 @@ class SupabaseRepository implements Repository {
             groupSize: (r['group_size'] as num?)?.toInt() ?? 1,
           ))
       .toList();
+
+  @override
+  Future<List<Dropout>> dropouts(String jobId) async => [
+        for (final r in await _rows('job_dropouts', {'p_job': jobId}))
+          Dropout(
+            workerId: r['worker_id'] as String,
+            name: r['name'] as String? ?? '',
+            at: _time(r['cancelled_at'])!,
+            reason: r['reason'] as String? ?? '',
+            groupSize: (r['group_size'] as num?)?.toInt() ?? 1,
+          ),
+      ];
 
   @override
   Future<void> acceptBid(String jobId, String workerId) =>
@@ -742,6 +763,13 @@ class SupabaseRepository implements Repository {
   }
 
   @override
+  Future<void> changeJobTime(String jobId, DateTime date, String time) {
+    final hm = time.split(':');
+    final starts = fromIndia(date.year, date.month, date.day, int.parse(hm[0]), int.parse(hm[1]));
+    return _rpc('change_job_time', {'p_job': jobId, 'p_starts': starts.toUtc().toIso8601String()});
+  }
+
+  @override
   Future<void> changeJobRate(String jobId, int rate) =>
       _rpc('change_job_rate', {'p_job': jobId, 'p_rate': rate});
 
@@ -807,6 +835,7 @@ class SupabaseRepository implements Repository {
               checkedIn: r['checked_in'] == true || _store.pendingFor('check_in', r['job_id'] as String) != null,
               receiptAnswer: _answer(r['receipt_answer']),
               groupSize: (r['group_size'] as num?)?.toInt() ?? 1,
+              cancelledByMe: r['cancelled_by_me'] == true,
             ))
         .toList();
   }

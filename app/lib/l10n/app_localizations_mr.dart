@@ -141,8 +141,14 @@ class LMr extends L {
   String get jobAlertSub => 'New work near you';
 
   @override
-  String jobWorkSub(String workEn, String count) {
-    return '$workEn · $count workers needed';
+  String jobWorkSub(String workEn, String count, int c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      c,
+      locale: localeName,
+      other: '$count workers needed',
+      one: '$count worker needed',
+    );
+    return '$workEn · $_temp0';
   }
 
   @override
@@ -222,6 +228,7 @@ class LMr extends L {
     String when,
     String place,
     String km,
+    int c,
   ) {
     return 'नवीन काम. $work. $count मजूर पाहिजेत. रोज $rate रुपये. $when. $place, $km किलोमीटर. येणार असाल तर मी येईन दाबा.';
   }
@@ -490,7 +497,8 @@ class LMr extends L {
   String get cancelBtn => 'रद्द करा';
 
   @override
-  String get cancelledToldFarmer => 'रद्द झाले. शेतकऱ्याला ॲपमध्ये दिसेल.';
+  String get cancelledToldFarmer =>
+      'रद्द झाले. शेतकऱ्याला \'कोण येत आहे\' मध्ये दिसेल.';
 
   @override
   String get cancelledToldWorkers => 'रद्द झाले. मजुरांना ॲपमध्ये दिसेल.';
@@ -853,8 +861,14 @@ class LMr extends L {
   String get seeAttendance => 'हजेरी पहा';
 
   @override
-  String seeAttendanceSub(String n) {
-    return '$n workers checked in · see list';
+  String seeAttendanceSub(String n, int c) {
+    String _temp0 = intl.Intl.pluralLogic(
+      c,
+      locale: localeName,
+      other: '$n workers checked in',
+      one: '$n worker checked in',
+    );
+    return '$_temp0 · see list';
   }
 
   @override
@@ -1703,7 +1717,7 @@ class LMr extends L {
   }
 
   @override
-  String placesLeft(String count) {
+  String placesLeft(String count, int c) {
     return '$count जागा शिल्लक';
   }
 
@@ -1991,7 +2005,7 @@ class LMr extends L {
   }
 
   @override
-  String mapWorkersIn(String n, String km) {
+  String mapWorkersIn(String n, String km, int c) {
     return '$km कि.मी. मध्ये $n मजूर';
   }
 
@@ -2005,7 +2019,7 @@ class LMr extends L {
   String get mapCallWorkers => 'बोलवा';
 
   @override
-  String mapWorkersHere(String n, String place) {
+  String mapWorkersHere(String n, String place, int c) {
     return '$n मजूर · $place';
   }
 
@@ -2055,7 +2069,7 @@ class LMr extends L {
   String get newBookingSub => 'New booking';
 
   @override
-  String bookingRoute(String n, String from) {
+  String bookingRoute(String n, String from, int c) {
     return '$n मजूर · $from → शेत';
   }
 
@@ -2090,7 +2104,7 @@ class LMr extends L {
   }
 
   @override
-  String stopWorkers(String n) {
+  String stopWorkers(String n, int c) {
     return '$n मजूर';
   }
 
@@ -2157,7 +2171,7 @@ class LMr extends L {
   String get vehicleTrolley => 'ट्रॉली';
 
   @override
-  String vehicleSeatsUpTo(String n) {
+  String vehicleSeatsUpTo(String n, int c) {
     return '$n लोकांपर्यंत';
   }
 
@@ -2562,4 +2576,71 @@ class LMr extends L {
 
   @override
   String get pushView => 'उघडा';
+
+  @override
+  String get stMissed => 'चुकले / संपले';
+
+  @override
+  String get noOneAccepted => 'हे काम कोणी स्वीकारले नाही.';
+
+  @override
+  String get stCancelledByYou => 'तुम्ही रद्द केले';
+
+  @override
+  String get droppedOut => 'सोडून गेले';
+
+  @override
+  String get droppedOutSub => 'Dropped out';
+
+  @override
+  String droppedLine(String when, String reason) {
+    return '$when · $reason';
+  }
+
+  @override
+  String get noNewWork => 'नवीन काम नाही';
+
+  @override
+  String get noNewWorkSub => 'No new work';
+
+  @override
+  String get onlyYourTypes => 'फक्त तुमच्या कामाचे प्रकार दाखवत आहे';
+
+  @override
+  String get seeAllWork => 'सर्व काम पहा';
+
+  @override
+  String get onlyYourTypesNote => 'जवळ दुसरे काम उपलब्ध आहे.';
+
+  @override
+  String get editProfileTitle => 'नाव आणि गाव';
+
+  @override
+  String get editProfileTitleSub => 'Name and village';
+
+  @override
+  String get editProfileRow => 'नाव किंवा गाव बदला';
+
+  @override
+  String get villageGoneNote =>
+      'तुमचे गाव आता यादीत नाही. कृपया तुमचे गाव पुन्हा निवडा.';
+
+  @override
+  String get rateStepTime => 'सुरू होण्याची वेळ';
+
+  @override
+  String get rateStepTimeSub => 'Start time';
+
+  @override
+  String get timeChangeNote =>
+      'आधीच येणाऱ्या कामगारांना अजून येत आहात का ते विचारले जाईल.';
+
+  @override
+  String timeChanged(String when) {
+    return 'शेतकऱ्याने वेळ बदलून $when केली.';
+  }
+
+  @override
+  String get timeChangedNote =>
+      'तुम्ही अजून येत आहात का? तुम्ही स्ट्राइकशिवाय रद्द करू शकता.';
 }

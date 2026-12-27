@@ -17,7 +17,7 @@ DEMO = ROOT / "app" / "assets" / "demo"
 # The newest default-data migration. Files already sent to Supabase must never
 # change, so after a deploy, point OUT at a new file name for the next change.
 # (Earlier default-data files are already deployed and frozen.)
-OUT = ROOT / "supabase" / "migrations" / "20261224001200_default_data_9.sql"
+OUT = ROOT / "supabase" / "migrations" / "20261227000200_default_data_10.sql"
 
 # key: (what it means, smallest allowed, largest allowed)
 INFO = {
@@ -78,6 +78,7 @@ INFO = {
     "push_quiet_from_hour": ("Phone alerts: no job alerts from this hour (India time)", None, None),
     "push_quiet_to_hour": ("Phone alerts: job alerts again from this hour", None, None),
     "push_new_job_max": ("Phone alerts: most workers told about one new job", None, None),
+    "job_stale_hours": ("A job not started this many hours after its start time is shown as missed, and expired if open", 1, 72),
     "push_function_url": ("Address of the send-push function (set once, see docs/ALERTS.md)", None, None),
     "feature_qr_scan": ("QR check-in (later phase)", None, None),
     "start_code_max_new": ("Times the farmer may press New code in one window", 0, 9),

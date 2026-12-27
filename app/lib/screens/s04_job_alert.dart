@@ -31,6 +31,11 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
   int _i = 0;
   bool _loaded = false;
 
+  /// Nothing of the worker's work types: other open work exists, and
+  /// "See all work" shows it.
+  bool _allTypes = false;
+  bool _othersExist = false;
+
   /// Jobs accepted on this screen, with the farmer's number (given by the
   /// server only after accepting).
   final Map<String, String> _acceptedPhone = {};
@@ -46,11 +51,17 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
   }
 
   Future<void> _load() async {
-    final jobs = await guard(context, () => context.read<AppState>().repo.loadJobOffers());
+    final repo = context.read<AppState>().repo;
+    final got = await guard(context, () async {
+      final jobs = await repo.loadJobOffers(allTypes: _allTypes);
+      final others = jobs.isEmpty && !_allTypes && (await repo.loadJobOffers(allTypes: true)).isNotEmpty;
+      return (jobs, others);
+    });
     if (!mounted) return;
     setState(() {
       _loaded = true;
-      _jobs = jobs ?? const [];
+      _jobs = got?.$1 ?? const [];
+      _othersExist = got?.$2 ?? false;
       // Opened from a map pin: start on that job.
       _i = widget.jobId == null ? 0 : _jobs.indexWhere((j) => j.id == widget.jobId);
       if (_i < 0) _i = 0;
@@ -128,9 +139,29 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
             body: Center(child: CircularProgressIndicator(color: KmColors.green)));
       }
       return KmScreen(
-        header: KmHeader(title: t.jobAlertTitle, sub: t.jobAlertSub, speak: t.noJobsNear),
-        children: [EmptyState(title: t.noJobsNear, sub: t.noJobsNearSub, icon: KmIcon.bell)],
+        header: KmHeader(title: t.noNewWork, sub: t.noNewWorkSub, speak: t.noJobsNear),
+        children: [
+          EmptyState(title: t.noJobsNear, sub: t.noJobsNearSub, icon: KmIcon.bell),
+          if (_othersExist)
+            NoteBox(icon: KmIcon.info, main: t.onlyYourTypes, sub: t.onlyYourTypesNote,
+                bg: KmColors.orangeNote, fg: KmColors.orangeText),
+        ],
         bottom: [
+          if (_othersExist)
+            BigButton(
+              label: t.seeAllWork,
+              icon: KmIcon.briefcase,
+              height: 68,
+              fontSize: 22,
+              color: KmColors.orange,
+              onTap: () {
+                setState(() {
+                  _allTypes = true;
+                  _loaded = false;
+                });
+                _load();
+              },
+            ),
           BigButton(
               label: t.tryAgain,
               height: 64,
@@ -147,7 +178,7 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
     final workName = state.workName(job.workTypeId, job.workTitle);
     final when = t.when(job.date, job.startHour, job.startMinute);
     final speak = t.speakJobAlert(workName, t.digits(job.workersNeeded),
-        job.rate.toString(), when, village, t.km(job.distanceKm));
+        job.rate.toString(), when, village, t.km(job.distanceKm), job.workersNeeded);
 
     Widget row(KmIcon icon, Widget text) => Row(children: [
           Ico(icon, size: 26, color: KmColors.green),
@@ -181,7 +212,7 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
               Expanded(
                 child: TwoLine(
                   workName,
-                  t.jobWorkSub(job.workTitle ?? wt?.name('en') ?? '', job.workersNeeded.toString()),
+                  t.jobWorkSub(job.workTitle ?? wt?.name('en') ?? '', job.workersNeeded.toString(), job.workersNeeded),
                   style: km(28, weight: w8, height: 1.1),
                   subStyle: km(15, color: KmColors.textSecondary),
                 ),
@@ -216,7 +247,7 @@ class _JobAlertScreenState extends State<JobAlertScreen> {
               ),
             ),
             const SizedBox(height: 14),
-            row(KmIcon.users, Text(t.placesLeft(t.digits(job.placesLeft)), style: rowStyle)),
+            row(KmIcon.users, Text(t.placesLeft(t.digits(job.placesLeft), job.placesLeft), style: rowStyle)),
             const SizedBox(height: 10),
             row(KmIcon.calendar, Text(when, style: rowStyle)),
             const SizedBox(height: 10),

@@ -86,15 +86,19 @@ class TodayCard extends StatelessWidget {
     final String status;
     final Widget action;
     Widget? second;
+    // A tap anywhere on the card opens the same screen as its main button.
+    final String route;
     if (work != null) {
       name = st.workName(work.workTypeId, work.workTitle);
       at = work.startsAt;
       place = st.villageName(work.villageId);
       if (work.finished) {
         status = t.stFinished;
+        route = '/receipt';
         action = BigButton(label: t.confirmPay, icon: KmIcon.check, height: 60, fontSize: 22, onTap: () => open('/receipt'));
       } else {
         status = work.checkedInAt != null ? t.stCheckedIn : t.stComing;
+        route = '/check-in';
         action = work.checkedInAt != null
             ? const SizedBox.shrink()
             : BigButton(label: t.checkInTitle, icon: KmIcon.pin, height: 60, fontSize: 22, onTap: () => open('/check-in'));
@@ -133,20 +137,25 @@ class TodayCard extends StatelessWidget {
       at = j.startsAt;
       place = st.villageName(j.village);
       status = t.comingOf(t.digits(today.coming), t.digits(j.workersNeeded));
+      route = j.status == 'started' ? '/attendance' : '/responses';
       action = BigButton(
         label: t.responsesTitle,
         icon: KmIcon.users,
         height: 60,
         fontSize: 22,
         color: KmColors.orange,
-        onTap: () => open(j.status == 'started' ? '/attendance' : '/responses'),
+        onTap: () => open(route),
       );
     }
 
     return Semantics(
       container: true,
       label: '${t.nextWork}: $name, ${t.when(at, at.hour, at.minute)}, $status',
-      child: KmCard(
+      onTap: () => open(route),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => open(route),
+        child: KmCard(
         padding: const EdgeInsets.all(12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
           ExcludeSemantics(
@@ -175,6 +184,7 @@ class TodayCard extends StatelessWidget {
             ],
           ]),
         ]),
+      ),
       ),
     );
   }

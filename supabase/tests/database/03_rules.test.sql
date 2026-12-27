@@ -1,6 +1,6 @@
 -- The section 5 rules, acted out with a farmer and some workers.
 begin;
-select plan(57);
+select plan(58);
 
 -- People: farmer F, workers W1 W2 W3, and W4 who lives far away.
 insert into auth.users (id, phone) values
@@ -70,6 +70,7 @@ select ok((select distance_m from public.jobs_near_me() limit 1) between 50 and 
   'the alert shows the distance to the farm');
 insert into public.worker_work_types values (auth.uid(), 'spray');
 select is((select count(*)::int from public.jobs_near_me()), 1, 'only the work types the worker chose');
+select is((select count(*)::int from public.jobs_near_me(true)), 2, '"See all work" shows the other types too');
 reset role;
 select pg_temp.act_as('00000000-0000-0000-0000-0000000000a4');
 select is((select count(*)::int from public.jobs_near_me()), 0,
