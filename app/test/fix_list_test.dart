@@ -8,7 +8,7 @@ import 'package:kaam_mitra/data/repository.dart';
 import 'package:kaam_mitra/data/settings.dart';
 import 'package:kaam_mitra/widgets/parts.dart';
 import 'package:kaam_mitra/main.dart';
-import 'package:material_ui/material_ui.dart' show Size, Scaffold;
+import 'package:material_ui/material_ui.dart' show Size, Scaffold, TextField;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -48,6 +48,16 @@ class _OnlyOtherTypes extends DemoRepository {
   @override
   Future<List<JobOffer>> loadJobOffers({bool allTypes = false}) async =>
       allTypes ? super.loadJobOffers() : <JobOffer>[];
+}
+
+/// The saved village was switched off by the admins.
+class _VillageGone extends DemoRepository {
+  @override
+  Future<UserProfile?> myProfile() async {
+    final p = await super.myProfile();
+    if (p == null) return null;
+    return UserProfile(phone: p.phone, name: p.name, villageGone: true);
+  }
 }
 
 void main() {
@@ -110,5 +120,26 @@ void main() {
     await tester.tap(find.text('See all work'));
     await tester.pumpAndSettle();
     expect(find.text('I will come'), findsWidgets, reason: 'other work types now show');
+  });
+
+  testWidgets('6a. the profile can change the name', (tester) async {
+    final (_, state) = await _app(tester);
+    await _go(tester, '/profile');
+    await tester.tap(find.text('Change name or village'));
+    await tester.pumpAndSettle();
+    expect(find.text('Name and village'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, 'Sita');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(state.profile!.name, 'Sita');
+    expect(find.text('Sita'), findsOneWidget, reason: 'back on the profile, with the new name');
+  });
+
+  testWidgets('6b. a village no longer in the list is asked again on open', (tester) async {
+    await _app(tester, repo: _VillageGone());
+    expect(find.text('Name and village'), findsOneWidget);
+    expect(find.textContaining('no longer in the list'), findsOneWidget);
+    expect(find.text('Save'), findsOneWidget);
   });
 }

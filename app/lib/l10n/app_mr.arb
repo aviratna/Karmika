@@ -740,5 +740,9 @@
   "noNewWorkSub": "No new work",
   "onlyYourTypes": "फक्त तुमच्या कामाचे प्रकार दाखवत आहे",
   "seeAllWork": "सर्व काम पहा",
-  "onlyYourTypesNote": "जवळ दुसरे काम उपलब्ध आहे."
+  "onlyYourTypesNote": "जवळ दुसरे काम उपलब्ध आहे.",
+  "editProfileTitle": "नाव आणि गाव",
+  "editProfileTitleSub": "Name and village",
+  "editProfileRow": "नाव किंवा गाव बदला",
+  "villageGoneNote": "तुमचे गाव आता यादीत नाही. कृपया तुमचे गाव पुन्हा निवडा."
 }

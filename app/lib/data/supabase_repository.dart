@@ -203,6 +203,13 @@ class SupabaseRepository implements Repository {
           .maybeSingle());
       // Kept so the app opens without internet; the e-Shram number is not kept.
       await _store.write('profile', r == null ? null : {...r, 'e_shram_uan': null});
+      // Only villages in use can be read: a village switched off or removed
+      // reads as nothing.
+      final vid = r?['village_id'] as String?;
+      if (vid != null) {
+        final v = await _run(() => _db.from('villages').select('id').eq('id', vid).maybeSingle());
+        if (v == null) r = {...r!, 'village_id': null, 'village_gone': true};
+      }
     } on KmError catch (e) {
       final kept = _store.read('profile');
       if (!_offline(e) || kept == null) rethrow;
@@ -217,6 +224,7 @@ class SupabaseRepository implements Repository {
         villageId: r['village_id'] as String?,
         villageOther: r['village_other'] as String?,
         eShramUan: r['e_shram_uan'] as String?,
+        villageGone: r['village_gone'] == true,
       );
     }
   }

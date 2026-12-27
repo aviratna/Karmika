@@ -2598,4 +2598,17 @@ class LMr extends L {
 
   @override
   String get onlyYourTypesNote => 'जवळ दुसरे काम उपलब्ध आहे.';
+
+  @override
+  String get editProfileTitle => 'नाव आणि गाव';
+
+  @override
+  String get editProfileTitleSub => 'Name and village';
+
+  @override
+  String get editProfileRow => 'नाव किंवा गाव बदला';
+
+  @override
+  String get villageGoneNote =>
+      'तुमचे गाव आता यादीत नाही. कृपया तुमचे गाव पुन्हा निवडा.';
 }

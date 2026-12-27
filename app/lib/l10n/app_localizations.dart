@@ -4560,6 +4560,30 @@ abstract class L {
   /// In en, this message translates to:
   /// **'Other work is open near you.'**
   String get onlyYourTypesNote;
+
+  /// No description provided for @editProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Name and village'**
+  String get editProfileTitle;
+
+  /// No description provided for @editProfileTitleSub.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get editProfileTitleSub;
+
+  /// No description provided for @editProfileRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Change name or village'**
+  String get editProfileRow;
+
+  /// No description provided for @villageGoneNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your village is no longer in the list. Please choose your village again.'**
+  String get villageGoneNote;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

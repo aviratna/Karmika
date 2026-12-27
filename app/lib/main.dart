@@ -115,7 +115,7 @@ class _KaamMitraAppState extends State<KaamMitraApp> {
       GoRoute(
           path: '/otp',
           builder: (_, s) => OtpScreen(phone: s.uri.queryParameters['phone'] ?? '')),
-      GoRoute(path: '/signup', builder: (_, _) => const SignupScreen()),
+      GoRoute(path: '/signup', builder: (_, s) => SignupScreen(edit: s.uri.queryParameters['edit'] == '1')),
       GoRoute(path: '/profile', builder: (_, _) => const ProfileScreen()),
       GoRoute(path: '/eshram', builder: (_, _) => const EShramScreen()),
     ],

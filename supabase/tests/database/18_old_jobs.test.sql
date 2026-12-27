@@ -1,6 +1,6 @@
 -- Old jobs never started are missed: not current, "expired" in lists.
 begin;
-select plan(15);
+select plan(16);
 
 insert into auth.users (id, phone) values
   ('00000000-0000-0000-0000-000000000c81', '919800001801'),  -- farmer
@@ -86,6 +86,13 @@ select pg_temp.act_as('00000000-0000-0000-0000-000000000c82');
 select is((select count(*)::int from public.worker_my_jobs() where job_id = (select job from t where k = 'next')), 0,
           'and is gone after a day');
 reset role;
+
+-- Fix 6: a village switched off reads as nothing (the app then asks again).
+update public.villages set active = false where id = 'v1';
+select pg_temp.act_as('00000000-0000-0000-0000-000000000c82');
+select is((select count(*)::int from public.villages where id = 'v1'), 0, 'a switched-off village cannot be read');
+reset role;
+update public.villages set active = true where id = 'v1';
 
 select * from finish();
 rollback;

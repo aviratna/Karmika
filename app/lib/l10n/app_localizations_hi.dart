@@ -2600,4 +2600,17 @@ class LHi extends L {
 
   @override
   String get onlyYourTypesNote => 'पास में दूसरा काम खुला है.';
+
+  @override
+  String get editProfileTitle => 'नाम और गाँव';
+
+  @override
+  String get editProfileTitleSub => 'Name and village';
+
+  @override
+  String get editProfileRow => 'नाम या गाँव बदलें';
+
+  @override
+  String get villageGoneNote =>
+      'आपका गाँव अब सूची में नहीं है. कृपया अपना गाँव फिर से चुनें.';
 }

@@ -2592,4 +2592,17 @@ class LEn extends L {
 
   @override
   String get onlyYourTypesNote => 'Other work is open near you.';
+
+  @override
+  String get editProfileTitle => 'Name and village';
+
+  @override
+  String get editProfileTitleSub => '';
+
+  @override
+  String get editProfileRow => 'Change name or village';
+
+  @override
+  String get villageGoneNote =>
+      'Your village is no longer in the list. Please choose your village again.';
 }

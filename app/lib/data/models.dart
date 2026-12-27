@@ -436,10 +436,15 @@ class UserProfile {
     this.villageId,
     this.villageOther,
     this.eShramUan,
+    this.villageGone = false,
   });
   final String phone;
   String name;
   String? villageId;
+
+  /// The saved village is no longer in the list (switched off or removed):
+  /// the person is asked to choose it again.
+  bool villageGone;
 
   /// Typed by the person when their village is not in the list.
   String? villageOther;
